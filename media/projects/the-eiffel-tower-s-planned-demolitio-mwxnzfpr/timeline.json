@@ -1,7 +1,7 @@
 {
  "schema": "shorts-studio/timeline@1",
  "id": "the-eiffel-tower-s-planned-demolitio-mwxnzfpr",
- "rev": 1,
+ "rev": 2,
  "title": "The Eiffel Tower's Planned Demolition",
  "duration": 45.82,
  "canvas": {
@@ -47,7 +47,8 @@
    "font": "Playfair Display"
   },
   "preset": "documentary",
-  "accent": "#FFD43B"
+  "accent": "#FFD43B",
+  "renderer": "hyperframes"
  },
  "tracks": {
   "visuals": [
@@ -954,7 +955,719 @@
      "voice": "en-US-SteffanNeural",
      "rate": "+0%",
      "text": "In nineteen hundred and nine, Paris almost tore down the Eiffel Tower. Workers built the framework as a temporary centerpiece for the eighteen eighty-nine World's Fair on a strict twenty-year permit. Workers assembled the massive iron lattice using two point five million rivets across two years, two months, and five days. City officials intended to scrap the entire monument once the permit expired, returning the Champ de Mars to empty ground. Engineers mounted radio and wireless telegraph antennas at its top, turning the doomed tower into a high-altitude transmitter. Military commanders tested those wireless signals across the city, proving the structure indispensable for national defense. Wrecking crews stayed away permanently because the antenna kept the iron giant standing."
-    }
+    },
+    "segments": [
+     {
+      "clip": "v1",
+      "text": "In nineteen hundred and nine, Paris almost tore down the Eiffel Tower.",
+      "from": "assets/voice.mp3",
+      "t0": 0.0,
+      "t1": 4.218,
+      "words": [
+       {
+        "word": "In",
+        "start": 0.1,
+        "end": 0.263
+       },
+       {
+        "word": "nineteen",
+        "start": 0.275,
+        "end": 0.775
+       },
+       {
+        "word": "hundred",
+        "start": 0.787,
+        "end": 1.062
+       },
+       {
+        "word": "and",
+        "start": 1.075,
+        "end": 1.188
+       },
+       {
+        "word": "nine,",
+        "start": 1.2,
+        "end": 1.55
+       },
+       {
+        "word": "Paris",
+        "start": 1.71,
+        "end": 2.111
+       },
+       {
+        "word": "almost",
+        "start": 2.123,
+        "end": 2.535
+       },
+       {
+        "word": "tore",
+        "start": 2.548,
+        "end": 2.761
+       },
+       {
+        "word": "down",
+        "start": 2.773,
+        "end": 3.035
+       },
+       {
+        "word": "the",
+        "start": 3.048,
+        "end": 3.148
+       },
+       {
+        "word": "Eiffel",
+        "start": 3.16,
+        "end": 3.523
+       },
+       {
+        "word": "Tower.",
+        "start": 3.535,
+        "end": 3.998
+       }
+      ],
+      "voice": "en-US-SteffanNeural|+0%|"
+     },
+     {
+      "clip": "v2",
+      "text": "Workers built the framework as a temporary centerpiece for the eighteen eighty-nine World's Fair on a strict twenty-year permit.",
+      "from": "assets/voice.mp3",
+      "t0": 4.218,
+      "t1": 10.698,
+      "words": [
+       {
+        "word": "Workers",
+        "start": 0.06,
+        "end": 0.461
+       },
+       {
+        "word": "built",
+        "start": 0.473,
+        "end": 0.736
+       },
+       {
+        "word": "the",
+        "start": 0.748,
+        "end": 0.836
+       },
+       {
+        "word": "framework",
+        "start": 0.848,
+        "end": 1.423
+       },
+       {
+        "word": "as",
+        "start": 1.435,
+        "end": 1.598
+       },
+       {
+        "word": "a",
+        "start": 1.611,
+        "end": 1.673
+       },
+       {
+        "word": "temporary",
+        "start": 1.685,
+        "end": 2.236
+       },
+       {
+        "word": "centerpiece",
+        "start": 2.248,
+        "end": 2.836
+       },
+       {
+        "word": "for",
+        "start": 2.848,
+        "end": 2.961
+       },
+       {
+        "word": "the",
+        "start": 2.973,
+        "end": 3.073
+       },
+       {
+        "word": "eighteen",
+        "start": 3.086,
+        "end": 3.523
+       },
+       {
+        "word": "eighty-nine",
+        "start": 3.536,
+        "end": 4.085
+       },
+       {
+        "word": "World's",
+        "start": 4.098,
+        "end": 4.473
+       },
+       {
+        "word": "Fair",
+        "start": 4.485,
+        "end": 4.798
+       },
+       {
+        "word": "on",
+        "start": 4.811,
+        "end": 4.936
+       },
+       {
+        "word": "a",
+        "start": 4.948,
+        "end": 4.998
+       },
+       {
+        "word": "strict",
+        "start": 5.01,
+        "end": 5.335
+       },
+       {
+        "word": "twenty-year",
+        "start": 5.348,
+        "end": 5.835
+       },
+       {
+        "word": "permit.",
+        "start": 5.848,
+        "end": 6.26
+       }
+      ],
+      "voice": "en-US-SteffanNeural|+0%|"
+     },
+     {
+      "clip": "v3",
+      "text": "Workers assembled the massive iron lattice using two point five million",
+      "from": "assets/voice.mp3",
+      "t0": 10.698,
+      "t1": 14.608,
+      "words": [
+       {
+        "word": "Workers",
+        "start": 0.06,
+        "end": 0.435
+       },
+       {
+        "word": "assembled",
+        "start": 0.448,
+        "end": 0.872
+       },
+       {
+        "word": "the",
+        "start": 0.885,
+        "end": 0.96
+       },
+       {
+        "word": "massive",
+        "start": 0.972,
+        "end": 1.485
+       },
+       {
+        "word": "iron",
+        "start": 1.51,
+        "end": 1.86
+       },
+       {
+        "word": "lattice",
+        "start": 1.872,
+        "end": 2.247
+       },
+       {
+        "word": "using",
+        "start": 2.26,
+        "end": 2.548
+       },
+       {
+        "word": "two",
+        "start": 2.56,
+        "end": 2.798
+       },
+       {
+        "word": "point",
+        "start": 2.81,
+        "end": 3.148
+       },
+       {
+        "word": "five",
+        "start": 3.16,
+        "end": 3.523
+       },
+       {
+        "word": "million",
+        "start": 3.535,
+        "end": 3.898
+       }
+      ],
+      "voice": "en-US-SteffanNeural|+0%|"
+     },
+     {
+      "clip": "v4",
+      "text": "rivets across two years, two months, and five days.",
+      "from": "assets/voice.mp3",
+      "t0": 14.608,
+      "t1": 18.188,
+      "words": [
+       {
+        "word": "rivets",
+        "start": 0.0,
+        "end": 0.3
+       },
+       {
+        "word": "across",
+        "start": 0.312,
+        "end": 0.725
+       },
+       {
+        "word": "two",
+        "start": 0.737,
+        "end": 0.912
+       },
+       {
+        "word": "years,",
+        "start": 0.925,
+        "end": 1.388
+       },
+       {
+        "word": "two",
+        "start": 1.6,
+        "end": 1.787
+       },
+       {
+        "word": "months,",
+        "start": 1.8,
+        "end": 2.2
+       },
+       {
+        "word": "and",
+        "start": 2.36,
+        "end": 2.485
+       },
+       {
+        "word": "five",
+        "start": 2.498,
+        "end": 2.81
+       },
+       {
+        "word": "days.",
+        "start": 2.823,
+        "end": 3.36
+       }
+      ],
+      "voice": "en-US-SteffanNeural|+0%|"
+     },
+     {
+      "clip": "v5",
+      "text": "City officials intended to scrap the entire monument once the",
+      "from": "assets/voice.mp3",
+      "t0": 18.188,
+      "t1": 21.648,
+      "words": [
+       {
+        "word": "City",
+        "start": 0.06,
+        "end": 0.435
+       },
+       {
+        "word": "officials",
+        "start": 0.447,
+        "end": 0.947
+       },
+       {
+        "word": "intended",
+        "start": 0.96,
+        "end": 1.409
+       },
+       {
+        "word": "to",
+        "start": 1.422,
+        "end": 1.51
+       },
+       {
+        "word": "scrap",
+        "start": 1.522,
+        "end": 1.935
+       },
+       {
+        "word": "the",
+        "start": 1.947,
+        "end": 2.022
+       },
+       {
+        "word": "entire",
+        "start": 2.034,
+        "end": 2.497
+       },
+       {
+        "word": "monument",
+        "start": 2.51,
+        "end": 3.072
+       },
+       {
+        "word": "once",
+        "start": 3.085,
+        "end": 3.322
+       },
+       {
+        "word": "the",
+        "start": 3.335,
+        "end": 3.447
+       }
+      ],
+      "voice": "en-US-SteffanNeural|+0%|"
+     },
+     {
+      "clip": "v6",
+      "text": "permit expired, returning the Champ de Mars to empty ground.",
+      "from": "assets/voice.mp3",
+      "t0": 21.648,
+      "t1": 25.278,
+      "words": [
+       {
+        "word": "permit",
+        "start": 0.0,
+        "end": 0.287
+       },
+       {
+        "word": "expired,",
+        "start": 0.3,
+        "end": 0.887
+       },
+       {
+        "word": "returning",
+        "start": 1.047,
+        "end": 1.472
+       },
+       {
+        "word": "the",
+        "start": 1.484,
+        "end": 1.572
+       },
+       {
+        "word": "Champ",
+        "start": 1.585,
+        "end": 1.96
+       },
+       {
+        "word": "de",
+        "start": 1.972,
+        "end": 2.072
+       },
+       {
+        "word": "Mars",
+        "start": 2.085,
+        "end": 2.484
+       },
+       {
+        "word": "to",
+        "start": 2.497,
+        "end": 2.609
+       },
+       {
+        "word": "empty",
+        "start": 2.622,
+        "end": 2.934
+       },
+       {
+        "word": "ground.",
+        "start": 2.947,
+        "end": 3.41
+       }
+      ],
+      "voice": "en-US-SteffanNeural|+0%|"
+     },
+     {
+      "clip": "v7",
+      "text": "Engineers mounted radio and wireless telegraph antennas at its top,",
+      "from": "assets/voice.mp3",
+      "t0": 25.278,
+      "t1": 29.364,
+      "words": [
+       {
+        "word": "Engineers",
+        "start": 0.06,
+        "end": 0.635
+       },
+       {
+        "word": "mounted",
+        "start": 0.648,
+        "end": 1.036
+       },
+       {
+        "word": "radio",
+        "start": 1.048,
+        "end": 1.536
+       },
+       {
+        "word": "and",
+        "start": 1.548,
+        "end": 1.673
+       },
+       {
+        "word": "wireless",
+        "start": 1.685,
+        "end": 2.173
+       },
+       {
+        "word": "telegraph",
+        "start": 2.185,
+        "end": 2.773
+       },
+       {
+        "word": "antennas",
+        "start": 2.786,
+        "end": 3.248
+       },
+       {
+        "word": "at",
+        "start": 3.26,
+        "end": 3.348
+       },
+       {
+        "word": "its",
+        "start": 3.361,
+        "end": 3.51
+       },
+       {
+        "word": "top,",
+        "start": 3.523,
+        "end": 3.873
+       }
+      ],
+      "voice": "en-US-SteffanNeural|+0%|"
+     },
+     {
+      "clip": "v8",
+      "text": "turning the doomed tower into a high-altitude transmitter.",
+      "from": "assets/voice.mp3",
+      "t0": 29.364,
+      "t1": 32.458,
+      "words": [
+       {
+        "word": "turning",
+        "start": 0.0,
+        "end": 0.299
+       },
+       {
+        "word": "the",
+        "start": 0.312,
+        "end": 0.45
+       },
+       {
+        "word": "doomed",
+        "start": 0.462,
+        "end": 0.749
+       },
+       {
+        "word": "tower",
+        "start": 0.762,
+        "end": 1.149
+       },
+       {
+        "word": "into",
+        "start": 1.162,
+        "end": 1.425
+       },
+       {
+        "word": "a",
+        "start": 1.437,
+        "end": 1.487
+       },
+       {
+        "word": "high-altitude",
+        "start": 1.499,
+        "end": 2.187
+       },
+       {
+        "word": "transmitter.",
+        "start": 2.2,
+        "end": 2.874
+       }
+      ],
+      "voice": "en-US-SteffanNeural|+0%|"
+     },
+     {
+      "clip": "v9",
+      "text": "Military commanders tested those wireless signals across the city,",
+      "from": "assets/voice.mp3",
+      "t0": 32.458,
+      "t1": 36.278,
+      "words": [
+       {
+        "word": "Military",
+        "start": 0.06,
+        "end": 0.647
+       },
+       {
+        "word": "commanders",
+        "start": 0.66,
+        "end": 1.223
+       },
+       {
+        "word": "tested",
+        "start": 1.235,
+        "end": 1.61
+       },
+       {
+        "word": "those",
+        "start": 1.623,
+        "end": 1.873
+       },
+       {
+        "word": "wireless",
+        "start": 1.885,
+        "end": 2.397
+       },
+       {
+        "word": "signals",
+        "start": 2.41,
+        "end": 2.81
+       },
+       {
+        "word": "across",
+        "start": 2.822,
+        "end": 3.185
+       },
+       {
+        "word": "the",
+        "start": 3.197,
+        "end": 3.31
+       },
+       {
+        "word": "city,",
+        "start": 3.322,
+        "end": 3.66
+       }
+      ],
+      "voice": "en-US-SteffanNeural|+0%|"
+     },
+     {
+      "clip": "v10",
+      "text": "proving the structure indispensable for national defense.",
+      "from": "assets/voice.mp3",
+      "t0": 36.278,
+      "t1": 39.473,
+      "words": [
+       {
+        "word": "proving",
+        "start": 0.0,
+        "end": 0.326
+       },
+       {
+        "word": "the",
+        "start": 0.338,
+        "end": 0.438
+       },
+       {
+        "word": "structure",
+        "start": 0.45,
+        "end": 0.913
+       },
+       {
+        "word": "indispensable",
+        "start": 0.926,
+        "end": 1.688
+       },
+       {
+        "word": "for",
+        "start": 1.7,
+        "end": 1.85
+       },
+       {
+        "word": "national",
+        "start": 1.863,
+        "end": 2.326
+       },
+       {
+        "word": "defense.",
+        "start": 2.338,
+        "end": 2.975
+       }
+      ],
+      "voice": "en-US-SteffanNeural|+0%|"
+     },
+     {
+      "clip": "v11",
+      "text": "Wrecking crews stayed away permanently",
+      "from": "assets/voice.mp3",
+      "t0": 39.473,
+      "t1": 41.446,
+      "words": [
+       {
+        "word": "Wrecking",
+        "start": 0.06,
+        "end": 0.386
+       },
+       {
+        "word": "crews",
+        "start": 0.398,
+        "end": 0.798
+       },
+       {
+        "word": "stayed",
+        "start": 0.81,
+        "end": 1.098
+       },
+       {
+        "word": "away",
+        "start": 1.111,
+        "end": 1.348
+       },
+       {
+        "word": "permanently",
+        "start": 1.361,
+        "end": 1.961
+       }
+      ],
+      "voice": "en-US-SteffanNeural|+0%|"
+     },
+     {
+      "clip": "v12",
+      "text": "because the antenna kept the iron giant standing.",
+      "from": "assets/voice.mp3",
+      "t0": 41.446,
+      "t1": 45.274,
+      "words": [
+       {
+        "word": "because",
+        "start": 0.0,
+        "end": 0.325
+       },
+       {
+        "word": "the",
+        "start": 0.337,
+        "end": 0.425
+       },
+       {
+        "word": "antenna",
+        "start": 0.437,
+        "end": 0.9
+       },
+       {
+        "word": "kept",
+        "start": 0.913,
+        "end": 1.163
+       },
+       {
+        "word": "the",
+        "start": 1.175,
+        "end": 1.288
+       },
+       {
+        "word": "iron",
+        "start": 1.3,
+        "end": 1.687
+       },
+       {
+        "word": "giant",
+        "start": 1.7,
+        "end": 2.05
+       },
+       {
+        "word": "standing.",
+        "start": 2.062,
+        "end": 2.638
+       }
+      ],
+      "voice": "en-US-SteffanNeural|+0%|"
+     }
+    ]
    }
   ],
   "music": [
@@ -1015,7 +1728,7 @@
  },
  "meta": {
   "created": 1795704376389,
-  "updated": 1795704376403,
+  "updated": 1795905367793,
   "topic": "the Eiffel Tower, about",
   "hook": "In 1909, Paris prepared to tear down the Eiffel Tower.",
   "image_style": "painterly historical illustration, dramatic chiaroscuro lighting, muted earth tones, aged paper texture, museum-diorama depth",

@@ -1131,6 +1131,20 @@
       "width": 1920,
       "height": 1080,
       "rev": 1
+    },
+    {
+      "id": "short-118",
+      "title": "The Eiffel Tower's Planned Demolition",
+      "hook": "In 1909, Paris prepared to tear down the Eiffel Tower.",
+      "accent": "#FFD43B",
+      "duration": 45.9,
+      "created": 1795905717447,
+      "url": "https://github.com/ColdLevi/shorts-studio/releases/download/short-118/short-118.mp4",
+      "poster": "https://github.com/ColdLevi/shorts-studio/releases/download/short-118/short-118.jpg",
+      "project": "the-eiffel-tower-s-planned-demolitio-mwxnzfpr",
+      "width": 1080,
+      "height": 1920,
+      "rev": 2
     }
   ]
 }
