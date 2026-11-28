@@ -1,0 +1,79 @@
+name: HyperFrames test
+
+# Renders a saved project with HyperFrames, to compare with the Remotion video. Changes nothing in the repo.
+on:
+  workflow_dispatch:
+    inputs:
+      project_id:
+        description: "Saved project to render"
+        required: true
+        default: "the-eiffel-tower-s-planned-demolitio-mwxnzfpr"
+      captions:
+        description: "auto, subtitle, bold or off"
+        required: true
+        default: "auto"
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+      CHAT_ID: ${{ secrets.CHAT_ID }}
+      PROJECT_ID: ${{ inputs.project_id }}
+      CAPTIONS: ${{ inputs.captions }}
+      HYPERFRAMES_VERSION: "0.9.63"
+      HYPERFRAMES_NO_TELEMETRY: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install FFmpeg
+        run: |
+          command -v ffmpeg >/dev/null && command -v ffprobe >/dev/null || { sudo apt-get update && sudo apt-get install -y ffmpeg; }
+      - name: Fetch project assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 tools/project.py pull "$PROJECT_ID"
+          pip install -q pillow
+          python3 tools/sfx_gen.py || true
+      - name: Build composition
+        run: python3 tools/hf_build.py "$PROJECT_ID" --captions "$CAPTIONS"
+      - name: Render with HyperFrames
+        working-directory: job/hf
+        run: |
+          HF="npx --yes hyperframes@$HYPERFRAMES_VERSION"
+          $HF browser ensure
+          $HF lint . || echo "::warning::lint reported problems"
+          $HF render --output ../hf-raw.mp4 --quality high --workers 2
+      - name: Loudness to -14 LUFS
+        run: |
+          ffmpeg -y -loglevel error -i job/hf-raw.mp4 -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 -c:a aac -b:a 192k -ar 48000 -movflags +faststart job/hyperframes.mp4
+          ls -la job/hyperframes.mp4
+      - name: Keep the video
+        uses: actions/upload-artifact@v4
+        with:
+          name: hyperframes-test
+          path: |
+            job/hyperframes.mp4
+            job/hf/index.html
+            job/hf/report.txt
+          retention-days: 14
+      - name: Send to Telegram
+        if: env.TELEGRAM_TOKEN != '' && env.CHAT_ID != ''
+        run: |
+          SEND=job/hyperframes.mp4
+          if [ "$(stat -c %s $SEND)" -gt 49000000 ]; then
+            ffmpeg -y -loglevel error -i $SEND -c:v libx264 -preset veryfast -crf 24 -maxrate 6M -bufsize 12M -c:a copy -movflags +faststart job/tg.mp4 && SEND=job/tg.mp4
+          fi
+          curl -sS --fail-with-body -F chat_id="$CHAT_ID" -F supports_streaming=true -F video=@$SEND \
+            --form-string caption="HyperFrames test: $PROJECT_ID" \
+            "https://api.telegram.org/bot$TELEGRAM_TOKEN/sendVideo" > /dev/null
