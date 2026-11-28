@@ -4,7 +4,7 @@
 Spec keys: "grade": "off" | {"contrast":1.1,"sat":1.2,"gamma":1,"warm":0.5,"tealshadow":true,"vig":0.4,"grain":5}"""
 import json, os, sys
 
-DEFAULT = {"contrast": 1.05, "sat": 1.08, "gamma": 1.0, "warm": 0.0, "tealshadow": False, "vig": 0.3, "grain": 0}
+DEFAULT = {"contrast": 1.05, "sat": 1.08, "gamma": 1.0, "warm": 0.0, "tealshadow": False, "vig": 0.0, "grain": 0}
 # subtle on purpose: a grade should be felt, not seen
 PRESETS = [
     ("what-if", {"contrast": 1.03, "sat": 1.05, "vig": 0.0, "grain": 0}),
@@ -14,7 +14,7 @@ PRESETS = [
     ("stop-motion", {"contrast": 1.04, "sat": 1.05, "warm": 0.4, "vig": 0.3, "grain": 6}),
     ("anime", {"contrast": 1.06, "sat": 1.3, "vig": 0.0, "grain": 0}),
     ("cinematic", {"contrast": 1.12, "sat": 0.92, "gamma": 0.97, "warm": 0.5, "tealshadow": True, "vig": 0.6, "grain": 5}),
-    ("documentary", {"contrast": 1.05, "sat": 0.95, "warm": 0.2, "vig": 0.4, "grain": 4}),
+    ("documentary", {"contrast": 1.03, "sat": 0.98, "warm": 0.2, "vig": 0.0, "grain": 3}),
     ("blueprint", {"contrast": 1.06, "sat": 1.05, "warm": -0.3, "vig": 0.3, "grain": 0}),
     ("motion", {"contrast": 1.06, "sat": 1.08, "vig": 0.3, "grain": 0}),
     ("news", {"contrast": 1.1, "sat": 1.1, "vig": 0.3, "grain": 0}),
