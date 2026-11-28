@@ -53,6 +53,7 @@ jobs:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       TOGETHER_API_KEY: ${{ secrets.TOGETHER_API_KEY }}
       STUDIO_VARIETY: "on"
+      STUDIO_IMAGE_SCALE: ${{ vars.STUDIO_IMAGE_SCALE }}
     steps:
       - name: Save trigger for the fixer
         if: always()
@@ -208,7 +209,7 @@ jobs:
             --data "$(python3 -c 'import json,sys;print(json.dumps({"service":"images","reason":sys.argv[1]}))' "$REASON")"
 
       - name: Identify what is in each picture (remake the wrong ones)
-        if: env.SKIP_RENDER != '1' && github.event.action != 'render-project'
+        if: env.SKIP_RENDER != '1' && github.event.action != 'render-project' && !github.event.inputs.project_id
         continue-on-error: true
         timeout-minutes: 8
         run: python3 tools/identify.py "$PROJECT_ID" || true   # stage7: picture check, fresh builds only
@@ -227,8 +228,24 @@ jobs:
           python3 tools/sound_pass.py "$PROJECT_ID" || true
           python3 tools/sound_whatif.py "$PROJECT_ID" || true   # stage5: What If sound
 
-      - name: Render
+      - name: Render with HyperFrames (when chosen)
         if: env.SKIP_RENDER != '1'
+        continue-on-error: true
+        timeout-minutes: 25
+        env:
+          STUDIO_RENDERER: ${{ vars.STUDIO_RENDERER }}
+        run: |
+          if bash tools/hf_render.sh "$PROJECT_ID"; then echo "HF_DONE=1" >> "$GITHUB_ENV"; fi
+
+      - name: Say when HyperFrames fell back to Remotion
+        if: env.SKIP_RENDER != '1' && env.HF_DONE != '1' && hashFiles('job/hf_fallback.txt') != '' && env.TELEGRAM_TOKEN != '' && env.CHAT_ID != ''
+        continue-on-error: true
+        run: |
+          curl -sS -X POST "https://api.telegram.org/bot$TELEGRAM_TOKEN/sendMessage" -d chat_id="$CHAT_ID" \
+            --data-urlencode text="ℹ️ Using Remotion for this video. HyperFrames not used: $(head -c 300 job/hf_fallback.txt)" > /dev/null
+
+      - name: Render
+        if: env.SKIP_RENDER != '1' && env.HF_DONE != '1'
         working-directory: remotion
         # "Studio" renders the project timeline at its own canvas size (9:16, 16:9, 1:1, 4:5, any WxH).
         # --gl=swangle: Remotion's WebGL effects (style.gfx) on the runner's CPU. If they fail, render once more without them.

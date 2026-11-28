@@ -51,12 +51,20 @@ def format_name(c):
     return "vertical" if a < 0.7 else "portrait" if a < 0.9 else "square" if a < 1.25 else "landscape"
 
 
-def gen_size(c, area=768 * 1344, step=16):
-    """Image-model size with the canvas aspect, ~1 MP, multiples of 16 (FLUX friendly)."""
+def gen_size(c, area=None, step=16):
+    """Image-model size with the canvas aspect, ~1 MP, multiples of 16 (FLUX friendly).
+    STUDIO_IMAGE_SCALE (1 to 1.4) makes each side larger for sharper pictures; it uses more image quota."""
+    if area is None:
+        try:
+            k = min(1.4, max(1.0, float(os.getenv("STUDIO_IMAGE_SCALE") or 1)))
+        except ValueError:
+            k = 1.0
+        area = 768 * 1344 * k * k
     a = c["width"] / c["height"]
     w = math.sqrt(area * a)
     h = w / a
-    return int(round(w / step) * step), int(round(h / step) * step)
+    shrink = min(1.0, 1920 / max(w, h))   # FLUX.2 accepts at most 1920 a side
+    return int(round(w * shrink / step) * step), int(round(h * shrink / step) * step)
 
 
 def aspect_label(c, choices=("1:1", "2:3", "3:2", "3:4", "4:3", "4:5", "5:4", "9:16", "16:9", "21:9")):

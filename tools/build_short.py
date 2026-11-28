@@ -148,12 +148,32 @@ def _cf_call(model, prompt, acc, tok):
     return json.load(urllib.request.urlopen(req, timeout=150))["result"]["image"]
 
 
-def flux(prompt, path, seed=0, hero=False):
+def _wide_or_tall():
+    return abs(W / H - 1) > 0.28
+
+
+def crop_to_shape(path):
+    """Centre-crop a picture to the generation shape (W x H), without upscaling it."""
+    from PIL import Image
+    im = Image.open(path).convert("RGB")
+    w, h = im.size
+    want = W / H
+    if w / h > want:
+        cw, ch = round(h * want), h
+    else:
+        cw, ch = w, round(w / want)
+    im.crop(((w - cw) // 2, (h - ch) // 2, (w - cw) // 2 + cw, (h - ch) // 2 + ch)).save(path, "JPEG", quality=94)
+
+
+def flux(prompt, path, seed=0, hero=False, models=None):
     acc, tok = os.getenv("CLOUDFLARE_ACCOUNT_ID", "").strip(), os.getenv("CLOUDFLARE_API_TOKEN", "").strip()
     if not (acc and tok):
         raise RuntimeError("no Cloudflare keys")
     last, quota_hit = None, None
-    for model in (HERO_MODELS if hero else STD_MODELS):
+    # flux-1-schnell only makes squares (side bars in wide videos), so other shapes try the other providers first.
+    if models is None:
+        models = [m for m in (HERO_MODELS if hero else STD_MODELS) if not (m == "flux-1-schnell" and _wide_or_tall())]
+    for model in models:
         for attempt in range(3):
             try:
                 open(path, "wb").write(base64.b64decode(_cf_call(model, prompt, acc, tok)))
@@ -415,6 +435,13 @@ def _paint_inner(prompt, path, tool="flux", style="", hero=False, gemini_ok=Fals
                 return {"pixel": False}
             except Exception as g:
                 print("image fallback", _name, g); _FB_ERR.append("%s: %s" % (_name, str(g)[:100]))
+        if _wide_or_tall():   # last resort: the square-only model, cropped to the video's shape
+            try:
+                flux(full, path, seed, models=["flux-1-schnell"])
+                crop_to_shape(path)
+                return {"pixel": False}
+            except Exception as g:
+                print("image fallback schnell", g); _FB_ERR.append("schnell: %s" % str(g)[:100])
         raise e
 
 

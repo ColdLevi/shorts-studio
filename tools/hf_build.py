@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Build a HyperFrames composition from a project timeline (phase 1: image and video scenes).
 
-  python3 tools/hf_build.py <project_id> [--captions auto|subtitle|bold|off]
+  python3 tools/hf_build.py <project_id> [--captions auto|project|subtitle|bold|off]
+  python3 tools/hf_build.py <project_id> --check      # exit 3 and list the reasons if it needs Remotion
 
 Output: job/hf/index.html + job/hf/assets/ + job/hf/report.txt. The Remotion renderer is not touched.
-Not ported yet: 'graphic' and 'scene' clips (the build stops), most motion layers (listed in the report),
-music ducking, grain and light leaks."""
-import argparse, html, json, math, os, re, shutil, subprocess, sys, urllib.request
+Not ported yet: 'graphic' and 'scene' clips, most motion layers, image/board overlays, neon and karaoke captions,
+stop-motion/VHS effects. --check reports these, and make-short.yml then renders with Remotion."""
+import argparse, array, html, json, math, os, random, re, shutil, subprocess, sys, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GSAP = "https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"
@@ -100,6 +101,73 @@ class Assets:
 
 def ffmpeg(*args):
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *args], check=True)
+
+
+# ---------- what only Remotion can draw ----------
+def unsupported(t):
+    tr, st = t.get("tracks") or {}, t.get("style") or {}
+    why = []
+    for c in tr.get("visuals") or []:
+        if c.get("kind") in ("graphic", "scene"):
+            why.append("%s is a %s clip" % (c.get("id"), c.get("kind")))
+    for ly in tr.get("layers") or []:
+        if ly.get("kind") not in ("kinetic", "corner-text", "color-wash"):
+            why.append("motion layer '%s'" % ly.get("kind"))
+    for o in tr.get("overlays") or []:
+        if o.get("kind") not in ("title", "text", "lower-third", "chapter"):
+            why.append("overlay '%s'" % o.get("kind"))
+    cap = tr.get("captions") or {}
+    preset = dict(st.get("caption") or {}, **(cap.get("style") or {})).get("preset")
+    if preset in ("neon", "karaoke-box") and cap.get("enabled") is not False:
+        why.append("'%s' captions" % preset)
+    fx, gfx = st.get("fx") or {}, st.get("gfx") or {}
+    if fx.get("jitter") or fx.get("hold") or fx.get("texture") in ("paper", "vhs"):
+        why.append("stop-motion / paper / VHS effects")
+    if any(gfx.get(k) for k in ("scanlines", "chroma", "chroma_hit", "barrel", "paper", "glow")):
+        why.append("screen effects (scanlines, chroma, glow...)")
+    return list(dict.fromkeys(why))
+
+
+# ---------- music ducking (same curve as StudioVideo.tsx) ----------
+def music_gain(words, base, start, end, duck):
+    def gain(t):
+        v = base
+        if duck and words:
+            dist = 9.0
+            for w in words:
+                a, b = w["start"] - 0.15, w["end"] + 0.3
+                dist = min(dist, 0 if a <= t <= b else (a - t if t < a else t - b))
+            v *= 1 + 0.8 * min(1.0, dist / 0.35)
+        if duck and end - t < 4:
+            v *= 1 + 0.6 * (1 - max(0.0, end - t) / 4)
+        return max(0.0, min(1.0, v))
+    return gain
+
+
+def apply_gain(wav_in, wav_out, gain, start):
+    """Bake a volume curve into a 48 kHz stereo file, ramping between 10 ms points."""
+    raw = subprocess.check_output(["ffmpeg", "-loglevel", "error", "-i", wav_in, "-f", "s16le", "-ar", "48000", "-ac", "2", "-"])
+    pcm = array.array("h")
+    pcm.frombytes(raw[: len(raw) // 4 * 4])
+    block = 480
+    frames = len(pcm) // 2
+    g0 = gain(start)
+    for f0 in range(0, frames, block):
+        n = min(block, frames - f0)
+        g1 = gain(start + (f0 + n) / 48000)
+        for k in range(n):
+            g = g0 + (g1 - g0) * k / n
+            i = (f0 + k) * 2
+            pcm[i] = int(pcm[i] * g)
+            pcm[i + 1] = int(pcm[i + 1] * g)
+        g0 = g1
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "s16le", "-ar", "48000", "-ac", "2", "-i", "-", wav_out], input=pcm.tobytes(), check=True)
+
+
+def grain_tile(path, size=384):
+    from PIL import Image
+    rnd = random.Random(7)
+    Image.frombytes("L", (size, size), bytes(max(0, min(255, int(rnd.gauss(128, 42)))) for _ in range(size * size))).save(path)
 
 
 # ---------- captions ----------
@@ -253,6 +321,12 @@ def build(pid, captions="auto"):
         if kind != "cut" and d:
             comp.set("#" + wrap, {"opacity": 1}, 0)
             enter(comp, "#" + wrap, kind, start, d, W)
+        if kind == "leak" and i:
+            span = min(total - start, d + 0.4)
+            comp.clip("lk%d" % i, start, span, '<div id="lk%din" class="leak" style="background:radial-gradient(ellipse 70%% 60%% at %d%% 40%%,#ffb347 0%%,rgba(255,106,61,0.33) 45%%,transparent 75%%)"></div>'
+                      % (i, 20 + (i * 37) % 60), len(vis) + 2, "leakc")
+            comp.fromTo("#lk%din" % i, {"opacity": 0}, {"opacity": 0.55, "duration": r3(span / 2), "ease": "sine.out"}, start)
+            comp.fromTo("#lk%din" % i, {"opacity": 0.55}, {"opacity": 0, "duration": r3(span / 2), "ease": "sine.in"}, start + span / 2)
 
     z = len(vis) + 10
 
@@ -261,6 +335,8 @@ def build(pid, captions="auto"):
     cst = dict(st.get("caption") or {}, **(cap.get("style") or {}))
     preset = cst.get("preset") or "bold-pop"
     mode = captions
+    if mode == "project":
+        mode = "off" if preset == "none" else "subtitle" if preset in ("subtitle", "clean") else "bold"
     if mode == "auto":
         mode = "subtitle" if preset in ("none", "subtitle", "clean") else "bold"
         if preset == "none":
@@ -269,7 +345,7 @@ def build(pid, captions="auto"):
     if mode != "off" and cap.get("enabled") is not False and words:
         wide = W / H >= 1.25
         size = (cst.get("size") or ((44 if wide else 50) if mode == "subtitle" else (76 if wide else 92))) * u
-        per = cst.get("words_per_group") or (9 if mode == "subtitle" else 3)
+        per = cst.get("words_per_group") or (9 if mode == "subtitle" else 1 if preset == "word-by-word" else 3)
         max_chars = max(8, int(W * 0.88 / (size * 0.62) * (2 if per > 4 else 1.6)))
         groups = group_words(words, per, max_chars)
         place = "bottom:%dpx" % (W * 0.1 if W < H else H * 0.09) if mode == "subtitle" else "top:%d%%" % (74 if wide else 62)
@@ -347,7 +423,12 @@ def build(pid, captions="auto"):
             pre = ["-stream_loop", "-1"] if a.get("loop") else []
             ffmpeg(*pre, "-ss", str(a.get("trim") or 0), "-i", os.path.join(out, rel), "-t", "%.3f" % (e - s), "-ar", "48000", "-ac", "2", os.path.join(out, fitted))
             real = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", os.path.join(out, fitted)]).strip())
-            audio(fitted, s, min(real, e - s), a.get("volume", 1), a.get("fade_in", 0), a.get("fade_out", 1 if group == "music" else 0))
+            vol = a.get("volume", 1)
+            if group == "music" and a.get("duck"):
+                ducked = fitted[:-4] + "_duck.wav"
+                apply_gain(os.path.join(out, fitted), os.path.join(out, ducked), music_gain(words, vol, s, e, True), s)
+                fitted, vol = ducked, 1
+            audio(fitted, s, min(real, e - s), vol, a.get("fade_in", 0), a.get("fade_out", 1 if group == "music" else 0))
     for x in tr.get("sfx") or []:
         anchor = by_id.get(x.get("anchor"))
         at = anchor["start"] + x.get("offset", 0) if anchor else x.get("at", -1)
@@ -359,6 +440,13 @@ def build(pid, captions="auto"):
             continue
         real = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", os.path.join(out, rel)]).strip())
         audio(rel, at, min(real, total - at), x.get("volume", 0.3))
+
+    grain = min(0.4, float((st.get("gfx") or {}).get("grain") or 0))
+    if grain and not (st.get("gfx") or {}).get("off"):
+        grain_tile(os.path.join(out, "assets", "grain.png"))
+        comp.body.append('<div id="grain" style="z-index:%d;opacity:%s"></div>' % (z - 1, r3(grain * 0.6)))
+        for n in range(int(total * 12)):
+            comp.set("#grain", {"x": (n * 149) % 384 - 192, "y": (n * 241) % 384 - 192}, n / 12)
 
     families = sorted({font, cst.get("font") or "Inter", "Inter", "Montserrat"})
     css_font = lambda f: re.sub(r"[^A-Za-z0-9 ]", "", str(f))
@@ -380,6 +468,9 @@ body{width:%(W)dpx;height:%(H)dpx;overflow:hidden;background:#0b0b0f}
 .cap span{display:inline-block;margin:0 .13em}
 .subtitle{font-weight:600;line-height:1.3;background:rgba(0,0,0,0.58);padding:.25em .45em;border-radius:.25em}
 .bold{font-family:'Montserrat',sans-serif;font-weight:900;line-height:1.12;text-transform:uppercase;-webkit-text-stroke:.04em #000;paint-order:stroke fill;text-shadow:0 .06em .2em rgba(0,0,0,.8)}
+.leakc{mix-blend-mode:screen}
+.leak{position:absolute;inset:0}
+#grain{position:absolute;inset:-200px;pointer-events:none;mix-blend-mode:overlay;background:url(assets/grain.png)}
 .txt{position:absolute;left:6%%;right:6%%;font-family:'%(font)s',serif;font-weight:800;color:#fff;text-shadow:0 .05em .25em rgba(0,0,0,.75)}
 </style></head>
 <body>
@@ -408,8 +499,16 @@ window.__timelines["studio"] = tl;
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("project_id")
-    ap.add_argument("--captions", default="auto", choices=["auto", "subtitle", "bold", "off"])
+    ap.add_argument("--captions", default="auto", choices=["auto", "project", "subtitle", "bold", "off"])
+    ap.add_argument("--check", action="store_true")
     a = ap.parse_args()
     if not re.match(r"^[A-Za-z0-9_-]+$", a.project_id):
         sys.exit("Bad project id.")
-    build(a.project_id, a.captions)
+    if a.check:
+        why = unsupported(json.load(open(os.path.join(ROOT, "media", "projects", a.project_id, "timeline.json"), encoding="utf-8")))
+        if why:
+            print("; ".join(why))
+            sys.exit(3)
+        print("HyperFrames can draw this project")
+    else:
+        build(a.project_id, a.captions)
