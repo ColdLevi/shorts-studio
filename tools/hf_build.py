@@ -294,30 +294,25 @@ def build(pid, captions="auto"):
             pos = ""
             if c.get("focus"):
                 pos = ' style="object-position:%d%% %d%%"' % (c["focus"]["x"] * 100, c["focus"]["y"] * 100)
-            cut = A.add(c["cutout"]) if c.get("cutout") and fit == "cover" and not c.get("focus") else None
             layers = ""
             if fit != "cover":
                 layers += '<img class="fill blurbg" src="%s" alt="">' % rel
                 notes.append("%s: picture shape does not match the video, shown with a blurred fill" % c.get("id"))
             layers += '<img id="%sbg" class="fill" src="%s" alt=""%s%s>' % (wrap, rel, pos, ' data-contain="1"' if fit != "cover" else "")
-            if cut:
-                layers += '<img id="%sfg" class="fill" src="%s" alt="">' % (wrap, cut)
             comp.clip(wrap + "c", start, dur, '<div id="%s" class="full">%s</div>' % (wrap, layers), i + 1)
             cam = cam_for(c, i, st.get("motion"))
-            base = 1.07 if fit == "cover" else 1.0
+            # One layer only. A cut-out drawn over the same picture shows every subject twice once they move apart.
+            base = 1.09 if fit == "cover" else 1.0
             steps = 12
-            for ident, k in (("bg", 0.55 if cut else 1.0), ("fg", 1.15)):
-                if ident == "fg" and not cut:
-                    continue
-                frames = []
-                for n in range(steps + 1):
-                    x, y, z = pose(cam, n / steps)
-                    if fit != "cover":
-                        x = y = 0
-                    frames.append({"xPercent": r3(x * k * 100), "yPercent": r3(y * k * 100), "scale": round(base * (1 + (z - 1) * k), 4)})
-                for n in range(steps):
-                    comp.fromTo("#%s%s" % (wrap, ident), frames[n], dict(frames[n + 1], duration=r3(dur / steps), ease="none"), start + dur * n / steps)
-                comp.set("#%s%s" % (wrap, ident), frames[0], 0)
+            frames = []
+            for n in range(steps + 1):
+                x, y, z = pose(cam, n / steps)
+                if fit != "cover":
+                    x = y = 0
+                frames.append({"xPercent": r3(x * 100), "yPercent": r3(y * 100), "scale": round(base * z, 4)})
+            for n in range(steps):
+                comp.fromTo("#%sbg" % wrap, frames[n], dict(frames[n + 1], duration=r3(dur / steps), ease="none"), start + dur * n / steps)
+            comp.set("#%sbg" % wrap, frames[0], 0)
         if kind != "cut" and d:
             comp.set("#" + wrap, {"opacity": 1}, 0)
             enter(comp, "#" + wrap, kind, start, d, W)

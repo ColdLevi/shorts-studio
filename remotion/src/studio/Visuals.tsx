@@ -120,22 +120,6 @@ export const canvasStill = (c: VisualClip, fit: string, g?: GFX) =>
   wantsPictureFx(g, c.transition?.type) && !!c.src && !/^(https?:|data:)/.test(c.src) && !c.focus && !c.pixel && fit !== 'blur-fill' &&
   (c.kind === 'image' || (c.kind === 'upload' && !/\.(mp4|mov|webm|m4v)(\?|$)/i.test(c.src)));
 
-// 2.5D parallax for stills (documentary look): a blurred, slower background copy and a sharper,
-// faster foreground cut-out (soft radial mask), moving in opposite directions, so the frame has depth.
-const Parallax: React.FC<{ src: string; p: number; L: Layout; index: number; grade?: string }> = ({ src, p, L, index, grade }) => {
-  const dir = index % 2 ? 1 : -1;
-  const px = 40 * L.u;
-  const mask = 'radial-gradient(ellipse 62% 58% at 50% 52%, black 55%, transparent 100%)';
-  return (
-    <AbsoluteFill style={{ overflow: 'hidden', backgroundColor: '#08080c' }}>
-      <Img src={src} style={{ position: 'absolute', width: '100%', height: '100%', objectFit: 'cover', filter: `${grade || ''} blur(${3 * L.u}px) brightness(0.8)`,
-        transform: `scale(${1.18 + 0.04 * p}) translateX(${dir * interpolate(p, [0, 1], [-px * 0.4, px * 0.4])}px)` }} />
-      <Img src={src} style={{ position: 'absolute', width: '100%', height: '100%', objectFit: 'cover', filter: grade, WebkitMaskImage: mask, maskImage: mask,
-        transform: `scale(${1.12 + 0.12 * p}) translateX(${-dir * interpolate(p, [0, 1], [-px, px])}px) translateY(${interpolate(p, [0, 1], [px * 0.3, -px * 0.3])}px)` }} />
-    </AbsoluteFill>
-  );
-};
-
 // Leaving transition (step2-camera): the outgoing shot moves at matched speed during the next shot's entrance.
 const Exit: React.FC<{ t?: Transition; len: number; L: Layout; children: React.ReactNode }> = ({ t, len, L, children }) => {
   const frame = useCurrentFrame();
@@ -164,18 +148,17 @@ export const VisualLayer: React.FC<{ c: VisualClip; index: number; len: number; 
     const fit = pickFit(c, L);
     const still = c.kind === 'image' || (c.kind === 'upload' && !/\.(mp4|mov|webm|m4v)(\?|$)/i.test(c.src));
     const tf = motionTransform(c, index, p, L, still, motion, frame);
-    const para = still && fit !== 'blur-fill' && (c.motion === 'parallax' || (motion === 'parallax' && (!c.motion || c.motion === 'auto')));
-    lensFocus = !para && canvasStill(c, fit, g);
+    lensFocus = canvasStill(c, fit, g);
     const useCam = !!c.cam && still && fit === 'cover';   // step2-camera: the virtual camera replaces the flat Ken Burns
     const camBody = useCam ? (
       <AbsoluteFill style={{ backgroundColor: '#08080c', overflow: 'hidden' }}>
-        <CamStack cam={c.cam!} p={p} seed={index * 1.7 + 0.5} W={L.w} H={L.h} u={L.u}
-          fg={c.cutout && !c.focus ? <Img src={url(c.cutout, pid)} style={{ width: '100%', height: '100%', objectFit: 'cover', filter: grade }} /> : undefined}>
+        {/* One layer only: a cut-out over the same picture shows every subject twice once the two move apart. */}
+        <CamStack cam={c.cam!} p={p} seed={index * 1.7 + 0.5} W={L.w} H={L.h} u={L.u}>
           <Media c={c} pid={pid} fit={fit} transform="none" grade={grade} len={len} fps={fps} L={L} g={g} />
         </CamStack>
       </AbsoluteFill>
     ) : null;
-    body = useCam ? camBody : para ? <Parallax src={url(c.src, pid)} p={p} L={L} index={index} grade={grade} /> : (
+    body = useCam ? camBody : (
       <AbsoluteFill style={{ backgroundColor: '#08080c', overflow: 'hidden' }}>
         {fit === 'blur-fill' && still ? (
           <AbsoluteFill>
