@@ -1159,6 +1159,20 @@
       "width": 1920,
       "height": 1080,
       "rev": 1
+    },
+    {
+      "id": "short-120",
+      "title": "When 1614 Kidnappings Erased Native Villages",
+      "hook": "In 1614, English traders kidnapped Squanto to be sold as a slave.",
+      "accent": "#FF5A5F",
+      "duration": 28.2,
+      "created": 1795980811063,
+      "url": "https://github.com/ColdLevi/shorts-studio/releases/download/short-120/short-120.mp4",
+      "poster": "https://github.com/ColdLevi/shorts-studio/releases/download/short-120/short-120.jpg",
+      "project": "when-1614-kidnappings-erased-native-mx2872vu",
+      "width": 1920,
+      "height": 1080,
+      "rev": 1
     }
   ]
 }
