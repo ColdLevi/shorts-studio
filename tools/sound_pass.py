@@ -100,6 +100,34 @@ def _pack_gate(t, ev):
     return [e for e in ev if _pack_opts(root, _ACTIVE["id"], e[1]) != []]
 
 
+def _treat_silences(t, vis, keep):  # step-treatment-sil
+    try:
+        import os as _os
+        if _os.getenv("STUDIO_TREATMENT_SIL", "off").strip().lower() not in ("on", "1", "true"):
+            return keep
+        tr = (t.get("meta") or {}).get("treatment") or {}
+        sil = tr.get("silences") or []
+        if not sil or len(tr.get("shots") or []) != len(vis):
+            return keep
+        out, done = list(keep), []
+        for s in sil:
+            n = int(s.get("before_beat"))
+            if n < 2 or n > len(vis):
+                continue
+            v = vis[n - 1]
+            T = float(v["start"])
+            out = [e for e in out if not (T - 1.2 <= e[0] < T + 0.5)]
+            out.append((T, "hit_low", v["id"], 0.0))
+            done.append(round(T, 2))
+        out.sort(key=lambda e: e[0])
+        if done:
+            print("treatment silences at:", done)
+        return out
+    except Exception as e:
+        print("treatment silences skipped:", e)
+        return keep
+
+
 def sound_pass(t):
     tr = t.setdefault("tracks", {})
     vis = tr.get("visuals") or []
@@ -145,6 +173,7 @@ def sound_pass(t):
     cap = max(2, int(dur / 6))
     if len(keep) > cap:
         keep = sorted(sorted(keep, key=lambda e: -PRIO[e[1]])[:cap], key=lambda e: e[0])
+    keep = _treat_silences(t, vis, keep)  # step-treatment-sil
     _pk.memo.clear(); _pk.cnt.clear()
     _seed = zlib.crc32(str((vis[0].get("narration") or vis[0].get("id") or "") + str(len(vis))).encode())
     old = [s for s in tr.get("sfx") or [] if not str(s.get("id", "")).startswith("gs")]

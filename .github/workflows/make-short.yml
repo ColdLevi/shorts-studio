@@ -54,6 +54,7 @@ jobs:
       TOGETHER_API_KEY: ${{ secrets.TOGETHER_API_KEY }}
       STUDIO_TREATMENT: "on"
       STUDIO_TREATMENT_CAM: "on"
+      STUDIO_TREATMENT_SIL: "on"
       STUDIO_VARIETY: "on"
       STUDIO_IMAGE_SCALE: ${{ vars.STUDIO_IMAGE_SCALE }}
     steps:
