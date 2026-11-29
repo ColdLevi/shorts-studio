@@ -52,6 +52,7 @@ jobs:
       PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       TOGETHER_API_KEY: ${{ secrets.TOGETHER_API_KEY }}
+      STUDIO_TREATMENT: "on"
       STUDIO_VARIETY: "on"
       STUDIO_IMAGE_SCALE: ${{ vars.STUDIO_IMAGE_SCALE }}
     steps:

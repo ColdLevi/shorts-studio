@@ -970,6 +970,14 @@ def main():
     if not fallbacks:   # step-holds
         split_long_holds(props, beats, spec)
     pdir = TL.project_dir(pid)
+    try:   # step-treatment
+        import treatment as TR
+        _tr = TR.make(spec, beats)
+        if _tr:
+            json.dump(_tr, open(os.path.join(pdir, "treatment.json"), "w"), indent=1, ensure_ascii=False)
+            print("treatment:", json.dumps(_tr, ensure_ascii=False)[:1500])
+    except Exception as _e:
+        print("treatment skipped:", _e)
     json.dump(props, open(os.path.join(pdir, "props.json"), "w"), indent=1)  # legacy StoryShort props
     # The project timeline: what gets rendered, saved and re-edited later.
     t = TL.from_props(props, spec, pid, cv)
