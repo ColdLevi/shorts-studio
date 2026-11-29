@@ -1,0 +1,1098 @@
+{
+ "schema": "shorts-studio/timeline@1",
+ "id": "the-tiny-hole-keeping-you-alive-mx1zyn9s",
+ "rev": 1,
+ "title": "The Tiny Hole Keeping You Alive",
+ "duration": 43.71,
+ "canvas": {
+  "width": 1920,
+  "height": 1080,
+  "fps": 30
+ },
+ "style": {
+  "caption": {
+   "preset": "none",
+   "font": "Montserrat"
+  },
+  "transition": {
+   "type": "slide-left",
+   "duration": 0.4
+  },
+  "motion": "static",
+  "recipe": "motion-explainer",
+  "transitions": [
+   "slide-left",
+   "zoom-in",
+   "page-turn",
+   "wipe",
+   "zoom-out",
+   "slide-right"
+  ],
+  "backdrop": "grid",
+  "vignette": false,
+  "font": "Montserrat",
+  "gfx": {
+   "grain": 0.05,
+   "vignette": 0.25
+  },
+  "preset": "motion-explainer",
+  "accent": "#5AA9FF"
+ },
+ "tracks": {
+  "visuals": [
+   {
+    "id": "v1",
+    "start": 0.0,
+    "end": 2.99,
+    "narration": "That small dot in your airplane window is a bleed hole.",
+    "kind": "graphic",
+    "graphic": {
+     "sub": "Cabin pressure mechanics",
+     "text": "The Bleed Hole",
+     "type": "title"
+    },
+    "gen": {
+     "tool": "graphic"
+    }
+   },
+   {
+    "id": "v2",
+    "start": 2.99,
+    "end": 7.695,
+    "narration": "People think airplane windows are solid panes built to hold back the sky.",
+    "kind": "graphic",
+    "graphic": {
+     "fact": "Three layered panes",
+     "myth": "Solid glass panes",
+     "type": "myth"
+    },
+    "gen": {
+     "tool": "graphic"
+    }
+   },
+   {
+    "id": "v3",
+    "start": 7.695,
+    "end": 14.533,
+    "narration": "Aircraft windows actually feature three separate panes including an outer pane, a middle pane, and an inner pane.",
+    "kind": "graphic",
+    "graphic": {
+     "items": [
+      "Outer pane",
+      "Middle pane",
+      "Inner pane"
+     ],
+     "title": "Three Window Panes",
+     "type": "list"
+    },
+    "gen": {
+     "tool": "graphic"
+    }
+   },
+   {
+    "id": "v4",
+    "start": 14.533,
+    "end": 19.053,
+    "narration": "The tiny opening in the middle layer is known as a bleed hole or breather hole.",
+    "kind": "graphic",
+    "graphic": {
+     "type": "kinetic",
+     "words": [
+      "Bleed hole",
+      "Breather hole"
+     ]
+    },
+    "gen": {
+     "tool": "graphic"
+    }
+   },
+   {
+    "id": "v5",
+    "start": 19.053,
+    "end": 24.127,
+    "narration": "This channel permits continuous air exchange between the passenger cabin and the air gap.",
+    "kind": "graphic",
+    "graphic": {
+     "steps": [
+      "Cabin space",
+      "Bleed hole",
+      "Air gap"
+     ],
+     "title": "Air Exchange",
+     "type": "flow"
+    },
+    "gen": {
+     "tool": "graphic"
+    }
+   },
+   {
+    "id": "v6",
+    "start": 24.127,
+    "end": 31.282,
+    "narration": "Cabin pressurization during high altitude flight creates enormous outward force against the structure.",
+    "kind": "graphic",
+    "graphic": {
+     "label": "Cabin pressure force",
+     "type": "percent",
+     "value": 100
+    },
+    "gen": {
+     "tool": "graphic"
+    }
+   },
+   {
+    "id": "v7",
+    "start": 31.282,
+    "end": 34.344,
+    "narration": "The bleed hole equalizes pressure between the layers",
+    "kind": "image",
+    "src": "assets/img_07.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "Vector diagram showing pressure forces transferring completely onto the thick outer glass pane via the open channel."
+    },
+    "w": 1360,
+    "h": 768,
+    "hash": "cce1681a5122",
+    "cutout": "assets/img_07_cut.png",
+    "cam": {
+     "move": "hold",
+     "amp": 0.6,
+     "dir": -1,
+     "wobble": 0
+    }
+   },
+   {
+    "id": "v8",
+    "start": 34.344,
+    "end": 36.677,
+    "narration": "so the outer pane bears most of the load.",
+    "kind": "image",
+    "src": "assets/img_07.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "Vector diagram showing pressure forces transferring completely onto the thick outer glass pane via the open channel."
+    },
+    "w": 1360,
+    "h": 768,
+    "hash": "cce1681a5122",
+    "transition": {
+     "type": "settle",
+     "duration": 0.22
+    },
+    "cutout": "assets/img_07_cut.png",
+    "cam": {
+     "move": "push-in",
+     "amp": 0.52,
+     "dir": 1
+    }
+   },
+   {
+    "id": "v9",
+    "start": 36.677,
+    "end": 42.912,
+    "narration": "This clever venting mechanism also lets trapped moisture evaporate instead of fogging the glass.",
+    "kind": "graphic",
+    "graphic": {
+     "items": [
+      {
+       "icon": "zap",
+       "label": "Evaporation"
+      },
+      {
+       "icon": "shield",
+       "label": "Clear glass"
+      }
+     ],
+     "title": "Moisture Control",
+     "type": "icons"
+    },
+    "gen": {
+     "tool": "graphic"
+    }
+   }
+  ],
+  "captions": {
+   "enabled": true,
+   "words": [
+    {
+     "word": "That",
+     "start": 0.1,
+     "end": 0.2
+    },
+    {
+     "word": "small",
+     "start": 0.2,
+     "end": 0.537
+    },
+    {
+     "word": "dot",
+     "start": 0.537,
+     "end": 0.675
+    },
+    {
+     "word": "in",
+     "start": 0.675,
+     "end": 0.725
+    },
+    {
+     "word": "your",
+     "start": 0.725,
+     "end": 0.838
+    },
+    {
+     "word": "airplane",
+     "start": 0.838,
+     "end": 1.25
+    },
+    {
+     "word": "window",
+     "start": 1.25,
+     "end": 1.762
+    },
+    {
+     "word": "is",
+     "start": 1.882,
+     "end": 1.982
+    },
+    {
+     "word": "a",
+     "start": 1.982,
+     "end": 2.045
+    },
+    {
+     "word": "bleed",
+     "start": 2.057,
+     "end": 2.419
+    },
+    {
+     "word": "hole.",
+     "start": 2.419,
+     "end": 2.77
+    },
+    {
+     "word": "People",
+     "start": 3.05,
+     "end": 3.312
+    },
+    {
+     "word": "think",
+     "start": 3.312,
+     "end": 3.562
+    },
+    {
+     "word": "airplane",
+     "start": 3.575,
+     "end": 3.988
+    },
+    {
+     "word": "windows",
+     "start": 3.988,
+     "end": 4.525
+    },
+    {
+     "word": "are",
+     "start": 4.675,
+     "end": 4.887
+    },
+    {
+     "word": "solid",
+     "start": 4.9,
+     "end": 5.438
+    },
+    {
+     "word": "panes",
+     "start": 5.438,
+     "end": 5.887
+    },
+    {
+     "word": "built",
+     "start": 5.9,
+     "end": 6.15
+    },
+    {
+     "word": "to",
+     "start": 6.2,
+     "end": 6.287
+    },
+    {
+     "word": "hold",
+     "start": 6.287,
+     "end": 6.6
+    },
+    {
+     "word": "back",
+     "start": 6.613,
+     "end": 6.863
+    },
+    {
+     "word": "the",
+     "start": 6.875,
+     "end": 6.938
+    },
+    {
+     "word": "sky.",
+     "start": 6.95,
+     "end": 7.475
+    },
+    {
+     "word": "Aircraft",
+     "start": 7.755,
+     "end": 8.242
+    },
+    {
+     "word": "windows",
+     "start": 8.255,
+     "end": 8.755
+    },
+    {
+     "word": "actually",
+     "start": 8.767,
+     "end": 9.13
+    },
+    {
+     "word": "feature",
+     "start": 9.13,
+     "end": 9.605
+    },
+    {
+     "word": "three",
+     "start": 9.693,
+     "end": 10.117
+    },
+    {
+     "word": "separate",
+     "start": 10.117,
+     "end": 10.593
+    },
+    {
+     "word": "panes",
+     "start": 10.593,
+     "end": 11.117
+    },
+    {
+     "word": "including",
+     "start": 11.242,
+     "end": 11.767
+    },
+    {
+     "word": "an",
+     "start": 11.767,
+     "end": 11.843
+    },
+    {
+     "word": "outer",
+     "start": 11.855,
+     "end": 12.155
+    },
+    {
+     "word": "pane,",
+     "start": 12.167,
+     "end": 12.593
+    },
+    {
+     "word": "a",
+     "start": 12.753,
+     "end": 12.791
+    },
+    {
+     "word": "middle",
+     "start": 12.803,
+     "end": 13.041
+    },
+    {
+     "word": "pane,",
+     "start": 13.041,
+     "end": 13.49
+    },
+    {
+     "word": "and",
+     "start": 13.65,
+     "end": 13.737
+    },
+    {
+     "word": "an",
+     "start": 13.737,
+     "end": 13.8
+    },
+    {
+     "word": "inner",
+     "start": 13.8,
+     "end": 13.987
+    },
+    {
+     "word": "pane.",
+     "start": 13.987,
+     "end": 14.313
+    },
+    {
+     "word": "The",
+     "start": 14.593,
+     "end": 14.656
+    },
+    {
+     "word": "tiny",
+     "start": 14.656,
+     "end": 15.006
+    },
+    {
+     "word": "opening",
+     "start": 15.019,
+     "end": 15.356
+    },
+    {
+     "word": "in",
+     "start": 15.356,
+     "end": 15.406
+    },
+    {
+     "word": "the",
+     "start": 15.406,
+     "end": 15.456
+    },
+    {
+     "word": "middle",
+     "start": 15.468,
+     "end": 15.718
+    },
+    {
+     "word": "layer",
+     "start": 15.731,
+     "end": 16.106
+    },
+    {
+     "word": "is",
+     "start": 16.226,
+     "end": 16.377
+    },
+    {
+     "word": "known",
+     "start": 16.377,
+     "end": 16.889
+    },
+    {
+     "word": "as",
+     "start": 17.002,
+     "end": 17.127
+    },
+    {
+     "word": "a",
+     "start": 17.127,
+     "end": 17.189
+    },
+    {
+     "word": "bleed",
+     "start": 17.189,
+     "end": 17.601
+    },
+    {
+     "word": "hole",
+     "start": 17.601,
+     "end": 17.989
+    },
+    {
+     "word": "or",
+     "start": 18.109,
+     "end": 18.184
+    },
+    {
+     "word": "breather",
+     "start": 18.184,
+     "end": 18.546
+    },
+    {
+     "word": "hole.",
+     "start": 18.546,
+     "end": 18.833
+    },
+    {
+     "word": "This",
+     "start": 19.113,
+     "end": 19.275
+    },
+    {
+     "word": "channel",
+     "start": 19.275,
+     "end": 19.613
+    },
+    {
+     "word": "permits",
+     "start": 19.613,
+     "end": 20.125
+    },
+    {
+     "word": "continuous",
+     "start": 20.225,
+     "end": 20.95
+    },
+    {
+     "word": "air",
+     "start": 21.05,
+     "end": 21.225
+    },
+    {
+     "word": "exchange",
+     "start": 21.225,
+     "end": 21.775
+    },
+    {
+     "word": "between",
+     "start": 21.788,
+     "end": 22.038
+    },
+    {
+     "word": "the",
+     "start": 22.05,
+     "end": 22.113
+    },
+    {
+     "word": "passenger",
+     "start": 22.113,
+     "end": 22.625
+    },
+    {
+     "word": "cabin",
+     "start": 22.625,
+     "end": 23.05
+    },
+    {
+     "word": "and",
+     "start": 23.17,
+     "end": 23.245
+    },
+    {
+     "word": "the",
+     "start": 23.245,
+     "end": 23.282
+    },
+    {
+     "word": "air",
+     "start": 23.282,
+     "end": 23.532
+    },
+    {
+     "word": "gap.",
+     "start": 23.532,
+     "end": 23.907
+    },
+    {
+     "word": "Cabin",
+     "start": 24.187,
+     "end": 24.537
+    },
+    {
+     "word": "pressurization",
+     "start": 24.537,
+     "end": 25.399
+    },
+    {
+     "word": "during",
+     "start": 25.499,
+     "end": 25.762
+    },
+    {
+     "word": "high",
+     "start": 25.774,
+     "end": 26.074
+    },
+    {
+     "word": "altitude",
+     "start": 26.175,
+     "end": 26.774
+    },
+    {
+     "word": "flight",
+     "start": 26.787,
+     "end": 27.199
+    },
+    {
+     "word": "creates",
+     "start": 27.324,
+     "end": 27.812
+    },
+    {
+     "word": "enormous",
+     "start": 27.899,
+     "end": 28.637
+    },
+    {
+     "word": "outward",
+     "start": 28.774,
+     "end": 29.187
+    },
+    {
+     "word": "force",
+     "start": 29.187,
+     "end": 29.887
+    },
+    {
+     "word": "against",
+     "start": 30.05,
+     "end": 30.387
+    },
+    {
+     "word": "the",
+     "start": 30.399,
+     "end": 30.462
+    },
+    {
+     "word": "structure.",
+     "start": 30.462,
+     "end": 31.062
+    },
+    {
+     "word": "The",
+     "start": 31.342,
+     "end": 31.442
+    },
+    {
+     "word": "bleed",
+     "start": 31.454,
+     "end": 31.754
+    },
+    {
+     "word": "hole",
+     "start": 31.754,
+     "end": 32.141
+    },
+    {
+     "word": "equalizes",
+     "start": 32.261,
+     "end": 32.861
+    },
+    {
+     "word": "pressure",
+     "start": 32.874,
+     "end": 33.337
+    },
+    {
+     "word": "between",
+     "start": 33.337,
+     "end": 33.636
+    },
+    {
+     "word": "the",
+     "start": 33.649,
+     "end": 33.724
+    },
+    {
+     "word": "layers",
+     "start": 33.724,
+     "end": 34.224
+    },
+    {
+     "word": "so",
+     "start": 34.344,
+     "end": 34.482
+    },
+    {
+     "word": "the",
+     "start": 34.482,
+     "end": 34.607
+    },
+    {
+     "word": "outer",
+     "start": 34.681,
+     "end": 34.994
+    },
+    {
+     "word": "pane",
+     "start": 35.007,
+     "end": 35.357
+    },
+    {
+     "word": "bears",
+     "start": 35.357,
+     "end": 35.656
+    },
+    {
+     "word": "most",
+     "start": 35.669,
+     "end": 35.982
+    },
+    {
+     "word": "of",
+     "start": 35.982,
+     "end": 36.019
+    },
+    {
+     "word": "the",
+     "start": 36.031,
+     "end": 36.094
+    },
+    {
+     "word": "load.",
+     "start": 36.094,
+     "end": 36.457
+    },
+    {
+     "word": "This",
+     "start": 36.737,
+     "end": 36.911
+    },
+    {
+     "word": "clever",
+     "start": 36.911,
+     "end": 37.299
+    },
+    {
+     "word": "venting",
+     "start": 37.299,
+     "end": 37.674
+    },
+    {
+     "word": "mechanism",
+     "start": 37.674,
+     "end": 38.299
+    },
+    {
+     "word": "also",
+     "start": 38.411,
+     "end": 38.749
+    },
+    {
+     "word": "lets",
+     "start": 38.749,
+     "end": 38.962
+    },
+    {
+     "word": "trapped",
+     "start": 38.962,
+     "end": 39.424
+    },
+    {
+     "word": "moisture",
+     "start": 39.424,
+     "end": 39.987
+    },
+    {
+     "word": "evaporate",
+     "start": 39.987,
+     "end": 40.674
+    },
+    {
+     "word": "instead",
+     "start": 40.799,
+     "end": 41.286
+    },
+    {
+     "word": "of",
+     "start": 41.286,
+     "end": 41.337
+    },
+    {
+     "word": "fogging",
+     "start": 41.337,
+     "end": 41.811
+    },
+    {
+     "word": "the",
+     "start": 41.811,
+     "end": 41.874
+    },
+    {
+     "word": "glass.",
+     "start": 41.874,
+     "end": 42.487
+    }
+   ]
+  },
+  "voice": [
+   {
+    "id": "vo",
+    "src": "assets/voice.mp3",
+    "start": 0,
+    "volume": 1,
+    "gen": {
+     "tool": "edge-tts",
+     "voice": "en-US-AndrewMultilingualNeural",
+     "rate": "+0%",
+     "text": "That small dot in your airplane window is a bleed hole. People think airplane windows are solid panes built to hold back the sky. Aircraft windows actually feature three separate panes including an outer pane, a middle pane, and an inner pane. The tiny opening in the middle layer is known as a bleed hole or breather hole. This channel permits continuous air exchange between the passenger cabin and the air gap. Cabin pressurization during high altitude flight creates enormous outward force against the structure. The bleed hole equalizes pressure between the layers so the outer pane bears most of the load. This clever venting mechanism also lets trapped moisture evaporate instead of fogging the glass."
+    }
+   }
+  ],
+  "music": [
+   {
+    "id": "m1",
+    "src": "library/music/clips/tech-pulse.mp3",
+    "start": 0,
+    "volume": 0.22,
+    "loop": true,
+    "fade_in": 0.5,
+    "fade_out": 1.0,
+    "duck": true,
+    "gen": {
+     "tool": "library",
+     "name": "tech-pulse"
+    }
+   }
+  ],
+  "sfx": [
+   {
+    "id": "gs1",
+    "src": "library/sfx/gen/tick.wav",
+    "at": 0.1,
+    "volume": 0.28,
+    "anchor": "v1",
+    "offset": 0.1
+   }
+  ],
+  "overlays": [],
+  "layers": [
+   {
+    "id": "ly1",
+    "kind": "kinetic",
+    "anchor": "v1",
+    "delay": 0.1,
+    "start": 0.1,
+    "end": 2.94,
+    "text": "airplane",
+    "y": 0.14,
+    "keyframes": [
+     {
+      "t": 0,
+      "values": {
+       "opacity": 0,
+       "scale": 0.92
+      },
+      "ease": "out-quint"
+     },
+     {
+      "t": 0.49,
+      "values": {
+       "opacity": 1,
+       "scale": 1
+      },
+      "ease": "linear"
+     },
+     {
+      "t": 2.57,
+      "values": {
+       "opacity": 1,
+       "scale": 1
+      },
+      "ease": "in-cubic"
+     },
+     {
+      "t": 2.84,
+      "values": {
+       "opacity": 0,
+       "scale": 0.97
+      }
+     }
+    ]
+   },
+   {
+    "id": "ly2",
+    "kind": "color-wash",
+    "anchor": "v1",
+    "delay": 0.0,
+    "start": 0.0,
+    "end": 2.94,
+    "opacity": 0.3,
+    "seed": 2.56
+   }
+  ]
+ },
+ "meta": {
+  "created": 1795966648590,
+  "updated": 1795966648601,
+  "topic": "Why airplane windows have a tiny hole in them",
+  "hook": "That small dot in your airplane window is a bleed hole.",
+  "image_style": "clean technical cross-section diagram, minimalist blueprint style",
+  "format": "landscape",
+  "assets_release": "project-the-tiny-hole-keeping-you-alive-mx1zyn9s",
+  "spec": {
+   "accent": "#5AA9FF",
+   "allow_plain": false,
+   "brand_url": "",
+   "canvas": "16:9",
+   "category": "explainer",
+   "format": "landscape",
+   "fps": 30,
+   "gemini_images": false,
+   "hook": "That small dot in your airplane window is a bleed hole.",
+   "music": "tech-pulse",
+   "project_id": "the-tiny-hole-keeping-you-alive-mx1zyn9s",
+   "style": "clean technical cross-section diagram, minimalist blueprint style",
+   "style_preset": "motion-explainer",
+   "title": "The Tiny Hole Keeping You Alive",
+   "topic": "Why airplane windows have a tiny hole in them",
+   "voice": "en-US-AndrewMultilingualNeural",
+   "user_assets": [],
+   "treatment": {
+    "structures": [
+     {
+      "name": "The Layered Dissection",
+      "outline": "Starts on a passenger's view of the tiny dot, peels back the window assembly layer-by-layer into a technical blueprint, reveals the invisible physics of pressure, and concludes on a pristine, fog-free window view."
+     },
+     {
+      "name": "The Pressure Crucible",
+      "outline": "Begins with extreme high-altitude atmospheric scale, zooms into the micro-scale of the window hole, demonstrates structural load dynamic under tension, and resolves back to cabin safety."
+     },
+     {
+      "name": "The Stress Test Contrast",
+      "outline": "Presents a side-by-side technical simulation of a pane assembly without a bleed hole versus with one, escalating cabin pressure until visual clarity and safety balance out."
+     }
+    ],
+    "chosen": "The Layered Dissection",
+    "why": "It transforms a familiar passenger observation directly into a clean schematic breakdown, allowing the blueprint style to shine as layers literally pull apart to reveal hidden engineering physics.",
+    "logline": "A curious airline passenger inspects a mysterious hole in an airplane window, discovering how a tiny blueprint feature engineered for pressure balancing prevents catastrophe at 35,000 feet.",
+    "shots": [
+     {
+      "i": 1,
+      "framing": "insert",
+      "camera": "push",
+      "why": "Instantly hooks viewer attention by isolating the tiny pinhole feature against high-contrast technical lines."
+     },
+     {
+      "i": 2,
+      "framing": "medium",
+      "camera": "pull",
+      "why": "Pulls back to reveal the perceived solid window pane from a passenger cabin perspective before transitioning to diagram mode."
+     },
+     {
+      "i": 3,
+      "framing": "wide",
+      "camera": "pan",
+      "why": "Explodes the single window pane into three distinct parallel blueprint schematic layers across the screen space."
+     },
+     {
+      "i": 4,
+      "framing": "close",
+      "camera": "zoom",
+      "why": "Rapidly zooms into the middle pane layer to precisely target the bleed hole geometry."
+     },
+     {
+      "i": 5,
+      "framing": "medium",
+      "camera": "track",
+      "why": "Tracks animated airflow vector arrows flowing seamlessly between cabin pressure and internal air gap."
+     },
+     {
+      "i": 6,
+      "framing": "full",
+      "camera": "crane",
+      "why": "Cranes upward to display high-altitude atmospheric drop outside, emphasizing massive outward force arrows building up."
+     },
+     {
+      "i": 7,
+      "framing": "close",
+      "camera": "hold",
+      "why": "Holds static view on the inner gap as pressure values equalize visually between inner chambers."
+     },
+     {
+      "i": 8,
+      "framing": "wide",
+      "camera": "push",
+      "why": "Pushes in on the thick outer pane as dynamic stress highlights concentrate heavily on its exterior boundary."
+     },
+     {
+      "i": 9,
+      "framing": "insert",
+      "camera": "pull",
+      "why": "Pulls back to echo beat 1, showing moisture droplets evaporating completely to reveal crystal-clear glass."
+     }
+    ],
+    "silences": [
+     {
+      "before_beat": 6,
+      "why": "Creates a dramatic tension pause right before introducing the massive outward atmospheric forces."
+     },
+     {
+      "before_beat": 9,
+      "why": "Offers a moment of quiet visual payoff as the mist clears and the blueprint simplifies back into elegant function."
+     }
+    ]
+   }
+  },
+  "renders": [],
+  "director": [
+   "Directing style: data-forward (numbers first).",
+   "Beat 1 (\"That small dot in your airplane win...\"): the hook. No subject cutout, so I put AIRPLANE in the top band where it cannot cover the face.",
+   "Left 8 beat(s) clean on purpose: no random lines, no map lines, nothing over a face.",
+   "Curves: entrance out-quint x1; 1 layer(s) left alone (washes, short layers, or script-set motion)."
+  ],
+  "camera": [
+   "Beat 7: hold (treatment: Holds static view on the inner gap as pressure values equalize visually between inner chambers.).",
+   "Beat 8: push-in (treatment: Pushes in on the thick outer pane as dynamic stress highlights concentrate heavily on its exterior boundary.)."
+  ],
+  "treatment": {
+   "chosen": "The Layered Dissection",
+   "logline": "A curious airline passenger inspects a mysterious hole in an airplane window, discovering how a tiny blueprint feature engineered for pressure balancing prevents catastrophe at 35,000 feet.",
+   "shots": [
+    {
+     "i": 1,
+     "framing": "insert",
+     "camera": "push",
+     "why": "Instantly hooks viewer attention by isolating the tiny pinhole feature against high-contrast technical lines."
+    },
+    {
+     "i": 2,
+     "framing": "medium",
+     "camera": "pull",
+     "why": "Pulls back to reveal the perceived solid window pane from a passenger cabin perspective before transitioning to diagram mode."
+    },
+    {
+     "i": 3,
+     "framing": "wide",
+     "camera": "pan",
+     "why": "Explodes the single window pane into three distinct parallel blueprint schematic layers across the screen space."
+    },
+    {
+     "i": 4,
+     "framing": "close",
+     "camera": "zoom",
+     "why": "Rapidly zooms into the middle pane layer to precisely target the bleed hole geometry."
+    },
+    {
+     "i": 5,
+     "framing": "medium",
+     "camera": "track",
+     "why": "Tracks animated airflow vector arrows flowing seamlessly between cabin pressure and internal air gap."
+    },
+    {
+     "i": 6,
+     "framing": "full",
+     "camera": "crane",
+     "why": "Cranes upward to display high-altitude atmospheric drop outside, emphasizing massive outward force arrows building up."
+    },
+    {
+     "i": 7,
+     "framing": "close",
+     "camera": "hold",
+     "why": "Holds static view on the inner gap as pressure values equalize visually between inner chambers."
+    },
+    {
+     "i": 8,
+     "framing": "wide",
+     "camera": "push",
+     "why": "Pushes in on the thick outer pane as dynamic stress highlights concentrate heavily on its exterior boundary."
+    },
+    {
+     "i": 9,
+     "framing": "insert",
+     "camera": "pull",
+     "why": "Pulls back to echo beat 1, showing moisture droplets evaporating completely to reveal crystal-clear glass."
+    }
+   ],
+   "silences": [
+    {
+     "before_beat": 6,
+     "why": "Creates a dramatic tension pause right before introducing the massive outward atmospheric forces."
+    },
+    {
+     "before_beat": 9,
+     "why": "Offers a moment of quiet visual payoff as the mist clears and the blueprint simplifies back into elegant function."
+    }
+   ]
+  },
+  "identify": {
+   "clips": {},
+   "retried": [],
+   "summary": "0 of 0 pictures clean"
+  },
+  "qa": [],
+  "sound": "1 effects: tick"
+ }
+}

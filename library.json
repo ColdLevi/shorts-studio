@@ -1145,6 +1145,20 @@
       "width": 1080,
       "height": 1920,
       "rev": 2
+    },
+    {
+      "id": "short-119",
+      "title": "The Tiny Hole Keeping You Alive",
+      "hook": "That small dot in your airplane window is a bleed hole.",
+      "accent": "#5AA9FF",
+      "duration": 43.8,
+      "created": 1795967010412,
+      "url": "https://github.com/ColdLevi/shorts-studio/releases/download/short-119/short-119.mp4",
+      "poster": "https://github.com/ColdLevi/shorts-studio/releases/download/short-119/short-119.jpg",
+      "project": "the-tiny-hole-keeping-you-alive-mx1zyn9s",
+      "width": 1920,
+      "height": 1080,
+      "rev": 1
     }
   ]
 }
