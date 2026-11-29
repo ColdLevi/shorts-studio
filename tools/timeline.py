@@ -1382,6 +1382,11 @@ def director_pass(t, spec=None):
             from tools import director_styles as _dst
         except ImportError:
             import director_styles as _dst
+        try:   # step-cards-director
+            import lemo_style as _ls
+            spec = _ls.director_spec(t, spec)
+        except Exception as _e:
+            print("style card director skipped:", _e)
         dstyle = _dst.pick(t, spec)
     except Exception as _e:
         print("director styles off:", _e)
@@ -1634,6 +1639,11 @@ def director_pass(t, spec=None):
             notes.extend(_vn)
         except Exception as _e:
             print("variety guard off:", _e)
+    try:   # step-cards-layers
+        import lemo_style as _ls
+        layers = _ls.filter_layers(t, layers)
+    except Exception as _e:
+        print("style card layers skipped:", _e)
     notes.append("Left %d beat(s) clean on purpose: no random lines, no map lines, nothing over a face." % left_clean)
     if layers:
         try:
@@ -1781,6 +1791,11 @@ def camera_pass(t, spec=None):
         cstyle = _dcs.pick_camera(t, spec)
     except Exception as _e:
         print("camera styles off:", _e)
+    try:   # step-cards-camera
+        import lemo_style as _ls
+        cstyle = _ls.camera_style(t, cstyle)
+    except Exception as _e:
+        print("style card camera skipped:", _e)
     laid = {}
     for l in tr.get("layers") or []:
         laid.setdefault(l.get("anchor"), set()).add(l.get("kind"))
@@ -1863,6 +1878,11 @@ def camera_pass(t, spec=None):
                 ty, du = "settle", 0.5
         else:
             ty, du = "settle", 0.22      # mid-sentence slice: a quick camera punch, not a slide
+        try:   # step-cards-trans
+            import lemo_style as _ls
+            ty, du = _ls.transition(t, ty, du, ends, max(0, carried - 1))
+        except Exception as _e:
+            print("style card transition skipped:", _e)
         _tb = sb[i] if i < len(sb) and isinstance(sb[i], dict) else {}
         _lt = _tb.get("transition") if isinstance(_tb.get("transition"), dict) else None
         b["transition"] = dict(_lt) if _lt else {"type": ty, "duration": du}

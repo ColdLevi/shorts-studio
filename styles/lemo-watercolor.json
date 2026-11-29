@@ -1,0 +1,161 @@
+{
+ "id": "lemo-watercolor",
+ "name": "Lemo Watercolor",
+ "base": "lemo-watercolor",
+ "summary": "A hand-painted journal page on warm cotton paper: translucent brush strokes, calm and precise.",
+ "learned_at": 0,
+ "triggers": [
+  "lemo-watercolor",
+  "lemo watercolor"
+ ],
+ "source": "Adapted from lemomo-ai/lemo-opuscar, styles/watercolor/STYLE.md, by LemoLab. CC BY-NC 4.0. Condensed and changed for Shorts Studio.",
+ "image_style": "Hand-painted watercolour field-journal illustration on warm cotton paper, translucent layered brush strokes, dry-brush texture, soft darker wash edges, fine warm-brown ink details",
+ "image_finish": "one clear hero subject, generous blank paper margins, three to five muted hues with one vermilion accent, light is unpainted paper, empty paper across the top fifth, natural anatomy, not a photograph, not a 3D render, no text, no watermark",
+ "style_tokens": {
+  "font": "Lora",
+  "title": {
+   "font": "Lora"
+  },
+  "accent": "#B4452F",
+  "palette": [
+   "#F2E8D5",
+   "#7C8F78"
+  ],
+  "caption": {
+   "preset": "subtitle",
+   "font": "Lora",
+   "weight": 700,
+   "case": "none",
+   "position": "bottom",
+   "color": "#33291F",
+   "background": "rgba(244,236,220,0.92)",
+   "highlight": "#B4452F"
+  },
+  "motion": "kenburns",
+  "transition": {
+   "type": "wipe",
+   "duration": 0.5
+  },
+  "transitions": [
+   "wipe",
+   "page-turn"
+  ],
+  "gfx": {
+   "paper": 0.3,
+   "grain": 0.05
+  },
+  "grade": "contrast(1.0) saturate(1.0)",
+  "backdrop": "none",
+  "vignette": false,
+  "progress_bar": false
+ },
+ "music": "ambient-pad",
+ "music_volume": 0.18,
+ "max_hold": 6.0,
+ "director_style": "restrained",
+ "layers_off": [
+  "color-wash",
+  "icon-pop",
+  "depth-text",
+  "illustration",
+  "draw-line"
+ ],
+ "camera_style": {
+  "base": [
+   "drift",
+   "truck",
+   "push-in"
+  ],
+  "amp_mul": 0.8,
+  "whips": 0,
+  "last": "pull-out",
+  "truck_every": 3
+ },
+ "transitions": {
+  "sentence": [
+   [
+    "wipe",
+    0.6
+   ],
+   [
+    "page-turn",
+    0.65
+   ]
+  ],
+  "mid": [
+   "settle",
+   0.22
+  ]
+ },
+ "sounds": {
+  "every": 4.0,
+  "on_transition": {
+   "wipe": "swish",
+   "page-turn": "whoosh_soft"
+  },
+  "roles": {
+   "swish": [
+    [
+     "pencil-scribble.mp3",
+     0.6
+    ]
+   ],
+   "whoosh_soft": [
+    [
+     "page-flip.mp3",
+     0.8
+    ]
+   ],
+   "tick": [
+    [
+     "pencil-scribble.mp3",
+     0.5
+    ]
+   ],
+   "hit_low": [
+    [
+     "impact-soft.mp3",
+     0.5
+    ]
+   ],
+   "pop": [
+    [
+     "sparkle-soft.mp3",
+     0.5
+    ]
+   ]
+  }
+ },
+ "director": {
+  "essence": "One sheet of warm paper. Things are painted with transparent brush strokes, with a few hand notes. Calm, curious, precise; numbers are real.",
+  "never": "photographs, vector outlines, thick oil paint, crayon or cute picture-book drawing, hard video cuts, generic crossfades",
+  "camera": "The picture is one painted sheet. Slow lateral moves over a continuous world, a quiet push into a detail, a pull back to the whole, or a locked page.",
+  "camera_words": "pan, track, push, pull, hold",
+  "sound": "Acoustic and gentle. Paper and pencil foley. A real silence is the brush lifted: only paper and room before one painted moment.",
+  "pace": "Unhurried documentary read, one idea per line.",
+  "moves": [
+   "Painting-in as reveal: stages of a building, ingredients, organs",
+   "Burst: a whole group appears at once at the peak",
+   "Palette as data: sky and ground colour change with a measured value",
+   "Specimen and note: one hero object with a hand label",
+   "Mist erase: the world washes back to paper",
+   "Map in time: fills change through the years",
+   "Painted transformation: the same thing burnt, flooded or aged, then restored"
+  ],
+  "structures": [
+   "A journal kept over one year",
+   "Anatomy of one object, part by part",
+   "A process painted top to bottom on one tall sheet"
+  ],
+  "openings": [
+   "A finished painting, then back to its first stroke",
+   "Wet pigment up close, pulled back to show what it became",
+   "A question on blank paper, answered by painting"
+  ],
+  "endings": [
+   "The page left unfinished, brush lifted",
+   "One detail stays as the rest fades to paper",
+   "The sheet is filed into a stack of pages"
+  ]
+ }
+}

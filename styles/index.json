@@ -29,6 +29,24 @@
       "base": "cinematic",
       "summary": "A moody, cinematic desk-setup aesthetic paired with sleek UI motion graphics and sci-fi HUD elements. Desaturated, high-contrast live-action",
       "learned_at": 1794151690847
+    },
+    "lemo-risograph": {
+      "name": "Lemo Risograph",
+      "base": "lemo-risograph",
+      "summary": "A two-ink stencil print: teal and fluorescent orange on warm paper, halftone dots, plates slightly off.",
+      "learned_at": 0
+    },
+    "lemo-shadow-puppet": {
+      "name": "Lemo Shadow Puppet",
+      "base": "lemo-shadow-puppet",
+      "summary": "Chinese shadow theatre: carved translucent puppets on a lamp-lit cloth screen.",
+      "learned_at": 0
+    },
+    "lemo-watercolor": {
+      "name": "Lemo Watercolor",
+      "base": "lemo-watercolor",
+      "summary": "A hand-painted journal page on warm cotton paper: translucent brush strokes, calm and precise.",
+      "learned_at": 0
     }
   }
 }

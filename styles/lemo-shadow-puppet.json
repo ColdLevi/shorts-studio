@@ -1,0 +1,166 @@
+{
+ "id": "lemo-shadow-puppet",
+ "name": "Lemo Shadow Puppet",
+ "base": "lemo-shadow-puppet",
+ "summary": "Chinese shadow theatre: carved translucent puppets on a lamp-lit cloth screen.",
+ "learned_at": 0,
+ "triggers": [
+  "lemo-shadow-puppet",
+  "lemo shadow puppet"
+ ],
+ "source": "Adapted from lemomo-ai/lemo-opuscar, styles/shadow-puppet/STYLE.md, by LemoLab. CC BY-NC 4.0. Condensed and changed for Shorts Studio.",
+ "image_style": "Chinese shadow puppet theatre, flat side-profile puppets and set pieces cut from translucent dyed leather with lace-like carved openwork and thread rivets, backlit by an oil lamp on a warm cream cotton screen",
+ "image_finish": "glowing vermilion, ochre and malachite dyes, dark carved outlines, thin grey control rods, mostly empty lit cloth, warm brown edges, flat two-dimensional, empty cloth across the top fifth, not a photograph, not a 3D render, no text, no watermark",
+ "style_tokens": {
+  "font": "Lora",
+  "title": {
+   "font": "Lora"
+  },
+  "accent": "#E7B24C",
+  "palette": [
+   "#F3E2BC",
+   "#5A2A14"
+  ],
+  "caption": {
+   "preset": "subtitle",
+   "font": "Lora",
+   "weight": 700,
+   "case": "none",
+   "position": "bottom",
+   "color": "#F3E6C4",
+   "background": "rgba(28,14,8,0.9)",
+   "highlight": "#E7B24C"
+  },
+  "motion": "kenburns",
+  "transition": {
+   "type": "slide-up",
+   "duration": 0.5
+  },
+  "transitions": [
+   "slide-up",
+   "flash"
+  ],
+  "gfx": {
+   "grain": 0.06,
+   "vignette": 0.22
+  },
+  "grade": "contrast(1.0) saturate(1.0)",
+  "backdrop": "none",
+  "vignette": false,
+  "progress_bar": false
+ },
+ "music": "docu-pluck",
+ "music_volume": 0.16,
+ "max_hold": 5.0,
+ "director_style": "restrained",
+ "layers_off": [
+  "color-wash",
+  "icon-pop",
+  "depth-text",
+  "illustration",
+  "draw-line"
+ ],
+ "camera_style": {
+  "base": [
+   "truck",
+   "hold",
+   "push-in"
+  ],
+  "amp_mul": 0.9,
+  "whips": 1,
+  "last": "pull-out",
+  "truck_every": 3
+ },
+ "transitions": {
+  "sentence": [
+   [
+    "slide-up",
+    0.55
+   ],
+   [
+    "flash",
+    0.35
+   ]
+  ],
+  "mid": [
+   "settle",
+   0.22
+  ]
+ },
+ "sounds": {
+  "every": 3.5,
+  "on_transition": {
+   "slide-up": "swish",
+   "flash": "hit_low"
+  },
+  "roles": {
+   "swish": [
+    [
+     "knock-solid.mp3",
+     0.7
+    ]
+   ],
+   "whoosh_soft": [
+    [
+     "chess-piece-thock.mp3",
+     0.8
+    ]
+   ],
+   "whoosh_fast": [
+    [
+     "chess-piece-thock.mp3",
+     0.9
+    ]
+   ],
+   "tick": [
+    [
+     "chess-piece-thock.mp3",
+     0.7
+    ]
+   ],
+   "hit_low": [
+    [
+     "impact-deep-soft.mp3",
+     0.9
+    ]
+   ],
+   "pop": [
+    [
+     "knock-solid.mp3",
+     0.5
+    ]
+   ]
+  }
+ },
+ "director": {
+  "essence": "Live theatre behind a cloth. Colour is light through dyed hide. Puppets are jointed, held by rods, pressed onto the screen and lifted off. Few short lines from a storyteller.",
+  "never": "plain black silhouettes, stained glass, paper-cut, photographs, morphing, generic crossfades or digital wipes, named historical puppets or melodies",
+  "camera": "The audience seat, a push onto the cloth, a sideways pan across a wide cloth, a locked wide where every step is seen, a pull back into the dark room. Puppets stay in profile.",
+  "camera_words": "pan, track, push, pull, hold",
+  "sound": "Percussion first: wooden clapper, drum, gong, no piano and strings. Hard silence before the decisive hit, with at most one tap inside it.",
+  "pace": "Storyteller rhythm: run, hop, freeze on an accent.",
+  "moves": [
+   "The light is the world: lamps light or die with heat, night or alarm",
+   "Off the screen means big and blurry: a rumour, a fading memory, a deadline",
+   "Go behind the screen: hands and rods show how it is really done",
+   "Carved and translucent: holes glow, overlaps darken, an x-ray of a system",
+   "Piece swap: one carved piece replaced by another, seasons or states",
+   "Strip lift-off: lift a band of scenery to reveal another layer"
+  ],
+  "structures": [
+   "A procession where each figure adds a colour",
+   "Two puppeteers arguing through their puppets",
+   "A puppet carved on screen, then performing its own making"
+  ],
+  "openings": [
+   "Backstage first: hands and rods",
+   "One carved hole glowing in a dark screen",
+   "Mid-show, in full percussion"
+  ],
+  "endings": [
+   "The lamp is carried away and the cloth darkens",
+   "Puppets lifted off one by one and laid flat",
+   "The audience leaves while the cloth still glows"
+  ]
+ }
+}

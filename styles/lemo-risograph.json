@@ -1,0 +1,160 @@
+{
+ "id": "lemo-risograph",
+ "name": "Lemo Risograph",
+ "base": "lemo-risograph",
+ "summary": "A two-ink stencil print: teal and fluorescent orange on warm paper, halftone dots, plates slightly off.",
+ "learned_at": 0,
+ "triggers": [
+  "lemo-risograph",
+  "lemo risograph"
+ ],
+ "source": "Adapted from lemomo-ai/lemo-opuscar, styles/risograph/STYLE.md, by LemoLab. CC BY-NC 4.0. Condensed and changed for Shorts Studio.",
+ "image_style": "Two-colour risograph print on warm off-white paper, translucent teal and fluorescent orange spot inks, flat shapes without outlines, coarse halftone dots, slightly misregistered plates, speckled ink grain",
+ "image_finish": "big flat colour fields and silhouettes, one small subject in a large space, lots of bare paper, only these two inks and their dark overprint, empty paper across the top fifth, not a photograph, no smooth gradients, no text, no watermark",
+ "style_tokens": {
+  "font": "Poppins",
+  "title": {
+   "font": "Poppins"
+  },
+  "accent": "#FF7477",
+  "palette": [
+   "#F4EEE2",
+   "#00838A"
+  ],
+  "caption": {
+   "preset": "subtitle",
+   "font": "Poppins",
+   "weight": 700,
+   "case": "none",
+   "position": "bottom",
+   "color": "#0B4F55",
+   "background": "rgba(244,238,226,0.96)",
+   "highlight": "#FF7477"
+  },
+  "motion": "kenburns",
+  "transition": {
+   "type": "wipe",
+   "duration": 0.5
+  },
+  "transitions": [
+   "wipe",
+   "slide-up",
+   "cut"
+  ],
+  "gfx": {
+   "grain": 0.2,
+   "paper": 0.2
+  },
+  "grade": "contrast(1.0) saturate(1.0)",
+  "backdrop": "none",
+  "vignette": false,
+  "progress_bar": false
+ },
+ "music": "lofi-warm",
+ "music_volume": 0.2,
+ "max_hold": 4.0,
+ "director_style": "editorial",
+ "layers_off": [
+  "color-wash",
+  "icon-pop",
+  "depth-text",
+  "illustration"
+ ],
+ "camera_style": {
+  "base": [
+   "truck",
+   "hold",
+   "drift"
+  ],
+  "amp_mul": 0.9,
+  "whips": 0,
+  "last": "pull-out",
+  "truck_every": 2
+ },
+ "transitions": {
+  "sentence": [
+   [
+    "wipe",
+    0.35
+   ],
+   [
+    "slide-up",
+    0.35
+   ]
+  ],
+  "mid": [
+   "cut",
+   0
+  ]
+ },
+ "sounds": {
+  "every": 3.5,
+  "on_transition": {
+   "wipe": "whoosh_soft",
+   "slide-up": "swish"
+  },
+  "roles": {
+   "whoosh_soft": [
+    [
+     "page-flip.mp3",
+     0.8
+    ]
+   ],
+   "swish": [
+    [
+     "page-flip.mp3",
+     0.9
+    ]
+   ],
+   "tick": [
+    [
+     "knock-solid.mp3",
+     0.5
+    ]
+   ],
+   "hit_low": [
+    [
+     "stamp-hit.mp3",
+     0.6
+    ]
+   ],
+   "pop": [
+    [
+     "stamp-hit.mp3",
+     0.4
+    ]
+   ]
+  }
+ },
+ "director": {
+  "essence": "A print made one ink at a time. Teal and orange multiply into a third dark colour; paper is a colour too. Comedy and scale: a small figure in a large world.",
+  "never": "a third ink, photographs, outlines, glossy gradients, cross-dissolves or soft digital wipes, any printer brand",
+  "camera": "Wide sideways tracking with a small figure and empty sky, a static wide the subject crosses, a locked composition for the one pause, a pull back showing it was one sheet.",
+  "camera_words": "track, pan, push, pull, hold",
+  "sound": "Warm, dry, handmade. The print machine is the signature foley: feed, ka-chunk, sheet landing. A silence is a held bar before the snap.",
+  "pace": "Relaxed, conversational, short lines. Cuts land on beats.",
+  "moves": [
+   "Plates as narrative: the world gains an ink at each turning point",
+   "Two inks make a third where they meet: a merger, an overlap in two data sets",
+   "Overprint transition: one shape grows over the frame and becomes the next scene's shape",
+   "Knockout reveal: a shape of bare paper, its ink arrives later",
+   "Halftone scale: dots become shapes as we go closer",
+   "It is a sheet of paper: stacked, folded or pinned"
+  ],
+  "structures": [
+   "Two inks in dialogue that only overlap at the end",
+   "Subtraction: start full, lose an ink with each loss",
+   "A zine: each shot a page with its own pairing"
+  ],
+  "openings": [
+   "A blank shape in a colour field, filled seconds later",
+   "Extreme close halftone dots that pull back into a picture",
+   "Colour ghosts drift together and snap into one frame"
+  ],
+  "endings": [
+   "Inks lift away until one line stands in one colour",
+   "The last frame becomes a poster pasted in the world it showed",
+   "The print folds into something the story needs"
+  ]
+ }
+}

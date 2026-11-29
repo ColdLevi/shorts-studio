@@ -75,6 +75,12 @@ def main():
         spec = json.load(open(os.path.join("job", "spec.json"), encoding="utf-8"))
     except Exception:
         spec = {}
+    try:   # step-cards-grade: a style card's look comes from its pictures, so no extra colour grade
+        import lemo_style as LS
+        if len(sys.argv) > 1 and LS.card_for_project(sys.argv[1]):
+            return
+    except Exception:
+        pass
     p = params(spec)
     if p:
         print(build(p))

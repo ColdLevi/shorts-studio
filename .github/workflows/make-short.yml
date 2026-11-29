@@ -55,6 +55,9 @@ jobs:
       STUDIO_TREATMENT: "on"
       STUDIO_TREATMENT_CAM: "on"
       STUDIO_TREATMENT_SIL: "on"
+      STUDIO_CARDS: "on"
+      STUDIO_STYLE: ${{ vars.STUDIO_STYLE }}
+      STUDIO_MUSIC_DIP: "on"
       STUDIO_VARIETY: "on"
       STUDIO_IMAGE_SCALE: ${{ vars.STUDIO_IMAGE_SCALE }}
     steps:

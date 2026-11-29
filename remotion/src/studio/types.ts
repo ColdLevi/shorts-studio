@@ -95,6 +95,7 @@ export type AudioClip = {
   fade_in?: number;
   fade_out?: number;
   duck?: boolean;           // music: dip under the voice
+  dips?: [number, number][]; // step-music-dip: [from, to] seconds where the music nearly stops
   gen?: Gen;
   hash?: string;
 };

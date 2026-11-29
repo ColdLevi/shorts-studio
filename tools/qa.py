@@ -114,6 +114,48 @@ def pre(pid):
         TL._director_say(lines)
 
 
+_CJK = re.compile(r"[\u3000-\u9fff\uac00-\ud7af\uff00-\uffef]")  # step-reading
+_TXT_KEYS = ("text", "sub", "fact", "myth", "title", "label", "caption", "line", "headline", "body", "quote", "name")
+
+
+def _need(s):
+    s = str(s or "")
+    cjk = len(_CJK.findall(s))
+    other = len(re.sub(r"\s", "", _CJK.sub("", s)))
+    return max(1.8, cjk / 4.5 + other / 15.0 + 1.5)
+
+
+def reading_lines(t):
+    """On-screen text must stay long enough to read: letters / 15 + 1.5 s (CJK characters / 4.5), never under 1.8 s."""
+    found = []
+    tr = t.get("tracks") or {}
+    for l in tr.get("layers") or []:
+        s = l.get("text")
+        if not isinstance(s, str) or not s.strip():
+            continue
+        try:
+            dur, at = float(l["end"]) - float(l["start"]), float(l["start"])
+        except Exception:
+            continue
+        found.append((at, s, dur))
+    for c in tr.get("visuals") or []:
+        g = c.get("graphic")
+        if not isinstance(g, dict):
+            continue
+        s = " ".join(str(g[k]) for k in _TXT_KEYS if isinstance(g.get(k), str))
+        if not s.strip():
+            continue
+        try:
+            found.append((float(c["start"]), s, float(c["end"]) - float(c["start"])))
+        except Exception:
+            continue
+    bad = [(at, s, dur, _need(s)) for at, s, dur in sorted(found) if dur < _need(s) - 0.05]
+    out = ['text "%s" at %.1f s stays %.1f s, reading it takes about %.1f s' % (s[:28], at, dur, need) for at, s, dur, need in bad[:4]]
+    if len(bad) > 4:
+        out.append("and %d more texts shorter than their reading time" % (len(bad) - 4))
+    return out
+
+
 def post(video, pid=""):
     """Frozen stretches (a scene that sits dead) and audio levels, with ffmpeg only."""
     lines = []
@@ -142,6 +184,11 @@ def post(video, pid=""):
                 lines.append("the video is %.1f s long but the timeline says %.1f s" % (vd, want))
     except Exception as e:
         print("qa: extra checks skipped (", e, ")")
+    try:   # step-reading: on-screen text long enough to read (reports only)
+        if pid:
+            lines += reading_lines(json.load(open(os.path.join(TL.project_dir(pid), "timeline.json"))))
+    except Exception as e:
+        print("qa: reading check skipped (", e, ")")
     print("QA after the render:", "; ".join(lines) or "no frozen stretches, audio levels fine")
     if lines:
         TL._director_say(["QA after the render"] + ["- " + x for x in lines])

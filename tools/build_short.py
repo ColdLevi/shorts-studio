@@ -341,6 +341,13 @@ def framing(cv):
 
 
 def image_prompt(prompt, style, cv):
+    try:   # step-cards-prompt
+        import lemo_style as LS
+        _p = LS.image_prompt(prompt, style, framing(cv))
+        if _p:
+            return _p
+    except Exception as _e:
+        print("style card prompt skipped:", _e)
     return (f"{prompt}. {style}. {framing(cv)}, cinematic lighting, rich colour, sharp focus, highly detailed, "
             "natural anatomy, no extra limbs, empty space across the top fifth of the frame, no text, no watermark.").replace(". .", ".")
 
@@ -805,6 +812,13 @@ def main():
     os.makedirs(os.path.join(ROOT, "job"), exist_ok=True)
     open(os.path.join(ROOT, "job", "project_id.txt"), "w").write(pid)
     print(f"project {pid}: {cv['width']}x{cv['height']} @{cv['fps']}fps, images {W}x{H}")
+    try:   # step-cards-build
+        import lemo_style as LS
+        _card = LS.prepare(spec)
+        if _card:
+            tg("🎨 Style: " + _card["name"])
+    except Exception as _e:
+        print("style card skipped:", _e)
     beats = spec["beats"]
     style = spec.get("style", "").strip()
     # learned styles (style-fix): put the learned look's art direction in front of the image prompts

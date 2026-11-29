@@ -56,6 +56,13 @@ def _pk(name, n, seed):
     _po = _pack_opts(root, _ACTIVE.get("id"), name)
     if _po:
         opts = _po
+    try:   # step-cards-sound-files
+        import lemo_style as LS
+        _co = LS.sound_opts(root, _ACTIVE.get("id"), name)
+        if _co:
+            opts = _co
+    except Exception as _e:
+        print("style card sounds skipped:", _e)
     _pk.memo[key] = opts[(seed + k) % len(opts)]
     return _pk.memo[key]
 
@@ -119,6 +126,9 @@ def _treat_silences(t, vis, keep):  # step-treatment-sil
             out = [e for e in out if not (T - 1.2 <= e[0] < T + 0.5)]
             out.append((T, "hit_low", v["id"], 0.0))
             done.append(round(T, 2))
+        if _os.getenv("STUDIO_MUSIC_DIP", "off").strip().lower() in ("on", "1", "true"):   # step-music-dip
+            for m in (t.get("tracks") or {}).get("music") or []:
+                m["dips"] = [[round(max(0.0, x - 1.2), 2), round(x + 0.05, 2)] for x in done]
         out.sort(key=lambda e: e[0])
         if done:
             print("treatment silences at:", done)
@@ -142,6 +152,14 @@ def sound_pass(t):
         trn = c.get("transition") or {}
         ty, du = trn.get("type"), float(trn.get("duration") or 0)
         if i == 0 or not ty or not du:
+            continue
+        try:   # step-cards-sound-trans
+            import lemo_style as LS
+            _role = LS.transition_role(t, ty)
+        except Exception:
+            _role = None
+        if _role:
+            ev.append((c["start"] - du * 0.5, _role, c["id"], -du * 0.5))
             continue
         if ty.startswith("whip"):
             ev.append((c["start"] - du * 0.75, "whoosh_fast", c["id"], -du * 0.75))
@@ -171,6 +189,11 @@ def sound_pass(t):
         keep.append(e)
     dur = float(t.get("duration") or vis[-1]["end"])
     cap = max(2, int(dur / 6))
+    try:   # step-cards-sound-cap
+        import lemo_style as LS
+        cap = LS.sound_cap(t, dur, cap)
+    except Exception:
+        pass
     if len(keep) > cap:
         keep = sorted(sorted(keep, key=lambda e: -PRIO[e[1]])[:cap], key=lambda e: e[0])
     keep = _treat_silences(t, vis, keep)  # step-treatment-sil

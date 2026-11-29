@@ -129,7 +129,7 @@ def unsupported(t):
 
 
 # ---------- music ducking (same curve as StudioVideo.tsx) ----------
-def music_gain(words, base, start, end, duck):
+def music_gain(words, base, start, end, duck, dips=()):  # step-music-dip
     def gain(t):
         v = base
         if duck and words:
@@ -140,6 +140,9 @@ def music_gain(words, base, start, end, duck):
             v *= 1 + 0.8 * min(1.0, dist / 0.35)
         if duck and end - t < 4:
             v *= 1 + 0.6 * (1 - max(0.0, end - t) / 4)
+        for x, y in dips or ():  # step-music-dip-gain
+            depth = 1 - (x - t) / 0.25 if t < x else (1 - (t - y) / 0.35 if t > y else 1)
+            v *= 1 - 0.92 * max(0.0, min(1.0, depth))
         return max(0.0, min(1.0, v))
     return gain
 
@@ -421,7 +424,7 @@ def build(pid, captions="auto"):
             vol = a.get("volume", 1)
             if group == "music" and a.get("duck"):
                 ducked = fitted[:-4] + "_duck.wav"
-                apply_gain(os.path.join(out, fitted), os.path.join(out, ducked), music_gain(words, vol, s, e, True), s)
+                apply_gain(os.path.join(out, fitted), os.path.join(out, ducked), music_gain(words, vol, s, e, True, a.get("dips")), s)  # step-music-dip-call
                 fitted, vol = ducked, 1
             audio(fitted, s, min(real, e - s), vol, a.get("fade_in", 0), a.get("fade_out", 1 if group == "music" else 0))
     for x in tr.get("sfx") or []:
