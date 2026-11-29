@@ -974,6 +974,7 @@ def main():
         import treatment as TR
         _tr = TR.make(spec, beats)
         if _tr:
+            spec["treatment"] = _tr
             json.dump(_tr, open(os.path.join(pdir, "treatment.json"), "w"), indent=1, ensure_ascii=False)
             print("treatment:", json.dumps(_tr, ensure_ascii=False)[:1500])
     except Exception as _e:

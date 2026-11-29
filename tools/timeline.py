@@ -1744,6 +1744,18 @@ _CAM_ENERGY = re.compile(r"\b(suddenly|crash|crashed|exploded|boom|everything ch
 _CAM_END = re.compile(r"[.!?\u2026][\"'\u201d)]*\s*$")
 
 
+_TREAT_CAM = (("push", "push-in"), ("zoom", "push-in"), ("pull", "pull-out"), ("pan", "drift"),
+              ("track", "truck"), ("crane", "drift"), ("hold", "hold"))
+
+
+def _treat_move(s):  # step-treatment-cam
+    s = str(s or "").lower()
+    for k, v in _TREAT_CAM:
+        if k in s:
+            return v
+    return None
+
+
 def camera_pass(t, spec=None):
     """Virtual camera. Every picture gets a motivated move (never the same twice in a row), every change between
     pictures is led by the camera: settle (a quick punch on mid-sentence cuts), push-through or carry on sentence
@@ -1773,6 +1785,16 @@ def camera_pass(t, spec=None):
     for l in tr.get("layers") or []:
         laid.setdefault(l.get("anchor"), set()).add(l.get("kind"))
     sb = spec.get("beats") or []
+    _tshots = {}   # step-treatment-cam
+    try:
+        import os as _os
+        _trm = spec.get("treatment") or (t.get("meta") or {}).get("treatment")
+        if _trm and _os.getenv("STUDIO_TREATMENT_CAM", "off").strip().lower() in ("on", "1", "true"):
+            _tm = {int(x["i"]): x for x in (_trm.get("shots") or []) if isinstance(x, dict)}
+            if len(_tm) == len(vis):
+                _tshots = _tm
+    except Exception as _e:
+        print("treatment camera skipped:", _e)
     prev_move, carried, dirn = None, 0, 1
     camable = lambda c: c.get("kind") == "image" and c.get("src")
     for i, c in enumerate(vis):
@@ -1801,6 +1823,11 @@ def camera_pass(t, spec=None):
             move, why = cstyle["base"][i % len(cstyle["base"])], "alive baseline"
         if i == len(vis) - 1 and i > 0:
             move, why = cstyle["last"], "last picture: " + ("slow pull-out" if cstyle["last"] == "pull-out" else cstyle["last"])
+        _ts = _tshots.get(i + 1)   # step-treatment-cam
+        if _ts and not (why.startswith("evidence") or why.startswith("hook: the text")):
+            _tmv = _treat_move(_ts.get("camera"))
+            if _tmv:
+                move, why = _tmv, "treatment: " + str(_ts.get("why") or "").strip()[:110]
         if move == prev_move and move not in ("hold",):
             move, why = ("drift", why + " (not the same move twice)") if move != "drift" else ("truck", why + " (not the same move twice)")
         cam = {"move": move, "amp": amp, "dir": dirn}
@@ -1841,6 +1868,9 @@ def camera_pass(t, spec=None):
         b["transition"] = dict(_lt) if _lt else {"type": ty, "duration": du}
     if notes:
         t.setdefault("meta", {})["camera"] = notes
+        _trs = spec.get("treatment")
+        if isinstance(_trs, dict) and _trs.get("shots"):
+            t["meta"]["treatment"] = {"chosen": _trs.get("chosen"), "logline": _trs.get("logline"), "shots": _trs.get("shots"), "silences": _trs.get("silences")}
         kinds = {}
         for c in vis:
             ty = (c.get("transition") or {}).get("type")
