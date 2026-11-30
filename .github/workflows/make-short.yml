@@ -227,8 +227,27 @@ jobs:
           python3 tools/sound_pass.py "$PROJECT_ID" || true
           python3 tools/sound_whatif.py "$PROJECT_ID" || true   # stage5: What If sound
 
+      - name: Render with HyperFrames (primary)
+        id: hf
+        continue-on-error: true
+        env:
+          HYPERFRAMES_VERSION: "0.9.63"
+          HYPERFRAMES_NO_TELEMETRY: "1"
+        run: |
+          set -e
+          rm -f job/hf-raw.mp4
+          python3 tools/hf_build.py "$PROJECT_ID" --captions "${CAPTIONS:-auto}"
+          cd job/hf
+          HF="npx --yes hyperframes@$HYPERFRAMES_VERSION"
+          $HF browser ensure
+          $HF render --output ../hf-raw.mp4 --quality high --workers 2
+          cd ../..
+          mkdir -p remotion/out
+          cp job/hf-raw.mp4 remotion/out/short.mp4
+          test -s remotion/out/short.mp4
+          echo "renderer: HyperFrames" >> "$GITHUB_STEP_SUMMARY"
       - name: Render
-        if: env.SKIP_RENDER != '1'
+        if: ${{ steps.hf.outcome != 'success' && (env.SKIP_RENDER != '1') }}
         working-directory: remotion
         # "Studio" renders the project timeline at its own canvas size (9:16, 16:9, 1:1, 4:5, any WxH).
         # --gl=swangle: Remotion's WebGL effects (style.gfx) on the runner's CPU. If they fail, render once more without them.
