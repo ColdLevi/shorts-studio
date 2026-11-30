@@ -10,6 +10,8 @@ stop-motion/VHS effects. --check reports these, and make-short.yml then renders 
 import argparse, array, html, json, math, os, random, re, shutil, subprocess, sys, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import hf_title as HT  # step-hf-title
 GSAP = "https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"
 VIDEO_EXT = (".mp4", ".mov", ".webm", ".m4v")
 
@@ -108,7 +110,7 @@ def unsupported(t):
     tr, st = t.get("tracks") or {}, t.get("style") or {}
     why = []
     for c in tr.get("visuals") or []:
-        if c.get("kind") in ("graphic", "scene"):
+        if c.get("kind") == "scene" or (c.get("kind") == "graphic" and not HT.supports(c, st)):  # step-hf-title
             why.append("%s is a %s clip" % (c.get("id"), c.get("kind")))
     for ly in tr.get("layers") or []:
         if ly.get("kind") not in ("kinetic", "corner-text", "color-wash"):
@@ -237,7 +239,7 @@ def build(pid, captions="auto"):
     W, H, fps = int(cv.get("width", 1080)), int(cv.get("height", 1920)), int(cv.get("fps", 30))
     u = min(W, H) / 1080
     vis = sorted(tr.get("visuals") or [], key=lambda c: c["start"])
-    bad = ["%s (%s)" % (c.get("id"), c.get("kind")) for c in vis if c.get("kind") in ("graphic", "scene")]
+    bad = ["%s (%s)" % (c.get("id"), c.get("kind")) for c in vis if c.get("kind") == "scene" or (c.get("kind") == "graphic" and not HT.supports(c, st))]
     if bad:
         sys.exit("HyperFrames phase 1 cannot draw these clips yet: %s. Use the Remotion renderer for this project." % ", ".join(bad))
     if not vis:
@@ -271,7 +273,17 @@ def build(pid, captions="auto"):
         wrap = "v%d" % i
         src = c.get("src")
         is_video = c.get("kind") in ("ai_video", "stock") or (c.get("kind") == "upload" and str(src).lower().endswith(VIDEO_EXT))
-        if c.get("kind") == "color" or not src:
+        if c.get("kind") == "graphic" and HT.supports(c, st):  # step-hf-title
+            _gs = st.get("graphic_sfx") is not False
+            _near = None
+            for _d in range(1, len(vis)):
+                for _j in (i - _d, i + _d):
+                    if 0 <= _j < len(vis) and vis[_j].get("kind") == "image" and vis[_j].get("src") and not _near:
+                        _near = A.add(vis[_j]["src"])
+                if _near:
+                    break
+            comp.gsfx = getattr(comp, "gsfx", []) + HT.add(comp, c, i, start, dur, W, H, fps, st.get("accent") or "#FFD43B", _near, _gs)
+        elif c.get("kind") == "color" or not src:
             comp.clip(wrap + "c", start, dur, '<div id="%s" class="full" style="background:%s"></div>' % (wrap, html.escape(c.get("color") or "#15151d")), i + 1)
         elif is_video:
             rel = A.add(src)
@@ -427,6 +439,11 @@ def build(pid, captions="auto"):
                 apply_gain(os.path.join(out, fitted), os.path.join(out, ducked), music_gain(words, vol, s, e, True, a.get("dips")), s)  # step-music-dip-call
                 fitted, vol = ducked, 1
             audio(fitted, s, min(real, e - s), vol, a.get("fade_in", 0), a.get("fade_out", 1 if group == "music" else 0))
+    for _gx in getattr(comp, "gsfx", []):  # step-hf-title-sfx
+        _rel = A.add(_gx[1])
+        if _rel and 0 <= _gx[0] < total:
+            _real = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", os.path.join(out, _rel)]).strip())
+            audio(_rel, _gx[0], min(_real, total - _gx[0]), _gx[2])
     for x in tr.get("sfx") or []:
         anchor = by_id.get(x.get("anchor"))
         at = anchor["start"] + x.get("offset", 0) if anchor else x.get("at", -1)
