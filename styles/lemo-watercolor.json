@@ -88,7 +88,7 @@
   ]
  },
  "sounds": {
-  "every": 4.0,
+  "every": 6.0,
   "on_transition": {
    "wipe": "swish",
    "page-turn": "whoosh_soft"
@@ -96,8 +96,12 @@
   "roles": {
    "swish": [
     [
+     "page-flip.mp3",
+     0.5
+    ],
+    [
      "pencil-scribble.mp3",
-     0.6
+     0.3
     ]
    ],
    "whoosh_soft": [
