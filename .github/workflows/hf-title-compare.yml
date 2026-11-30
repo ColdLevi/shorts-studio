@@ -1,0 +1,60 @@
+name: hf-title-compare
+# Renders one title card in Remotion and in HyperFrames and compares the frames. Changes nothing in the repo.
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  cmp:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        size: ["1080x1920", "1920x1080"]
+    env:
+      SIZE: ${{ matrix.size }}
+      TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+      CHAT_ID: ${{ secrets.CHAT_ID }}
+      HYPERFRAMES_VERSION: "0.9.63"
+      HYPERFRAMES_NO_TELEMETRY: "1"
+      STUDIO_HF_TITLE: "on"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: pip install -q pillow
+      - name: Make the test timeline
+        run: |
+          W=${SIZE%x*}; H=${SIZE#*x}
+          python3 tools/hf_title_compare.py make $W $H /tmp/cmp.json project
+      - name: Remotion render
+        working-directory: remotion
+        run: |
+          npm ci --no-audit --no-fund
+          npx remotion render src/studio-index.ts Studio out/cmp.mp4 --props=/tmp/cmp.json --gl=swangle --crf=18 --log=error
+      - name: HyperFrames render
+        run: |
+          python3 tools/hf_build.py hf-title-cmp --captions off
+          cd job/hf
+          HF="npx --yes hyperframes@$HYPERFRAMES_VERSION"
+          $HF browser ensure
+          $HF lint . || echo "::warning::lint reported problems"
+          $HF render --output ../hf-raw.mp4 --quality high --workers 2
+      - name: Compare the frames
+        run: python3 tools/hf_title_compare.py compare remotion/out/cmp.mp4 job/hf-raw.mp4 out_cmp
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: title-compare-${{ matrix.size }}
+          path: out_cmp
+          retention-days: 14
+      - name: Send the sheet to Telegram
+        if: env.TELEGRAM_TOKEN != '' && env.CHAT_ID != ''
+        run: |
+          curl -sS -F chat_id="$CHAT_ID" -F photo=@out_cmp/sheet.png \
+            --form-string caption="Title card: Remotion | HyperFrames | difference x4 ($SIZE)" \
+            "https://api.telegram.org/bot$TELEGRAM_TOKEN/sendPhoto" > /dev/null
