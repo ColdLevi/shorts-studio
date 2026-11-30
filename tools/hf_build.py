@@ -158,7 +158,7 @@ def enter(comp, sel, kind, at, d, W):
     comp.fromTo(sel, a, b, at)
 
 
-def build(pid, captions="auto"):
+def build(pid, captions="auto", strict=False):
     tpath = os.path.join(ROOT, "media", "projects", pid, "timeline.json")
     t = json.load(open(tpath, encoding="utf-8"))
     tr, st = t["tracks"], t.get("style") or {}
@@ -264,7 +264,7 @@ def build(pid, captions="auto"):
     if mode == "auto":
         mode = "subtitle" if preset in ("none", "subtitle", "clean") else "bold"
         if preset == "none":
-            notes.append("captions were set to 'none' in this project; subtle subtitles are shown in this test")
+            mode = "off"
     words = cap.get("words") or []
     if mode != "off" and cap.get("enabled") is not False and words:
         wide = W / H >= 1.25
@@ -360,6 +360,16 @@ def build(pid, captions="auto"):
         real = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", os.path.join(out, rel)]).strip())
         audio(rel, at, min(real, total - at), x.get("volume", 0.3))
 
+    if strict:
+        lost = [n for n in notes if n.startswith(("overlay not ported", "motion layer not ported"))]
+        if any(l.get("kind") == "color-wash" for l in tr.get("layers") or []):
+            lost.append("color-wash layer not ported")
+        gfx = st.get("gfx") or {}
+        if gfx and not gfx.get("off"):
+            lost.append("style.gfx effects not ported")
+        if lost:
+            sys.exit("HyperFrames would drop features, handing over to Remotion: " + "; ".join(lost))
+
     families = sorted({font, cst.get("font") or "Inter", "Inter", "Montserrat"})
     css_font = lambda f: re.sub(r"[^A-Za-z0-9 ]", "", str(f))
     links = "".join('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=%s%s&display=block">'
@@ -408,8 +418,9 @@ window.__timelines["studio"] = tl;
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("project_id")
+    ap.add_argument("--strict", action="store_true")
     ap.add_argument("--captions", default="auto", choices=["auto", "subtitle", "bold", "off"])
     a = ap.parse_args()
     if not re.match(r"^[A-Za-z0-9_-]+$", a.project_id):
         sys.exit("Bad project id.")
-    build(a.project_id, a.captions)
+    build(a.project_id, a.captions, a.strict)

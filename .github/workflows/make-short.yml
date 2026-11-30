@@ -229,6 +229,8 @@ jobs:
 
       - name: Render with HyperFrames (primary)
         id: hf
+        if: env.SKIP_RENDER != '1'
+        timeout-minutes: 30
         continue-on-error: true
         env:
           HYPERFRAMES_VERSION: "0.9.63"
@@ -236,7 +238,7 @@ jobs:
         run: |
           set -e
           rm -f job/hf-raw.mp4
-          python3 tools/hf_build.py "$PROJECT_ID" --captions "${CAPTIONS:-auto}"
+          python3 tools/hf_build.py "$PROJECT_ID" --captions "${CAPTIONS:-auto}" --strict
           cd job/hf
           HF="npx --yes hyperframes@$HYPERFRAMES_VERSION"
           $HF browser ensure
