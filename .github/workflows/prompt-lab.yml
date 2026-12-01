@@ -1,0 +1,42 @@
+name: Prompt lab
+on:
+  push:
+    branches: [prompt-lab]
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: remotion/package-lock.json
+      - name: Install
+        run: |
+          sudo apt-get update -y && sudo apt-get install -y ffmpeg
+          pip install -q edge-tts
+          cd remotion && npm ci --no-audit --no-fund
+      - name: Render
+        working-directory: remotion
+        run: npx remotion render src/lab/index.tsx PromptLab ../lab-out/silent.mp4 --crf=18 --log=error
+      - name: Voice-over
+        run: python3 lab/voice.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prompt-lab
+          path: lab-out/final.mp4
+      - name: Send to Telegram
+        env:
+          TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          CHAT: ${{ secrets.CHAT_ID }}
+        run: |
+          [ -n "$TOKEN" ] && [ -n "$CHAT" ] || { echo "::warning::no Telegram secrets, download the artifact instead"; exit 0; }
+          curl -sS --fail -F chat_id="$CHAT" -F supports_streaming=true -F video=@lab-out/final.mp4 \
+            --form-string caption="Prompt lab: Claude version" "https://api.telegram.org/bot$TOKEN/sendVideo" > /dev/null
