@@ -1,0 +1,60 @@
+name: hf-probe
+# Renders each graphic/scene clip of a saved project in Remotion as a short segment and reports on them. Changes nothing in the repo.
+on:
+  workflow_dispatch:
+    inputs:
+      project_id:
+        description: "Saved project"
+        required: true
+        default: "why-your-fingers-wrinkle-in-water-mx33drj6"
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      PROJECT_ID: ${{ inputs.project_id }}
+      TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+      CHAT_ID: ${{ secrets.CHAT_ID }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: pip install -q pillow
+      - name: Install FFmpeg
+        run: |
+          command -v ffmpeg >/dev/null && command -v ffprobe >/dev/null || { sudo apt-get update && sudo apt-get install -y ffmpeg; }
+      - name: Fetch project assets
+        run: |
+          python3 tools/project.py pull "$PROJECT_ID"
+          python3 tools/sfx_gen.py || true
+      - name: Make the probe timeline
+        run: python3 tools/hf_probe.py make "$PROJECT_ID" /tmp/probe
+      - name: Render the segments with Remotion
+        working-directory: remotion
+        run: |
+          npm ci --no-audit --no-fund
+          python3 ../tools/hf_probe.py list /tmp/probe | while read id a b; do
+            echo "render $id frames $a-$b"
+            npx remotion render src/studio-index.ts Studio /tmp/probe/seg_$id.mp4 --props=/tmp/probe/probe.json --frames=$a-$b --gl=swangle --crf=18 --log=error || echo "FAILED $id"
+          done
+      - name: Report
+        run: python3 tools/hf_probe.py report /tmp/probe
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hf-probe
+          path: /tmp/probe
+          retention-days: 14
+      - name: Send the sheet to Telegram
+        if: env.TELEGRAM_TOKEN != '' && env.CHAT_ID != ''
+        run: |
+          curl -sS -F chat_id="$CHAT_ID" -F photo=@/tmp/probe/sheet.png \
+            --form-string caption="Probe: each graphic clip rendered by Remotion (start, middle, end)" \
+            "https://api.telegram.org/bot$TELEGRAM_TOKEN/sendPhoto" > /dev/null
