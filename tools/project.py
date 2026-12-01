@@ -72,6 +72,9 @@ def cmd_patch(pid, patch_file, message="edit"):
 
 
 def cmd_build(pid):
+    if pid == "PROJECT_ID":
+        print("skipping build for placeholder PROJECT_ID")
+        return
     t = TL.load(pid)
     if not TL.needs_build(t):
         print("nothing to build")
