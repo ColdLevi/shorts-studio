@@ -237,6 +237,14 @@ def merge_styles(a, b):
         _add(tally, a, na)
     _add(tally, b, nb)
     out = copy.deepcopy(a)
+
+    # Preserve the latest learned visual direction.
+    # Fall back to the previous direction when the new one is absent.
+    if b.get("visual_direction"):
+        out["visual_direction"] = copy.deepcopy(b["visual_direction"])
+    elif a.get("visual_direction"):
+        out["visual_direction"] = copy.deepcopy(a["visual_direction"])
+
     st = out.setdefault("style_tokens", {})
     cap, fx = st.setdefault("caption", {}), st.setdefault("fx", {})
     for k in ("base", "mode", "music", "format"):

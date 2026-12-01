@@ -115,6 +115,21 @@ RECIPES = [k for k, v in STYLE_PRESETS.items() if v.get("recipe")]
 _learned_cache = None
 
 
+def _normalize_visual_direction(value):
+    """Safely normalize a learned visual profile without changing renderer tokens."""
+    if not isinstance(value, dict) or not value:
+        return None
+    try:
+        try:
+            from tools import visual_language as _vl
+        except ImportError:
+            import visual_language as _vl
+        return _vl.normalize_visual_direction(value)
+    except Exception as exc:
+        print("visual direction normalization skipped:", exc)
+        return None
+
+
 def _pack_as_learned(p, legacy_entry):
     """A style pack (styles/<id>/pack.json) shaped like the learned-style dict the renderer reads.
     Starts from the pack's legacy block, overlays the pack's own look/motion, skips 'not measured' text."""
@@ -144,6 +159,11 @@ def _pack_as_learned(p, legacy_entry):
             if isinstance(cur.get(k), (int, float)) and not isinstance(cur.get(k), bool):
                 cu[k] = cur[k]
         tokens["cursor"] = cu
+    direction = _normalize_visual_direction(
+        p.get("visual_direction") or base.get("visual_direction")
+    )
+    if direction:
+        base["visual_direction"] = direction
     base["style_tokens"] = tokens
     base["pack"] = True
     base["pack_sounds"] = p.get("sounds")
@@ -213,6 +233,21 @@ def deep_merge(a, b):
     return out
 
 
+def _translate_learned_visual_direction(base_tokens, direction):
+    """Fill renderer tokens from a learned visual profile."""
+    if not isinstance(direction, dict):
+        return copy.deepcopy(base_tokens or {})
+    try:
+        try:
+            from tools import visual_language as _vl
+        except ImportError:
+            import visual_language as _vl
+        return _vl.visual_direction_to_style_tokens(direction, base_tokens)
+    except Exception as exc:
+        print("visual direction translation skipped:", exc)
+        return copy.deepcopy(base_tokens or {})
+
+
 def style_from(spec):
     """Spec fields -> style tokens. spec.style is the image-prompt style text (kept in meta);
     spec.style_preset / spec.style_tokens / spec.caption_style choose the look."""
@@ -226,7 +261,13 @@ def style_from(spec):
     # learned styles (style-fix): spec.style_preset may name a learned look -> merge its tokens
     _lid, _learned = find_learned(spec.get("style_preset") or "")
     if _learned:
+        direction = _normalize_visual_direction(_learned.get("visual_direction"))
+        if direction:
+            st = _translate_learned_visual_direction(st, direction)
+        # Explicitly learned renderer tokens outrank inferred direction tokens.
         st = deep_merge(st, _learned.get("style_tokens") or {})
+        if direction:
+            st["visual_direction"] = direction
         st["learned"] = _lid
     if spec.get("style_preset"):
         st["preset"] = spec["style_preset"]
@@ -254,7 +295,7 @@ def expand_recipe(t):
     name = st.pop("apply_recipe", None)
     if not name:
         return t
-    keep = {k: st[k] for k in ("accent",) if st.get(k)}
+    keep = {k: st[k] for k in ("accent", "visual_direction") if st.get(k)}
     if name in STYLE_PRESETS:
         new = deep_merge(STYLE_PRESETS["bold-pop"], STYLE_PRESETS[name])
     else:
@@ -262,7 +303,14 @@ def expand_recipe(t):
         _lid, _learned = find_learned(name)
         if not _learned:
             return t
-        new = deep_merge(STYLE_PRESETS["bold-pop"], _learned.get("style_tokens") or {})
+        learned_tokens = _learned.get("style_tokens") or {}
+        new = deep_merge(STYLE_PRESETS["bold-pop"], learned_tokens)
+        direction = _normalize_visual_direction(_learned.get("visual_direction"))
+        if direction:
+            new = _translate_learned_visual_direction(new, direction)
+            # Keep the pack's explicit renderer settings above inferred values.
+            new = deep_merge(new, learned_tokens)
+            keep["visual_direction"] = direction
         new["learned"] = _lid
     new.update(keep)
     new["preset"] = name
@@ -1692,6 +1740,14 @@ def from_props(props, spec=None, pid="job", cv=None):
                 _DP.apply(spec)
             except Exception as _e:
                 print("directions skipped:", _e)
+            try:
+                try:
+                    import visual_direction_adapter as _VDA
+                except ImportError:
+                    from tools import visual_direction_adapter as _VDA
+                _VDA.apply_camera_hints(spec)
+            except Exception as _e:
+                print("camera hints skipped:", _e)
             director_pass(t, spec)
             try:
                 _apply_clean(t, spec)
@@ -1731,6 +1787,61 @@ _CAM_ENERGY = re.compile(r"\b(suddenly|crash|crashed|exploded|boom|everything ch
 _CAM_END = re.compile(r"[.!?\u2026][\"'\u201d)]*\s*$")
 
 
+def _learned_camera_profile(cstyle, direction):
+    """Apply a learned motion personality to the generated camera profile."""
+    if not isinstance(direction, dict) or not direction:
+        return cstyle, ""
+
+    motion = direction.get("motion") or {}
+    personality = str(motion.get("personality") or "").lower()
+
+    if any(x in personality for x in ("restrained", "mechanical", "minimal", "static")):
+        profile = "restrained"
+    elif any(x in personality for x in ("fluid", "smooth", "floating", "drifting")):
+        profile = "fluid"
+    elif "handheld" in personality:
+        profile = "handheld"
+    elif any(x in personality for x in ("kinetic", "energetic", "dynamic")):
+        profile = "kinetic"
+    else:
+        return cstyle, ""
+
+    result = dict(cstyle)
+
+    if profile == "restrained":
+        result.update(
+            base=["hold", "push-in"], amp_mul=0.72, whips=0,
+            pt_mod=3, orbit_every=9999, truck_every=9999, last="hold"
+        )
+    elif profile == "fluid":
+        result.update(
+            base=["drift", "truck"], amp_mul=0.9, whips=0,
+            pt_mod=3, orbit_every=5, truck_every=3, last="drift"
+        )
+    elif profile == "handheld":
+        result.update(
+            base=["handheld", "drift", "truck"], amp_mul=0.8,
+            whips=0, pt_mod=2, last="handheld"
+        )
+    elif profile == "kinetic":
+        result.update(
+            base=["push-in", "truck", "orbit"], amp_mul=1.1,
+            whips=min(int(result.get("whips", 2)), 2),
+            pt_mod=1, orbit_every=2, truck_every=3, last="push-in"
+        )
+
+    # Keep inherited phases valid after changing movement intervals.
+    for every_key, phase_key in (
+        ("orbit_every", "orbit_phase"),
+        ("truck_every", "truck_phase"),
+    ):
+        every = max(1, int(result.get(every_key, 1)))
+        phase = int(result.get(phase_key, 0))
+        result[phase_key] = phase % every
+
+    return result, profile
+
+
 def camera_pass(t, spec=None):
     """Virtual camera. Every picture gets a motivated move (never the same twice in a row), every change between
     pictures is led by the camera: settle (a quick punch on mid-sentence cuts), push-through or carry on sentence
@@ -1756,6 +1867,13 @@ def camera_pass(t, spec=None):
         cstyle = _dcs.pick_camera(t, spec)
     except Exception as _e:
         print("camera styles off:", _e)
+
+    learned_personality = ""
+    if st.get("visual_direction") and not str(spec.get("camera_style") or "").strip():
+        cstyle, learned_personality = _learned_camera_profile(
+            cstyle, st.get("visual_direction")
+        )
+
     laid = {}
     for l in tr.get("layers") or []:
         laid.setdefault(l.get("anchor"), set()).add(l.get("kind"))
@@ -1775,7 +1893,14 @@ def camera_pass(t, spec=None):
         dirn = -dirn
         amp = round(max(0.35, min(0.8, 0.3 + 0.12 * dur)) * cstyle["amp_mul"], 2)
         if i == 0:
-            move, why = ("hold", "hook: the text is behind the subject, the camera stays out of its way") if "depth-text" in k else ("push-in", "hook: slow push-in")
+            if "depth-text" in k or learned_personality == "restrained":
+                move, why = "hold", "learned restrained opening: camera stays still"
+            elif learned_personality == "fluid":
+                move, why = "drift", "learned fluid opening: gentle camera drift"
+            elif learned_personality == "handheld":
+                move, why = "handheld", "learned handheld opening: subtle camera movement"
+            else:
+                move, why = "push-in", "hook: slow push-in"
         elif k & {"kinetic", "settle-title", "icon-pop", "depth-text", "corner-text", "chart", "panel", "chapter-card"} or (fact and k):
             move, why = "hold", "evidence on screen: the camera stops"
         elif _CAM_REVEAL.search(text):
@@ -1793,6 +1918,8 @@ def camera_pass(t, spec=None):
         cam = {"move": move, "amp": amp, "dir": dirn}
         if move == "hold":
             cam["wobble"] = 0
+        elif move == "handheld":
+            cam["wobble"] = 0.55
         _lk = sbi.get("cam") if isinstance(sbi.get("cam"), dict) else None
         if _lk:
             cam = dict(cam, **_lk)
@@ -1809,7 +1936,9 @@ def camera_pass(t, spec=None):
         pm = (a.get("cam") or {}).get("move")
         pd = (a.get("cam") or {}).get("dir") or 1
         nxt = (b.get("narration") or "")
-        if ends and whips < cstyle["whips"] and b["start"] - last_whip > 8.0 and _CAM_ENERGY.search(nxt):
+        if learned_personality == "restrained" and ends:
+            ty, du = "settle", 0.5
+        elif ends and whips < cstyle["whips"] and b["start"] - last_whip > 8.0 and _CAM_ENERGY.search(nxt):
             ty, du = ("whip-left" if pd > 0 else "whip-right"), 0.27
             whips += 1
             last_whip = b["start"]

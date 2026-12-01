@@ -19,6 +19,7 @@ import base64, glob, hashlib, json, os, re, subprocess, sys, urllib.request, url
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gemini_models as gm
 import style_metrics as sm
+import visual_language as vl
 
 OUT = "job/ref"
 os.makedirs(OUT, exist_ok=True)
@@ -156,7 +157,17 @@ Return JSON only:
    "backdrop": "none"|"grid"|"gradient"|"paper"|"blueprint"|"dots" (background behind motion graphics),
    "grade": "CSS filter, e.g. contrast(1.08) saturate(0.85) sepia(0.15)",
    "accent": "#hex (the main highlight colour)", "palette": ["#hex background", "#hex second colour"],
-   "progress_bar": true|false, "vignette": true|false}}"""
+   "progress_bar": true|false, "vignette": true|false},
+ "visual_direction": {
+   "palette": {"primary":"#hex","secondary":"#hex","accent":"#hex","background":"#hex","text":"#hex"},
+   "typography": {"character":"description","weight":"description","case":"description","placement":"description"},
+   "composition": {"framing":"description","negative_space":"description","safe_margins":"description","depth":"description"},
+   "shapes_and_graphics": ["concrete reusable visual rules"],
+   "lighting_and_grade": "description",
+   "motion": {"personality":"description","easing":"description","tempo":"description","transitions":["description"]},
+   "texture": ["description"], "signature_details": ["description"], "avoid": ["description"],
+   "source_notes": "uncertainties or limitations", "confidence": 0.0-1.0
+ }}"""
 
 
 def _http_reason(e):
@@ -295,7 +306,7 @@ def clean(r, metrics):
             "base": r.get("base") if r.get("base") in RECIPES else "bold-pop", "mode": r.get("mode") if r.get("mode") in ("motion-graphics", "footage", "illustrated", "stop-motion", "mixed") else "mixed",
             "graphic_ratio": round(gr, 2), "beat_seconds": round(beat, 1), "image_style": str(r.get("image_style") or "")[:300],
             "format": fmt, "music": r.get("music") if r.get("music") in MUSIC else "docu-pluck", "pacing": str(r.get("pacing") or "")[:200],
-            "writer_notes": str(r.get("writer_notes") or "")[:500], "style_tokens": tokens, "metrics": metrics, "rhythm": sm.rhythm_summary(metrics)}
+            "writer_notes": str(r.get("writer_notes") or "")[:500], "style_tokens": tokens, "visual_direction": vl.normalize_visual_direction(r.get("visual_direction")), "metrics": metrics, "rhythm": sm.rhythm_summary(metrics)}
 
 
 def main():

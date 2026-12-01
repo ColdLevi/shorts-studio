@@ -320,9 +320,35 @@ def framing(cv):
             "landscape": f"Wide {TL.aspect_label(cv)} cinematic composition"}[shape]
 
 
-def image_prompt(prompt, style, cv):
-    return (f"{prompt}. {style}. {framing(cv)}, cinematic lighting, rich colour, sharp focus, highly detailed, "
-            "natural anatomy, no extra limbs, empty space across the top fifth of the frame, no text, no watermark.").replace(". .", ".")
+def image_prompt(prompt, style, cv, visual_direction=None):
+    direction = visual_direction if isinstance(visual_direction, dict) else {}
+    composition = direction.get("composition") or {}
+    palette = direction.get("palette") or {}
+
+    # Learned framing and negative-space rules override generic defaults.
+    frame = str(composition.get("framing") or framing(cv))[:180]
+    negative_space = str(composition.get("negative_space") or "")[:180]
+    safe_margins = str(composition.get("safe_margins") or "")[:180]
+    depth = str(composition.get("depth") or "")[:180]
+    lighting = str(direction.get("lighting_and_grade") or "cinematic lighting, rich colour")[:240]
+
+    details = direction.get("shapes_and_graphics") or []
+    signatures = direction.get("signature_details") or []
+    avoid = direction.get("avoid") or []
+
+    parts = [
+        prompt, style, frame, lighting,
+        f"Negative space: {negative_space}" if negative_space else
+            "Leave clear space across the top fifth of the frame",
+        f"Safe margins: {safe_margins}" if safe_margins else "",
+        f"Depth: {depth}" if depth else "",
+        "Graphic language: " + "; ".join(str(x)[:180] for x in details[:5]) if details else "",
+        "Recurring details: " + "; ".join(str(x)[:180] for x in signatures[:5]) if signatures else "",
+        "Palette: " + ", ".join(str(v) for v in palette.values()) if palette else "",
+        "Avoid: " + "; ".join(str(x)[:180] for x in avoid[:8]) if avoid else "",
+        "sharp focus, highly detailed, natural anatomy, no extra limbs, no text, no watermark",
+    ]
+    return ". ".join(str(x).strip(" .") for x in parts if x).replace(". .", ".")
 
 
 def _save_image(data, path):
@@ -386,14 +412,14 @@ def pollinations_image(prompt, path, seed=0):
     return True
 
 
-def _paint_inner(prompt, path, tool="flux", style="", hero=False, gemini_ok=False, seed=0):
+def _paint_inner(prompt, path, tool="flux", style="", hero=False, gemini_ok=False, seed=0, visual_direction=None):
     """One still for a clip, with the bot's tool choice and every fallback. Returns {'pixel': bool}.
     Raises QuotaError / RuntimeError when nothing could make it (caller decides on a placeholder)."""
-    full = image_prompt(prompt, style, CV)
+    full = image_prompt(prompt, style, CV, visual_direction=visual_direction)
     tool = (tool or "flux").lower()
     if tool == "pixellab":
         try:
-            pixellab(f"{prompt}. {style}", path)
+            pixellab(full, path)
             return {"pixel": True}
         except PaidToolError as e:
             print("pixellab", e)
@@ -464,10 +490,11 @@ def stock_photo(prompt, path, seed=0, query=""):
     raise RuntimeError("stock photo download failed: %s" % "; ".join(errs))
 
 
-def paint(prompt, path, tool="flux", style="", hero=False, gemini_ok=False, seed=0, query=""):
+def paint(prompt, path, tool="flux", style="", hero=False, gemini_ok=False, seed=0, query="", visual_direction=None):
     """Paint a still; if every image provider fails, fall back to a stock photo before giving up."""
     try:
-        return _paint_inner(prompt, path, tool, style, hero=hero, gemini_ok=gemini_ok, seed=seed)
+        return _paint_inner(prompt, path, tool, style, hero=hero, gemini_ok=gemini_ok,
+                            seed=seed, visual_direction=visual_direction)
     except Exception as e:
         try:
             stock_photo(prompt, path, seed, query)
@@ -780,12 +807,16 @@ def main():
     print(f"project {pid}: {cv['width']}x{cv['height']} @{cv['fps']}fps, images {W}x{H}")
     beats = spec["beats"]
     style = spec.get("style", "").strip()
+    visual_direction = {}
     # learned styles (style-fix): put the learned look's art direction in front of the image prompts
     try:
         _lid, _learned = TL.find_learned(spec.get("style_preset") or "")
         if not _learned:
             _lid, _learned = TL.find_learned(style)
         if _learned:
+            visual_direction = _learned.get("visual_direction") or {}
+            if not isinstance(visual_direction, dict):
+                visual_direction = {}
             _is = (_learned.get("image_style") or "").strip()
             if _is and _is.lower() not in style.lower():
                 style = f"{_is}. {style}".strip(". ")
@@ -830,7 +861,7 @@ def main():
         if tool in ("higgsfield", "huggingface", "stock"):
             tool = b.get("still") or "flux"
         try:
-            if paint(b["image_prompt"], path, tool, style, hero=(i == 0 and bool(spec.get("hq"))), gemini_ok=bool(spec.get("gemini_images")), seed=1000 + i, query=b.get("query") or "")["pixel"]:
+            if paint(b["image_prompt"], path, tool, style, hero=(i == 0 and bool(spec.get("hq"))), gemini_ok=bool(spec.get("gemini_images")), seed=1000 + i, query=b.get("query") or "", visual_direction=visual_direction)["pixel"]:
                 PIXEL.add(i)
         except Exception as e:
             print("image", i + 1, e)
