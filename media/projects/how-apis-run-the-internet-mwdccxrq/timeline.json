@@ -80,6 +80,7 @@
      "type": "settle",
      "duration": 0.5
     },
+    "cutout": "assets/img_02_cut.png",
     "cam": {
      "move": "drift",
      "amp": 0.61,
@@ -104,6 +105,7 @@
      "type": "settle",
      "duration": 0.22
     },
+    "cutout": "assets/img_02_cut.png",
     "cam": {
      "move": "truck",
      "amp": 0.63,
@@ -1083,9 +1085,9 @@
   "sfx": [
    {
     "id": "gs1",
-    "src": "library/sfx/gen/hit_low.wav",
+    "src": "library/sfx/clips/hit-low-discord-leave.mp3",
     "at": 0.1,
-    "volume": 0.38,
+    "volume": 0.323,
     "anchor": "v1",
     "offset": 0.1
    },
@@ -1111,7 +1113,40 @@
     "cutout": "assets/img_01_cut.png",
     "text": "processes",
     "y": 0.3,
-    "push": 0.12
+    "push": 0.12,
+    "keyframes": [
+     {
+      "t": 0,
+      "values": {
+       "opacity": 0,
+       "scale": 0.92
+      },
+      "ease": "out-quint"
+     },
+     {
+      "t": 0.59,
+      "values": {
+       "opacity": 1,
+       "scale": 1
+      },
+      "ease": "linear"
+     },
+     {
+      "t": 4.87,
+      "values": {
+       "opacity": 1,
+       "scale": 1
+      },
+      "ease": "in-cubic"
+     },
+     {
+      "t": 5.17,
+      "values": {
+       "opacity": 0,
+       "scale": 0.97
+      }
+     }
+    ]
    },
    {
     "id": "ly2",
@@ -1133,7 +1168,40 @@
     "asset": "phone",
     "x": 0.8,
     "y": 0.2,
-    "w": 0.3
+    "w": 0.3,
+    "keyframes": [
+     {
+      "t": 0,
+      "values": {
+       "opacity": 0,
+       "scale": 0.92
+      },
+      "ease": "out-cubic"
+     },
+     {
+      "t": 0.48,
+      "values": {
+       "opacity": 1,
+       "scale": 1
+      },
+      "ease": "linear"
+     },
+     {
+      "t": 2.53,
+      "values": {
+       "opacity": 1,
+       "scale": 1
+      },
+      "ease": "in-cubic"
+     },
+     {
+      "t": 2.85,
+      "values": {
+       "opacity": 0,
+       "scale": 0.97
+      }
+     }
+    ]
    }
   ]
  },
@@ -1164,10 +1232,12 @@
   },
   "renders": [],
   "director": [
+   "Directing style: classic (the standard plan).",
    "Beat 1 (\"Uber processes millions of rides wi...\"): the hook. I set PROCESSES huge BEHIND the subject (real cutout) and push in slowly.",
    "Beat 8 (\"so a client app simply sends a requ...\"): a \"phone\" prop fits, but the subject is up in the top of the frame, so I skipped it.",
    "Beat 10 (\"Third party tools quietly handle cr...\"): a \"phone\" illustration builds itself on the right after the words land.",
-   "Left 13 beat(s) clean on purpose: no random lines, no map lines, nothing over a face."
+   "Left 13 beat(s) clean on purpose: no random lines, no map lines, nothing over a face.",
+   "Curves: entrance out-cubic x1, entrance out-quint x1; 1 layer(s) left alone (washes, short layers, or script-set motion)."
   ],
   "camera": [
    "Beat 1: hold (hook: the text is behind the subject, the camera stays out of its way).",
