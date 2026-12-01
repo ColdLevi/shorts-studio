@@ -1,0 +1,128 @@
+name: prompt-mode
+
+# Prompt in, video out. An AI writes fresh Remotion code for each prompt.
+#  - Telegram bot: repository_dispatch, event type "prompt-video" (workflow must be on main)
+#  - Manual: Actions tab -> prompt-mode -> Run workflow (workflow must be on main)
+#  - Testing: push prompt-mode/request.json to the prompt-mode branch
+on:
+  workflow_dispatch:
+    inputs:
+      prompt:
+        description: "What the video should be about"
+        required: true
+        type: string
+      chat_id:
+        description: "Telegram chat id (blank = default chat)"
+        required: false
+        type: string
+      provider:
+        description: "Which model writes the video"
+        required: false
+        default: gemini
+        type: choice
+        options: [gemini, claude]
+  repository_dispatch:
+    types: [prompt-video]
+  push:
+    branches: [prompt-mode]
+    paths: ["prompt-mode/request.json"]
+
+permissions:
+  contents: read
+
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: System packages
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y ffmpeg
+          sudo apt-get install -y libnss3 libdbus-1-3 libatk1.0-0t64 libatk-bridge2.0-0t64 libgbm1 \
+            libasound2t64 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libxkbcommon0 libcups2t64 || true
+          pip install edge-tts
+
+      - name: Remotion dependencies
+        working-directory: remotion
+        run: |
+          npm ci || npm install
+          node -e "require.resolve('@remotion/google-fonts')" 2>/dev/null \
+            || npm install --no-save "@remotion/google-fonts@$(node -p "require('remotion/package.json').version")"
+
+      # The API keys exist only in this step. The model's code is rendered by child
+      # processes that run.py starts with a scrubbed environment (no keys, no tokens).
+      - name: Write, check and render the video
+        env:
+          PM_PROMPT: ${{ github.event.inputs.prompt || github.event.client_payload.prompt }}
+          PM_PROVIDER: ${{ github.event.inputs.provider || github.event.client_payload.provider || 'gemini' }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python3 tools/promptmode/run.py
+
+      - name: Upload video
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: video
+          path: |
+            pm-out/final.mp4
+            pm-out/caption.txt
+
+      - name: Upload debug files
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: debug
+          if-no-files-found: ignore
+          path: |
+            pm-out/log.txt
+            pm-out/summary.json
+            pm-out/Video.tsx
+            pm-out/reply_*.txt
+            pm-out/frame_*.jpg
+
+  deliver:
+    needs: make
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the video
+        if: needs.make.result == 'success'
+        uses: actions/download-artifact@v4
+        with:
+          name: video
+          path: video
+
+      # Only the finished MP4 reaches this job; the Telegram token never meets model-written code.
+      - name: Send to Telegram
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          CHAT: ${{ github.event.inputs.chat_id || github.event.client_payload.chat_id || secrets.CHAT_ID }}
+          RESULT: ${{ needs.make.result }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ "$RESULT" = "success" ]; then
+            curl -sS --fail-with-body \
+              -F chat_id="$CHAT" -F video=@video/final.mp4 \
+              -F supports_streaming=true -F width=1080 -F height=1920 \
+              -F caption="$(head -c 200 video/caption.txt)" \
+              "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendVideo"
+          else
+            curl -sS --fail-with-body \
+              --data-urlencode chat_id="$CHAT" \
+              --data-urlencode "text=Prompt video failed ($RESULT). Details: $RUN_URL" \
+              "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage"
+          fi

@@ -1,0 +1,374 @@
+#!/usr/bin/env python3
+"""Prompt mode: prompt -> (spoken lines + Remotion code) -> voice-first timing
+-> check / preview / fix loop -> final render -> pm-out/final.mp4
+
+Security: model-written code is compiled and rendered in subprocesses that get a scrubbed
+environment (no API keys, no tokens). The API key only lives in this parent process.
+"""
+import base64
+import json
+import os
+import pathlib
+import re
+import subprocess
+import sys
+import time
+import urllib.error
+import urllib.request
+
+HERE = pathlib.Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+sys.path.insert(0, str(HERE))
+import voice_first  # noqa: E402
+
+RM = ROOT / "remotion"
+SRC = RM / "src" / "promptmode"
+OUT = ROOT / "pm-out"
+ENTRY = "src/promptmode/entry.tsx"
+COMP = "PromptVideo"
+MAX_ROUNDS = int(os.environ.get("PM_MAX_ROUNDS", "4"))
+REVIEW = os.environ.get("PM_REVIEW", "1") == "1"
+PROVIDER = (os.environ.get("PM_PROVIDER") or "gemini").strip().lower()
+VOICE = os.environ.get("PM_VOICE", "en-US-AndrewNeural")
+
+SAFE_ENV = {k: v for k, v in os.environ.items()
+            if k in ("PATH", "HOME", "LANG", "LC_ALL", "TMPDIR", "RUNNER_TEMP", "XDG_CACHE_HOME")}
+SAFE_ENV["CI"] = "1"
+
+
+def log(msg):
+    print(msg, flush=True)
+    OUT.mkdir(exist_ok=True)
+    with open(OUT / "log.txt", "a") as f:
+        f.write(msg + "\n")
+
+
+# ---------------------------------------------------------------- model calls
+def post_json(url, headers, body, timeout=900):
+    data = json.dumps(body).encode()
+    last = None
+    for attempt in range(1, 5):
+        req = urllib.request.Request(url, data=data,
+                                     headers={"Content-Type": "application/json", **headers})
+        try:
+            return json.load(urllib.request.urlopen(req, timeout=timeout))
+        except urllib.error.HTTPError as e:
+            last = f"HTTP {e.code}: {e.read().decode(errors='replace')[:400]}"
+            if e.code in (429, 500, 502, 503, 504, 529):
+                time.sleep(15 * attempt)
+                continue
+            break
+        except Exception as e:  # noqa: BLE001
+            last = repr(e)
+            time.sleep(10)
+    raise RuntimeError(f"model call failed: {last}")
+
+
+_gemini_model = None
+
+
+def gemini_model():
+    global _gemini_model
+    if _gemini_model:
+        return _gemini_model
+    forced = os.environ.get("GEMINI_MODEL")
+    if forced:
+        _gemini_model = forced
+        return forced
+    req = urllib.request.Request(
+        "https://generativelanguage.googleapis.com/v1beta/models?pageSize=200",
+        headers={"x-goog-api-key": os.environ["GEMINI_API_KEY"]})
+    data = json.load(urllib.request.urlopen(req, timeout=60))
+    names = [m["name"].split("/", 1)[1] for m in data.get("models", [])
+             if "generateContent" in m.get("supportedGenerationMethods", [])]
+    for pref in ("gemini-4-carbon", "gemini-4-argon", "gemini-4-hydrogen"):
+        if pref in names:
+            _gemini_model = pref
+            break
+    else:
+        g4 = [n for n in names if n.startswith("gemini-4")]
+        if not g4:
+            raise RuntimeError("no gemini-4 model visible to this key; set GEMINI_MODEL")
+        _gemini_model = g4[0]
+    log(f"gemini model: {_gemini_model}")
+    return _gemini_model
+
+
+def _b64(path):
+    return base64.b64encode(pathlib.Path(path).read_bytes()).decode()
+
+
+def call_gemini(system, messages):
+    model = gemini_model()
+    contents = []
+    for m in messages:
+        parts = [{"text": m["text"]}]
+        for img in m.get("images", []):
+            parts.append({"inlineData": {"mimeType": "image/jpeg", "data": _b64(img)}})
+        contents.append({"role": "user" if m["role"] == "user" else "model", "parts": parts})
+    resp = post_json(
+        f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+        {"x-goog-api-key": os.environ["GEMINI_API_KEY"]},
+        {"systemInstruction": {"parts": [{"text": system}]}, "contents": contents,
+         "generationConfig": {"maxOutputTokens": 32768}})
+    cand = (resp.get("candidates") or [{}])[0]
+    text = "".join(p.get("text", "") for p in cand.get("content", {}).get("parts", [])
+                   if not p.get("thought"))
+    if not text:
+        raise RuntimeError(f"empty reply: {cand.get('finishReason')} {resp.get('promptFeedback')}")
+    return text
+
+
+def call_claude(system, messages):
+    key = os.environ.get("ANTHROPIC_API_KEY")
+    if not key:
+        raise RuntimeError("provider 'claude' needs the ANTHROPIC_API_KEY secret")
+    model = os.environ.get("PM_CLAUDE_MODEL", "claude-sonnet-5-5")
+    msgs = []
+    for m in messages:
+        blocks = [{"type": "image", "source": {"type": "base64", "media_type": "image/jpeg",
+                                               "data": _b64(img)}} for img in m.get("images", [])]
+        blocks.append({"type": "text", "text": m["text"]})
+        msgs.append({"role": m["role"], "content": blocks})
+    resp = post_json("https://api.anthropic.com/v1/messages",
+                     {"x-api-key": key, "anthropic-version": "2023-06-01"},
+                     {"model": model, "max_tokens": 16000, "system": system, "messages": msgs})
+    text = "".join(b.get("text", "") for b in resp.get("content", []) if b.get("type") == "text")
+    if not text:
+        raise RuntimeError(f"empty reply: {resp.get('stop_reason')}")
+    return text
+
+
+# ------------------------------------------------------------ parse and check
+def parse_reply(text):
+    def grab(tag):
+        m = re.search(r"<<<" + tag + r">>>\s*(.*?)\s*<<<END>>>", text, re.S)
+        return m.group(1).strip() if m else None
+
+    code = grab("CODE")
+    if code is None:  # model skipped the markers but gave a fenced block
+        blocks = [b for b in re.findall(r"```(?:tsx|typescript|ts|jsx)?[ \t]*\n(.*?)```", text, re.S)
+                  if "export" in b]
+        code = max(blocks, key=len) if blocks else None
+    if code:
+        code = re.sub(r"^```[a-zA-Z]*[ \t]*\n", "", code)
+        code = re.sub(r"\n```\s*$", "", code).strip() + "\n"
+    raw_lines = grab("LINES") or ""
+    lines = [re.sub(r"^\s*(?:\d+[.)]|[-*\u2022])\s*", "", ln).strip()
+             for ln in raw_lines.splitlines() if ln.strip()]
+    return {"title": (grab("TITLE") or "").strip()[:80], "lines": lines, "code": code}
+
+
+BANNED = [
+    (r"\bfetch\s*\(", "fetch()"), (r"XMLHttpRequest", "XMLHttpRequest"), (r"WebSocket", "WebSocket"),
+    (r"staticFile\s*\(", "staticFile()"), (r"<Img\b", "<Img>"),
+    (r"<(Audio|OffthreadVideo)\b", "<Audio>/<OffthreadVideo>"),
+    (r"\brequire\s*\(", "require()"), (r"\bimport\s*\(", "dynamic import()"),
+    (r"\beval\s*\(", "eval()"), (r"new\s+Function\b", "new Function"),
+    (r"\bprocess\.", "process.*"), (r"child_process", "child_process"),
+    (r"localStorage|sessionStorage|document\.cookie", "browser storage"),
+    (r"Math\.random", "Math.random (use random('seed') from remotion)"),
+    (r"Date\.now|new\s+Date\s*\(", "Date"),
+]
+
+
+def check_code(code):
+    errs = []
+    if len(code) > 90_000:
+        errs.append("file is too large (over 90 KB); simplify")
+    for mod in re.findall(r"(?:from|import)\s*['\"]([^'\"]+)['\"]", code):
+        ok = mod in ("react", "remotion") or re.fullmatch(r"@remotion/google-fonts/[A-Za-z0-9]+", mod)
+        if not ok:
+            errs.append(f"import not allowed: '{mod}' (only react, remotion, @remotion/google-fonts/<Font>)")
+    if not re.search(r"export\s+(const|function)\s+Video\b", code):
+        errs.append("missing `export const Video` (or `export function Video`)")
+    if "scenes" not in code:
+        errs.append("code never uses the `scenes` prop; timing must come from it")
+    for pat, label in BANNED:
+        if re.search(pat, code):
+            errs.append(f"not allowed: {label}")
+    for url in re.findall(r"https?://[^\s'\"`)]+", code):
+        if not url.startswith("http://www.w3.org/"):
+            errs.append(f"URL in code not allowed: {url[:60]}")
+    for m in re.finditer(r"interpolate\s*\(\s*[^,]+,\s*\[([^\]]+)\]", code):
+        try:
+            nums = [float(x.strip()) for x in m.group(1).split(",")]
+        except ValueError:
+            continue
+        if any(b <= a for a, b in zip(nums, nums[1:])):
+            errs.append(f"interpolate input range must be strictly increasing: [{m.group(1).strip()}]")
+    return errs
+
+
+# ----------------------------------------------------------------- rendering
+def run(cmd, cwd, timeout):
+    try:
+        p = subprocess.run(cmd, cwd=str(cwd), env=SAFE_ENV, capture_output=True,
+                           text=True, timeout=timeout)
+        return p.returncode, (p.stdout or "") + "\n" + (p.stderr or "")
+    except subprocess.TimeoutExpired:
+        return 124, f"timed out after {timeout}s"
+
+
+def tail(text, n=2800):
+    text = text.strip()
+    return text if len(text) <= n else "...\n" + text[-n:]
+
+
+def write_timings(t):
+    SRC.mkdir(parents=True, exist_ok=True)
+    (SRC / "timings.ts").write_text(
+        "// generated by tools/promptmode/run.py\nexport const timings: any = "
+        + json.dumps({k: t[k] for k in ("fps", "width", "height", "total", "scenes")}, indent=2) + ";\n")
+
+
+def try_render(code):
+    (SRC / "Video.tsx").write_text(code)
+    preview = OUT / "preview.mp4"
+    preview.unlink(missing_ok=True)
+    rc, out = run(["npx", "remotion", "render", ENTRY, COMP, str(preview), "--scale=0.35",
+                   "--crf=32", "--concurrency=2", "--log=warn"], RM, 900)
+    if rc != 0 or not preview.exists():
+        return ["The render failed. Tail of the render log:\n" + tail(out)]
+    return []
+
+
+def extract_frames(timings):
+    scenes = timings["scenes"]
+    fracs = (0.25, 0.75) if len(scenes) <= 6 else (0.5,)
+    paths = []
+    for i, s in enumerate(scenes):
+        for f in fracs:
+            sec = (s["start"] + s["dur"] * f) / timings["fps"]
+            p = OUT / f"frame_s{i + 1}_{int(f * 100)}.jpg"
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{sec:.2f}",
+                            "-i", str(OUT / "preview.mp4"), "-frames:v", "1", "-q:v", "4", str(p)])
+            if p.exists():
+                paths.append(str(p))
+    return paths
+
+
+FIX_TEXT = ("Your code failed these checks:\n{problems}\n\nReturn ONLY a <<<CODE>>> ... <<<END>>> block "
+            "with the complete corrected file. Keep the spoken lines unchanged; do not output LINES.")
+
+REVIEW_TEXT = ("These are frames from your rendered video, in order: for each scene, a frame at 25% and at "
+               "75% of the scene (scene 1 first). The picture is portrait 1080x1920.\n"
+               "Check: text clipped or overlapping, important content outside the safe area, empty or "
+               "nearly empty frames, low contrast, a scene that does not show what its line says, the "
+               "hero object missing or inconsistent, colours outside your palette.\n"
+               "If everything is fine, reply with exactly: OK\n"
+               "Otherwise reply with ONLY a <<<CODE>>> ... <<<END>>> block with the complete corrected "
+               "file, changing only what is needed. Keep the spoken lines unchanged.")
+
+
+def get_prompt():
+    prompt = (os.environ.get("PM_PROMPT") or "").strip()
+    global PROVIDER
+    req = ROOT / "prompt-mode" / "request.json"
+    if not prompt and req.exists():
+        data = json.loads(req.read_text())
+        prompt = (data.get("prompt") or "").strip()
+        PROVIDER = (data.get("provider") or PROVIDER).lower()
+    if not prompt:
+        raise SystemExit("no prompt given (PM_PROMPT or prompt-mode/request.json)")
+    return prompt[:4000]
+
+
+def main():
+    OUT.mkdir(exist_ok=True)
+    prompt = get_prompt()
+    call = call_claude if PROVIDER in ("claude", "anthropic") else call_gemini
+    system = (HERE / "system_prompt.md").read_text()
+    log(f"provider={PROVIDER} rounds<={MAX_ROUNDS} review={REVIEW}")
+    log("prompt: " + prompt[:300].replace("\n", " "))
+
+    messages = [{"role": "user", "text": "Video prompt from the user:\n\n" + prompt}]
+    lines = title = timings = None
+    good_code = None
+    reviewed = reviewing = False
+    rounds_used = 0
+
+    for rnd in range(1, MAX_ROUNDS + 1):
+        rounds_used = rnd
+        log(f"--- round {rnd}/{MAX_ROUNDS}")
+        reply = call(system, messages)
+        messages.append({"role": "assistant", "text": reply})
+        (OUT / f"reply_{rnd}.txt").write_text(reply)
+
+        if reviewing and re.match(r"\s*OK\b", reply, re.I):
+            log("review: model accepted the frames")
+            break
+
+        parsed = parse_reply(reply)
+        problems = []
+        if lines is None:
+            if not 3 <= len(parsed["lines"]) <= 10:
+                problems.append("LINES block missing, or not 3 to 10 rows")
+            else:
+                lines = parsed["lines"]
+                title = parsed["title"] or lines[0][:60]
+        if not parsed["code"]:
+            problems.append("CODE block missing or cut off (it must end with <<<END>>>)")
+
+        if not problems:
+            if timings is None:
+                log("voice first: " + json.dumps(lines)[:400])
+                timings = voice_first.build(lines, OUT / "voice", fps=30, voice=VOICE)
+                write_timings(timings)
+                log(f"timings: {timings['seconds']}s total, speech {timings['speech_seconds']}s, "
+                    f"scenes(frames)={[s['dur'] for s in timings['scenes']]}")
+            problems = check_code(parsed["code"])
+            if not problems:
+                problems = try_render(parsed["code"])
+
+        if problems:
+            log("problems:\n" + "\n".join("  - " + p.splitlines()[0] for p in problems))
+            if rnd == MAX_ROUNDS:
+                break
+            messages.append({"role": "user",
+                             "text": FIX_TEXT.format(problems="\n".join("- " + p for p in problems))})
+            reviewing = False
+            continue
+
+        good_code = parsed["code"]
+        if reviewing:
+            log("review: corrected code is clean")
+            break
+        if REVIEW and not reviewed and rnd < MAX_ROUNDS:
+            frames = extract_frames(timings)
+            if frames:
+                reviewed = reviewing = True
+                messages.append({"role": "user", "text": REVIEW_TEXT, "images": frames})
+                continue
+        break
+
+    if not good_code or not timings:
+        log("FAILED: no version of the code passed the checks")
+        sys.exit(1)
+
+    log("final render")
+    (SRC / "Video.tsx").write_text(good_code)
+    (OUT / "Video.tsx").write_text(good_code)
+    video = OUT / "video.mp4"
+    rc, out = run(["npx", "remotion", "render", ENTRY, COMP, str(video), "--codec=h264",
+                   "--crf=22", "--concurrency=2", "--log=warn"], RM, 1800)
+    if rc != 0 or not video.exists():
+        log("FAILED: final render\n" + tail(out))
+        sys.exit(1)
+    final = OUT / "final.mp4"
+    r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(video),
+                        "-i", str(OUT / "voice" / "voice.wav"), "-map", "0:v", "-map", "1:a",
+                        "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest",
+                        "-movflags", "+faststart", str(final)])
+    if r.returncode != 0:
+        log("FAILED: mux")
+        sys.exit(1)
+    (OUT / "caption.txt").write_text(title or "")
+    (OUT / "summary.json").write_text(json.dumps({
+        "title": title, "lines": lines, "provider": PROVIDER, "rounds": rounds_used,
+        "renderer": "Remotion (prompt mode)", "seconds": timings["seconds"]}, indent=2))
+    log(f"done: {final} ({final.stat().st_size // 1024} KB, {timings['seconds']}s)")
+
+
+if __name__ == "__main__":
+    main()
