@@ -4,12 +4,13 @@
 2) Run the director again so it can see the subjects: text behind the subject on the hook, no callout or icon over a face.
 3) Run the camera director (moves and transitions; orbit and 2.5D parallax need the cutouts).
 Never fails the build: any problem keeps the timeline as it was."""
-import json, os, sys, time
+import gc, json, os, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import timeline as TL
 
 MAX_IMAGES = int(os.getenv("SUBJECT_MAX", "14"))
 BUDGET_S = float(os.getenv("SUBJECT_BUDGET_S", "330"))
+MAX_SIDE = int(os.getenv("SUBJECT_MAX_SIDE", "1024"))
 
 
 def beats_worth_cutting(t):
@@ -27,7 +28,8 @@ def cut_all(pid, t):
     """Returns how many clips gained a cutout (new or already on disk)."""
     try:
         from PIL import Image
-        from rembg import remove
+        from rembg import new_session, remove
+        session = new_session(os.getenv("REMBG_MODEL", "u2net"))
     except Exception as e:
         print("subjects: rembg not available, no cutouts this time:", e)
         remove = None
@@ -49,18 +51,27 @@ def cut_all(pid, t):
             print("subjects: time budget reached, remaining beats keep face-detection only")
             break
         try:
-            cut = remove(Image.open(p).convert("RGB"))
-            hist = cut.getchannel("A").histogram()
+            im = Image.open(p).convert("RGB")
+            w, h = im.size
+            k = min(1.0, MAX_SIDE / float(max(w, h)))
+            small = im if k == 1.0 else im.resize((max(1, round(w * k)), max(1, round(h * k))), Image.LANCZOS)
+            a = remove(small, session=session).getchannel("A")
+            if k != 1.0:
+                a = a.resize((w, h), Image.LANCZOS)
+            hist = a.histogram()
             cover = sum(hist[128:]) / float(sum(hist) or 1)
             if not (0.04 <= cover <= 0.75):
                 print("subjects: rejected (subject covers %.0f%%): %s" % (cover * 100, c["src"]))
                 continue
+            cut = im.convert("RGBA")
+            cut.putalpha(a)
             cut.save(out)
             c["cutout"] = out_rel
             made += 1
             print("subjects: cutout ok (%.0f%%): %s" % (cover * 100, out_rel))
         except Exception as e:
             print("subjects: cutout failed (ignored):", e)
+        gc.collect()
     return made
 
 
