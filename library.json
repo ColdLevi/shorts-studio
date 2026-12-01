@@ -1215,6 +1215,20 @@
       "width": 1080,
       "height": 1920,
       "rev": 1
+    },
+    {
+      "id": "short-127",
+      "title": "How Crypto Arbitrage Actually Works",
+      "hook": "Two exchanges.",
+      "accent": "#FFD43B",
+      "duration": 206.6,
+      "created": 1796116632407,
+      "url": "https://github.com/ColdLevi/shorts-studio/releases/download/short-127/short-127.mp4",
+      "poster": "https://github.com/ColdLevi/shorts-studio/releases/download/short-127/short-127.jpg",
+      "project": "how-crypto-arbitrage-actually-works-113",
+      "width": 1080,
+      "height": 1920,
+      "rev": 1
     }
   ]
 }
