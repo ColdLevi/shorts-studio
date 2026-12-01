@@ -14,7 +14,7 @@ VIDEO_EXT = (".mp4", ".mov", ".webm", ".m4v")
 
 
 # weights each Google font really has (asking for a missing one makes the stylesheet fail)
-WEIGHTS = {"Inter": "400;600;800", "Montserrat": "600;800;900", "Playfair Display": "400;700;800", "Poppins": "600;800;900",
+WEIGHTS = {"Inter": "400;500;600;700;800;900", "Montserrat": "600;800;900", "Playfair Display": "400;700;800", "Poppins": "600;800;900",
            "Space Grotesk": "500;700", "Oswald": "500;700", "Lora": "600;700", "Roboto": "500;700;900"}
 
 
@@ -156,6 +156,33 @@ def enter(comp, sel, kind, at, d, W):
         a, b = {"opacity": 0, "x": s * W * 0.18}, {"opacity": 1, "x": 0}
     b.update({"duration": r3(d), "ease": "power3.out"})
     comp.fromTo(sel, a, b, at)
+
+
+def layer_script(layers, A, out, data, total):
+    """Draw tracks.layers with the real Remotion components. Returns the HTML to add to the page."""
+    wanted = set()
+
+    def walk(x):
+        if isinstance(x, dict):
+            for k, v in x.items():
+                if k in ("src", "cutout") and isinstance(v, str) and v:
+                    wanted.add(v)
+                else:
+                    walk(v)
+        elif isinstance(x, list):
+            for v in x:
+                walk(v)
+
+    walk(layers)
+    assets = {}
+    for src in sorted(wanted):
+        rel = A.add(src)
+        if not rel:
+            sys.exit("Missing layer picture: %s" % src)
+        assets[src] = rel
+    subprocess.run(["node", os.path.join(ROOT, "tools", "hf_layers", "build.js"), os.path.join(out, "layers.js")], check=True)
+    data = dict(data, assets=assets, total=total)
+    return "<script>window.__layerData=%s;</script>\n<script src=\"layers.js\"></script>" % json.dumps(data).replace("</", "<\\/")
 
 
 def build(pid, captions="auto", strict=False):
@@ -301,13 +328,16 @@ def build(pid, captions="auto", strict=False):
             texts.append((o["start"], o["end"], o["text"], y, "center", 76))
         else:
             notes.append("overlay not ported: %s" % o.get("kind"))
-    for ly in tr.get("layers") or []:
-        if ly.get("kind") in ("kinetic", "corner-text") and ly.get("text"):
-            corner = ly["kind"] == "corner-text"
-            align = ("right" if "r" in str(ly.get("side", "tl")) else "left") if corner else "center"
-            texts.append((ly["start"], ly["end"], ly["text"], ly.get("y", 0.14), align, 72 if corner else 130))
-        elif ly.get("kind") != "color-wash":
-            notes.append("motion layer not ported: %s" % ly.get("kind"))
+    layers = tr.get("layers") or []
+    for ly in layers:
+        if ly.get("kind") == "keyed-clip":
+            notes.append("motion layer not ported: keyed-clip")
+    layer_html = ""
+    if layers:
+        props = {k: v for k, v in {"layers": layers, "accent": st.get("accent") or "#FFD43B", "pid": pid, "palette": st.get("palette"),
+                                   "font": st.get("font"), "grade": st.get("grade"), "theme": st.get("theme")}.items() if v is not None}
+        layer_html = layer_script(layers, A, out, {"width": W, "height": H, "fps": fps, "props": props}, total)
+        comp.tw.append('tl.to({p:0},{p:1,duration:%s,ease:"none",onUpdate:()=>window.__hfLayers(tl.time())},0);' % r3(total))
     font = (st.get("title") or {}).get("font") or st.get("font") or "Inter"
     for n, (s, e, text, y, align, size) in enumerate(texts):
         e = min(e, total)
@@ -362,15 +392,13 @@ def build(pid, captions="auto", strict=False):
 
     if strict:
         lost = [n for n in notes if n.startswith(("overlay not ported", "motion layer not ported"))]
-        if any(l.get("kind") == "color-wash" for l in tr.get("layers") or []):
-            lost.append("color-wash layer not ported")
         gfx = st.get("gfx") or {}
         if gfx and not gfx.get("off"):
             lost.append("style.gfx effects not ported")
         if lost:
             sys.exit("HyperFrames would drop features, handing over to Remotion: " + "; ".join(lost))
 
-    families = sorted({font, cst.get("font") or "Inter", "Inter", "Montserrat"})
+    families = sorted({font, st.get("font") or "Inter", cst.get("font") or "Inter", "Inter", "Montserrat"})
     css_font = lambda f: re.sub(r"[^A-Za-z0-9 ]", "", str(f))
     links = "".join('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=%s%s&display=block">'
                     % (css_font(f).replace(" ", "+"), ":wght@" + WEIGHTS[css_font(f)] if css_font(f) in WEIGHTS else "") for f in families)
@@ -395,9 +423,11 @@ body{width:%(W)dpx;height:%(H)dpx;overflow:hidden;background:#0b0b0f}
 <body>
 <div id="stage" data-composition-id="studio" data-start="0" data-width="%(W)d" data-height="%(H)d" data-duration="%(total)s" data-fps="%(fps)d">
 %(body)s
+<div id="layers" style="position:absolute;inset:0;pointer-events:none;z-index:%(layerz)d"></div>
 <div id="shade" style="z-index:%(shade)d"></div>
 </div>
 <script src="%(gsap)s"></script>
+%(layerjs)s
 <script>
 const tl = gsap.timeline({ paused: true });
 %(tweens)s
@@ -406,7 +436,7 @@ window.__timelines["studio"] = tl;
 </script>
 </body></html>
 """ % {"links": links, "W": W, "H": H, "blur": 40 * u, "capfont": cap_font, "font": css_font(font), "total": r3(total), "fps": fps,
-       "body": "\n".join(comp.body), "shade": z - 1, "gsap": GSAP, "tweens": "\n".join(comp.tw)}
+       "body": "\n".join(comp.body), "shade": z - 1, "layerz": z - 5, "layerjs": layer_html, "gsap": GSAP, "tweens": "\n".join(comp.tw)}
     open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(doc)
     open(os.path.join(out, "report.txt"), "w").write("\n".join(notes))
     print("built %s: %dx%d, %.1fs, %d scenes, %d audio tracks" % (out, W, H, total, len(vis), n_audio))
