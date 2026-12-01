@@ -44,6 +44,10 @@ def log(msg):
 
 
 # ---------------------------------------------------------------- model calls
+class ModelUnavailable(RuntimeError):
+    """The model refuses this key (not on the free tier, no access, or not found)."""
+
+
 def post_json(url, headers, body, timeout=900):
     data = json.dumps(body).encode()
     last = None
@@ -53,7 +57,10 @@ def post_json(url, headers, body, timeout=900):
         try:
             return json.load(urllib.request.urlopen(req, timeout=timeout))
         except urllib.error.HTTPError as e:
-            last = f"HTTP {e.code}: {e.read().decode(errors='replace')[:400]}"
+            txt = e.read().decode(errors="replace")
+            last = f"HTTP {e.code}: {txt[:400]}"
+            if e.code in (403, 404) or (e.code == 429 and re.search(r"limit:\s*0\b|free_tier|billing", txt)):
+                raise ModelUnavailable(last)
             if e.code in (429, 500, 502, 503, 504, 529):
                 time.sleep(15 * attempt)
                 continue
@@ -64,42 +71,34 @@ def post_json(url, headers, body, timeout=900):
     raise RuntimeError(f"model call failed: {last}")
 
 
-_gemini_model = None
+# Free-tier friendly order. gemini-4-carbon / gemini-4-argon are paid only: opt in with GEMINI_MODEL.
+FREE_FIRST = ("gemini-4-hydrogen", "gemini-3.8-flash", "gemini-3.7-flash", "gemini-3.6-flash")
+_cands = None
+_idx = 0
 
 
-def gemini_model():
-    global _gemini_model
-    if _gemini_model:
-        return _gemini_model
-    forced = os.environ.get("GEMINI_MODEL")
+def gemini_candidates():
+    forced = (os.environ.get("GEMINI_MODEL") or "").strip()
     if forced:
-        _gemini_model = forced
-        return forced
+        return [forced]
     req = urllib.request.Request(
         "https://generativelanguage.googleapis.com/v1beta/models?pageSize=200",
         headers={"x-goog-api-key": os.environ["GEMINI_API_KEY"]})
     data = json.load(urllib.request.urlopen(req, timeout=60))
     names = [m["name"].split("/", 1)[1] for m in data.get("models", [])
              if "generateContent" in m.get("supportedGenerationMethods", [])]
-    for pref in ("gemini-4-carbon", "gemini-4-argon", "gemini-4-hydrogen"):
-        if pref in names:
-            _gemini_model = pref
-            break
-    else:
-        g4 = [n for n in names if n.startswith("gemini-4")]
-        if not g4:
-            raise RuntimeError("no gemini-4 model visible to this key; set GEMINI_MODEL")
-        _gemini_model = g4[0]
-    log(f"gemini model: {_gemini_model}")
-    return _gemini_model
+    out = [n for n in FREE_FIRST if n in names]
+    out += [n for n in names if re.fullmatch(r"gemini-3\.5-flash(-lite)?", n)]
+    if not out:
+        raise RuntimeError("none of the expected Gemini models are visible to this key; set GEMINI_MODEL")
+    return out
 
 
 def _b64(path):
     return base64.b64encode(pathlib.Path(path).read_bytes()).decode()
 
 
-def call_gemini(system, messages):
-    model = gemini_model()
+def _gemini_once(model, system, messages):
     contents = []
     for m in messages:
         parts = [{"text": m["text"]}]
@@ -115,8 +114,26 @@ def call_gemini(system, messages):
     text = "".join(p.get("text", "") for p in cand.get("content", {}).get("parts", [])
                    if not p.get("thought"))
     if not text:
-        raise RuntimeError(f"empty reply: {cand.get('finishReason')} {resp.get('promptFeedback')}")
+        raise RuntimeError(f"empty reply from {model}: {cand.get('finishReason')} {resp.get('promptFeedback')}")
     return text
+
+
+def call_gemini(system, messages):
+    global _cands, _idx
+    if _cands is None:
+        _cands = gemini_candidates()
+        log("gemini models to try, in order: " + ", ".join(_cands))
+    while True:
+        model = _cands[_idx]
+        try:
+            text = _gemini_once(model, system, messages)
+            log(f"model used: {model}")
+            return text
+        except ModelUnavailable as e:
+            log(f"{model} not usable with this key: {str(e)[:160]}")
+            _idx += 1
+            if _idx >= len(_cands):
+                raise RuntimeError("no Gemini model is usable with this key: " + str(e)[:200])
 
 
 def call_claude(system, messages):

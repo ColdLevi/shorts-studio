@@ -69,6 +69,7 @@ jobs:
           PM_PROMPT: ${{ github.event.inputs.prompt || github.event.client_payload.prompt }}
           PM_PROVIDER: ${{ github.event.inputs.provider || github.event.client_payload.provider || 'gemini' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.PM_GEMINI_MODEL }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: python3 tools/promptmode/run.py
 
