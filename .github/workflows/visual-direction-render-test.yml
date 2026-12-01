@@ -18,7 +18,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: visual-direction-render-${{ inputs.project_id }}
+  group: visual-direction-render-${{ inputs.project_id || 'one-single-byte-breaks-every-server-mvkraqhb' }}
   cancel-in-progress: false
 
 jobs:
@@ -34,7 +34,7 @@ jobs:
       - name: Validate project ID
         shell: bash
         env:
-          PROJECT_ID: ${{ inputs.project_id }}
+          PROJECT_ID: ${{ inputs.project_id || 'one-single-byte-breaks-every-server-mvkraqhb' }}
         run: |
           if [[ ! "$PROJECT_ID" =~ ^[a-z0-9-]+$ ]]; then
             echo "Invalid project ID"
