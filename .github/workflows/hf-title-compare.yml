@@ -27,6 +27,9 @@ jobs:
         with:
           node-version: 22
       - run: pip install -q pillow
+      - name: Install FFmpeg
+        run: |
+          command -v ffmpeg >/dev/null && command -v ffprobe >/dev/null || { sudo apt-get update && sudo apt-get install -y ffmpeg; }
       - name: Make the test timeline
         run: |
           W=${SIZE%x*}; H=${SIZE#*x}
