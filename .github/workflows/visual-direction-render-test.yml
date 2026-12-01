@@ -1,6 +1,11 @@
 name: Visual Direction Render Test
 
 on:
+  push:
+    branches:
+      - feat/visual-direction-integration
+    paths:
+      - .github/workflows/visual-direction-render-test.yml
   workflow_dispatch:
     inputs:
       project_id:
