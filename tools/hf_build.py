@@ -106,6 +106,29 @@ def ffmpeg(*args):
 
 
 # ---------- what only Remotion can draw ----------
+def _total(t):  # step-layer-filter
+    vis = (t.get("tracks") or {}).get("visuals") or []
+    return max([t.get("duration") or 0] + [c.get("end") or 0 for c in vis])
+
+
+def layer_hidden(l, vis, total):
+    """StudioVideo.tsx LayerStack: a layer whose midpoint falls inside a graphic clip is not drawn."""
+    try:
+        m = (float(l["start"]) + float(l["end"])) / 2
+    except Exception:
+        return False
+    vis = sorted(vis, key=lambda c: c.get("start") or 0)
+    for i, c in enumerate(vis):
+        if c.get("kind") != "graphic":
+            continue
+        e = c.get("end")
+        if e is None:
+            e = vis[i + 1]["start"] if i + 1 < len(vis) else total
+        if float(c["start"]) <= m < float(e):
+            return True
+    return False
+
+
 def unsupported(t):
     tr, st = t.get("tracks") or {}, t.get("style") or {}
     why = []
@@ -113,6 +136,8 @@ def unsupported(t):
         if c.get("kind") == "scene" or (c.get("kind") == "graphic" and not HT.supports(c, st)):  # step-hf-title
             why.append("%s is a %s clip" % (c.get("id"), c.get("kind")))
     for ly in tr.get("layers") or []:
+        if layer_hidden(ly, tr.get("visuals") or [], _total(t)):  # step-layer-filter
+            continue
         if ly.get("kind") not in ("kinetic", "corner-text", "color-wash"):
             why.append("motion layer '%s'" % ly.get("kind"))
     for o in tr.get("overlays") or []:
@@ -388,6 +413,8 @@ def build(pid, captions="auto"):
         else:
             notes.append("overlay not ported: %s" % o.get("kind"))
     for ly in tr.get("layers") or []:
+        if layer_hidden(ly, vis, total):  # step-layer-filter
+            continue
         if ly.get("kind") in ("kinetic", "corner-text") and ly.get("text"):
             corner = ly["kind"] == "corner-text"
             align = ("right" if "r" in str(ly.get("side", "tl")) else "left") if corner else "center"
