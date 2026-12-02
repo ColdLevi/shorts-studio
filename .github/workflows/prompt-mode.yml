@@ -1,6 +1,6 @@
 name: prompt-mode
 
-# Prompt in, video out. An AI writes fresh Remotion code for each prompt.
+# Prompt in, video out. An AI writes a fresh HyperFrames (HTML + GSAP) or Remotion (React) composition for each prompt.
 #  - Telegram bot: repository_dispatch, event type "prompt-video" (workflow must be on main)
 #  - Manual: Actions tab -> prompt-mode -> Run workflow (workflow must be on main)
 #  - Testing: push prompt-mode/request.json to the prompt-mode branch
@@ -21,6 +21,12 @@ on:
         default: gemini
         type: choice
         options: [gemini, claude]
+      renderer:
+        description: "hyperframes (HTML + GSAP) or remotion (React)"
+        required: false
+        default: hyperframes
+        type: choice
+        options: [hyperframes, remotion]
   repository_dispatch:
     types: [prompt-video]
   push:
@@ -41,7 +47,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
 
       - uses: actions/setup-python@v5
         with:
@@ -53,6 +59,7 @@ jobs:
           sudo apt-get install -y ffmpeg
           sudo apt-get install -y libnss3 libdbus-1-3 libatk1.0-0t64 libatk-bridge2.0-0t64 libgbm1 \
             libasound2t64 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libxkbcommon0 libcups2t64 || true
+          sudo apt-get install -y fonts-inter fonts-dejavu-core || true
           pip install edge-tts
 
       - name: Remotion dependencies
@@ -62,11 +69,20 @@ jobs:
           node -e "require.resolve('@remotion/google-fonts')" 2>/dev/null \
             || npm install --no-save "@remotion/google-fonts@$(node -p "require('remotion/package.json').version")"
 
+      - name: HyperFrames CLI
+        env:
+          PM_HF_VERSION: ${{ vars.PM_HF_VERSION }}
+        run: |
+          npm install -g "hyperframes@${PM_HF_VERSION:-latest}"
+          hyperframes --version || true
+          hyperframes doctor || true
+
       # The API keys exist only in this step. The model's code is rendered by child
       # processes that run.py starts with a scrubbed environment (no keys, no tokens).
       - name: Write, check and render the video
         env:
           PM_PROMPT: ${{ github.event.inputs.prompt || github.event.client_payload.prompt }}
+          PM_RENDERER: ${{ github.event.inputs.renderer || github.event.client_payload.renderer || '' }}
           PM_PROVIDER: ${{ github.event.inputs.provider || github.event.client_payload.provider || 'gemini' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.PM_GEMINI_MODEL }}
@@ -119,7 +135,7 @@ jobs:
             curl -sS --fail-with-body \
               -F chat_id="$CHAT" -F video=@video/final.mp4 \
               -F supports_streaming=true -F width=1080 -F height=1920 \
-              -F caption="$(head -c 200 video/caption.txt)" \
+              -F caption="$(head -c 300 video/caption.txt)" \
               "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendVideo"
           else
             curl -sS --fail-with-body \

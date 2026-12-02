@@ -30,6 +30,11 @@ MAX_ROUNDS = int(os.environ.get("PM_MAX_ROUNDS", "4"))
 REVIEW = os.environ.get("PM_REVIEW", "1") == "1"
 PROVIDER = (os.environ.get("PM_PROVIDER") or "gemini").strip().lower()
 VOICE = os.environ.get("PM_VOICE", "en-US-AndrewNeural")
+RENDERER = (os.environ.get("PM_RENDERER") or "hyperframes").strip().lower()   # hyperframes | remotion
+HF = OUT / "hf"
+GSAP_URL = "https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"
+COMP_ID = "prompt-video"
+LAST_MODEL = ""
 
 SAFE_ENV = {k: v for k, v in os.environ.items()
             if k in ("PATH", "HOME", "LANG", "LC_ALL", "TMPDIR", "RUNNER_TEMP", "XDG_CACHE_HOME")}
@@ -145,7 +150,7 @@ _dead = set()
 def call_gemini(system, messages):
     """Try models in order. Refused models are skipped for the whole run; busy ones are retried
     after one more pass. The last model that worked is tried first next time."""
-    global _cands, _idx
+    global _cands, _idx, LAST_MODEL
     if _cands is None:
         _cands = gemini_candidates()
         log("gemini models to try, in order: " + ", ".join(_cands))
@@ -158,6 +163,7 @@ def call_gemini(system, messages):
             try:
                 text = _gemini_once(model, system, messages)
                 _idx = _cands.index(model)
+                LAST_MODEL = model
                 log(f"model used: {model}")
                 return text
             except ModelUnavailable as e:
@@ -176,6 +182,8 @@ def call_claude(system, messages):
     if not key:
         raise RuntimeError("provider 'claude' needs the ANTHROPIC_API_KEY secret")
     model = os.environ.get("PM_CLAUDE_MODEL", "claude-sonnet-5-5")
+    global LAST_MODEL
+    LAST_MODEL = model
     msgs = []
     for m in messages:
         blocks = [{"type": "image", "source": {"type": "base64", "media_type": "image/jpeg",
@@ -199,8 +207,8 @@ def parse_reply(text):
 
     code = grab("CODE")
     if code is None:  # model skipped the markers but gave a fenced block
-        blocks = [b for b in re.findall(r"```(?:tsx|typescript|ts|jsx)?[ \t]*\n(.*?)```", text, re.S)
-                  if "export" in b]
+        blocks = [b for b in re.findall(r"```(?:tsx|typescript|ts|jsx|html)?[ \t]*\n(.*?)```", text, re.S)
+                  if "export" in b or "<html" in b.lower()]
         code = max(blocks, key=len) if blocks else None
     if code:
         code = re.sub(r"^```[a-zA-Z]*[ \t]*\n", "", code)
@@ -224,7 +232,7 @@ BANNED = [
 ]
 
 
-def check_code(code):
+def check_remotion(code):
     errs = []
     if len(code) > 90_000:
         errs.append("file is too large (over 90 KB); simplify")
@@ -281,7 +289,7 @@ def write_timings(t):
         + json.dumps({k: t[k] for k in ("fps", "width", "height", "total", "scenes")}, indent=2) + ";\n")
 
 
-def try_render(code):
+def render_preview_remotion(code):
     (SRC / "Video.tsx").write_text(code)
     preview = OUT / "preview.mp4"
     preview.unlink(missing_ok=True)
@@ -290,6 +298,205 @@ def try_render(code):
     if rc != 0 or not preview.exists():
         return ["The render failed. Tail of the render log:\n" + tail(out)]
     return []
+
+
+
+# ------------------------------------------------------------------ HyperFrames
+HF_BANNED = [
+    (r"setTimeout|setInterval|requestAnimationFrame", "wall-clock timers (breaks seeking)"),
+    (r"\bDate\b", "Date"), (r"Math\.random", "Math.random"),
+    (r"repeat\s*:\s*-1", "repeat: -1 (use a finite repeat)"),
+    (r"@keyframes|\banimation\s*:|\btransition\s*:", "CSS animation/transition (use GSAP only)"),
+    (r"\bfetch\s*\(|XMLHttpRequest|WebSocket", "network access"),
+    (r"@import|<link\b", "external stylesheets"),
+    (r"<(img|video|audio|canvas|iframe|object|embed)\b", "img/video/audio/canvas/iframe elements"),
+    (r"\beval\s*\(|new\s+Function\b|\bimport\s*\(|type\s*=\s*[\"']module", "eval / modules"),
+    (r"localStorage|sessionStorage|document\.cookie", "browser storage"),
+]
+
+
+def check_hf(code, n):
+    errs = []
+    if len(code) > 120_000:
+        errs.append("file is too large (over 120 KB); simplify")
+    if not re.search(r"<!doctype html>", code, re.I):
+        errs.append("missing <!doctype html>")
+    if not re.search(r"""<div\b[^>]*\bid=["']stage["']""", code):
+        errs.append('missing the root <div id="stage" ...>')
+    for i in range(n):
+        if not re.search(rf"""data-scene=["']{i}["']""", code):
+            errs.append(f'missing scene element with data-scene="{i}" (need exactly {n}, one per spoken line)')
+    if re.search(rf"""data-scene=["']{n}["']""", code):
+        errs.append(f"too many scene elements: there are only {n} spoken lines")
+    if not re.search(r"paused\s*:\s*true", code):
+        errs.append("the timeline must be created with gsap.timeline({ paused: true })")
+    if not re.search(r"window\.__timelines\s*\[\s*[\"']" + COMP_ID + r"[\"']\s*\]\s*=", code):
+        errs.append(f'the timeline must be registered as window.__timelines["{COMP_ID}"] = tl')
+    if "window.SCENES" not in code and not re.search(r"\bSCENES\b", code):
+        errs.append("timing must come from window.SCENES (seconds), never hardcoded")
+    if GSAP_URL not in code:
+        errs.append("missing the GSAP script tag with the exact pinned src from the contract")
+    for src in re.findall(r"<script[^>]+\bsrc=[\"']([^\"']+)[\"']", code):
+        if src != GSAP_URL:
+            errs.append(f"external script not allowed: {src[:80]}")
+    for pat, label in HF_BANNED:
+        if re.search(pat, code):
+            errs.append(f"not allowed: {label}")
+    for url in re.findall(r"https?://[^\s'\"`)<>]+", code):
+        if url != GSAP_URL and not url.startswith("http://www.w3.org/"):
+            errs.append(f"URL not allowed: {url[:60]}")
+    for m in re.finditer(r"font-size\s*:\s*(\d+(?:\.\d+)?)px", code):
+        if float(m.group(1)) < 54:
+            errs.append(f"font-size {m.group(1)}px is too small (minimum 72px, never below 54px)")
+            break
+    if len(re.findall(r"border-radius\s*:\s*\d+px", code)) >= 3:
+        errs.append("px border-radius used repeatedly: that is the card/pill look. "
+                    "Draw shapes with SVG or border-radius: 50% only")
+    return errs
+
+
+def _set_attrs(tag, attrs):
+    for k in attrs:
+        tag = re.sub(r"\s" + re.escape(k) + r"""\s*=\s*("[^"]*"|'[^']*')""", "", tag)
+    extra = "".join(f' {k}="{v}"' for k, v in attrs.items())
+    return re.sub(r"\s*/?>$", extra + ">", tag)
+
+
+def inject_hf(html, timings):
+    """Add the timing attributes and window.SCENES (seconds) that the model must not write itself."""
+    fps = timings["fps"]
+    scenes = [{"start": round(s["start"] / fps, 3), "dur": round(s["dur"] / fps, 3),
+               "speakFrom": round(s["speakFrom"] / fps, 3), "speakFor": round(s["speakFor"] / fps, 3)}
+              for s in timings["scenes"]]
+    total = round(timings["total"] / fps, 3)
+    problems = []
+
+    html, n = re.subn(r"""<div\b[^>]*\bid=["']stage["'][^>]*>""",
+                      lambda m: _set_attrs(m.group(0), {
+                          "data-composition-id": COMP_ID, "data-start": "0",
+                          "data-width": str(timings["width"]), "data-height": str(timings["height"]),
+                          "data-duration": total}), html, count=1)
+    if n != 1:
+        problems.append('root <div id="stage"> not found')
+
+    seen = set()
+
+    def fix_scene(m):
+        i = int(m.group(1))
+        if i >= len(scenes) or i in seen:
+            return m.group(0)
+        seen.add(i)
+        s = scenes[i]
+        return _set_attrs(m.group(0), {"data-start": s["start"], "data-duration": s["dur"],
+                                       "data-track-index": "0"})
+
+    html = re.sub(r"""<div\b[^>]*\bdata-scene=["'](\d+)["'][^>]*>""", fix_scene, html)
+    missing = [i for i in range(len(scenes)) if i not in seen]
+    if missing:
+        problems.append(f"scene elements missing for scenes {[i for i in missing]} (0-based)")
+
+    tag = "<script>window.SCENES=" + json.dumps(scenes) + ";</script>"
+    html, n = re.subn(r"<head[^>]*>", lambda m: m.group(0) + "\n" + tag, html, count=1)
+    if n != 1:
+        problems.append("missing <head> element")
+    return html, problems
+
+
+def hf_cmd(*args):
+    return ["hyperframes", *args]
+
+
+PREFLIGHT = """<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<script src="%s"></script>
+<style>:root{--ink:#0b0f1a;--accent:#ff5a36}
+html,body{margin:0;background:var(--ink)}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--ink)}
+.scene{position:absolute;inset:0;opacity:0}
+#dot{position:absolute;left:340px;top:760px;width:400px;height:400px;border-radius:50%%;background:var(--accent)}
+</style></head><body>
+<div id="stage" data-composition-id="prompt-video" data-width="1080" data-height="1920">
+<div class="scene clip" data-scene="0"><div class="scene-content"><div id="dot"></div></div></div>
+</div>
+<script>
+const S = window.SCENES;
+const tl = gsap.timeline({ paused: true });
+tl.from("#dot", { scale: 0.2, duration: 0.6, ease: "power3.out" }, S[0].start + 0.1);
+window.__timelines = window.__timelines || {};
+window.__timelines["prompt-video"] = tl;
+</script></body></html>
+""" % GSAP_URL
+
+
+def hf_preflight():
+    """Render a tiny known-good composition BEFORE spending any model quota."""
+    d = OUT / "hf_preflight"
+    d.mkdir(parents=True, exist_ok=True)
+    t = {"fps": 30, "width": 1080, "height": 1920, "total": 36,
+         "scenes": [{"start": 0, "dur": 36, "speakFrom": 3, "speakFor": 24}]}
+    html, probs = inject_hf(PREFLIGHT, t)
+    (d / "index.html").write_text(html)
+    out = d / "p.mp4"
+    out.unlink(missing_ok=True)
+    rc, log_out = run(hf_cmd("render", "--quality", "draft", "--fps", "24", "--workers", "1",
+                             "-o", str(out)), d, 420)
+    ok = rc == 0 and out.exists()
+    lint_rc, lint_out = run(hf_cmd("lint"), d, 120)
+    log(f"hyperframes preflight: render {'ok' if ok else 'FAILED'}, lint rc={lint_rc}")
+    if not ok:
+        log("preflight render output:\n" + tail(log_out))
+    if lint_rc != 0:
+        log("preflight lint output (lint will be skipped):\n" + tail(lint_out, 1200))
+    return ok, lint_rc == 0
+
+
+_lint_ok = True
+
+
+def render_preview_hf(code, timings):
+    html, probs = inject_hf(code, timings)
+    if probs:
+        return probs
+    HF.mkdir(parents=True, exist_ok=True)
+    (HF / "index.html").write_text(html)
+    if _lint_ok:
+        rc, out = run(hf_cmd("lint"), HF, 180)
+        if rc != 0:
+            return ["`hyperframes lint` reported errors:\n" + tail(out)]
+    preview = OUT / "preview.mp4"
+    preview.unlink(missing_ok=True)
+    rc, out = run(hf_cmd("render", "--quality", "draft", "--fps", "24", "--workers", "2",
+                         "-o", str(preview)), HF, 1200)
+    if rc != 0 or not preview.exists():
+        return ["The render failed. Tail of the render log:\n" + tail(out)]
+    return []
+
+
+def check_code(code, n_scenes):
+    return check_hf(code, n_scenes) if RENDERER == "hyperframes" else check_remotion(code)
+
+
+def try_render(code, timings):
+    if RENDERER == "hyperframes":
+        return render_preview_hf(code, timings)
+    return render_preview_remotion(code)
+
+
+def final_render(code, timings):
+    video = OUT / "video.mp4"
+    video.unlink(missing_ok=True)
+    if RENDERER == "hyperframes":
+        html, probs = inject_hf(code, timings)
+        if probs:
+            return None, "\n".join(probs)
+        (HF / "index.html").write_text(html)
+        rc, out = run(hf_cmd("render", "--quality", "standard", "--fps", "30", "--workers", "2",
+                             "-o", str(video)), HF, 2400)
+    else:
+        (SRC / "Video.tsx").write_text(code)
+        rc, out = run(["npx", "remotion", "render", ENTRY, COMP, str(video), "--codec=h264",
+                       "--crf=22", "--concurrency=2", "--log=warn"], RM, 1800)
+    return (video if rc == 0 and video.exists() else None), out
 
 
 STILL = 0.12        # mean 0-255 pixel change per 0.1 s below this = frozen picture
@@ -372,12 +579,13 @@ REVIEW_TEXT = ("These are frames from your rendered video, in order: for each sc
 
 def get_prompt():
     prompt = (os.environ.get("PM_PROMPT") or "").strip()
-    global PROVIDER
+    global PROVIDER, RENDERER
     req = ROOT / "prompt-mode" / "request.json"
     if not prompt and req.exists():
         data = json.loads(req.read_text())
         prompt = (data.get("prompt") or "").strip()
         PROVIDER = (data.get("provider") or PROVIDER).lower()
+        RENDERER = (data.get("renderer") or RENDERER).lower()
     if not prompt:
         raise SystemExit("no prompt given (PM_PROMPT or prompt-mode/request.json)")
     return prompt[:4000]
@@ -387,8 +595,15 @@ def main():
     OUT.mkdir(exist_ok=True)
     prompt = get_prompt()
     call = call_claude if PROVIDER in ("claude", "anthropic") else call_gemini
-    system = (HERE / "system_prompt.md").read_text()
-    log(f"provider={PROVIDER} rounds<={MAX_ROUNDS} review={REVIEW}")
+    system = (HERE / ("system_prompt_hf.md" if RENDERER == "hyperframes" else "system_prompt.md")).read_text()
+    log(f"renderer={RENDERER} provider={PROVIDER} rounds<={MAX_ROUNDS} review={REVIEW}")
+    if RENDERER == "hyperframes":
+        global _lint_ok
+        ok, _lint_ok = hf_preflight()
+        if not ok:
+            log("FAILED: HyperFrames could not render a minimal test file on this runner "
+                "(see log above). Run again with renderer=remotion to get a video now.")
+            sys.exit(2)
     log("prompt: " + prompt[:300].replace("\n", " "))
 
     messages = [{"role": "user", "text": "Video prompt from the user:\n\n" + prompt}]
@@ -426,9 +641,9 @@ def main():
                 write_timings(timings)
                 log(f"timings: {timings['seconds']}s total, speech {timings['speech_seconds']}s, "
                     f"scenes(frames)={[s['dur'] for s in timings['scenes']]}")
-            problems = check_code(parsed["code"])
+            problems = check_code(parsed["code"], len(lines))
             if not problems:
-                problems = try_render(parsed["code"])
+                problems = try_render(parsed["code"], timings)
             if not problems:
                 problems = check_motion(timings)
 
@@ -457,13 +672,10 @@ def main():
         log("FAILED: no version of the code passed the checks")
         sys.exit(1)
 
-    log("final render")
-    (SRC / "Video.tsx").write_text(good_code)
-    (OUT / "Video.tsx").write_text(good_code)
-    video = OUT / "video.mp4"
-    rc, out = run(["npx", "remotion", "render", ENTRY, COMP, str(video), "--codec=h264",
-                   "--crf=22", "--concurrency=2", "--log=warn"], RM, 1800)
-    if rc != 0 or not video.exists():
+    log(f"final render ({RENDERER})")
+    (OUT / ("index.html" if RENDERER == "hyperframes" else "Video.tsx")).write_text(good_code)
+    video, out = final_render(good_code, timings)
+    if not video:
         log("FAILED: final render\n" + tail(out))
         sys.exit(1)
     final = OUT / "final.mp4"
@@ -474,10 +686,10 @@ def main():
     if r.returncode != 0:
         log("FAILED: mux")
         sys.exit(1)
-    (OUT / "caption.txt").write_text(title or "")
+    (OUT / "caption.txt").write_text((title or "") + f"\n[{RENDERER} | {LAST_MODEL or PROVIDER}]")
     (OUT / "summary.json").write_text(json.dumps({
         "title": title, "lines": lines, "provider": PROVIDER, "rounds": rounds_used,
-        "renderer": "Remotion (prompt mode)", "seconds": timings["seconds"]}, indent=2))
+        "renderer": RENDERER, "model": LAST_MODEL, "seconds": timings["seconds"]}, indent=2))
     log(f"done: {final} ({final.stat().st_size // 1024} KB, {timings['seconds']}s)")
 
 
