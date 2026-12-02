@@ -71,6 +71,14 @@ jobs:
             --dir "media/projects/$PROJECT_ID/assets"
           echo "Downloaded saved project assets."
 
+          # Remotion staticFile() resolves project media from remotion/public.
+          mkdir -p "remotion/public/projects/$PROJECT_ID/assets"
+          cp -a "media/projects/$PROJECT_ID/assets/." \
+            "remotion/public/projects/$PROJECT_ID/assets/"
+
+          echo "Copied project assets into Remotion public directory."
+          find "remotion/public/projects/$PROJECT_ID/assets" -maxdepth 1 -type f
+
       - name: Prepare temporary visual direction test timeline
         run: |
           python - "$PROJECT_ID" <<'PY'
