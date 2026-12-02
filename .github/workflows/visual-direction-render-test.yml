@@ -225,3 +225,29 @@ jobs:
           path: remotion/out/visual-direction-test.mp4
           if-no-files-found: error
           retention-days: 7
+
+      - name: Send rendered video to Telegram
+        if: success()
+        env:
+          BOT_TOKEN: ${{ secrets.STUDIO_TG_TOKEN }}
+          CHAT_ID: ${{ secrets.STUDIO_CHAT_ID }}
+        shell: bash
+        run: |
+          VIDEO="remotion/out/visual-direction-test.mp4"
+
+          if [[ ! -s "$VIDEO" ]]; then
+            echo "Rendered video is missing."
+            exit 1
+          fi
+
+          SIZE=$(stat -c%s "$VIDEO")
+          if (( SIZE > 50000000 )); then
+            echo "Video exceeds Telegram's 50 MB sendVideo limit: $SIZE bytes"
+            exit 1
+          fi
+
+          curl --fail-with-body --silent --show-error \
+            -X POST "https://api.telegram.org/bot${BOT_TOKEN}/sendVideo" \
+            -F "chat_id=${CHAT_ID}" \
+            -F "video=@${VIDEO};type=video/mp4" \
+            -F "caption=Shorts Studio — Opening Duration Render Test"
