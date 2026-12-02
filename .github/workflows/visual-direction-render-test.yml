@@ -226,6 +226,39 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
+      - name: Verify Telegram bot credentials
+        env:
+          BOT_TOKEN: ${{ secrets.STUDIO_TG_TOKEN }}
+          CHAT_ID: ${{ secrets.STUDIO_CHAT_ID }}
+        shell: bash
+        run: |
+          if [[ -z "$BOT_TOKEN" ]]; then
+            echo "ERROR: STUDIO_TG_TOKEN is empty or unavailable."
+            exit 1
+          fi
+
+          if [[ "$BOT_TOKEN" == bot* ]]; then
+            echo "ERROR: Remove the unnecessary bot prefix from the secret."
+            exit 1
+          fi
+
+          if [[ -z "$CHAT_ID" ]]; then
+            echo "ERROR: STUDIO_CHAT_ID is empty or unavailable."
+            exit 1
+          fi
+
+          RESPONSE=$(curl --silent --show-error --get \
+            --data-urlencode "token=$BOT_TOKEN" \
+            "https://api.telegram.org/bot${BOT_TOKEN}/getMe")
+
+          if ! echo "$RESPONSE" | python -c \
+            'import json,sys; sys.exit(0 if json.load(sys.stdin).get("ok") else 1)'; then
+            echo "ERROR: Telegram rejected the bot token."
+            exit 1
+          fi
+
+          echo "Telegram bot authentication successful."
+
       - name: Send rendered video to Telegram
         if: success()
         env:
