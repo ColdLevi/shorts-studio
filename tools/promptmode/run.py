@@ -45,30 +45,37 @@ def log(msg):
 
 # ---------------------------------------------------------------- model calls
 class ModelUnavailable(RuntimeError):
-    """The model refuses this key (not on the free tier, no access, or not found)."""
+    """The model can't serve this request. permanent=True: refused for this key (free tier, no
+    access, not found). permanent=False: temporarily busy or unreachable."""
+
+    def __init__(self, msg, permanent=True):
+        super().__init__(msg)
+        self.permanent = permanent
 
 
-def post_json(url, headers, body, timeout=900):
+def post_json(url, headers, body, timeout=400, attempts=2):
     data = json.dumps(body).encode()
     last = None
-    for attempt in range(1, 5):
+    for attempt in range(1, attempts + 1):
         req = urllib.request.Request(url, data=data,
                                      headers={"Content-Type": "application/json", **headers})
         try:
             return json.load(urllib.request.urlopen(req, timeout=timeout))
         except urllib.error.HTTPError as e:
             txt = e.read().decode(errors="replace")
-            last = f"HTTP {e.code}: {txt[:400]}"
+            last = f"HTTP {e.code}: {txt[:300]}"
             if e.code in (403, 404) or (e.code == 429 and re.search(r"limit:\s*0\b|free_tier|billing", txt)):
-                raise ModelUnavailable(last)
+                raise ModelUnavailable(last, permanent=True)
             if e.code in (429, 500, 502, 503, 504, 529):
-                time.sleep(15 * attempt)
+                if attempt < attempts:
+                    time.sleep(20)
                 continue
-            break
-        except Exception as e:  # noqa: BLE001
+            raise RuntimeError(f"model call failed: {last}")
+        except Exception as e:  # noqa: BLE001  (timeouts, resets)
             last = repr(e)
-            time.sleep(10)
-    raise RuntimeError(f"model call failed: {last}")
+            if attempt < attempts:
+                time.sleep(10)
+    raise ModelUnavailable(f"busy or unreachable: {last}", permanent=False)
 
 
 # Free-tier friendly order. gemini-4-carbon / gemini-4-argon are paid only: opt in with GEMINI_MODEL.
@@ -105,11 +112,25 @@ def _gemini_once(model, system, messages):
         for img in m.get("images", []):
             parts.append({"inlineData": {"mimeType": "image/jpeg", "data": _b64(img)}})
         contents.append({"role": "user" if m["role"] == "user" else "model", "parts": parts})
-    resp = post_json(
-        f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
-        {"x-goog-api-key": os.environ["GEMINI_API_KEY"]},
-        {"systemInstruction": {"parts": [{"text": system}]}, "contents": contents,
-         "generationConfig": {"maxOutputTokens": 32768}})
+    gen = {"maxOutputTokens": 32768}
+    if model.startswith("gemini-4-"):
+        gen["thinkingConfig"] = {"thinkingLevel": "medium"}   # default is high: slower, more tokens
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+    hdr = {"x-goog-api-key": os.environ["GEMINI_API_KEY"]}
+    while True:
+        body = {"systemInstruction": {"parts": [{"text": system}]}, "contents": contents,
+                "generationConfig": gen}
+        try:
+            resp = post_json(url, hdr, body)
+            break
+        except ModelUnavailable:
+            raise
+        except RuntimeError as e:
+            if "thinkingConfig" in gen and "thinking" in str(e).lower():
+                log(f"{model} rejected thinkingConfig; retrying without it")
+                gen.pop("thinkingConfig")
+                continue
+            raise
     cand = (resp.get("candidates") or [{}])[0]
     text = "".join(p.get("text", "") for p in cand.get("content", {}).get("parts", [])
                    if not p.get("thought"))
@@ -118,22 +139,36 @@ def _gemini_once(model, system, messages):
     return text
 
 
+_dead = set()
+
+
 def call_gemini(system, messages):
+    """Try models in order. Refused models are skipped for the whole run; busy ones are retried
+    after one more pass. The last model that worked is tried first next time."""
     global _cands, _idx
     if _cands is None:
         _cands = gemini_candidates()
         log("gemini models to try, in order: " + ", ".join(_cands))
-    while True:
-        model = _cands[_idx]
-        try:
-            text = _gemini_once(model, system, messages)
-            log(f"model used: {model}")
-            return text
-        except ModelUnavailable as e:
-            log(f"{model} not usable with this key: {str(e)[:160]}")
-            _idx += 1
-            if _idx >= len(_cands):
-                raise RuntimeError("no Gemini model is usable with this key: " + str(e)[:200])
+    last = None
+    for pass_no in range(2):
+        order = _cands[_idx:] + _cands[:_idx]
+        for model in order:
+            if model in _dead:
+                continue
+            try:
+                text = _gemini_once(model, system, messages)
+                _idx = _cands.index(model)
+                log(f"model used: {model}")
+                return text
+            except ModelUnavailable as e:
+                last = e
+                log(f"{model} {'refused' if e.permanent else 'busy'}: {str(e)[:140]}")
+                if e.permanent:
+                    _dead.add(model)
+        if pass_no == 0 and any(m not in _dead for m in _cands):
+            log("every usable model was busy; waiting 60s, then one more pass")
+            time.sleep(60)
+    raise RuntimeError("no Gemini model answered: " + str(last)[:200])
 
 
 def call_claude(system, messages):
