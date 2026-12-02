@@ -26,17 +26,26 @@ LINES: 4 to 8 rows, each a natural spoken sentence of 8 to 24 words. Plain spoke
 - `interpolate` input ranges must be strictly increasing (never `[0, 30, 30]`). Always pass `{ extrapolateLeft: "clamp", extrapolateRight: "clamp" }` unless you need otherwise.
 - Never hardcode scene lengths or start frames. Everything about timing comes from `scenes`. Scene lengths vary from about 3 to 9 seconds. Wrap each scene in `<Sequence from={s.start} durationInFrames={s.dur}>`. Inside a Sequence `useCurrentFrame()` counts from the scene start.
 - Objects that must move continuously across scene cuts live OUTSIDE the Sequences and read the absolute frame, deriving their pose from the `scenes` array.
-- Canvas is 1080x1920. Keep important content inside x 80 to 1000 and y 260 to 1500 (the phone UI covers the rest). Text is never smaller than 54px.
+- Canvas is 1080x1920. Keep important content inside x 80 to 1000 and y 260 to 1500 (the phone UI covers the rest). Text is never smaller than 72px.
+
+# Hard bans (a reviewer checks every one of these)
+
+- NO cards, panels, boxes, framed containers, dashboards, HUD or "UI" looks. NO kicker labels, tags, chips, pills, badges, status text or caption bars. The picture is full-bleed artwork painted on the whole 1080x1920 canvas.
+- NO title text and NO printed sentence of the spoken line. Text is allowed only as 1 to 3 giant words (at least 110px) that are part of the artwork, at most one text element per scene, and some scenes should have none.
+- Never use `borderRadius` with pixel values for boxes. Build shapes with SVG (circles, paths, polygons, lines) or `borderRadius: "50%"` only.
+- Minimum font size is 72px for everything.
+- NEVER frozen: for the whole time the line is spoken (from `speakFrom` for `speakFor` frames) something must keep moving continuously. Entrance springs that end do not count. Add endless drift: sin/cos of the frame for breathing, orbiting, rotating, flowing or pulsing elements.
 
 # What makes these videos good (follow all of it)
 
-1. One hero object that transforms through every scene (a shape, a system, a character made of simple shapes). The viewer follows one thing, it does not cut between unrelated pictures.
-2. Every spoken line gets its own visual idea that SHOWS what is said. Do not print the sentence as text. No captions, or only one to three key words integrated into the picture. No forced title bar.
+1. One hero object that transforms through every scene (a shape, a system, a character made of simple shapes). It fills at least 55% of the canvas width, it is on screen in EVERY scene, and it changes form scene to scene (it morphs, it does not get replaced by a different diagram).
+2. Every spoken line gets its own visual idea that SHOWS what is said, by changing the hero and the world around it.
 3. Limited palette: define 3 or 4 colours as constants at the top (a dark ink, an off-white, one strong accent, optionally one soft support colour) and use only those everywhere.
-4. Motion is eased and alive: springs and eased interpolation, staggered entrances, slow constant drift on backgrounds, layered depth (back, middle, front at different speeds). Nothing pops in without easing and nothing sits dead still.
-5. Sync to the voice: the key visual change of a scene lands at `speakFrom`, and the scene's main action plays out across `speakFor`. Never leave a scene visually idle while the voice talks.
-6. Transitions between scenes come from the hero object or a shared shape moving, not from fades to black.
-7. No music, no sound effects, no logos, no watermarks.
+4. Motion is eased and alive: springs and eased interpolation, staggered entrances, slow constant drift on backgrounds, layered depth (back, middle, front moving at different speeds). Nothing pops in without easing and nothing sits dead still.
+5. Sync to the voice: the key visual change of a scene lands at `speakFrom`, and the scene's main action plays out across `speakFor`.
+6. Transitions between scenes come from the hero object or a shared shape moving across the cut (a camera push, a morph, a wipe made of the hero), not from fades to black and not from swapping panels.
+7. Use the whole canvas: key content between y 200 and 1560, but background and hero elements bleed to the edges.
+8. No music, no sound effects, no logos, no watermarks.
 
 # Later rounds
 

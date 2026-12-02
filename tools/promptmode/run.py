@@ -239,6 +239,13 @@ def check_code(code):
     for pat, label in BANNED:
         if re.search(pat, code):
             errs.append(f"not allowed: {label}")
+    for m in re.finditer(r"fontSize\s*[:=]\s*\{?\s*['\"]?(\d+(?:\.\d+)?)", code):
+        if float(m.group(1)) < 54:
+            errs.append(f"fontSize {m.group(1)} is too small (minimum 72, never below 54)")
+            break
+    if len(re.findall(r"borderRadius\s*[:=]\s*\{?\s*['\"]?\d", code)) >= 3:
+        errs.append("pixel borderRadius used repeatedly: that is the card/pill look. "
+                    "Draw shapes with SVG or borderRadius '50%' only")
     for url in re.findall(r"https?://[^\s'\"`)]+", code):
         if not url.startswith("http://www.w3.org/"):
             errs.append(f"URL in code not allowed: {url[:60]}")
@@ -285,6 +292,53 @@ def try_render(code):
     return []
 
 
+STILL = 0.12        # mean 0-255 pixel change per 0.1 s below this = frozen picture
+MAX_STILL = 1.0     # seconds of frozen picture allowed while the voice speaks
+
+
+def motion_profile(preview):
+    """Mean absolute pixel change for every 0.1 s step of the preview (pure python, no numpy)."""
+    raw = OUT / "motion.raw"
+    raw.unlink(missing_ok=True)
+    w, h = 72, 128
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(preview), "-vf",
+                    f"fps=10,scale={w}:{h},format=gray", "-f", "rawvideo", str(raw)])
+    if not raw.exists():
+        return []
+    data = raw.read_bytes()
+    size = w * h
+    frames = [data[i * size:(i + 1) * size] for i in range(len(data) // size)]
+    return [sum(abs(a - b) for a, b in zip(frames[i], frames[i + 1])) / size
+            for i in range(len(frames) - 1)]
+
+
+def check_motion(timings, d=None):
+    if d is None:
+        d = motion_profile(OUT / "preview.mp4")
+    if not d:
+        return []
+    fps = timings["fps"]
+    problems = []
+    for i, s in enumerate(timings["scenes"]):
+        t0 = (s["start"] + s["speakFrom"]) / fps
+        t1 = min((s["start"] + s["speakFrom"] + s["speakFor"]) / fps, (s["start"] + s["dur"]) / fps)
+        a, b = int(t0 * 10), min(int(t1 * 10), len(d))
+        run = best = 0
+        best_end = a
+        for k in range(a, b):
+            run = run + 1 if d[k] < STILL else 0
+            if run > best:
+                best, best_end = run, k + 1
+        if best / 10 > MAX_STILL:
+            problems.append(
+                f"Scene {i + 1}: the picture is frozen for {best / 10:.1f}s while the voice is still "
+                f"speaking (around {(best_end - best) / 10:.1f}s to {best_end / 10:.1f}s of the video). "
+                "Something must keep moving through the whole spoken line: endless drift, rotation, "
+                "pulsing or flowing elements driven by sin/cos of the frame, or the hero object "
+                "progressing. Entrance springs that finish early do not count.")
+    return problems
+
+
 def extract_frames(timings):
     scenes = timings["scenes"]
     fracs = (0.25, 0.75) if len(scenes) <= 6 else (0.5,)
@@ -305,9 +359,12 @@ FIX_TEXT = ("Your code failed these checks:\n{problems}\n\nReturn ONLY a <<<CODE
 
 REVIEW_TEXT = ("These are frames from your rendered video, in order: for each scene, a frame at 25% and at "
                "75% of the scene (scene 1 first). The picture is portrait 1080x1920.\n"
-               "Check: text clipped or overlapping, important content outside the safe area, empty or "
-               "nearly empty frames, low contrast, a scene that does not show what its line says, the "
-               "hero object missing or inconsistent, colours outside your palette.\n"
+               "Check against the hard bans and the quality rules: does any scene look like a UI card, "
+               "panel or dashboard? Are there kicker labels, tags, pills, a title, or a printed sentence "
+               "of the spoken line? Is the hero object missing, small (under 55% of the width) or "
+               "replaced by a different diagram in some scene? Is text clipped, overlapping or small? "
+               "Are there empty or nearly empty frames, low contrast, colours outside your palette, or a "
+               "scene that does not show what its line says?\n"
                "If everything is fine, reply with exactly: OK\n"
                "Otherwise reply with ONLY a <<<CODE>>> ... <<<END>>> block with the complete corrected "
                "file, changing only what is needed. Keep the spoken lines unchanged.")
@@ -372,6 +429,8 @@ def main():
             problems = check_code(parsed["code"])
             if not problems:
                 problems = try_render(parsed["code"])
+            if not problems:
+                problems = check_motion(timings)
 
         if problems:
             log("problems:\n" + "\n".join("  - " + p.splitlines()[0] for p in problems))
