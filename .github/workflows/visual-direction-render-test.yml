@@ -105,7 +105,7 @@ jobs:
 
           project_id = sys.argv[1]
           project_dir = f"media/projects/{project_id}"
-          source = os.path.join(project_dir, "timeline.json")
+          source = os.path.join(project_dir, "timeline.opening-duration-test.json")
           target = os.path.join(project_dir, "timeline.visual-test.json")
 
           from tools.visual_language import (

@@ -1439,9 +1439,10 @@ def director_pass(t, spec=None):
     notes.append("Directing style: %s (%s)." % (dstyle["name"], dstyle["blurb"]))
     last_end, last_kind, left_clean = -99.0, None, 0
 
-    def put(kind, c, delay=0.15, **kw):
+    def put(kind, c, delay=0.15, duration=None, **kw):
         s = round(c["start"] + delay, 2)
-        e = round(max(s + 0.6, c["end"] - 0.05), 2)
+        natural_end = round(max(s + 0.6, c["end"] - 0.05), 2)
+        e = min(natural_end, round(s + max(0.6, float(duration)), 2)) if duration is not None else natural_end
         layers.append(dict({"id": "ly%d" % (len(layers) + 1), "kind": kind, "anchor": c["id"], "delay": delay, "start": s, "end": e}, **kw))
 
     for i, c in enumerate(vis):
@@ -1457,7 +1458,7 @@ def director_pass(t, spec=None):
             word = co or _key_word(text) or text.split()[0]
             if dstyle["hook"] == "quiet":
                 notes.append('%s: a quiet open. No hook text, the picture and the voice carry it.' % tag)
-                put("color-wash", c, 0.0, opacity=dstyle["wash"], seed=round(rnd.random() * 6, 2))
+                put("color-wash", c, 0.0, duration=2.8, opacity=dstyle["wash"], seed=round(rnd.random() * 6, 2))
                 last_end, last_kind = c["end"], "hook"
                 continue
             cut = None
@@ -1467,12 +1468,12 @@ def director_pass(t, spec=None):
                 if p and os.path.exists(p):
                     cut = cand
             if cut and dstyle["hook"] == "behind":
-                put("depth-text", c, 0.1, src=c["src"], cutout=cut, text=word, y=0.3, push=0.12)
+                put("depth-text", c, 0.1, duration=3.2, src=c["src"], cutout=cut, text=word, y=0.3, push=0.12)
                 notes.append('%s: the hook. I set %s huge BEHIND the subject (real cutout) and push in slowly.' % (tag, word.upper()))
             else:
-                put("kinetic", c, 0.1, text=word, y=0.14)
+                put("kinetic", c, 0.1, duration=3.2, text=word, y=0.14)
                 notes.append('%s: the hook. No subject cutout, so I put %s in the top band where it cannot cover the face.' % (tag, word.upper()))
-            put("color-wash", c, 0.0, opacity=dstyle["wash"], seed=round(rnd.random() * 6, 2))
+            put("color-wash", c, 0.0, duration=2.8, opacity=dstyle["wash"], seed=round(rnd.random() * 6, 2))
             last_end, last_kind = c["end"], "hook"
             continue
         ch = _chapter_of(text, sbi.get("chapter"))                    # step6-data

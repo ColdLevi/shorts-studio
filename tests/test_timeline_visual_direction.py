@@ -115,5 +115,51 @@ class TimelineVisualDirectionTests(unittest.TestCase):
             self.assertIn("slide-up", result["transitions"])
             self.assertIn("page-turn", result["transitions"])
 
+    def _run_opening_duration_case(self, hook):
+        style = {
+            "name": "test", "blurb": "test",
+            "gap_mul": 1.0, "callout_mul": 1.0, "icon_mul": 1.0,
+            "hook": hook, "wash": 0.3, "callout": "plain",
+        }
+        t = {
+            "id": "opening-duration-regression",
+            "duration": 30,
+            "tracks": {
+                "visuals": [{
+                    "id": "opening-visual",
+                    "kind": "video",
+                    "start": 0.0,
+                    "end": 21.82,
+                    "narration": "Two exchanges can price the same asset differently.",
+                }]
+            },
+        }
+        with patch("tools.director_styles.pick", return_value=style), \
+             patch("tools.curve_pass.apply",
+                   side_effect=lambda layers, *a, **kw: (layers, [])):
+            result = timeline.director_pass(t)
+
+        layers = result["tracks"]["layers"]
+        return result, layers
+
+    def test_opening_hook_overlays_end_early(self):
+        result, layers = self._run_opening_duration_case("top")
+        by_kind = {layer["kind"]: layer for layer in layers}
+
+        self.assertIn("kinetic", by_kind)
+        self.assertIn("color-wash", by_kind)
+        self.assertLessEqual(by_kind["kinetic"]["end"], 3.3)
+        self.assertLessEqual(by_kind["color-wash"]["end"], 2.8)
+        self.assertEqual(result["tracks"]["visuals"][0]["end"], 21.82)
+
+    def test_quiet_opening_wash_ends_early(self):
+        result, layers = self._run_opening_duration_case("quiet")
+        washes = [layer for layer in layers if layer["kind"] == "color-wash"]
+
+        self.assertEqual(len(washes), 1)
+        self.assertLessEqual(washes[0]["end"], 2.8)
+        self.assertEqual(result["tracks"]["visuals"][0]["end"], 21.82)
+
+
 if __name__ == "__main__":
     unittest.main()
