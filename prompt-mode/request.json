@@ -1,5 +1,6 @@
 {
   "prompt": "why you never see your own eyes move",
   "provider": "gemini",
-  "ts": 1796227573
+  "renderer": "hyperframes",
+  "ts": 1796246605
 }
