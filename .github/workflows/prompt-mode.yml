@@ -24,7 +24,7 @@ on:
       renderer:
         description: "hyperframes (HTML + GSAP) or remotion (React)"
         required: false
-        default: hyperframes
+        default: remotion
         type: choice
         options: [hyperframes, remotion]
       mode:

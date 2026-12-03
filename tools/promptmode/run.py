@@ -34,7 +34,7 @@ MAX_ROUNDS = int(os.environ.get("PM_MAX_ROUNDS", "4"))
 REVIEW = os.environ.get("PM_REVIEW", "1") == "1"
 PROVIDER = (os.environ.get("PM_PROVIDER") or "gemini").strip().lower()
 VOICE = os.environ.get("PM_VOICE", "en-US-AndrewNeural")
-RENDERER = (os.environ.get("PM_RENDERER") or "hyperframes").strip().lower()   # hyperframes | remotion
+RENDERER = (os.environ.get("PM_RENDERER") or "remotion").strip().lower()   # hyperframes | remotion
 MODE = (os.environ.get("PM_MODE") or "recipes").strip().lower()   # recipes | freeform
 HF = OUT / "hf"
 GSAP_URL = "https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"
