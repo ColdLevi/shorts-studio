@@ -51,6 +51,14 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Art library (what earlier videos taught the system)
+        uses: actions/checkout@v4
+        continue-on-error: true
+        with:
+          ref: art-library
+          path: lib
+          persist-credentials: false
+
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -89,6 +97,7 @@ jobs:
         env:
           PM_PROMPT: ${{ github.event.inputs.prompt || github.event.client_payload.prompt }}
           PM_RENDERER: ${{ github.event.inputs.renderer || github.event.client_payload.renderer || '' }}
+          PM_LIB: lib/index.json
           PM_MODE: ${{ github.event.inputs.mode || github.event.client_payload.mode || '' }}
           PM_PROVIDER: ${{ github.event.inputs.provider || github.event.client_payload.provider || 'gemini' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -104,6 +113,14 @@ jobs:
           path: |
             pm-out/final.mp4
             pm-out/caption.txt
+
+      - name: Upload learnings
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: learn
+          if-no-files-found: ignore
+          path: pm-out/learn.json
 
       - name: Upload debug files
         if: always()
@@ -152,3 +169,52 @@ jobs:
               --data-urlencode "text=Prompt video failed ($RESULT). Details: $RUN_URL" \
               "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage"
           fi
+
+  # The system gets better with use: drawings and icon choices from videos that passed every check
+  # are merged into the art-library branch and shown to the model as examples next time.
+  # This job only handles sanitised data and never runs model-written code.
+  learn:
+    needs: make
+    if: needs.make.result == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: code
+          persist-credentials: false
+
+      - uses: actions/checkout@v4
+        continue-on-error: true
+        with:
+          ref: art-library
+          path: lib
+
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: learn
+          path: learn
+
+      - name: Merge into the art library
+        run: |
+          if [ ! -f learn/learn.json ]; then echo "nothing to learn from this run"; exit 0; fi
+          if [ ! -d lib/.git ]; then
+            rm -rf lib && mkdir lib && cd lib
+            git init -q && git checkout -q -b art-library
+            git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+            cd ..
+          fi
+          python3 code/tools/promptmode/learn_merge.py lib learn/learn.json
+          cd lib
+          git config user.name "prompt-mode"
+          git config user.email "prompt-mode@users.noreply.github.com"
+          git add index.json
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -q -m "art-library: learn from run ${{ github.run_id }}"
+          for i in 1 2 3; do
+            git push origin HEAD:art-library && break
+            git pull -q --rebase origin art-library || true
+            sleep 5
+          done

@@ -310,7 +310,11 @@
       var body = abs(spin, 0, 0, D, D, "background-color:" + r0.tone + ";clip-path:" + poly(scenes[0].shape) + ";");
       abs(body, 0, 0, D, D, "background:linear-gradient(145deg,rgba(255,255,255,0.35),rgba(255,255,255,0) 45%,rgba(0,0,0,0.35));");
       abs(body, D * 0.12, D * 0.08, D * 0.46, D * 0.30, "border-radius:50%;background:radial-gradient(ellipse,rgba(255,255,255,0.55),rgba(255,255,255,0) 70%);");
-      function coreCol(t) { return lum(t) > 0.45 ? mix(t, "#000000", 0.25) : mix(t, "#ffffff", 0.4); }
+      function sat(h) { var c = h2r(h), mx = Math.max(c[0], c[1], c[2]), mn = Math.min(c[0], c[1], c[2]); return (mx - mn) / 255; }
+      function coreCol(t) {
+        if (sat(t) < 0.16) return pal.accent;                     // neutral hero: tint the core with the accent
+        return lum(t) > 0.35 ? mix(t, "#000000", 0.32) : mix(t, "#ffffff", 0.36);
+      }
       var core = abs(body, D * 0.27, D * 0.27, D * 0.46, D * 0.46, "background-color:" + coreCol(r0.tone) + ";clip-path:" + poly(scenes[0].shape) + ";");
       var notch = abs(spin, D * 0.46, -D * 0.045, D * 0.08, D * 0.08, "border-radius:50%;background-color:" + r0.fg + ";");
 
@@ -325,6 +329,36 @@
       T(spin, { rotation: 0 }, { rotation: 14 * total, duration: total, ease: "none" }, 0);
       T(core, { rotation: 0 }, { rotation: -22 * total, duration: total, ease: "none" }, 0);
       T(body, { scale: 1 }, { scale: 1.035, duration: 1.7, ease: "sine.inOut", yoyo: true, repeat: cyc(total, 1.7) }, 0);
+
+      var coreOn = true;
+      function addArt(c, rc) {
+        var S0 = D * 0.6;
+        var artCol = contrast(rc.tone, pal.paper) >= contrast(rc.tone, pal.ink) ? pal.paper : pal.ink;
+        var wrap = abs(heroOuter, D * 0.5 - S0 / 2, D * 0.5 - S0 / 2, S0, S0, "color:" + artCol + ";");
+        var inner = abs(wrap, 0, 0, S0, S0, "");
+        inner.innerHTML = c.cfg.artSvg.replace(/@(fg|tone|accent|paper|ink|soft)/g, function (m, k) {
+          return k === "fg" ? artCol : k === "tone" ? rc.tone : pal[k];
+        });
+        var svg = inner.firstElementChild;
+        svg.setAttribute("width", S0); svg.setAttribute("height", S0);
+        svg.style.cssText = "display:block;overflow:visible;";
+        T(wrap, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.7, ease: "back.out(1.5)" }, c.sp - 0.1);
+        var shapes = svg.querySelectorAll("path,circle,ellipse,line,polyline,polygon,rect"), k;
+        for (k = 0; k < shapes.length; k++) {
+          var sh = shapes[k], cs = getComputedStyle(sh);
+          var hasFill = cs.fill !== "none" && cs.fillOpacity !== "0";
+          var hasStroke = cs.stroke !== "none" && parseFloat(cs.strokeWidth) > 0;
+          if (hasStroke && !hasFill) {
+            sh.setAttribute("pathLength", "1");
+            sh.style.strokeDasharray = "1";
+            T(sh, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.0, ease: "power2.inOut" }, c.sp + k * 0.12);
+          } else {
+            T(sh, { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, c.sp + 0.1 + k * 0.1);
+          }
+        }
+        T(inner, { y: -10, rotation: -2 }, { y: 10, rotation: 2, duration: 1.9, ease: "sine.inOut", yoyo: true, repeat: cyc(c.dur, 1.9) }, c.t0);
+        if (c.i < n - 1) T(wrap, { opacity: 1 }, { opacity: 0, duration: 0.35, ease: "power2.in" }, c.t1 - 0.2);
+      }
 
       var prev = r0, prevShape = scenes[0].shape;
       for (i = 0; i < n; i++) {
@@ -364,6 +398,12 @@
           T(c.gf, { opacity: 1 }, { opacity: 0, duration: 0.4, ease: "power2.in" }, t0 + dur - 0.15);
         }
         (RECIPES[cfg.recipe] || RECIPES.orbit)(c);
+        if (cfg.artSvg) {
+          addArt(c, rc);
+          if (coreOn) { T(core, { opacity: 1 }, { opacity: 0, duration: 0.4, ease: "power2.out" }, c.t0 + 0.2); coreOn = false; }
+        } else if (!coreOn) {
+          T(core, { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.in" }, c.t0 + 0.1); coreOn = true;
+        }
         addWord(c);
       }
       return tl;

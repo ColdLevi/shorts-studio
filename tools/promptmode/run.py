@@ -21,6 +21,8 @@ ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE))
 import voice_first  # noqa: E402
 import recipes_build  # noqa: E402
+import art  # noqa: E402
+import library  # noqa: E402
 
 RM = ROOT / "remotion"
 SRC = RM / "src" / "promptmode"
@@ -501,7 +503,7 @@ def final_render(code, timings):
     video = OUT / "video.mp4"
     video.unlink(missing_ok=True)
     if recipes_active():
-        story, errs = recipes_build.validate_storyboard(code, len(timings["scenes"]))
+        story, errs = get_story(code, len(timings["scenes"]))
         if errs:
             return None, "\n".join(errs)
         _write_hf(recipes_build.assemble(story, timings, GSAP_URL, COMP_ID))
@@ -529,10 +531,30 @@ def recipes_active():
 _story = None
 
 
+_story_cache = {}
+
+
+def get_story(text, n):
+    """Validate the storyboard, then resolve icons / sanitise drawn svgs (cached per storyboard text)."""
+    key = (text, n)
+    if key in _story_cache:
+        return _story_cache[key]
+    story, errs = recipes_build.validate_storyboard(text, n)
+    if story:
+        probs, notes = art.prepare_art(story)
+        for note in notes:
+            log("art note: " + note)
+        if probs:
+            story, errs = None, probs
+        else:
+            got = [(i + 1, s.get("artSrc"), s.get("artIcon") or "") for i, s in enumerate(story["scenes"]) if s.get("artSrc")]
+            log("art: " + ", ".join(f"scene {i}: {src} {ic}".strip() for i, src, ic in got))
+    _story_cache[key] = (story, errs)
+    return story, errs
+
+
 def check_recipes(text, n):
-    global _story
-    _story, errs = recipes_build.validate_storyboard(text, n)
-    return errs
+    return get_story(text, n)[1]
 
 
 def _write_hf(html):
@@ -541,7 +563,7 @@ def _write_hf(html):
 
 
 def render_preview_recipes(text, timings):
-    story, errs = recipes_build.validate_storyboard(text, len(timings["scenes"]))
+    story, errs = get_story(text, len(timings["scenes"]))
     if errs:
         return errs
     _write_hf(recipes_build.assemble(story, timings, GSAP_URL, COMP_ID))
@@ -728,10 +750,16 @@ def main():
             sys.exit(2)
     log("prompt: " + prompt[:300].replace("\n", " "))
 
-    messages = [{"role": "user", "text": "Video prompt from the user:\n\n" + prompt}]
+    hints = ""
+    if recipes_active():
+        lib = library.load(os.environ.get("PM_LIB") or str(ROOT / "lib" / "index.json"))
+        hints = library.format_hints(library.search(lib, prompt))
+        log(f"art library: {len(lib)} entries, {hints.count(chr(10) + '- ')} hint(s) for this prompt")
+    messages = [{"role": "user", "text": "Video prompt from the user:\n\n" + prompt + hints}]
     lines = title = timings = None
     good_code = None
     soft_code = None
+    review_ok = False
     reviewed = reviewing = False
     rounds_used = 0
 
@@ -744,6 +772,7 @@ def main():
 
         if reviewing and re.match(r"\s*OK\b", reply, re.I):
             log("review: model accepted the frames")
+            review_ok = True
             break
 
         parsed = parse_reply(reply)
@@ -788,6 +817,7 @@ def main():
         good_code = parsed["code"]
         if reviewing:
             log("review: corrected code is clean")
+            review_ok = True
             break
         if REVIEW and not reviewed and rnd < MAX_ROUNDS:
             frames = extract_frames(timings)
@@ -819,6 +849,13 @@ def main():
     if r.returncode != 0:
         log("FAILED: mux")
         sys.exit(1)
+    if recipes_active() and os.environ.get("PM_LEARN", "auto") != "off" and review_ok and not used_soft:
+        story_final, _ = get_story(good_code, len(lines))
+        if story_final:
+            entries = library.make_entries(story_final, lines, prompt)
+            if entries:
+                (OUT / "learn.json").write_text(json.dumps(entries))
+                log(f"learn: {len(entries)} entr{'y' if len(entries) == 1 else 'ies'} queued for the art library")
     (OUT / "caption.txt").write_text((title or "") + f"\n[{RENDERER}/{MODE} | {LAST_MODEL or PROVIDER}]"
                                      + (" (has a still moment)" if used_soft else ""))
     (OUT / "summary.json").write_text(json.dumps({

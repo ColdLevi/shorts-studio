@@ -54,7 +54,7 @@ def validate_storyboard(text, n):
             errs.append("palette: ink and paper need strong contrast (ratio 7 or more): make ink very dark and paper very light")
         if contrast(clean_pal["accent"], clean_pal["ink"]) < 3:
             errs.append("palette: accent must stand out against ink (contrast 3 or more)")
-        if contrast(clean_pal["soft"], clean_pal["ink"]) < 1.25 or contrast(clean_pal["soft"], clean_pal["ink"]) > 4:
+        if contrast(clean_pal["soft"], clean_pal["ink"]) < 1.1 or contrast(clean_pal["soft"], clean_pal["ink"]) > 5:
             errs.append("palette: soft should be a slightly lighter shade of ink (a mid-dark tone), not equal to it and not bright")
     scenes_in = data.get("scenes")
     if not isinstance(scenes_in, list) or len(scenes_in) != n:
@@ -91,6 +91,21 @@ def validate_storyboard(text, n):
             errs.append(f"scene {i + 1}: count must be an integer from 3 to 8")
             cnt = 5
         out["count"] = cnt
+        art = s.get("art")
+        if art is not None:
+            if not isinstance(art, dict) or bool(art.get("icon")) == bool(art.get("svg")):
+                errs.append(f'scene {i + 1}: art must have exactly one of "icon" or "svg"')
+            elif art.get("icon"):
+                qs = art["icon"] if isinstance(art["icon"], list) else [art["icon"]]
+                qs = [re.sub(r"[^a-z0-9 -]", "", str(q).lower()).strip() for q in qs][:2]
+                if not qs or any(not 2 <= len(q) <= 30 for q in qs):
+                    errs.append(f'scene {i + 1}: art.icon must be 1 or 2 short English words, e.g. "eye"')
+                else:
+                    out["art"] = {"icon": qs}
+            elif isinstance(art.get("svg"), str):
+                out["art"] = {"svg": art["svg"]}
+            else:
+                errs.append(f'scene {i + 1}: art.svg must be a string')
         word = s.get("word")
         if word:
             ws = [re.sub(r"[^A-Za-z0-9?!.,'%&+-]", "", w) for w in str(word).split()]
@@ -113,6 +128,9 @@ def validate_storyboard(text, n):
             break
     if len({s["bg"] for s in scenes}) < 2:
         errs.append("use at least 2 different bg colours across the scenes")
+    need = (n + 1) // 2
+    if sum(1 for s in scenes if s.get("art")) < need:
+        errs.append(f"at least {need} of the {n} scenes need an \"art\" (an icon or a drawn svg) that shows what the line talks about")
     if sum(1 for s in scenes if s.get("word")) > max(2, int(n * 0.7)):
         errs.append("too many scenes carry a word; keep words for the key moments only")
     if errs:

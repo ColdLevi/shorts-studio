@@ -45,27 +45,41 @@ One big glossy HERO shape is on screen the whole video. Every scene it morphs in
 - tone: which palette colour the hero uses: ink, soft, paper or accent (it is corrected automatically if it would not contrast with the background).
 - word (optional): 1 to 3 giant words, each at most 9 letters, shown big at the top. Use only for the 2 to 4 key moments, never a full sentence. Scenes without a word are good.
 - dir (optional): left, right, up or down. Used by flow (direction), orbit and split (spin direction).
+- art (the picture of the subject, see below): { "icon": ["eye"] } or { "svg": "<svg ...>" }
 - count (optional, 3 to 8): number of satellites (orbit) or layers (layers).
 - shape2 (optional, only split): the shape of the twin.
+
+# art: show what the line is about
+
+The hero is just a glossy shape until you put the SUBJECT on it. At least half of the scenes need an "art". Pick the subject of each line (the thing a viewer should see), not a mood.
+
+1. "icon": looked up for you in a library of about 150,000 open icons. Give 1 or 2 plain, common English nouns; the second is the fallback. Good: ["eye"], ["clock"], ["brain"], ["virus", "bacteria"], ["shield"], ["rocket"], ["battery"], ["magnet"], ["water drop"], ["heart"], ["lightbulb"], ["globe"], ["fire"], ["leaf"]. Abstract words ("perception", "saccade") are not found: use the nearest concrete thing instead. If an icon is not found you are told and must choose again.
+2. "svg": you draw it yourself when no icon fits (a specific object, a small diagram, a creature). Use it for the 1 or 2 most important images of the video, where a generic icon would be wrong. Rules:
+   - `<svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">`, drawing centred with about 20 units of margin.
+   - At most 25 elements, only: svg, g, path, circle, ellipse, rect, line, polyline, polygon, defs, linearGradient, radialGradient, stop, clipPath. No style attribute, no text, no images, no links, no scripts.
+   - Colours: `currentColor` (picked automatically for contrast) and the tokens `@accent`, `@paper`, `@ink`, `@soft`, `@tone` as fill or stroke values.
+   - Draw like an icon designer: the silhouette first (one or two paths), then one or two details. Thick strokes, no tiny details (they vanish on a phone). Build from simple primitives: circles, ellipses, rounded paths with arcs (`a`), straight lines. Keep it symmetrical when the object is.
+   - Example, a lightbulb: `<svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M100 28a50 50 0 0 0-28 91v21h56v-21a50 50 0 0 0-28-91z"/><path d="M78 160h44M86 178h28"/><path d="M100 70v34" stroke="@accent"/></svg>`
 
 # Rules (checked automatically; failures are sent back to you)
 
 - Use at least 3 different recipes (when there are 4 or more scenes) and no recipe more than 3 times.
 - Two neighbouring scenes must not share both recipe and shape.
 - Use at least 2 different bg colours across the scenes.
+- At least half of the scenes need an art.
 - ink and paper must contrast strongly; accent must stand out against ink.
-- Order the scenes as a story: hook, explanation, twist, payoff. Make the last scene feel like a resolution (for example a calm layers, ripple or orbit with the hero as circle or star).
+- Order the scenes as a story: hook, explanation, twist, payoff. Make the last scene feel like a resolution.
 
-# Example (for "why you never see your own eyes move", 5 lines)
+# Example (a DIFFERENT topic: "how a vaccine trains your immune system", 5 lines). Never reuse its words, icons, colours or scene order; design for the actual prompt.
 
 {
-  "palette": { "ink": "#0b1020", "soft": "#1b2a4a", "paper": "#f3eee4", "accent": "#ff5a36" },
+  "palette": { "ink": "#0e1424", "soft": "#18233d", "paper": "#f4f1ea", "accent": "#35d0a0" },
   "scenes": [
-    { "recipe": "scan", "shape": "circle", "bg": "ink", "tone": "accent", "word": "LOOK" },
-    { "recipe": "push", "shape": "squircle", "bg": "soft", "tone": "paper" },
-    { "recipe": "smear", "shape": "blob", "bg": "accent", "tone": "ink", "word": "BLUR" },
-    { "recipe": "layers", "shape": "hexagon", "bg": "paper", "tone": "accent", "count": 6 },
-    { "recipe": "ripple", "shape": "star", "bg": "ink", "tone": "paper", "word": "SEAMLESS" }
+    { "recipe": "push", "shape": "circle", "bg": "ink", "tone": "accent", "word": "VIRUS", "art": { "icon": ["virus", "bacteria"] } },
+    { "recipe": "split", "shape": "diamond", "shape2": "circle", "bg": "soft", "tone": "paper", "art": { "icon": ["syringe", "needle"] } },
+    { "recipe": "orbit", "shape": "star", "bg": "paper", "tone": "ink", "count": 6, "art": { "icon": ["shield"] } },
+    { "recipe": "flow", "shape": "blob", "bg": "ink", "tone": "accent", "dir": "up", "art": { "icon": ["brain"] } },
+    { "recipe": "ripple", "shape": "circle", "bg": "accent", "tone": "paper", "word": "READY", "art": { "icon": ["shield check", "shield"] } }
   ]
 }
 
