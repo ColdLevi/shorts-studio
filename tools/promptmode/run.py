@@ -22,6 +22,7 @@ sys.path.insert(0, str(HERE))
 import voice_first  # noqa: E402
 import recipes_build  # noqa: E402
 import art  # noqa: E402
+import artcheck  # noqa: E402
 import library  # noqa: E402
 
 RM = ROOT / "remotion"
@@ -534,6 +535,45 @@ _story = None
 _story_cache = {}
 
 
+_art_rejects = 0
+_round = 1
+BEST_OF = max(1, min(3, int(os.environ.get("PM_BEST_OF") or "1")))
+
+
+def score_candidate(text):
+    """Lower is better: (hard problems, art findings, -scenes with art, -distinct recipes)."""
+    parsed = parse_reply(text)
+    if not 3 <= len(parsed["lines"]) <= 10 or not parsed["code"]:
+        return (99, 0, 0, 0)
+    story, errs = recipes_build.validate_storyboard(parsed["code"], len(parsed["lines"]))
+    if errs:
+        return (len(errs), 0, 0, 0)
+    probs, _ = art.prepare_art(story)
+    seen = artcheck.check_story(story, log, SAFE_ENV)
+    return (len(probs), len(seen), -sum(1 for s in story["scenes"] if s.get("artSvg")),
+            -len({s["recipe"] for s in story["scenes"]}))
+
+
+def first_reply(call, system, messages):
+    """Best of N (PM_BEST_OF, default 1). Each extra candidate is one extra model call."""
+    reply = call(system, messages)
+    if BEST_OF == 1 or not recipes_active():
+        return reply
+    global LAST_MODEL
+    found = [(score_candidate(reply), 0, reply, LAST_MODEL)]
+    for i in range(1, BEST_OF):
+        try:
+            other = call(system, messages)
+        except RuntimeError as e:
+            log(f"best-of: stopping early ({str(e)[:120]})")
+            break
+        found.append((score_candidate(other), i, other, LAST_MODEL))
+    best = min(found)
+    log("best-of scores: " + ", ".join(str(f[0]) for f in found) + f" -> picked #{best[1] + 1}")
+    LAST_MODEL = best[3]
+    return best[2]
+
+
 def get_story(text, n):
     """Validate the storyboard, then resolve icons / sanitise drawn svgs (cached per storyboard text)."""
     key = (text, n)
@@ -544,6 +584,14 @@ def get_story(text, n):
         probs, notes = art.prepare_art(story)
         for note in notes:
             log("art note: " + note)
+        if not probs:
+            global _art_rejects
+            seen = artcheck.check_story(story, log, SAFE_ENV)
+            if seen and _art_rejects < 2 and _round < MAX_ROUNDS - 1:   # never spend the last rounds on art
+                _art_rejects += 1
+                return None, seen   # not cached: a resent storyboard is judged again
+            elif seen:
+                log("art note: shipping despite: " + "; ".join(seen))
         if probs:
             story, errs = None, probs
         else:
@@ -765,8 +813,9 @@ def main():
 
     for rnd in range(1, MAX_ROUNDS + 1):
         rounds_used = rnd
+        globals()["_round"] = rnd
         log(f"--- round {rnd}/{MAX_ROUNDS}")
-        reply = call(system, messages)
+        reply = first_reply(call, system, messages) if rnd == 1 else call(system, messages)
         messages.append({"role": "assistant", "text": reply})
         (OUT / f"reply_{rnd}.txt").write_text(reply)
 
