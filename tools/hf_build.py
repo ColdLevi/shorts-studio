@@ -12,13 +12,14 @@ import argparse, array, html, json, math, os, random, re, shutil, subprocess, sy
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import hf_title as HT  # step-hf-title
+import hf_editorial as HE
 GSAP = "https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"
 VIDEO_EXT = (".mp4", ".mov", ".webm", ".m4v")
 
 
 # weights each Google font really has (asking for a missing one makes the stylesheet fail)
 WEIGHTS = {"Inter": "400;600;800", "Montserrat": "600;800;900", "Playfair Display": "400;700;800", "Poppins": "600;800;900",
-           "Space Grotesk": "500;700", "Oswald": "500;700", "Lora": "600;700", "Roboto": "500;700;900"}
+           "Space Grotesk": "500;700", "Oswald": "500;700", "Lora": "600;700", "Roboto": "500;700;900", "Fraunces": "600;800"}
 
 
 def r3(x):
@@ -274,6 +275,8 @@ def build(pid, captions="auto"):
     shutil.rmtree(out, ignore_errors=True)
     os.makedirs(out)
     A, comp, notes = Assets(pid, out), Comp(), []
+    look_ed = HE.is_editorial(captions, st)
+    dfont = "Fraunces" if look_ed else ((st.get("title") or {}).get("font") or st.get("font") or "Inter")
 
     cycle = [x for x in st.get("transitions") or [] if x]
     default_tr = st.get("transition") or {"type": "fade", "duration": 0.35}
@@ -339,8 +342,13 @@ def build(pid, captions="auto"):
                 layers += '<img class="fill blurbg" src="%s" alt="">' % rel
                 notes.append("%s: picture shape does not match the video, shown with a blurred fill" % c.get("id"))
             layers += '<img id="%sbg" class="fill" src="%s" alt=""%s%s>' % (wrap, rel, pos, ' data-contain="1"' if fit != "cover" else "")
+            dts = [ly for ly in (tr.get("layers") or []) if ly.get("kind") == "depth-text" and ly.get("anchor") == c.get("id")]
+            dt = HE.depth(dts[0], c, A, wrap, pos, W, H, u, look_ed, dfont, end) if (dts and fit == "cover") else None
+            if dt:
+                layers += dt[0]
             comp.clip(wrap + "c", start, dur, '<div id="%s" class="full">%s</div>' % (wrap, layers), i + 1)
             cam = cam_for(c, i, st.get("motion"))
+            camsel = "#%sbg" % wrap + (", #%scut" % wrap if dt else "")
             # One layer only. A cut-out drawn over the same picture shows every subject twice once they move apart.
             base = 1.09 if fit == "cover" else 1.0
             steps = 12
@@ -351,8 +359,13 @@ def build(pid, captions="auto"):
                     x = y = 0
                 frames.append({"xPercent": r3(x * 100), "yPercent": r3(y * 100), "scale": round(base * z, 4)})
             for n in range(steps):
-                comp.fromTo("#%sbg" % wrap, frames[n], dict(frames[n + 1], duration=r3(dur / steps), ease="none"), start + dur * n / steps)
-            comp.set("#%sbg" % wrap, frames[0], 0)
+                comp.fromTo(camsel, frames[n], dict(frames[n + 1], duration=r3(dur / steps), ease="none"), start + dur * n / steps)
+            comp.set(camsel, frames[0], 0)
+            for op in (dt[1] if dt else []):
+                if op[0] == "set":
+                    comp.set(op[1], op[2], op[3])
+                else:
+                    comp.fromTo(op[1], op[2], op[3], op[4])
         if kind != "cut" and d:
             comp.set("#" + wrap, {"opacity": 1}, 0)
             enter(comp, "#" + wrap, kind, start, d, W)
@@ -369,7 +382,7 @@ def build(pid, captions="auto"):
     cap = tr.get("captions") or {}
     cst = dict(st.get("caption") or {}, **(cap.get("style") or {}))
     preset = cst.get("preset") or "bold-pop"
-    mode = captions
+    mode = "subtitle" if (look_ed and captions != "off") else captions
     if mode == "project":
         mode = "off" if preset == "none" else "subtitle" if preset in ("subtitle", "clean") else "bold"
     if mode == "auto":
@@ -394,7 +407,7 @@ def build(pid, captions="auto"):
             if e - s <= 0.02:
                 continue
             spans = " ".join('<span id="w%d_%d">%s</span>' % (n, j, html.escape(w["word"] if mode == "subtitle" else w["word"].rstrip(".,;:"))) for j, w in enumerate(g))
-            comp.clip("cap%d" % n, s, e - s, '<div class="cap" style="%s"><div id="cap%din" class="%s" style="font-size:%dpx">%s</div></div>' % (place, n, mode, size, spans), z)
+            comp.clip("cap%d" % n, s, e - s, '<div class="cap" style="%s"><div id="cap%din" class="%s" style="font-size:%dpx">%s</div></div>' % (place, n, ("subtitle editorial" if look_ed else mode), size, spans), z)
             comp.fromTo("#cap%din" % n, {"opacity": 0, "y": 18 * u}, {"opacity": 1, "y": 0, "duration": r3(min(0.18, e - s)), "ease": "power2.out"}, s)
             if mode == "bold":
                 for j, w in enumerate(g):
@@ -419,9 +432,9 @@ def build(pid, captions="auto"):
             corner = ly["kind"] == "corner-text"
             align = ("right" if "r" in str(ly.get("side", "tl")) else "left") if corner else "center"
             texts.append((ly["start"], ly["end"], ly["text"], ly.get("y", 0.14), align, 72 if corner else 130))
-        elif ly.get("kind") != "color-wash":
+        elif ly.get("kind") not in ("color-wash", "depth-text"):
             notes.append("motion layer not ported: %s" % ly.get("kind"))
-    font = (st.get("title") or {}).get("font") or st.get("font") or "Inter"
+    font = dfont
     for n, (s, e, text, y, align, size) in enumerate(texts):
         e = min(e, total)
         if e - s <= 0.1:
@@ -490,11 +503,11 @@ def build(pid, captions="auto"):
         for n in range(int(total * 12)):
             comp.set("#grain", {"x": (n * 149) % 384 - 192, "y": (n * 241) % 384 - 192}, n / 12)
 
-    families = sorted({font, cst.get("font") or "Inter", "Inter", "Montserrat"})
+    families = sorted({font, cst.get("font") or "Inter", "Inter", "Montserrat"} | ({"Fraunces"} if look_ed else set()))
     css_font = lambda f: re.sub(r"[^A-Za-z0-9 ]", "", str(f))
     links = "".join('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=%s%s&display=block">'
                     % (css_font(f).replace(" ", "+"), ":wght@" + WEIGHTS[css_font(f)] if css_font(f) in WEIGHTS else "") for f in families)
-    cap_font = css_font(cst.get("font") or "Inter") if (cst.get("preset") not in (None, "none")) else "Inter"
+    cap_font = "Inter" if look_ed else (css_font(cst.get("font") or "Inter") if (cst.get("preset") not in (None, "none")) else "Inter")
     doc = """<!doctype html>
 <html><head><meta charset="utf-8">%(links)s
 <style>
@@ -514,6 +527,7 @@ body{width:%(W)dpx;height:%(H)dpx;overflow:hidden;background:#0b0b0f}
 .leak{position:absolute;inset:0}
 #grain{position:absolute;inset:-200px;pointer-events:none;mix-blend-mode:overlay;background:url(assets/grain.png)}
 .txt{position:absolute;left:6%%;right:6%%;font-family:'%(font)s',serif;font-weight:800;color:#fff;text-shadow:0 .05em .25em rgba(0,0,0,.75)}
+%(edcss)s
 </style></head>
 <body>
 <div id="stage" data-composition-id="studio" data-start="0" data-width="%(W)d" data-height="%(H)d" data-duration="%(total)s" data-fps="%(fps)d">
@@ -529,7 +543,7 @@ window.__timelines["studio"] = tl;
 </script>
 </body></html>
 """ % {"links": links, "W": W, "H": H, "blur": 40 * u, "capfont": cap_font, "font": css_font(font), "total": r3(total), "fps": fps,
-       "body": "\n".join(comp.body), "shade": z - 1, "gsap": GSAP, "tweens": "\n".join(comp.tw)}
+       "body": "\n".join(comp.body), "shade": z - 1, "gsap": GSAP, "tweens": "\n".join(comp.tw), "edcss": HE.CSS if look_ed else ""}
     open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(doc)
     open(os.path.join(out, "report.txt"), "w").write("\n".join(notes))
     print("built %s: %dx%d, %.1fs, %d scenes, %d audio tracks" % (out, W, H, total, len(vis), n_audio))
@@ -541,7 +555,7 @@ window.__timelines["studio"] = tl;
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("project_id")
-    ap.add_argument("--captions", default="auto", choices=["auto", "project", "subtitle", "bold", "off"])
+    ap.add_argument("--captions", default="auto", choices=["auto", "project", "subtitle", "bold", "editorial", "off"])
     ap.add_argument("--check", action="store_true")
     a = ap.parse_args()
     if not re.match(r"^[A-Za-z0-9_-]+$", a.project_id):
