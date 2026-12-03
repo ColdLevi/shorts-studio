@@ -20,6 +20,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE))
 import voice_first  # noqa: E402
+import recipes_build  # noqa: E402
 
 RM = ROOT / "remotion"
 SRC = RM / "src" / "promptmode"
@@ -31,6 +32,7 @@ REVIEW = os.environ.get("PM_REVIEW", "1") == "1"
 PROVIDER = (os.environ.get("PM_PROVIDER") or "gemini").strip().lower()
 VOICE = os.environ.get("PM_VOICE", "en-US-AndrewNeural")
 RENDERER = (os.environ.get("PM_RENDERER") or "hyperframes").strip().lower()   # hyperframes | remotion
+MODE = (os.environ.get("PM_MODE") or "recipes").strip().lower()   # recipes | freeform
 HF = OUT / "hf"
 GSAP_URL = "https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"
 COMP_ID = "prompt-video"
@@ -145,35 +147,40 @@ def _gemini_once(model, system, messages):
 
 
 _dead = set()
+_cool = {}
 
 
 def call_gemini(system, messages):
-    """Try models in order. Refused models are skipped for the whole run; busy ones are retried
-    after one more pass. The last model that worked is tried first next time."""
-    global _cands, _idx, LAST_MODEL
+    """Try the best model first on every call. Models refused for this key are skipped for the
+    run; busy models are skipped for 2 minutes so a short overload does not drag us down."""
+    global _cands, LAST_MODEL
     if _cands is None:
         _cands = gemini_candidates()
         log("gemini models to try, in order: " + ", ".join(_cands))
     last = None
-    for pass_no in range(2):
-        order = _cands[_idx:] + _cands[:_idx]
-        for model in order:
-            if model in _dead:
-                continue
+    for pass_no in range(3):
+        usable = [m for m in _cands if m not in _dead]
+        if not usable:
+            break
+        ready = [m for m in usable if _cool.get(m, 0) <= time.time()]
+        if not ready:
+            wait = min(60, max(5, min(_cool[m] for m in usable) - time.time()))
+            log(f"every usable model is cooling down; waiting {wait:.0f}s")
+            time.sleep(wait)
+            continue
+        for model in ready:
             try:
                 text = _gemini_once(model, system, messages)
-                _idx = _cands.index(model)
                 LAST_MODEL = model
                 log(f"model used: {model}")
                 return text
             except ModelUnavailable as e:
                 last = e
-                log(f"{model} {'refused' if e.permanent else 'busy'}: {str(e)[:140]}")
+                log(f"{model} {'refused' if e.permanent else 'busy'}: {str(e)[:120]}")
                 if e.permanent:
                     _dead.add(model)
-        if pass_no == 0 and any(m not in _dead for m in _cands):
-            log("every usable model was busy; waiting 60s, then one more pass")
-            time.sleep(60)
+                else:
+                    _cool[model] = time.time() + 120
     raise RuntimeError("no Gemini model answered: " + str(last)[:200])
 
 
@@ -206,11 +213,15 @@ def parse_reply(text):
         return m.group(1).strip() if m else None
 
     code = grab("CODE")
+    if code is None and grab("STORYBOARD"):
+        code = grab("STORYBOARD")
     if code is None:  # model skipped the markers but gave a fenced block
         blocks = [b for b in re.findall(r"```(?:tsx|typescript|ts|jsx|html)?[ \t]*\n(.*?)```", text, re.S)
-                  if "export" in b or "<html" in b.lower()]
+                  if "export" in b or "<html" in b.lower() or '"scenes"' in b]
         code = max(blocks, key=len) if blocks else None
-    if code:
+    if code and code.lstrip().startswith("{"):
+        code = code.strip() + "\n"
+    elif code:
         code = re.sub(r"^```[a-zA-Z]*[ \t]*\n", "", code)
         code = re.sub(r"\n```\s*$", "", code).strip() + "\n"
     raw_lines = grab("LINES") or ""
@@ -473,10 +484,14 @@ def render_preview_hf(code, timings):
 
 
 def check_code(code, n_scenes):
+    if recipes_active():
+        return check_recipes(code, n_scenes)
     return check_hf(code, n_scenes) if RENDERER == "hyperframes" else check_remotion(code)
 
 
 def try_render(code, timings):
+    if recipes_active():
+        return render_preview_recipes(code, timings)
     if RENDERER == "hyperframes":
         return render_preview_hf(code, timings)
     return render_preview_remotion(code)
@@ -485,7 +500,14 @@ def try_render(code, timings):
 def final_render(code, timings):
     video = OUT / "video.mp4"
     video.unlink(missing_ok=True)
-    if RENDERER == "hyperframes":
+    if recipes_active():
+        story, errs = recipes_build.validate_storyboard(code, len(timings["scenes"]))
+        if errs:
+            return None, "\n".join(errs)
+        _write_hf(recipes_build.assemble(story, timings, GSAP_URL, COMP_ID))
+        rc, out = run(hf_cmd("render", "--quality", "standard", "--fps", "30", "--workers", "2",
+                             "-o", str(video)), HF, 2400)
+    elif RENDERER == "hyperframes":
         html, probs = inject_hf(code, timings)
         if probs:
             return None, "\n".join(probs)
@@ -497,6 +519,78 @@ def final_render(code, timings):
         rc, out = run(["npx", "remotion", "render", ENTRY, COMP, str(video), "--codec=h264",
                        "--crf=22", "--concurrency=2", "--log=warn"], RM, 1800)
     return (video if rc == 0 and video.exists() else None), out
+
+
+# ------------------------------------------------------------ recipe mode (no model code)
+def recipes_active():
+    return RENDERER == "hyperframes" and MODE == "recipes"
+
+
+_story = None
+
+
+def check_recipes(text, n):
+    global _story
+    _story, errs = recipes_build.validate_storyboard(text, n)
+    return errs
+
+
+def _write_hf(html):
+    HF.mkdir(parents=True, exist_ok=True)
+    (HF / "index.html").write_text(html)
+
+
+def render_preview_recipes(text, timings):
+    story, errs = recipes_build.validate_storyboard(text, len(timings["scenes"]))
+    if errs:
+        return errs
+    _write_hf(recipes_build.assemble(story, timings, GSAP_URL, COMP_ID))
+    if _lint_ok:
+        rc, out = run(hf_cmd("lint"), HF, 180)
+        if rc != 0:
+            log("lint reported problems (continuing, the model cannot fix engine-side lint):\n" + tail(out, 800))
+    preview = OUT / "preview.mp4"
+    preview.unlink(missing_ok=True)
+    rc, out = run(hf_cmd("render", "--quality", "draft", "--fps", "24", "--workers", "2",
+                         "-o", str(preview)), HF, 1200)
+    if rc != 0 or not preview.exists():
+        return ["The render failed. Tail of the render log:\n" + tail(out)]
+    return []
+
+
+def pixel(video, t, x, y):
+    r_ = subprocess.run(["ffmpeg", "-loglevel", "error", "-ss", str(t), "-i", str(video), "-frames:v", "1",
+                         "-vf", f"crop=1:1:{x}:{y},format=rgb24", "-f", "rawvideo", "-"], capture_output=True)
+    return tuple(r_.stdout[:3]) if len(r_.stdout) >= 3 else None
+
+
+def recipes_preflight():
+    """Render a one-scene recipe composition and check the hero is really drawn."""
+    d = OUT / "hf_preflight"
+    d.mkdir(parents=True, exist_ok=True)
+    story = {"palette": {"ink": "#0b1020", "soft": "#1b2a4a", "paper": "#f3eee4", "accent": "#ff5a36"},
+             "scenes": [{"recipe": "ripple", "shape": "circle", "bg": "ink", "tone": "accent",
+                         "dir": "right", "count": 5, "word": "TEST"}]}
+    t = {"fps": 30, "width": 1080, "height": 1920, "total": 90,
+         "scenes": [{"start": 0, "dur": 90, "speakFrom": 8, "speakFor": 60}]}
+    (d / "index.html").write_text(recipes_build.assemble(story, t, GSAP_URL, COMP_ID))
+    out = d / "p.mp4"
+    out.unlink(missing_ok=True)
+    rc, log_out = run(hf_cmd("render", "--quality", "draft", "--fps", "24", "--workers", "1", "-o", str(out)), d, 420)
+    lint_rc, lint_out = run(hf_cmd("lint"), d, 120)
+    visible = False
+    if rc == 0 and out.exists():
+        c = pixel(out, 2.0, 540, 1010)
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "2.0", "-i", str(out), "-frames:v", "1",
+                        "-vf", "scale=270:480", "-q:v", "4", str(OUT / "frame_preflight.jpg")])
+        ink = (0x0b, 0x10, 0x20)
+        visible = bool(c) and sum(abs(a - b) for a, b in zip(c, ink)) > 120
+        log(f"recipes preflight: render ok, centre pixel {c}, hero visible={visible}, lint rc={lint_rc}")
+    else:
+        log("recipes preflight render FAILED:\n" + tail(log_out))
+    if lint_rc != 0:
+        log("preflight lint output (lint will be skipped):\n" + tail(lint_out, 1200))
+    return (rc == 0 and out.exists() and visible), lint_rc == 0
 
 
 STILL = 0.12        # mean 0-255 pixel change per 0.1 s below this = frozen picture
@@ -540,9 +634,12 @@ def check_motion(timings, d=None):
             problems.append(
                 f"Scene {i + 1}: the picture is frozen for {best / 10:.1f}s while the voice is still "
                 f"speaking (around {(best_end - best) / 10:.1f}s to {best_end / 10:.1f}s of the video). "
-                "Something must keep moving through the whole spoken line: endless drift, rotation, "
-                "pulsing or flowing elements driven by sin/cos of the frame, or the hero object "
-                "progressing. Entrance springs that finish early do not count.")
+                + ("Add long, slow GSAP tweens that span the whole scene (drift, rotation, scale pulse) "
+                   "so something always moves while the line is spoken. Entrances that finish early do not count."
+                   if RENDERER == "hyperframes" else
+                   "Something must keep moving through the whole spoken line: endless drift, rotation, "
+                   "pulsing or flowing elements driven by sin/cos of the frame, or the hero object "
+                   "progressing. Entrance springs that finish early do not count."))
     return problems
 
 
@@ -561,10 +658,27 @@ def extract_frames(timings):
     return paths
 
 
-FIX_TEXT = ("Your code failed these checks:\n{problems}\n\nReturn ONLY a <<<CODE>>> ... <<<END>>> block "
-            "with the complete corrected file. Keep the spoken lines unchanged; do not output LINES.")
+def fix_text(problems):
+    tag = "STORYBOARD" if recipes_active() else "CODE"
+    what = "the complete corrected storyboard JSON" if recipes_active() else "the complete corrected file"
+    return (f"Your answer failed these checks:\n{problems}\n\nReturn ONLY a <<<{tag}>>> ... <<<END>>> block "
+            f"with {what}. Keep the spoken lines unchanged; do not output LINES.")
 
-REVIEW_TEXT = ("These are frames from your rendered video, in order: for each scene, a frame at 25% and at "
+
+def review_text():
+    if recipes_active():
+        return ("These are frames from your rendered video, in order: for each scene, a frame at 25% and at "
+                "75% of the scene (scene 1 first), portrait 1080x1920.\n"
+                "Check: does each scene's recipe and shape show what its spoken line says? Is the word "
+                "readable and short? Is there enough contrast between the hero and the background? Do "
+                "neighbouring scenes look different enough? Does the story build to a resolution?\n"
+                "If everything is fine, reply with exactly: OK\n"
+                "Otherwise reply with ONLY a <<<STORYBOARD>>> ... <<<END>>> block with the complete corrected "
+                "JSON, changing only what is needed. Keep the spoken lines unchanged.")
+    return REVIEW_FREEFORM
+
+
+REVIEW_FREEFORM = ("These are frames from your rendered video, in order: for each scene, a frame at 25% and at "
                "75% of the scene (scene 1 first). The picture is portrait 1080x1920.\n"
                "Check against the hard bans and the quality rules: does any scene look like a UI card, "
                "panel or dashboard? Are there kicker labels, tags, pills, a title, or a printed sentence "
@@ -579,13 +693,14 @@ REVIEW_TEXT = ("These are frames from your rendered video, in order: for each sc
 
 def get_prompt():
     prompt = (os.environ.get("PM_PROMPT") or "").strip()
-    global PROVIDER, RENDERER
+    global PROVIDER, RENDERER, MODE
     req = ROOT / "prompt-mode" / "request.json"
     if not prompt and req.exists():
         data = json.loads(req.read_text())
         prompt = (data.get("prompt") or "").strip()
         PROVIDER = (data.get("provider") or PROVIDER).lower()
         RENDERER = (data.get("renderer") or RENDERER).lower()
+        MODE = (data.get("mode") or MODE).lower()
     if not prompt:
         raise SystemExit("no prompt given (PM_PROMPT or prompt-mode/request.json)")
     return prompt[:4000]
@@ -595,11 +710,18 @@ def main():
     OUT.mkdir(exist_ok=True)
     prompt = get_prompt()
     call = call_claude if PROVIDER in ("claude", "anthropic") else call_gemini
-    system = (HERE / ("system_prompt_hf.md" if RENDERER == "hyperframes" else "system_prompt.md")).read_text()
-    log(f"renderer={RENDERER} provider={PROVIDER} rounds<={MAX_ROUNDS} review={REVIEW}")
+    global MODE
+    if RENDERER == "remotion":
+        MODE = "freeform"
+    if recipes_active():
+        sysfile = "system_prompt_recipes.md"
+    else:
+        sysfile = "system_prompt_hf.md" if RENDERER == "hyperframes" else "system_prompt.md"
+    system = (HERE / sysfile).read_text()
+    log(f"renderer={RENDERER} mode={MODE} provider={PROVIDER} rounds<={MAX_ROUNDS} review={REVIEW}")
     if RENDERER == "hyperframes":
         global _lint_ok
-        ok, _lint_ok = hf_preflight()
+        ok, _lint_ok = recipes_preflight() if recipes_active() else hf_preflight()
         if not ok:
             log("FAILED: HyperFrames could not render a minimal test file on this runner "
                 "(see log above). Run again with renderer=remotion to get a video now.")
@@ -609,6 +731,7 @@ def main():
     messages = [{"role": "user", "text": "Video prompt from the user:\n\n" + prompt}]
     lines = title = timings = None
     good_code = None
+    soft_code = None
     reviewed = reviewing = False
     rounds_used = 0
 
@@ -645,14 +768,20 @@ def main():
             if not problems:
                 problems = try_render(parsed["code"], timings)
             if not problems:
-                problems = check_motion(timings)
+                motion = check_motion(timings)
+                if motion and recipes_active():
+                    log("motion note (recipes keep everything moving; not sent back to the model): "
+                        + motion[0].split(" Add")[0].split(" Something")[0])
+                elif motion:
+                    problems = motion
+                    soft_code = parsed["code"]    # renders fine; only a still moment: usable as a last resort
 
         if problems:
             log("problems:\n" + "\n".join("  - " + p.splitlines()[0] for p in problems))
             if rnd == MAX_ROUNDS:
                 break
             messages.append({"role": "user",
-                             "text": FIX_TEXT.format(problems="\n".join("- " + p for p in problems))})
+                             "text": fix_text("\n".join("- " + p for p in problems))})
             reviewing = False
             continue
 
@@ -664,16 +793,20 @@ def main():
             frames = extract_frames(timings)
             if frames:
                 reviewed = reviewing = True
-                messages.append({"role": "user", "text": REVIEW_TEXT, "images": frames})
+                messages.append({"role": "user", "text": review_text(), "images": frames})
                 continue
         break
 
+    used_soft = False
+    if not good_code and soft_code and timings:
+        good_code, used_soft = soft_code, True
+        log("shipping the best version that rendered; it has a still moment the model could not fix")
     if not good_code or not timings:
-        log("FAILED: no version of the code passed the checks")
+        log("FAILED: no version passed the checks")
         sys.exit(1)
 
     log(f"final render ({RENDERER})")
-    (OUT / ("index.html" if RENDERER == "hyperframes" else "Video.tsx")).write_text(good_code)
+    (OUT / ("storyboard.json" if recipes_active() else "index.html" if RENDERER == "hyperframes" else "Video.tsx")).write_text(good_code)
     video, out = final_render(good_code, timings)
     if not video:
         log("FAILED: final render\n" + tail(out))
@@ -686,10 +819,11 @@ def main():
     if r.returncode != 0:
         log("FAILED: mux")
         sys.exit(1)
-    (OUT / "caption.txt").write_text((title or "") + f"\n[{RENDERER} | {LAST_MODEL or PROVIDER}]")
+    (OUT / "caption.txt").write_text((title or "") + f"\n[{RENDERER}/{MODE} | {LAST_MODEL or PROVIDER}]"
+                                     + (" (has a still moment)" if used_soft else ""))
     (OUT / "summary.json").write_text(json.dumps({
         "title": title, "lines": lines, "provider": PROVIDER, "rounds": rounds_used,
-        "renderer": RENDERER, "model": LAST_MODEL, "seconds": timings["seconds"]}, indent=2))
+        "renderer": RENDERER, "mode": MODE, "model": LAST_MODEL, "seconds": timings["seconds"]}, indent=2))
     log(f"done: {final} ({final.stat().st_size // 1024} KB, {timings['seconds']}s)")
 
 

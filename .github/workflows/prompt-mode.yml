@@ -27,6 +27,12 @@ on:
         default: hyperframes
         type: choice
         options: [hyperframes, remotion]
+      mode:
+        description: "recipes (pre-built scenes, model fills data) or freeform (model writes code)"
+        required: false
+        default: recipes
+        type: choice
+        options: [recipes, freeform]
   repository_dispatch:
     types: [prompt-video]
   push:
@@ -83,6 +89,7 @@ jobs:
         env:
           PM_PROMPT: ${{ github.event.inputs.prompt || github.event.client_payload.prompt }}
           PM_RENDERER: ${{ github.event.inputs.renderer || github.event.client_payload.renderer || '' }}
+          PM_MODE: ${{ github.event.inputs.mode || github.event.client_payload.mode || '' }}
           PM_PROVIDER: ${{ github.event.inputs.provider || github.event.client_payload.provider || 'gemini' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.PM_GEMINI_MODEL }}
@@ -108,6 +115,8 @@ jobs:
             pm-out/log.txt
             pm-out/summary.json
             pm-out/Video.tsx
+            pm-out/index.html
+            pm-out/storyboard.json
             pm-out/reply_*.txt
             pm-out/frame_*.jpg
 

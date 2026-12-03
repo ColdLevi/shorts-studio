@@ -3,7 +3,7 @@ export const timings: any = {
   "fps": 30,
   "width": 1080,
   "height": 1920,
-  "total": 477,
+  "total": 666,
   "scenes": [
     {
       "start": 0,
@@ -25,9 +25,15 @@ export const timings: any = {
     },
     {
       "start": 300,
-      "dur": 177,
+      "dur": 158,
       "speakFrom": 6,
       "speakFor": 150
+    },
+    {
+      "start": 458,
+      "dur": 208,
+      "speakFrom": 6,
+      "speakFor": 180
     }
   ]
 };
