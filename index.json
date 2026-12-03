@@ -1,0 +1,115 @@
+[
+ {
+  "kind": "icon",
+  "query": "eye",
+  "icon": "lucide:eye",
+  "tags": [
+   "have",
+   "tried",
+   "catch",
+   "reflection",
+   "blinking",
+   "mirror",
+   "failed",
+   "see",
+   "eyes",
+   "move"
+  ],
+  "uses": 1,
+  "added": 1796287329
+ },
+ {
+  "kind": "icon",
+  "query": "running",
+  "icon": "lucide:person-running",
+  "tags": [
+   "eyes",
+   "dart",
+   "rapidly",
+   "across",
+   "room",
+   "day",
+   "long",
+   "taking",
+   "thousands",
+   "tiny"
+  ],
+  "uses": 1,
+  "added": 1796287329
+ },
+ {
+  "kind": "svg",
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"30\" y=\"64\" width=\"96\" height=\"72\" rx=\"14\" /><path d=\"M126 88l44-22v68l-44-22\" /><circle cx=\"78\" cy=\"100\" r=\"14\" stroke=\"@accent\" /></svg>",
+  "tags": [
+   "yet",
+   "view",
+   "blurs",
+   "shakes",
+   "jumps",
+   "around",
+   "like",
+   "cheap",
+   "home",
+   "video"
+  ],
+  "uses": 1,
+  "added": 1796287329
+ },
+ {
+  "kind": "icon",
+  "query": "brain",
+  "icon": "lucide:brain",
+  "tags": [
+   "deep",
+   "inside",
+   "brain",
+   "clever",
+   "mechanism",
+   "hits",
+   "pause",
+   "button",
+   "vision",
+   "see"
+  ],
+  "uses": 1,
+  "added": 1796287329
+ },
+ {
+  "kind": "icon",
+  "query": "power",
+  "icon": "lucide:power",
+  "tags": [
+   "whenever",
+   "eyes",
+   "shift",
+   "focus",
+   "visual",
+   "cortex",
+   "temporarily",
+   "turns",
+   "feed",
+   "see"
+  ],
+  "uses": 1,
+  "added": 1796287329
+ },
+ {
+  "kind": "icon",
+  "query": "sparkles",
+  "icon": "lucide:sparkles",
+  "tags": [
+   "silent",
+   "trick",
+   "prevents",
+   "getting",
+   "dizzy",
+   "keeps",
+   "world",
+   "completely",
+   "steady",
+   "see"
+  ],
+  "uses": 1,
+  "added": 1796287329
+ }
+]
