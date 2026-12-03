@@ -2,5 +2,6 @@
   "prompt": "why you never see your own eyes move",
   "provider": "gemini",
   "renderer": "hyperframes",
-  "ts": 1796246605
+  "mode": "recipes",
+  "ts": 1796266070
 }
