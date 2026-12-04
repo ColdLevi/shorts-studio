@@ -160,12 +160,15 @@ jobs:
           CHAT: ${{ github.event.inputs.chat_id || github.event.client_payload.chat_id || secrets.CHAT_ID }}
           RESULT: ${{ needs.make.result }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          RUN_NO: ${{ github.run_id }}
         run: |
           if [ "$RESULT" = "success" ]; then
+            KB="{\"inline_keyboard\":[[{\"text\":\"👍 Keep this style\",\"callback_data\":\"lib:up:$RUN_NO\"},{\"text\":\"👎 Skip\",\"callback_data\":\"lib:down:$RUN_NO\"}]]}"
             curl -sS --fail-with-body \
               -F chat_id="$CHAT" -F video=@video/final.mp4 \
               -F supports_streaming=true -F width=1080 -F height=1920 \
               -F caption="$(head -c 300 video/caption.txt)" \
+              -F reply_markup="$KB" \
               "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendVideo"
           else
             curl -sS --fail-with-body \
@@ -201,7 +204,7 @@ jobs:
           name: learn
           path: learn
 
-      - name: Merge into the art library
+      - name: Hold learnings until you approve them in Telegram
         run: |
           if [ ! -f learn/learn.json ]; then echo "nothing to learn from this run"; exit 0; fi
           if [ ! -d lib/.git ]; then
@@ -210,13 +213,14 @@ jobs:
             git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
             cd ..
           fi
-          python3 code/tools/promptmode/learn_merge.py lib learn/learn.json
+          mkdir -p lib/pending
+          cp learn/learn.json "lib/pending/${{ github.run_id }}.json"
           cd lib
           git config user.name "prompt-mode"
           git config user.email "prompt-mode@users.noreply.github.com"
-          git add index.json
+          git add pending
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
-          git commit -q -m "art-library: learn from run ${{ github.run_id }}"
+          git commit -q -m "art-library: pending learnings from run ${{ github.run_id }}"
           for i in 1 2 3; do
             git push origin HEAD:art-library && break
             git pull -q --rebase origin art-library || true
