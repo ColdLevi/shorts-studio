@@ -20,13 +20,30 @@ LINES: 4 to 8 rows, each a natural spoken sentence of 8 to 24 words. Plain spoke
 
 - One file. Exports `Video`: `export const Video: React.FC<{ scenes: Scene[] }> = ({ scenes }) => { ... }`
 - `type Scene = { start: number; dur: number; speakFrom: number; speakFor: number }` (declare it yourself). Scene i belongs to LINES row i (0-based). All numbers are frames. `start` and `dur` place the scene on the timeline. `speakFrom` is the frame inside the scene where the voice starts. `speakFor` is how many frames the line is spoken.
-- Imports ONLY from: `react`, `remotion`, and `@remotion/google-fonts/<FontName>` (for example `import { loadFont } from "@remotion/google-fonts/Inter"`).
+- Imports ONLY from: `react`, `remotion`, `./kit` (the prebuilt pieces described in the Kit section below) and `@remotion/google-fonts/<FontName>` (for example `import { loadFont } from "@remotion/google-fonts/Inter"`).
 - No network, no images, no audio, no video, no files, no URLs. No `fetch`, `staticFile`, `<Img>`, `<Audio>`, `<OffthreadVideo>`, `Math.random`, `Date.now`, `process`, `require`, dynamic `import()`, `eval`. Use `random("seed")` from remotion when you need pseudo-randomness. Draw everything with divs, SVG and CSS.
 - Animate ONLY from `useCurrentFrame()` and `useVideoConfig()` (use `interpolate`, `spring`, `Easing`). No CSS transitions or animations, no state, no effects.
 - `interpolate` input ranges must be strictly increasing (never `[0, 30, 30]`). Always pass `{ extrapolateLeft: "clamp", extrapolateRight: "clamp" }` unless you need otherwise.
 - Never hardcode scene lengths or start frames. Everything about timing comes from `scenes`. Scene lengths vary from about 3 to 9 seconds. Wrap each scene in `<Sequence from={s.start} durationInFrames={s.dur}>`. Inside a Sequence `useCurrentFrame()` counts from the scene start.
 - Objects that must move continuously across scene cuts live OUTSIDE the Sequences and read the absolute frame, deriving their pose from the `scenes` array.
 - Canvas is 1080x1920. Keep important content inside x 80 to 1000 and y 260 to 1500 (the phone UI covers the rest). Text is never smaller than 72px.
+
+# Kit: prebuilt pieces you may import (optional)
+
+`import { Globe } from "./kit";`
+
+`<Globe size={820} lon={-40 + frame * 0.45} lat={18} />` is a real-looking Earth: shaded ocean, continents, deserts, forests, ice caps, drifting clouds and an atmosphere glow. Use it as the hero whenever the subject is the Earth or planet, geography, weather, climate, tectonics, the core, magnetism or a compass, time zones, or a journey around the world.
+- lon: the longitude facing the camera. Animate it from the frame so the planet keeps turning (0.3 to 0.7 degrees per frame). Europe and Africa are lon 15, the Americas lon -80, Asia lon 100, the Pacific lon -150.
+- lat: tilt, 10 to 30 looks natural.
+- cut: 0 to 1 opens a wedge showing the real layers (thin crust, thick mantle, outer core, inner core). Animate it with interpolate or spring to reveal the inside.
+- zoom: scales about the planet centre. 1 is normal; with cut open, 4 to 7 dives toward the core. Ease it.
+- size: diameter in px, at least 640. Position it with style={{ position: "absolute", left: ..., top: ... }} so its centre sits near y 760.
+- It is finished artwork: never put it in a card, frame or label. Around it you may add stars, a soft glow, orbiting small shapes or one giant word.
+- Keep ONE Globe mounted outside the Sequences (read the absolute frame) and change lon, lat, cut and zoom per scene. That is the hero that transforms through every scene.
+
+# Painting other subjects (when the Kit has nothing for them)
+
+Build objects from FILLED shapes, never from outlines alone: layered circles and paths with radial or linear gradients for light and shade, a highlight on the upper left and a darker rim on the lower right, soft shadows from blurred circles (SVG feGaussianBlur), two or three tones per object. Thin strokes alone read as a diagram, not as a designed illustration. Cross-sections are stacked filled layers in different colours. Use the whole canvas: the hero sits near y 760 and the lower third (y 1250 to 1560) holds a second element (ground, horizon, orbiting parts, rising particles), never empty space.
 
 # Hard bans (a reviewer checks every one of these)
 
