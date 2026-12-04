@@ -70,18 +70,17 @@ The hero is just a glossy shape until you put the SUBJECT on it. At least half o
 - ink and paper must contrast strongly; accent must stand out against ink.
 - Order the scenes as a story: hook, explanation, twist, payoff. Make the last scene feel like a resolution.
 
-# Example (a DIFFERENT topic: "how a vaccine trains your immune system", 5 lines). Never reuse its words, icons, colours or scene order; design for the actual prompt.
+# Format reminder (placeholders only; invent every real value yourself)
 
 {
-  "palette": { "ink": "#0e1424", "soft": "#18233d", "paper": "#f4f1ea", "accent": "#35d0a0" },
+  "palette": { "ink": "<very dark hex>", "soft": "<slightly lighter hex>", "paper": "<very light hex>", "accent": "<strong hex>" },
   "scenes": [
-    { "recipe": "push", "shape": "circle", "bg": "ink", "tone": "accent", "word": "VIRUS", "art": { "icon": ["virus", "bacteria"] } },
-    { "recipe": "split", "shape": "diamond", "shape2": "circle", "bg": "soft", "tone": "paper", "art": { "icon": ["syringe", "needle"] } },
-    { "recipe": "orbit", "shape": "star", "bg": "paper", "tone": "ink", "count": 6, "art": { "icon": ["shield"] } },
-    { "recipe": "flow", "shape": "blob", "bg": "ink", "tone": "accent", "dir": "up", "art": { "icon": ["brain"] } },
-    { "recipe": "ripple", "shape": "circle", "bg": "accent", "tone": "paper", "word": "READY", "art": { "icon": ["shield check", "shield"] } }
+    { "recipe": "<recipe>", "shape": "<shape>", "bg": "<ink|soft|paper|accent>", "tone": "<ink|soft|paper|accent>", "word": "<WORD>", "art": { "icon": ["<common noun>", "<fallback noun>"] } },
+    { "recipe": "<a different recipe>", "shape": "<a different shape>", "shape2": "<only for split>", "bg": "<another colour>", "tone": "<colour>", "dir": "<left|right|up|down>", "count": 5, "art": { "svg": "<svg ...>...</svg>" } }
   ]
 }
+
+This only shows the shape of the answer. Pick the palette, recipes, shapes, icons, words and the order of scenes fresh from the subject of THIS prompt. Do not copy values from the format above or from the svg example earlier. A different video must look and sound different from this one: vary which recipe opens the story and which shape carries the key moment.
 
 # Later rounds
 

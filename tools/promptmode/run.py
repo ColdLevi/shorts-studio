@@ -761,6 +761,77 @@ REVIEW_FREEFORM = ("These are frames from your rendered video, in order: for eac
                "file, changing only what is needed. Keep the spoken lines unchanged.")
 
 
+# PM2_PROVIDER BEGIN
+def call_openai_style(system, messages):
+    """OpenAI-compatible chat call (OpenRouter by default). Same contract as call_gemini:
+    messages = [{"role", "text", "images"?}], returns the reply text, sets LAST_MODEL."""
+    global LAST_MODEL
+    key = (os.environ.get("OPENROUTER_API_KEY") or "").strip()
+    if not key:
+        raise ModelUnavailable("OPENROUTER_API_KEY is not set", permanent=True)
+    url = (os.environ.get("PM_OPENROUTER_URL") or "https://openrouter.ai/api/v1/chat/completions").strip()
+    model = (os.environ.get("PM_OPENROUTER_MODEL") or "openrouter/free").strip()
+
+    def build(with_images):
+        msgs = [{"role": "system", "content": system}]
+        for m in messages:
+            imgs = m.get("images", []) if with_images else []
+            text = m["text"]
+            if not with_images and m.get("images"):
+                text += ("\n\n(The frames could not be attached to this request. Reply OK unless you "
+                         "already know of a defect.)")
+            if imgs:
+                content = [{"type": "text", "text": text}]
+                for img in imgs:
+                    content.append({"type": "image_url",
+                                    "image_url": {"url": "data:image/jpeg;base64," + _b64(img)}})
+            else:
+                content = text
+            role = "assistant" if m.get("role") in ("assistant", "model") else "user"
+            msgs.append({"role": role, "content": content})
+        return msgs
+
+    headers = {"Authorization": "Bearer " + key, "X-Title": "shorts-studio prompt-mode"}
+    body = {"model": model, "messages": build(True), "max_tokens": 16000, "temperature": 0.9}
+    has_images = any(m.get("images") for m in messages)
+    try:
+        data = post_json(url, headers, body, timeout=400, attempts=2)
+    except ModelUnavailable:
+        raise
+    except RuntimeError as e:
+        if not has_images:
+            raise
+        log("openrouter: request with images failed (" + str(e)[:120] + "), retrying without images")
+        body["messages"] = build(False)
+        data = post_json(url, headers, body, timeout=400, attempts=2)
+    try:
+        content = data["choices"][0]["message"]["content"]
+    except (KeyError, IndexError, TypeError):
+        raise ModelUnavailable("openrouter: unexpected response: " + str(data)[:200], permanent=False)
+    if isinstance(content, list):
+        content = "".join(p.get("text", "") for p in content if isinstance(p, dict))
+    if not isinstance(content, str) or not content.strip():
+        raise ModelUnavailable("openrouter: empty reply", permanent=False)
+    LAST_MODEL = "openrouter:" + str(data.get("model") or model)
+    log("openrouter: answered by " + LAST_MODEL)
+    return content
+
+
+def call_with_fallback(primary):
+    """Use the primary provider; if it is down or out of quota and OPENROUTER_API_KEY is set,
+    answer the same request through OpenRouter instead."""
+    def call(system, messages):
+        try:
+            return primary(system, messages)
+        except RuntimeError as e:
+            if not (os.environ.get("OPENROUTER_API_KEY") or "").strip():
+                raise
+            log("fallback: " + getattr(primary, "__name__", "primary") + " failed ("
+                + str(e)[:160].replace("\n", " ") + "); trying OpenRouter")
+            return call_openai_style(system, messages)
+    return call
+# PM2_PROVIDER END
+
 def get_prompt():
     prompt = (os.environ.get("PM_PROMPT") or "").strip()
     global PROVIDER, RENDERER, MODE
@@ -779,7 +850,10 @@ def get_prompt():
 def main():
     OUT.mkdir(exist_ok=True)
     prompt = get_prompt()
-    call = call_claude if PROVIDER in ("claude", "anthropic") else call_gemini
+    if PROVIDER in ("openrouter", "openai"):
+        call = call_openai_style
+    else:
+        call = call_with_fallback(call_claude if PROVIDER in ("claude", "anthropic") else call_gemini)
     global MODE
     if RENDERER == "remotion":
         MODE = "freeform"

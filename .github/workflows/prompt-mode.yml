@@ -20,7 +20,7 @@ on:
         required: false
         default: gemini
         type: choice
-        options: [gemini, claude]
+        options: [gemini, claude, openrouter]
       renderer:
         description: "hyperframes (HTML + GSAP) or remotion (React)"
         required: false
@@ -104,6 +104,8 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.PM_GEMINI_MODEL }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          PM_OPENROUTER_MODEL: ${{ vars.PM_OPENROUTER_MODEL }}
         run: python3 tools/promptmode/run.py
 
       - name: Upload video
