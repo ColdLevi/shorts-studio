@@ -1,0 +1,73 @@
+name: lib-approve
+
+# Started by the Telegram bot when you tap 👍 or 👎 under a prompt-mode video.
+# approve: merge that run's pending learnings into the art library index. reject: delete them.
+# NOTE: workflow_dispatch only works for a workflow file that exists on the default branch (main).
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "prompt-mode run id (digits only)"
+        required: true
+        type: string
+      decision:
+        description: "approve or reject"
+        required: true
+        type: choice
+        options: [approve, reject]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: art-library
+  cancel-in-progress: false
+
+jobs:
+  decide:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Validate inputs
+        env:
+          RUN_ID: ${{ inputs.run_id }}
+        run: |
+          case "$RUN_ID" in ''|*[!0-9]*) echo "bad run id"; exit 1;; esac
+
+      - uses: actions/checkout@v4
+        with:
+          ref: prompt-mode
+          path: code
+          persist-credentials: false
+
+      - uses: actions/checkout@v4
+        continue-on-error: true
+        with:
+          ref: art-library
+          path: lib
+
+      - name: Apply your decision
+        env:
+          RUN_ID: ${{ inputs.run_id }}
+          DECISION: ${{ inputs.decision }}
+        run: |
+          if [ ! -d lib/.git ]; then echo "no art-library branch yet: nothing pending"; exit 0; fi
+          f="pending/${RUN_ID}.json"
+          if [ ! -f "lib/$f" ]; then echo "nothing pending for run $RUN_ID (already decided or no learnings)"; exit 0; fi
+          cd lib
+          git config user.name "prompt-mode"
+          git config user.email "prompt-mode@users.noreply.github.com"
+          if [ "$DECISION" = "approve" ]; then
+            python3 ../code/tools/promptmode/learn_merge.py . "$f"
+            git add index.json
+            msg="art-library: approved run $RUN_ID"
+          else
+            msg="art-library: rejected run $RUN_ID"
+          fi
+          git rm -q "$f"
+          git commit -q -m "$msg"
+          for i in 1 2 3; do
+            git push origin HEAD:art-library && break
+            git pull -q --rebase origin art-library || true
+            sleep 5
+          done
