@@ -5,6 +5,7 @@ as their spoken line plus a short breath, so picture and voice stay locked.
 """
 import asyncio
 import math
+import re
 import subprocess
 from pathlib import Path
 
@@ -21,20 +22,42 @@ def _dur(path):
     return float(out.decode().strip())
 
 
+# PM5_VOICE: more retries, pacing between lines, and a plain-text retry when the service rejects a line.
+_REPL = {"\u2014": ", ", "\u2013": ", ", "\u2018": "'", "\u2019": "'", "\u201c": "", "\u201d": "",
+         "\u2026": "...", "\u00b0": " degrees", "%": " percent", "&": " and ", "/": " ", "(": ", ",
+         ")": ", ", "*": "", "_": " ", "#": "", "@": "", "~": "", "+": " plus ", "=": " equals ",
+         "<": "", ">": "", "\u00d7": " times "}
+_DELAYS = (2, 5, 10, 20)     # waits between the 5 attempts for one line
+
+
+def _clean(text):
+    """Plain spoken text: no symbols a speech service might choke on."""
+    for k, v in _REPL.items():
+        text = text.replace(k, v)
+    text = re.sub(r"[^A-Za-z0-9 .,!?':;\-]", " ", text)
+    return re.sub(r"\s+", " ", text).strip() or "..."
+
+
 async def _synth(lines, voice, rate, outdir):
     import edge_tts
     for i, text in enumerate(lines):
         last = None
-        for attempt in range(3):
+        for attempt in range(len(_DELAYS) + 1):
+            say = text if attempt < 2 else _clean(text)     # attempts 3-5 use the cleaned text
             try:
-                await edge_tts.Communicate(text, voice, rate=rate).save(str(outdir / f"raw{i}.mp3"))
+                await edge_tts.Communicate(say, voice, rate=rate).save(str(outdir / f"raw{i}.mp3"))
                 last = None
+                if attempt:
+                    print(f"voice: line {i + 1} ok on attempt {attempt + 1}" + (" (cleaned text)" if attempt >= 2 else ""), flush=True)
                 break
-            except Exception as e:  # network hiccup
+            except Exception as e:  # network hiccup, throttling, service closed the connection
                 last = e
-                await asyncio.sleep(3 * (attempt + 1))
+                print(f"voice: line {i + 1} attempt {attempt + 1} failed: {e!r}"[:200], flush=True)
+                if attempt < len(_DELAYS):
+                    await asyncio.sleep(_DELAYS[attempt])
         if last:
-            raise RuntimeError(f"voice synthesis failed for line {i + 1}: {last!r}")
+            raise RuntimeError(f"voice synthesis failed for line {i + 1} ({text[:60]!r}): {last!r}")
+        await asyncio.sleep(0.7)    # do not hammer the service
 
 
 def _trim(raw, clip):
