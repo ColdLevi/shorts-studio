@@ -47,6 +47,118 @@
  },
  {
   "kind": "svg",
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"100\" cy=\"100\" r=\"70\" /><polygon points=\"100,40 120,100 80,100\" fill=\"@accent\" stroke=\"@accent\" /><polygon points=\"100,160 120,100 80,100\" /><circle cx=\"100\" cy=\"100\" r=\"8\" fill=\"@paper\" stroke=\"none\" /></svg>",
+  "tags": [
+   "tiny",
+   "needle",
+   "inside",
+   "glass",
+   "case",
+   "knows",
+   "north",
+   "even",
+   "middle",
+   "ocean"
+  ],
+  "uses": 1,
+  "added": 1796362684
+ },
+ {
+  "kind": "icon",
+  "query": "magnet",
+  "icon": "lucide:magnet",
+  "tags": [
+   "lightweight",
+   "needle",
+   "magnet",
+   "balanced",
+   "sharp",
+   "pivot",
+   "spin",
+   "friction",
+   "compass",
+   "points"
+  ],
+  "uses": 1,
+  "added": 1796362684
+ },
+ {
+  "kind": "icon",
+  "query": "globe",
+  "icon": "lucide:globe",
+  "tags": [
+   "deep",
+   "beneath",
+   "feet",
+   "earth",
+   "acts",
+   "like",
+   "giant",
+   "magnet",
+   "powered",
+   "swirling"
+  ],
+  "uses": 1,
+  "added": 1796362684
+ },
+ {
+  "kind": "svg",
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"100\" cy=\"100\" r=\"36\" fill=\"@accent\" stroke=\"none\" /><path d=\"M100 64 C55 30 25 65 25 100 C25 135 55 170 100 136\" /><path d=\"M100 64 C145 30 175 65 175 100 C175 135 145 170 100 136\" /><path d=\"M100 50 L100 150\" stroke=\"@paper\" /></svg>",
+  "tags": [
+   "invisible",
+   "magnetic",
+   "field",
+   "lines",
+   "loop",
+   "bottom",
+   "planet",
+   "curve",
+   "back",
+   "toward"
+  ],
+  "uses": 1,
+  "added": 1796362684
+ },
+ {
+  "kind": "icon",
+  "query": "compass",
+  "icon": "lucide:compass",
+  "tags": [
+   "twist",
+   "geographic",
+   "north",
+   "map",
+   "earth",
+   "magnetic",
+   "south",
+   "pole",
+   "compass",
+   "points"
+  ],
+  "uses": 1,
+  "added": 1796362684
+ },
+ {
+  "kind": "icon",
+  "query": "navigation",
+  "icon": "lucide:navigation",
+  "tags": [
+   "opposite",
+   "poles",
+   "attract",
+   "north",
+   "end",
+   "needle",
+   "locks",
+   "onto",
+   "invisible",
+   "pull"
+  ],
+  "uses": 1,
+  "added": 1796362684
+ },
+ {
+  "kind": "svg",
   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M25 100c25-45 50-65 75-65s50 20 75 65c-25 45-50 65-75 65s-50-20-75-65z\" /><circle cx=\"100\" cy=\"100\" r=\"26\" /><line x1=\"30\" y1=\"32\" x2=\"165\" y2=\"32\" stroke-width=\"12\" /><polyline points=\"140,18 170,32 140,46\" stroke-width=\"12\" /></svg>",
   "tags": [
    "eyes",
