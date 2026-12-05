@@ -1201,6 +1201,20 @@
       "width": 1920,
       "height": 1080,
       "rev": 1
+    },
+    {
+      "id": "short-129",
+      "title": "In nineteen hundred and nine, the Eiffel",
+      "hook": "In nineteen hundred and nine, the Eiffel Tower was supposed to come down.",
+      "accent": "#FFD43B",
+      "duration": 38.7,
+      "created": 1796452038823,
+      "url": "https://github.com/ColdLevi/shorts-studio/releases/download/short-129/short-129.mp4",
+      "poster": "https://github.com/ColdLevi/shorts-studio/releases/download/short-129/short-129.jpg",
+      "project": "in-nineteen-hundred-and-nine-the-eif-mxa0tm2s",
+      "width": 1920,
+      "height": 1080,
+      "rev": 1
     }
   ]
 }

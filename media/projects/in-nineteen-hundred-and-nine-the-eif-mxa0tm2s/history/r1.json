@@ -1,0 +1,1049 @@
+{
+ "schema": "shorts-studio/timeline@1",
+ "id": "in-nineteen-hundred-and-nine-the-eif-mxa0tm2s",
+ "rev": 1,
+ "title": "In nineteen hundred and nine, the Eiffel",
+ "duration": 38.65,
+ "canvas": {
+  "width": 1920,
+  "height": 1080,
+  "fps": 30
+ },
+ "style": {
+  "caption": {
+   "preset": "subtitle"
+  },
+  "transition": {
+   "type": "fade",
+   "duration": 0.35
+  },
+  "motion": "kenburns",
+  "accent": "#FFD43B"
+ },
+ "tracks": {
+  "visuals": [
+   {
+    "id": "v1",
+    "start": 0.0,
+    "end": 4.205,
+    "narration": "In nineteen hundred and nine, the Eiffel Tower was supposed to come down.",
+    "kind": "image",
+    "src": "assets/img_01.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "In nineteen hundred and nine, the Eiffel Tower was supposed to come down."
+    },
+    "w": 1360,
+    "h": 768,
+    "hash": "bce7f8ade435",
+    "cam": {
+     "move": "pull-out",
+     "amp": 0.96,
+     "dir": -1
+    }
+   },
+   {
+    "id": "v2",
+    "start": 4.205,
+    "end": 10.986,
+    "narration": "Gustave Eiffel signed an agreement in January eighteen eighty-seven granting him operating rights for exactly twenty years.",
+    "kind": "image",
+    "src": "assets/img_02.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "Gustave Eiffel signed an agreement in January eighteen eighty-seven granting him operating rights for exactly twenty years."
+    },
+    "w": 1360,
+    "h": 768,
+    "hash": "794579f38f38",
+    "cam": {
+     "move": "drift",
+     "amp": 0.96,
+     "dir": 1
+    },
+    "transition": {
+     "type": "push-through",
+     "duration": 0.45
+    }
+   },
+   {
+    "id": "v3",
+    "start": 10.986,
+    "end": 16.853,
+    "narration": "Engineers constructed the entire framework as a temporary structure for the eighteen eighty-nine World's Fair.",
+    "kind": "image",
+    "src": "assets/img_03.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "Engineers constructed the entire framework as a temporary structure for the eighteen eighty-nine World's Fair."
+    },
+    "w": 1360,
+    "h": 768,
+    "hash": "21f05fad150f",
+    "cam": {
+     "move": "hold",
+     "amp": 0.96,
+     "dir": -1,
+     "wobble": 0
+    },
+    "transition": {
+     "type": "settle",
+     "duration": 0.5
+    }
+   },
+   {
+    "id": "v4",
+    "start": 16.853,
+    "end": 19.801,
+    "narration": "Demolition was scheduled for nineteen hundred and nine",
+    "kind": "image",
+    "src": "assets/img_04.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "Demolition was scheduled for nineteen hundred and nine when ownership reverted to the City of Paris."
+    },
+    "w": 1360,
+    "h": 768,
+    "hash": "f92c5b2df40a",
+    "cam": {
+     "move": "push-in",
+     "amp": 0.78,
+     "dir": 1
+    },
+    "transition": {
+     "type": "push-through",
+     "duration": 0.45
+    }
+   },
+   {
+    "id": "v5",
+    "start": 19.801,
+    "end": 22.396,
+    "narration": "when ownership reverted to the City of Paris.",
+    "kind": "image",
+    "src": "assets/img_04.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "Demolition was scheduled for nineteen hundred and nine when ownership reverted to the City of Paris."
+    },
+    "w": 1360,
+    "h": 768,
+    "hash": "f92c5b2df40a",
+    "cam": {
+     "move": "hold",
+     "amp": 0.73,
+     "dir": -1,
+     "wobble": 0
+    },
+    "transition": {
+     "type": "settle",
+     "duration": 0.22
+    }
+   },
+   {
+    "id": "v6",
+    "start": 22.396,
+    "end": 27.389,
+    "narration": "Technicians mounted wireless radio antennas at the summit to test long-range signals.",
+    "kind": "image",
+    "src": "assets/img_05.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "Technicians mounted wireless radio antennas at the summit to test long-range signals."
+    },
+    "w": 1360,
+    "h": 768,
+    "hash": "c84df377009a",
+    "cam": {
+     "move": "truck",
+     "amp": 0.96,
+     "dir": 1
+    },
+    "transition": {
+     "type": "push-through",
+     "duration": 0.45
+    }
+   },
+   {
+    "id": "v7",
+    "start": 27.389,
+    "end": 31.159,
+    "narration": "Military commanders intercepted vital dispatches across the city,",
+    "kind": "image",
+    "src": "assets/img_06.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "Military commanders intercepted vital dispatches across the city, proving its value as communications infrastructure."
+    },
+    "w": 1360,
+    "h": 768,
+    "hash": "eac3e087db4e",
+    "cam": {
+     "move": "push-in",
+     "amp": 0.9,
+     "dir": -1
+    },
+    "transition": {
+     "type": "settle",
+     "duration": 0.5
+    }
+   },
+   {
+    "id": "v8",
+    "start": 31.159,
+    "end": 34.179,
+    "narration": "proving its value as communications infrastructure.",
+    "kind": "image",
+    "src": "assets/img_06.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "Military commanders intercepted vital dispatches across the city, proving its value as communications infrastructure."
+    },
+    "w": 1360,
+    "h": 768,
+    "hash": "eac3e087db4e",
+    "cam": {
+     "move": "drift",
+     "amp": 0.79,
+     "dir": 1
+    },
+    "transition": {
+     "type": "settle",
+     "duration": 0.22
+    }
+   },
+   {
+    "id": "v9",
+    "start": 34.179,
+    "end": 37.848,
+    "narration": "City hall cancelled the scrap orders permanently.",
+    "kind": "image",
+    "src": "assets/img_07.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "City hall cancelled the scrap orders permanently."
+    },
+    "w": 1360,
+    "h": 768,
+    "hash": "ba8189a264b5",
+    "cam": {
+     "move": "push-in",
+     "amp": 0.89,
+     "dir": -1
+    },
+    "transition": {
+     "type": "settle",
+     "duration": 0.5
+    }
+   }
+  ],
+  "captions": {
+   "enabled": true,
+   "words": [
+    {
+     "word": "In",
+     "start": 0.1,
+     "end": 0.263
+    },
+    {
+     "word": "nineteen",
+     "start": 0.275,
+     "end": 0.775
+    },
+    {
+     "word": "hundred",
+     "start": 0.787,
+     "end": 1.125
+    },
+    {
+     "word": "and",
+     "start": 1.137,
+     "end": 1.275
+    },
+    {
+     "word": "nine,",
+     "start": 1.288,
+     "end": 1.625
+    },
+    {
+     "word": "the",
+     "start": 1.785,
+     "end": 1.897
+    },
+    {
+     "word": "Eiffel",
+     "start": 1.91,
+     "end": 2.235
+    },
+    {
+     "word": "Tower",
+     "start": 2.248,
+     "end": 2.622
+    },
+    {
+     "word": "was",
+     "start": 2.635,
+     "end": 2.785
+    },
+    {
+     "word": "supposed",
+     "start": 2.797,
+     "end": 3.272
+    },
+    {
+     "word": "to",
+     "start": 3.285,
+     "end": 3.348
+    },
+    {
+     "word": "come",
+     "start": 3.36,
+     "end": 3.56
+    },
+    {
+     "word": "down.",
+     "start": 3.573,
+     "end": 3.985
+    },
+    {
+     "word": "Gustave",
+     "start": 4.265,
+     "end": 4.765
+    },
+    {
+     "word": "Eiffel",
+     "start": 4.778,
+     "end": 5.066
+    },
+    {
+     "word": "signed",
+     "start": 5.078,
+     "end": 5.39
+    },
+    {
+     "word": "an",
+     "start": 5.403,
+     "end": 5.515
+    },
+    {
+     "word": "agreement",
+     "start": 5.528,
+     "end": 6.028
+    },
+    {
+     "word": "in",
+     "start": 6.041,
+     "end": 6.116
+    },
+    {
+     "word": "January",
+     "start": 6.128,
+     "end": 6.691
+    },
+    {
+     "word": "eighteen",
+     "start": 6.703,
+     "end": 7.116
+    },
+    {
+     "word": "eighty-seven",
+     "start": 7.128,
+     "end": 7.741
+    },
+    {
+     "word": "granting",
+     "start": 7.753,
+     "end": 8.165
+    },
+    {
+     "word": "him",
+     "start": 8.178,
+     "end": 8.34
+    },
+    {
+     "word": "operating",
+     "start": 8.353,
+     "end": 8.878
+    },
+    {
+     "word": "rights",
+     "start": 8.891,
+     "end": 9.178
+    },
+    {
+     "word": "for",
+     "start": 9.19,
+     "end": 9.328
+    },
+    {
+     "word": "exactly",
+     "start": 9.34,
+     "end": 9.866
+    },
+    {
+     "word": "twenty",
+     "start": 9.878,
+     "end": 10.203
+    },
+    {
+     "word": "years.",
+     "start": 10.215,
+     "end": 10.766
+    },
+    {
+     "word": "Engineers",
+     "start": 11.046,
+     "end": 11.584
+    },
+    {
+     "word": "constructed",
+     "start": 11.596,
+     "end": 12.134
+    },
+    {
+     "word": "the",
+     "start": 12.146,
+     "end": 12.209
+    },
+    {
+     "word": "entire",
+     "start": 12.221,
+     "end": 12.683
+    },
+    {
+     "word": "framework",
+     "start": 12.696,
+     "end": 13.283
+    },
+    {
+     "word": "as",
+     "start": 13.296,
+     "end": 13.459
+    },
+    {
+     "word": "a",
+     "start": 13.471,
+     "end": 13.533
+    },
+    {
+     "word": "temporary",
+     "start": 13.546,
+     "end": 14.058
+    },
+    {
+     "word": "structure",
+     "start": 14.071,
+     "end": 14.546
+    },
+    {
+     "word": "for",
+     "start": 14.558,
+     "end": 14.709
+    },
+    {
+     "word": "the",
+     "start": 14.721,
+     "end": 14.821
+    },
+    {
+     "word": "eighteen",
+     "start": 14.834,
+     "end": 15.296
+    },
+    {
+     "word": "eighty-nine",
+     "start": 15.308,
+     "end": 15.859
+    },
+    {
+     "word": "World's",
+     "start": 15.871,
+     "end": 16.221
+    },
+    {
+     "word": "Fair.",
+     "start": 16.234,
+     "end": 16.633
+    },
+    {
+     "word": "Demolition",
+     "start": 16.913,
+     "end": 17.551
+    },
+    {
+     "word": "was",
+     "start": 17.563,
+     "end": 17.713
+    },
+    {
+     "word": "scheduled",
+     "start": 17.725,
+     "end": 18.176
+    },
+    {
+     "word": "for",
+     "start": 18.188,
+     "end": 18.326
+    },
+    {
+     "word": "nineteen",
+     "start": 18.338,
+     "end": 18.888
+    },
+    {
+     "word": "hundred",
+     "start": 18.9,
+     "end": 19.251
+    },
+    {
+     "word": "and",
+     "start": 19.263,
+     "end": 19.413
+    },
+    {
+     "word": "nine",
+     "start": 19.426,
+     "end": 19.788
+    },
+    {
+     "word": "when",
+     "start": 19.801,
+     "end": 20.001
+    },
+    {
+     "word": "ownership",
+     "start": 20.013,
+     "end": 20.513
+    },
+    {
+     "word": "reverted",
+     "start": 20.525,
+     "end": 20.913
+    },
+    {
+     "word": "to",
+     "start": 20.926,
+     "end": 21.013
+    },
+    {
+     "word": "the",
+     "start": 21.025,
+     "end": 21.138
+    },
+    {
+     "word": "City",
+     "start": 21.15,
+     "end": 21.463
+    },
+    {
+     "word": "of",
+     "start": 21.475,
+     "end": 21.563
+    },
+    {
+     "word": "Paris.",
+     "start": 21.576,
+     "end": 22.176
+    },
+    {
+     "word": "Technicians",
+     "start": 22.456,
+     "end": 23.094
+    },
+    {
+     "word": "mounted",
+     "start": 23.106,
+     "end": 23.493
+    },
+    {
+     "word": "wireless",
+     "start": 23.506,
+     "end": 24.031
+    },
+    {
+     "word": "radio",
+     "start": 24.044,
+     "end": 24.443
+    },
+    {
+     "word": "antennas",
+     "start": 24.456,
+     "end": 24.931
+    },
+    {
+     "word": "at",
+     "start": 24.943,
+     "end": 25.056
+    },
+    {
+     "word": "the",
+     "start": 25.068,
+     "end": 25.156
+    },
+    {
+     "word": "summit",
+     "start": 25.169,
+     "end": 25.506
+    },
+    {
+     "word": "to",
+     "start": 25.519,
+     "end": 25.618
+    },
+    {
+     "word": "test",
+     "start": 25.631,
+     "end": 26.019
+    },
+    {
+     "word": "long-range",
+     "start": 26.031,
+     "end": 26.568
+    },
+    {
+     "word": "signals.",
+     "start": 26.581,
+     "end": 27.169
+    },
+    {
+     "word": "Military",
+     "start": 27.449,
+     "end": 28.011
+    },
+    {
+     "word": "commanders",
+     "start": 28.024,
+     "end": 28.586
+    },
+    {
+     "word": "intercepted",
+     "start": 28.599,
+     "end": 29.211
+    },
+    {
+     "word": "vital",
+     "start": 29.224,
+     "end": 29.524
+    },
+    {
+     "word": "dispatches",
+     "start": 29.536,
+     "end": 30.149
+    },
+    {
+     "word": "across",
+     "start": 30.161,
+     "end": 30.524
+    },
+    {
+     "word": "the",
+     "start": 30.536,
+     "end": 30.649
+    },
+    {
+     "word": "city,",
+     "start": 30.661,
+     "end": 30.999
+    },
+    {
+     "word": "proving",
+     "start": 31.159,
+     "end": 31.471
+    },
+    {
+     "word": "its",
+     "start": 31.484,
+     "end": 31.647
+    },
+    {
+     "word": "value",
+     "start": 31.659,
+     "end": 32.047
+    },
+    {
+     "word": "as",
+     "start": 32.059,
+     "end": 32.221
+    },
+    {
+     "word": "communications",
+     "start": 32.234,
+     "end": 33.121
+    },
+    {
+     "word": "infrastructure.",
+     "start": 33.134,
+     "end": 33.959
+    },
+    {
+     "word": "City",
+     "start": 34.239,
+     "end": 34.59
+    },
+    {
+     "word": "hall",
+     "start": 34.602,
+     "end": 34.827
+    },
+    {
+     "word": "cancelled",
+     "start": 34.84,
+     "end": 35.277
+    },
+    {
+     "word": "the",
+     "start": 35.29,
+     "end": 35.377
+    },
+    {
+     "word": "scrap",
+     "start": 35.389,
+     "end": 35.815
+    },
+    {
+     "word": "orders",
+     "start": 35.84,
+     "end": 36.215
+    },
+    {
+     "word": "permanently.",
+     "start": 36.227,
+     "end": 36.902
+    }
+   ]
+  },
+  "voice": [
+   {
+    "id": "vo",
+    "src": "assets/voice.mp3",
+    "start": 0,
+    "volume": 1,
+    "gen": {
+     "tool": "edge-tts",
+     "voice": "en-US-SteffanNeural",
+     "rate": "+0%",
+     "text": "In nineteen hundred and nine, the Eiffel Tower was supposed to come down. Gustave Eiffel signed an agreement in January eighteen eighty-seven granting him operating rights for exactly twenty years. Engineers constructed the entire framework as a temporary structure for the eighteen eighty-nine World's Fair. Demolition was scheduled for nineteen hundred and nine when ownership reverted to the City of Paris. Technicians mounted wireless radio antennas at the summit to test long-range signals. Military commanders intercepted vital dispatches across the city, proving its value as communications infrastructure. City hall cancelled the scrap orders permanently."
+    }
+   }
+  ],
+  "music": [
+   {
+    "id": "m1",
+    "src": "library/music/clips/docu-pluck.mp3",
+    "start": 0,
+    "volume": 0.22,
+    "loop": true,
+    "fade_in": 0.5,
+    "fade_out": 1.0,
+    "duck": true,
+    "gen": {
+     "tool": "library",
+     "name": "docu-pluck"
+    }
+   }
+  ],
+  "sfx": [],
+  "overlays": [],
+  "layers": [
+   {
+    "id": "ly1",
+    "kind": "kinetic",
+    "anchor": "v1",
+    "delay": 0.1,
+    "start": 0.1,
+    "end": 4.16,
+    "text": "nineteen",
+    "y": 0.14,
+    "keyframes": [
+     {
+      "t": 0,
+      "values": {
+       "opacity": 0,
+       "scale": 0.92
+      },
+      "ease": "out-quint"
+     },
+     {
+      "t": 0.57,
+      "values": {
+       "opacity": 1,
+       "scale": 1
+      },
+      "ease": "linear"
+     },
+     {
+      "t": 3.77,
+      "values": {
+       "opacity": 1,
+       "scale": 1
+      },
+      "ease": "in-cubic"
+     },
+     {
+      "t": 4.06,
+      "values": {
+       "opacity": 0,
+       "scale": 0.97
+      }
+     }
+    ]
+   },
+   {
+    "id": "ly2",
+    "kind": "color-wash",
+    "anchor": "v1",
+    "delay": 0.0,
+    "start": 0.0,
+    "end": 4.16,
+    "opacity": 0.3,
+    "seed": 5.19
+   },
+   {
+    "id": "ly3",
+    "anchor": "v3",
+    "delay": 0.2,
+    "start": 11.19,
+    "end": 16.8,
+    "kind": "corner-text",
+    "text": "1889",
+    "side": "tr",
+    "y": 0.12,
+    "keyframes": [
+     {
+      "t": 0,
+      "values": {
+       "opacity": 0,
+       "scale": 0.92
+      },
+      "ease": "out-cubic"
+     },
+     {
+      "t": 0.41,
+      "values": {
+       "opacity": 1,
+       "scale": 1
+      },
+      "ease": "linear"
+     },
+     {
+      "t": 5.33,
+      "values": {
+       "opacity": 1,
+       "scale": 1
+      },
+      "ease": "in-cubic"
+     },
+     {
+      "t": 5.61,
+      "values": {
+       "opacity": 0,
+       "scale": 0.97
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "meta": {
+  "created": 1796451587880,
+  "updated": 1796451587895,
+  "topic": "In nineteen hundred and nine, the Eiffel",
+  "hook": "In nineteen hundred and nine, the Eiffel Tower was supposed to come down.",
+  "image_style": "",
+  "format": "landscape",
+  "assets_release": "project-in-nineteen-hundred-and-nine-the-eif-mxa0tm2s",
+  "spec": {
+   "accent": "#FFD43B",
+   "allow_plain": false,
+   "brand_url": "",
+   "canvas": "16:9",
+   "category": "",
+   "format": "landscape",
+   "fps": 30,
+   "gemini_images": false,
+   "hook": "In nineteen hundred and nine, the Eiffel Tower was supposed to come down.",
+   "music": "docu-pluck",
+   "project_id": "in-nineteen-hundred-and-nine-the-eif-mxa0tm2s",
+   "style": "",
+   "title": "In nineteen hundred and nine, the Eiffel",
+   "topic": "In nineteen hundred and nine, the Eiffel",
+   "voice": "en-US-SteffanNeural",
+   "user_assets": [],
+   "treatment": {
+    "structures": [
+     {
+      "name": "The Death Row Countdown",
+      "outline": "Treats the Eiffel Tower as a condemned prisoner whose twenty-year lease is ticking away to zero hour. The countdown toward the scrap yard builds tension until an 11th-hour technological pardon grants clemency."
+     },
+     {
+      "name": "The Metamorphosis of Iron",
+      "outline": "Traces the physical transformation of the object from an ephemeral ornamental arch for tourists into an invisible, weaponized nervous system of military radio waves spanning Europe."
+     },
+     {
+      "name": "The Bureaucratic Ledger",
+      "outline": "A cold institutional investigation contrasting ink, ledger balances, and municipal scrap contracts against the invisible, indispensable physics of wireless telecommunication."
+     }
+    ],
+    "chosen": "The Death Row Countdown",
+    "why": "It transforms a well-known historical landmark into a high-stakes dramatic protagonist with an active death warrant, maximizing tension before introducing the radio pivot as a literal life-saving pardon.",
+    "logline": "Facing a 1909 demolition deadline upon the expiration of its lease, Paris's most famous temporary tower dodges the wrecking ball by transforming its summit into a vital military radio transmitter.",
+    "shots": [
+     {
+      "i": 1,
+      "framing": "wide",
+      "camera": "pull",
+      "why": "Hooks the audience with a stark, cold silhouette of the tower veiled in winter fog, pulling back to frame it as an isolated monument marked for extinction."
+     },
+     {
+      "i": 2,
+      "framing": "insert",
+      "camera": "pan",
+      "why": "Glides across the yellowed archival contract of 1887, lingering on Gustave Eiffel's ink signature and the rigid 20-year expiration clause."
+     },
+     {
+      "i": 3,
+      "framing": "full",
+      "camera": "crane",
+      "why": "Ascends alongside the exposed rivet-and-truss lattice, emphasizing the massive scale of a structure constructed solely as disposable carnival architecture."
+     },
+     {
+      "i": 4,
+      "framing": "medium",
+      "camera": "push",
+      "why": "Pushes in tight on heavy sledgehammers and deconstruction blueprints laid out on a drafting table, building claustrophobic pressure toward zero hour."
+     },
+     {
+      "i": 5,
+      "framing": "close",
+      "camera": "hold",
+      "why": "A deadpan, unmoving frame of a municipal seal stamping an official reversion order, emphasizing the cold finality of bureaucratic death sentences."
+     },
+     {
+      "i": 6,
+      "framing": "close",
+      "camera": "track",
+      "why": "Tracks alongside vibrating copper antenna wires strung across the summit winds, marking the dramatic turn from ornamental iron to living radio transmitter."
+     },
+     {
+      "i": 7,
+      "framing": "medium",
+      "camera": "zoom",
+      "why": "Quickly snaps onto an army telegraph operator in a concrete bunker pressing headphones to his ear, injecting sudden military urgency."
+     },
+     {
+      "i": 8,
+      "framing": "full",
+      "camera": "pan",
+      "why": "Sweeps across glowing vacuum tubes and Morse code ticker tape across to a defense map of France, proving the tower is now national security backbone."
+     },
+     {
+      "i": 9,
+      "framing": "wide",
+      "camera": "push",
+      "why": "Echoes the opening shot's framing, but pushes forward through clearing dawn clouds toward the triumphant, permanent silhouette towering over Paris forever."
+     }
+    ],
+    "silences": [
+     {
+      "before_beat": 6,
+      "why": "A beat of dead silence drops right before the turn, letting the impending doom of municipal demolition hang before the crackle of radio sparks begins."
+     },
+     {
+      "before_beat": 9,
+      "why": "A brief breathless pause allows the military triumph to settle before the definitive bureaucratic gavel strikes to save the tower permanently."
+     }
+    ]
+   }
+  },
+  "renders": [],
+  "director": [
+   "Directing style: data-forward (numbers first).",
+   "Beat 1 (\"In nineteen hundred and nine, the E...\"): the hook. No subject cutout, so I put NINETEEN in the top band where it cannot cover the face.",
+   "Beat 3 (\"Engineers constructed the entire fr...\"): 1889 goes big in the top band with an underline, clear of the subject.",
+   "Beat 3: kinetic would repeat kinetic from beat 1, so I used corner-text instead.",
+   "Left 7 beat(s) clean on purpose: no random lines, no map lines, nothing over a face.",
+   "Curves: entrance out-cubic x1, entrance out-quint x1; 1 layer(s) left alone (washes, short layers, or script-set motion)."
+  ],
+  "camera": [
+   "Beat 1: pull-out (treatment: Hooks the audience with a stark, cold silhouette of the tower veiled in winter fog, pulling back to frame it a).",
+   "Beat 2: drift (treatment: Glides across the yellowed archival contract of 1887, lingering on Gustave Eiffel's ink signature and the rigi).",
+   "Beat 3: hold (evidence on screen: the camera stops).",
+   "Beat 4: push-in (treatment: Pushes in tight on heavy sledgehammers and deconstruction blueprints laid out on a drafting table, building cl).",
+   "Beat 5: hold (treatment: A deadpan, unmoving frame of a municipal seal stamping an official reversion order, emphasizing the cold final).",
+   "Beat 6: truck (treatment: Tracks alongside vibrating copper antenna wires strung across the summit winds, marking the dramatic turn from).",
+   "Beat 7: push-in (treatment: Quickly snaps onto an army telegraph operator in a concrete bunker pressing headphones to his ear, injecting s).",
+   "Beat 8: drift (treatment: Sweeps across glowing vacuum tubes and Morse code ticker tape across to a defense map of France, proving the t).",
+   "Beat 9: push-in (treatment: Echoes the opening shot's framing, but pushes forward through clearing dawn clouds toward the triumphant, perm)."
+  ],
+  "treatment": {
+   "chosen": "The Death Row Countdown",
+   "logline": "Facing a 1909 demolition deadline upon the expiration of its lease, Paris's most famous temporary tower dodges the wrecking ball by transforming its summit into a vital military radio transmitter.",
+   "shots": [
+    {
+     "i": 1,
+     "framing": "wide",
+     "camera": "pull",
+     "why": "Hooks the audience with a stark, cold silhouette of the tower veiled in winter fog, pulling back to frame it as an isolated monument marked for extinction."
+    },
+    {
+     "i": 2,
+     "framing": "insert",
+     "camera": "pan",
+     "why": "Glides across the yellowed archival contract of 1887, lingering on Gustave Eiffel's ink signature and the rigid 20-year expiration clause."
+    },
+    {
+     "i": 3,
+     "framing": "full",
+     "camera": "crane",
+     "why": "Ascends alongside the exposed rivet-and-truss lattice, emphasizing the massive scale of a structure constructed solely as disposable carnival architecture."
+    },
+    {
+     "i": 4,
+     "framing": "medium",
+     "camera": "push",
+     "why": "Pushes in tight on heavy sledgehammers and deconstruction blueprints laid out on a drafting table, building claustrophobic pressure toward zero hour."
+    },
+    {
+     "i": 5,
+     "framing": "close",
+     "camera": "hold",
+     "why": "A deadpan, unmoving frame of a municipal seal stamping an official reversion order, emphasizing the cold finality of bureaucratic death sentences."
+    },
+    {
+     "i": 6,
+     "framing": "close",
+     "camera": "track",
+     "why": "Tracks alongside vibrating copper antenna wires strung across the summit winds, marking the dramatic turn from ornamental iron to living radio transmitter."
+    },
+    {
+     "i": 7,
+     "framing": "medium",
+     "camera": "zoom",
+     "why": "Quickly snaps onto an army telegraph operator in a concrete bunker pressing headphones to his ear, injecting sudden military urgency."
+    },
+    {
+     "i": 8,
+     "framing": "full",
+     "camera": "pan",
+     "why": "Sweeps across glowing vacuum tubes and Morse code ticker tape across to a defense map of France, proving the tower is now national security backbone."
+    },
+    {
+     "i": 9,
+     "framing": "wide",
+     "camera": "push",
+     "why": "Echoes the opening shot's framing, but pushes forward through clearing dawn clouds toward the triumphant, permanent silhouette towering over Paris forever."
+    }
+   ],
+   "silences": [
+    {
+     "before_beat": 6,
+     "why": "A beat of dead silence drops right before the turn, letting the impending doom of municipal demolition hang before the crackle of radio sparks begins."
+    },
+    {
+     "before_beat": 9,
+     "why": "A brief breathless pause allows the military triumph to settle before the definitive bureaucratic gavel strikes to save the tower permanently."
+    }
+   ]
+  }
+ }
+}
