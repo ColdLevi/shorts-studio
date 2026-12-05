@@ -1,0 +1,36 @@
+{
+  "name": "Paper Popup",
+  "source": "lemo-opuscar",
+  "summary": "A pop-up book on a real desk becomes a stage: flat cut-paper actors with white borders perform in front of paper sets that spring up from the page, under real l",
+  "base": "",
+  "format": "vertical",
+  "style_tokens": {
+    "caption": {
+      "font": "Inter",
+      "color": "#111111",
+      "highlight": "#ffd23f"
+    },
+    "font": "Inter",
+    "motion": "static",
+    "fx": {
+      "hold": 1,
+      "jitter": 0,
+      "letterbox": 0,
+      "texture": "none",
+      "flicker": false
+    },
+    "backdrop": "none",
+    "accent": "#ffd23f",
+    "palette": [
+      "#ffffff",
+      "#fffaf0",
+      "#ffd23f"
+    ],
+    "progress_bar": false,
+    "vignette": false,
+    "transition": {
+      "type": "cut",
+      "duration": 0
+    }
+  }
+}

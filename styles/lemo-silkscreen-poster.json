@@ -1,0 +1,36 @@
+{
+  "name": "Silkscreen Poster",
+  "source": "lemo-opuscar",
+  "summary": "Opaque, hard-edged flat inks pulled one colour at a time through a screen: 4–6 inks per poster, stepped colour bands instead of gradients, thin paper-white gaps",
+  "base": "",
+  "format": "vertical",
+  "style_tokens": {
+    "caption": {
+      "font": "Inter",
+      "color": "#FFFFFF",
+      "highlight": "#3c6e9e"
+    },
+    "font": "Inter",
+    "motion": "static",
+    "fx": {
+      "hold": 1,
+      "jitter": 0,
+      "letterbox": 0,
+      "texture": "none",
+      "flicker": false
+    },
+    "backdrop": "none",
+    "accent": "#3c6e9e",
+    "palette": [
+      "#000000",
+      "#f3ead8",
+      "#b7b2a6"
+    ],
+    "progress_bar": false,
+    "vignette": false,
+    "transition": {
+      "type": "cut",
+      "duration": 0
+    }
+  }
+}

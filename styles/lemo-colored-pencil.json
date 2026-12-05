@@ -1,0 +1,36 @@
+{
+  "name": "Colored Pencil",
+  "source": "lemo-opuscar",
+  "summary": "A real 3D cutaway world (ground, soil horizons, stones, buried structures, living things) redrawn every frame as a colored-pencil plate on toothed paper: four l",
+  "base": "",
+  "format": "vertical",
+  "style_tokens": {
+    "caption": {
+      "font": "Poppins",
+      "color": "#FFFFFF",
+      "highlight": "#FF424D"
+    },
+    "font": "Poppins",
+    "motion": "static",
+    "fx": {
+      "hold": 1,
+      "jitter": 0,
+      "letterbox": 0,
+      "texture": "none",
+      "flicker": false
+    },
+    "backdrop": "none",
+    "accent": "#FF424D",
+    "palette": [
+      "#000000",
+      "#ffffff",
+      "#f8f4ea"
+    ],
+    "progress_bar": false,
+    "vignette": false,
+    "transition": {
+      "type": "cut",
+      "duration": 0
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "name": "Oscilloscope Math",
+  "source": "lemo-opuscar",
+  "summary": "Mathematics drawn by an electron beam on a phosphor screen: thin glowing green lines on near-black, a dotted graticule, monospace readouts and TeX formulas, eve",
+  "base": "",
+  "format": "vertical",
+  "style_tokens": {
+    "caption": {
+      "font": "Poppins",
+      "color": "#FFFFFF",
+      "highlight": "#FF424D"
+    },
+    "font": "Poppins",
+    "motion": "static",
+    "fx": {
+      "hold": 1,
+      "jitter": 0,
+      "letterbox": 0,
+      "texture": "none",
+      "flicker": false
+    },
+    "backdrop": "none",
+    "accent": "#FF424D",
+    "palette": [
+      "#000000",
+      "#ffffff"
+    ],
+    "progress_bar": false,
+    "vignette": false,
+    "transition": {
+      "type": "cut",
+      "duration": 0
+    }
+  }
+}

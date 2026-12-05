@@ -1,0 +1,36 @@
+{
+  "name": "Marker Paper",
+  "source": "lemo-opuscar",
+  "summary": "A pad of matte white paper and one bullet-tip permanent marker in black, with a red and a blue marker for meaning only: blue is what we know, red is what we wan",
+  "base": "",
+  "format": "vertical",
+  "style_tokens": {
+    "caption": {
+      "font": "Poppins",
+      "color": "#FFFFFF",
+      "highlight": "#e23b2e"
+    },
+    "font": "Poppins",
+    "motion": "static",
+    "fx": {
+      "hold": 1,
+      "jitter": 0,
+      "letterbox": 0,
+      "texture": "none",
+      "flicker": false
+    },
+    "backdrop": "none",
+    "accent": "#e23b2e",
+    "palette": [
+      "#ffffff",
+      "#1b1c20",
+      "#faf9f5"
+    ],
+    "progress_bar": false,
+    "vignette": false,
+    "transition": {
+      "type": "cut",
+      "duration": 0
+    }
+  }
+}

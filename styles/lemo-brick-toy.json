@@ -1,0 +1,36 @@
+{
+  "name": "Brick Toy",
+  "source": "lemo-opuscar",
+  "summary": "Stop-motion toy-brick films shot like macro photography on a real desk: a world built from interlocking plastic bricks with round studs, animated a pose at a ti",
+  "base": "",
+  "format": "vertical",
+  "style_tokens": {
+    "caption": {
+      "font": "Poppins",
+      "color": "#FFFFFF",
+      "highlight": "#f2cd37"
+    },
+    "font": "Poppins",
+    "motion": "static",
+    "fx": {
+      "hold": 1,
+      "jitter": 0,
+      "letterbox": 0,
+      "texture": "none",
+      "flicker": false
+    },
+    "backdrop": "none",
+    "accent": "#f2cd37",
+    "palette": [
+      "#ffffff",
+      "#f2cd37",
+      "#0f2036"
+    ],
+    "progress_bar": false,
+    "vignette": false,
+    "transition": {
+      "type": "cut",
+      "duration": 0
+    }
+  }
+}
