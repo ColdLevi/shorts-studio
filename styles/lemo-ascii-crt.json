@@ -32,5 +32,6 @@
       "type": "cut",
       "duration": 0
     }
-  }
+  },
+  "image_style": "Everything on screen is a real character on a monospace grid, lit by the phosphor of an old monochrome CRT. Color palette #000000, #ffffff, #ff0000, accent #ff0000. Consistent look across every frame, no text, no logos."
 }

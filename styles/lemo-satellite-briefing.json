@@ -32,5 +32,6 @@
       "type": "cut",
       "duration": 0
     }
-  }
+  },
+  "image_style": "Real satellite imagery of a real place, graded down to an analyst's grey, with thin white measurement lines drawn on the ground: a lock-on reticle, outlines, a. Color palette #ffffff, #3a2e26, #1f3f6b, accent #1f3f6b. Consistent look across every frame, no text, no logos."
 }

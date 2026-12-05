@@ -31,5 +31,6 @@
       "type": "cut",
       "duration": 0
     }
-  }
+  },
+  "image_style": "An object is scanned into a glowing wireframe. Target boxes lock onto its parts; each opens in a local exploded view, a leader pulls out, and its number rolls f. Color palette #d97757, #000000, accent #d97757. Consistent look across every frame, no text, no logos."
 }

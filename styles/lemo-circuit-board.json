@@ -32,5 +32,6 @@
       "type": "cut",
       "duration": 0
     }
-  }
+  },
+  "image_style": "The subject is drawn as a printed circuit board seen from straight above: the world is copper under green solder mask, routes are traces, places are pads, words. Color palette #000000, #f2eee1, #4aa977, accent #4aa977. Consistent look across every frame, no text, no logos."
 }

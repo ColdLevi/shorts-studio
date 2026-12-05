@@ -32,5 +32,6 @@
       "type": "cut",
       "duration": 0
     }
-  }
+  },
+  "image_style": "Hand-painted cel animation from the golden age of Japanese OVAs, re-created in code: flat two-tone cels over airbrushed backgrounds, backlit neon, limited-anima. Color palette #ffffff, #000000, #fff0c0, accent #35e7ff. Consistent look across every frame, no text, no logos."
 }
