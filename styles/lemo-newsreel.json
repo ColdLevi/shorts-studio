@@ -1,0 +1,36 @@
+{
+  "name": "Newsreel",
+  "source": "lemo-opuscar",
+  "summary": "A sound newsreel of the late 1920s, cut from real archive material: a searchlight-and-globe ident with a brass fanfare, a newspaper that spins into the lens, a ",
+  "base": "",
+  "format": "vertical",
+  "style_tokens": {
+    "caption": {
+      "font": "Oswald",
+      "color": "#FFFFFF",
+      "highlight": "#FF424D"
+    },
+    "font": "Oswald",
+    "motion": "static",
+    "fx": {
+      "hold": 1,
+      "jitter": 0,
+      "letterbox": 0,
+      "texture": "none",
+      "flicker": false
+    },
+    "backdrop": "none",
+    "accent": "#FF424D",
+    "palette": [
+      "#000000",
+      "#0c0b0a",
+      "#f3eee4"
+    ],
+    "progress_bar": false,
+    "vignette": false,
+    "transition": {
+      "type": "cut",
+      "duration": 0
+    }
+  }
+}

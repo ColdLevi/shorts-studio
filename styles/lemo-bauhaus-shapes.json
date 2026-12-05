@@ -1,0 +1,36 @@
+{
+  "name": "Bauhaus Shapes",
+  "source": "lemo-opuscar",
+  "summary": "An explainer told only with circles, squares, triangles, arcs and straight lines, set in opaque colour on a light, matte paper. Every shape is a quantity drawn ",
+  "base": "",
+  "format": "vertical",
+  "style_tokens": {
+    "caption": {
+      "font": "Inter",
+      "color": "#111111",
+      "highlight": "#0e9f7a"
+    },
+    "font": "Inter",
+    "motion": "static",
+    "fx": {
+      "hold": 1,
+      "jitter": 0,
+      "letterbox": 0,
+      "texture": "none",
+      "flicker": false
+    },
+    "backdrop": "none",
+    "accent": "#0e9f7a",
+    "palette": [
+      "#f8f7f3",
+      "#f5e8e1",
+      "#f2efe9"
+    ],
+    "progress_bar": false,
+    "vignette": false,
+    "transition": {
+      "type": "cut",
+      "duration": 0
+    }
+  }
+}

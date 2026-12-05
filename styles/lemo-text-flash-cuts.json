@@ -1,0 +1,36 @@
+{
+  "name": "Text Flash Cuts",
+  "source": "lemo-opuscar",
+  "summary": "Avant-garde TV anime in the manner of the early-2000s \"text frame\" school: full-screen heavy Mincho title cards cut in for two to nine frames, architecture redu",
+  "base": "",
+  "format": "vertical",
+  "style_tokens": {
+    "caption": {
+      "font": "Poppins",
+      "color": "#FFFFFF",
+      "highlight": "#d4162b"
+    },
+    "font": "Poppins",
+    "motion": "static",
+    "fx": {
+      "hold": 1,
+      "jitter": 0,
+      "letterbox": 0,
+      "texture": "none",
+      "flicker": false
+    },
+    "backdrop": "none",
+    "accent": "#d4162b",
+    "palette": [
+      "#000000",
+      "#d4162b",
+      "#0a0a0c"
+    ],
+    "progress_bar": false,
+    "vignette": false,
+    "transition": {
+      "type": "cut",
+      "duration": 0
+    }
+  }
+}
