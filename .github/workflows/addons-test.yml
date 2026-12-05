@@ -1,0 +1,22 @@
+name: addons-test
+on:
+  push:
+    paths: ['.github/workflows/addons-test.yml', 'remotion/src/addons-test.tsx']
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: remotion
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --no-audit --no-fund
+      - run: npx remotion render src/addons-test.tsx AddonsTest out/addons.mp4 --gl=swangle
+      - uses: actions/upload-artifact@v4
+        with:
+          name: addons-test
+          path: remotion/out/addons.mp4

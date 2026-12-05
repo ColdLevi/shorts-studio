@@ -20,7 +20,7 @@ LINES: 4 to 8 rows, each a natural spoken sentence of 8 to 24 words. Plain spoke
 
 - One file. Exports `Video`: `export const Video: React.FC<{ scenes: Scene[] }> = ({ scenes }) => { ... }`
 - `type Scene = { start: number; dur: number; speakFrom: number; speakFor: number }` (declare it yourself). Scene i belongs to LINES row i (0-based). All numbers are frames. `start` and `dur` place the scene on the timeline. `speakFrom` is the frame inside the scene where the voice starts. `speakFor` is how many frames the line is spoken.
-- Imports ONLY from: `three`, `@remotion/three`, `@react-three/fiber`, `react`, `remotion`, `./kit` (the prebuilt pieces described in the Kit section below) and `@remotion/google-fonts/<FontName>` (for example `import { loadFont } from "@remotion/google-fonts/Inter"`).
+- Imports ONLY from: `@remotion/transitions`, `@remotion/noise`, `@remotion/paths`, `@remotion/shapes`, `three`, `@remotion/three`, `@react-three/fiber`, `react`, `remotion`, `./kit` (the prebuilt pieces described in the Kit section below) and `@remotion/google-fonts/<FontName>` (for example `import { loadFont } from "@remotion/google-fonts/Inter"`).
 - No network, no images, no audio, no video, no files, no URLs. No `fetch`, `staticFile`, `<Img>`, `<Audio>`, `<OffthreadVideo>`, `Math.random`, `Date.now`, `process`, `require`, dynamic `import()`, `eval`. Use `random("seed")` from remotion when you need pseudo-randomness. Draw with divs, SVG, CSS or three.js (see 3D).
 - Animate ONLY from `useCurrentFrame()` and `useVideoConfig()` (use `interpolate`, `spring`, `Easing`). No CSS transitions or animations, no state, no effects.
 - `interpolate` input ranges must be strictly increasing (never `[0, 30, 30]`). Always pass `{ extrapolateLeft: "clamp", extrapolateRight: "clamp" }` unless you need otherwise.
@@ -78,3 +78,20 @@ depth or camera movement tells the story better.
   Never use useFrame or timers.
 - A <Sequence> inside ThreeCanvas needs layout="none"
 - Build shapes in code. Do not load model files.
+
+## Motion tools (optional)
+Choose per scene and per cut. Using none is fine.
+- `noise2D(seed, x, y)` from @remotion/noise: organic drift (-1 to 1).
+- `evolvePath(progress, d)` from @remotion/paths: draw a line on.
+- @remotion/shapes: Circle, Rect, Triangle, Star, Polygon, Pie.
+- Cuts: carry the hero across, or write your own (a pillar or
+  object passing in front that reveals the next scene; a pull-back
+  showing the scene was a small screen inside a bigger world), or use
+  `TransitionSeries` and `linearTiming` from @remotion/transitions
+  with fade, slide, wipe, flip or clock-wipe, each imported from
+  `@remotion/transitions/<name>`.
+- Voice sync with TransitionSeries: overlaps shorten the timeline.
+  With a transition of T frames after a scene, give that scene's
+  TransitionSeries.Sequence durationInFrames={s.dur + T}. The last
+  scene, and any scene without a transition after it, gets s.dur.
+  Keep T between 8 and 20.
