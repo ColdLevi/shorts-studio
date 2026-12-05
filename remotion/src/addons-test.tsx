@@ -41,3 +41,4 @@ const Scene: React.FC = () => (
 registerRoot(() => (
   <Composition id="AddonsTest" component={Scene} durationInFrames={120} fps={30} width={1080} height={1920} />
 ));
+// rerun

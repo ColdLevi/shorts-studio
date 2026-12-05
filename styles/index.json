@@ -29,6 +29,12 @@
       "base": "cinematic",
       "summary": "A moody, cinematic desk-setup aesthetic paired with sleek UI motion graphics and sci-fi HUD elements. Desaturated, high-contrast live-action",
       "learned_at": 1794151690847
+    },
+    "longform-1": {
+      "name": "longform-1",
+      "base": "",
+      "summary": "Long-form explainer pack (15 to 17 minute videos). Only values measured from three reference clips; everything else is deliberately left unset.",
+      "learned_at": 1795189281455
     }
   }
 }
