@@ -63,28 +63,6 @@ or a few flat strips for a canyon. Use Terrain or Globe when they fit. Otherwise
 silhouette, layers, texture, light and shadow, and scale cues. If you cannot draw something
 convincingly, show a closer detail, a cross-section or a map that you can draw well.
 
-# Kit: scenery and film pieces (optional, import from "./kit")
-
-- `<Terrain kind="mountains" | "canyon" width={width} height={height} />`: real 3D land with
-  snow and rock, or layered red canyon walls with a river, lit and hazy. Animate `turn`
-  (keep between -0.5 and 0.5) and `travel` (0 to 4) from the frame for a slow fly-over.
-  Optional: `lift` (camera height), `sky={[top, horizon]}`, `sunColor`, `seed`.
-- `<PillarWipe from={<A/>} to={<B/>} progress={0..1} />`: something passes in front of the
-  camera and the next scene is behind it. `occluder` replaces the pillar with your own drawing
-  (a walking figure, a tree, a truck). `thickness`, `color`.
-- `<PullBack inner={<A/>} world={<B/>} progress={0..1} screen={{x, y, width}} />`: scene A turns
-  out to be a small picture (a TV, a phone, a window) inside world B. Draw B's frame around
-  the same `screen` rectangle; its height is width * 16 / 9.
-- `<CrtScreen amount={0..1} punch={0..1}>...</CrtScreen>`: curved old-TV glass with scan lines.
-Use these only where the story or style calls for them. The look rules below still apply.
-
-# Believable subjects
-
-A viewer must recognise real things at a glance. Never stand in a plain triangle for a mountain
-or a few flat strips for a canyon. Use Terrain or Globe when they fit. Otherwise build real
-silhouette, layers, texture, light and shadow, and scale cues. If you cannot draw something
-convincingly, show a closer detail, a cross-section or a map that you can draw well.
-
 # Painting other subjects (when the Kit has nothing for them)
 
 Build objects from FILLED shapes, never from outlines alone: layered circles and paths with radial or linear gradients for light and shade, a highlight on the upper left and a darker rim on the lower right, soft shadows from blurred circles (SVG feGaussianBlur), two or three tones per object. Thin strokes alone read as a diagram, not as a designed illustration. Cross-sections are stacked filled layers in different colours. Use the whole canvas: the hero sits near y 760 and the lower third (y 1250 to 1560) holds a second element (ground, horizon, orbiting parts, rising particles), never empty space.

@@ -35,3 +35,4 @@ const Scene: React.FC = () => (
 registerRoot(() => (
   <Composition id="KitTest" component={Scene} durationInFrames={270} fps={30} width={W} height={H} />
 ));
+// rerun
