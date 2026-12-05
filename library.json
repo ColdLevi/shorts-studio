@@ -1215,6 +1215,20 @@
       "width": 1920,
       "height": 1080,
       "rev": 1
+    },
+    {
+      "id": "short-130",
+      "title": "The Tower Built To Be Destroyed",
+      "hook": "Nineteen hundred and nine brought wrecking crews to the Eiffel Tower.",
+      "accent": "#FF5A5F",
+      "duration": 41.6,
+      "created": 1796455362395,
+      "url": "https://github.com/ColdLevi/shorts-studio/releases/download/short-130/short-130.mp4",
+      "poster": "https://github.com/ColdLevi/shorts-studio/releases/download/short-130/short-130.jpg",
+      "project": "the-tower-built-to-be-destroyed-mxa1q9fr",
+      "width": 1920,
+      "height": 1080,
+      "rev": 1
     }
   ]
 }

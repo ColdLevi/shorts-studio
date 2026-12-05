@@ -1,0 +1,1239 @@
+{
+ "schema": "shorts-studio/timeline@1",
+ "id": "the-tower-built-to-be-destroyed-mxa1q9fr",
+ "rev": 1,
+ "title": "The Tower Built To Be Destroyed",
+ "duration": 41.58,
+ "canvas": {
+  "width": 1920,
+  "height": 1080,
+  "fps": 30
+ },
+ "style": {
+  "caption": {
+   "preset": "subtitle",
+   "font": "Inter"
+  },
+  "transition": {
+   "type": "dissolve",
+   "duration": 0.8
+  },
+  "motion": "parallax",
+  "recipe": "documentary",
+  "transitions": [
+   "dissolve",
+   "focus",
+   "dissolve",
+   "leak"
+  ],
+  "fx": {
+   "texture": "film",
+   "letterbox": 0.06
+  },
+  "gfx": {
+   "grain": 0.12,
+   "vignette": 0.2,
+   "focus_pull": true
+  },
+  "backdrop": "gradient",
+  "palette": [
+   "#15110c",
+   "#6b4a2b"
+  ],
+  "vignette": false,
+  "grade": "contrast(1.04) saturate(0.94) sepia(0.06)",
+  "font": "Playfair Display",
+  "progress_bar": false,
+  "title": {
+   "font": "Playfair Display"
+  },
+  "preset": "documentary",
+  "accent": "#FF5A5F"
+ },
+ "tracks": {
+  "visuals": [
+   {
+    "id": "v1",
+    "start": 0.0,
+    "end": 4.205,
+    "narration": "In nineteen hundred and nine, the Eiffel Tower was supposed to come down.",
+    "kind": "ai_video",
+    "src": "assets/clip_01.mp4",
+    "duration": 4.06,
+    "still": "assets/img_01.jpg",
+    "gen": {
+     "tool": "higgsfield",
+     "prompt": "painterly historical illustration, dramatic chiaroscuro lighting, muted earth tones, aged paper texture, museum-diorama depth, workers with iron tools approaching the base of the massive metal tower, no , no , no numbers, no writing, no, no text, no letters, no numbers, no writing, no logos",
+     "motion": "The camera slowly pushes in toward the iron legs of the tower as heavy shadows fall across the cobblestone street.",
+     "still": "flux"
+    },
+    "hash": "48cdac9aa1b1"
+   },
+   {
+    "id": "v2",
+    "start": 4.205,
+    "end": 9.236,
+    "narration": "Gustave Eiffel built the lattice framework for the eighteen eighty-nine World's Fair in Paris.",
+    "kind": "image",
+    "src": "assets/img_02.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "painterly historical illustration, dramatic chiaroscuro lighting, muted earth tones, aged paper texture, museum-diorama depth, an architect reviewing large blueprint drawings of a giant iron lattice structure, no , no , no numbers, no writing, no, no text, no letters, no numbers, no writing, no logos"
+    },
+    "w": 1360,
+    "h": 768,
+    "hash": "4e2e3eca7524",
+    "cutout": "assets/img_02_cut.png",
+    "cam": {
+     "move": "drift",
+     "amp": 0.88,
+     "dir": -1
+    }
+   },
+   {
+    "id": "v3",
+    "start": 9.236,
+    "end": 13.854,
+    "narration": "City officials granted a strict twenty-year permit for the land under the contract.",
+    "kind": "image",
+    "src": "assets/img_03.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "painterly historical illustration, dramatic chiaroscuro lighting, muted earth tones, aged paper texture, museum-diorama depth, a government official signing a parchment document with a quill pen, no , no , no numbers, no writing, no, no text, no letters, no numbers, no writing, no logos"
+    },
+    "w": 1360,
+    "h": 768,
+    "hash": "ace2414ee569",
+    "transition": {
+     "type": "carry-right",
+     "duration": 0.4
+    },
+    "cutout": "assets/img_03_cut.png",
+    "cam": {
+     "move": "hold",
+     "amp": 0.88,
+     "dir": 1,
+     "wobble": 0
+    }
+   },
+   {
+    "id": "v4",
+    "start": 13.854,
+    "end": 15.776,
+    "narration": "Maintenance expenses piled up",
+    "kind": "image",
+    "src": "assets/img_04.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "painterly historical illustration, dramatic chiaroscuro lighting, muted earth tones, aged paper texture, museum-diorama depth, stacks of dusty ledger books and gold coins on a dark wooden table, no , no , no numbers, no writing, no, no text, no letters, no numbers, no writing, no logos"
+    },
+    "w": 1360,
+    "h": 768,
+    "hash": "4adf216346b5",
+    "transition": {
+     "type": "push-through",
+     "duration": 0.45
+    },
+    "cutout": "assets/img_04_cut.png",
+    "cam": {
+     "move": "truck",
+     "amp": 0.58,
+     "dir": -1
+    }
+   },
+   {
+    "id": "v5",
+    "start": 15.776,
+    "end": 19.172,
+    "narration": "while the agreed operating window rushed toward its final date.",
+    "kind": "image",
+    "src": "assets/img_04.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "painterly historical illustration, dramatic chiaroscuro lighting, muted earth tones, aged paper texture, museum-diorama depth, stacks of dusty ledger books and gold coins on a dark wooden table, no , no , no numbers, no writing, no, no text, no letters, no numbers, no writing, no logos"
+    },
+    "w": 1360,
+    "h": 768,
+    "hash": "4adf216346b5",
+    "transition": {
+     "type": "settle",
+     "duration": 0.22
+    },
+    "cutout": "assets/img_04_cut.png",
+    "cam": {
+     "move": "push-in",
+     "amp": 0.78,
+     "dir": 1
+    }
+   },
+   {
+    "id": "v6",
+    "start": 19.172,
+    "end": 24.19,
+    "narration": "Engineers hoisted heavy wireless telegraph equipment up the soaring iron stairs.",
+    "kind": "image",
+    "src": "assets/img_05.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "painterly historical illustration, dramatic chiaroscuro lighting, muted earth tones, aged paper texture, museum-diorama depth, scientists carrying copper wire and radio receiver boxes up an open metal staircase, no , no , no numbers, no writing, no, no text, no letters, no numbers, no writing, no logos"
+    },
+    "w": 1360,
+    "h": 768,
+    "hash": "1ae128b04fcf",
+    "transition": {
+     "type": "push-through",
+     "duration": 0.45
+    },
+    "cutout": "assets/img_05_cut.png",
+    "cam": {
+     "move": "drift",
+     "amp": 0.88,
+     "dir": -1
+    }
+   },
+   {
+    "id": "v7",
+    "start": 24.19,
+    "end": 28.833,
+    "narration": "Antenna wires stretched across the high summit to broadcast signals across the city.",
+    "kind": "image",
+    "src": "assets/img_06.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "painterly historical illustration, dramatic chiaroscuro lighting, muted earth tones, aged paper texture, museum-diorama depth, long copper cables running along the metal beams of a high tower deck, no , no , no numbers, no writing, no, no text, no letters, no numbers, no writing, no logos"
+    },
+    "w": 1360,
+    "h": 768,
+    "hash": "fa0ca3effeea",
+    "transition": {
+     "type": "settle",
+     "duration": 0.5
+    },
+    "cutout": "assets/img_06_cut.png",
+    "cam": {
+     "move": "pull-out",
+     "amp": 0.88,
+     "dir": 1
+    }
+   },
+   {
+    "id": "v8",
+    "start": 28.833,
+    "end": 32.25,
+    "narration": "Military commanders tested those wireless transmissions",
+    "kind": "image",
+    "src": "assets/img_07.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "painterly historical illustration, dramatic chiaroscuro lighting, muted earth tones, aged paper texture, museum-diorama depth, a telegraph operator in a dark room tapping a brass key next to a glowing vacuum tube, no , no , no numbers, no writing, no, no text, no letters, no numbers, no writing, no logos"
+    },
+    "w": 1360,
+    "h": 768,
+    "hash": "bdcc2d821d06",
+    "transition": {
+     "type": "settle",
+     "duration": 0.5
+    },
+    "cutout": "assets/img_07_cut.png",
+    "cam": {
+     "move": "push-in",
+     "amp": 0.78,
+     "dir": -1
+    }
+   },
+   {
+    "id": "v9",
+    "start": 32.25,
+    "end": 35.508,
+    "narration": "and proved the structure invaluable for national defense.",
+    "kind": "image",
+    "src": "assets/img_07.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "painterly historical illustration, dramatic chiaroscuro lighting, muted earth tones, aged paper texture, museum-diorama depth, a telegraph operator in a dark room tapping a brass key next to a glowing vacuum tube, no , no , no numbers, no writing, no, no text, no letters, no numbers, no writing, no logos"
+    },
+    "w": 1360,
+    "h": 768,
+    "hash": "bdcc2d821d06",
+    "transition": {
+     "type": "settle",
+     "duration": 0.22
+    },
+    "cutout": "assets/img_07_cut.png",
+    "cam": {
+     "move": "drift",
+     "amp": 0.76,
+     "dir": 1
+    }
+   },
+   {
+    "id": "v10",
+    "start": 35.508,
+    "end": 40.776,
+    "narration": "The city kept the tower because its radio antenna had become too useful to lose.",
+    "kind": "ai_video",
+    "src": "assets/clip_08.mp4",
+    "duration": 4.06,
+    "still": "assets/img_08.jpg",
+    "gen": {
+     "tool": "higgsfield",
+     "prompt": "painterly historical illustration, dramatic chiaroscuro lighting, muted earth tones, aged paper texture, museum-diorama depth, the Eiffel Tower standing tall against a dramatic sunset sky in Paris, no , no , no numbers, no writing, no, no text, no letters, no numbers, no writing, no logos",
+     "motion": "The camera slowly pans up the massive height of the tower while birds fly past the glowing summit.",
+     "still": "flux"
+    },
+    "hash": "f34331297100"
+   }
+  ],
+  "captions": {
+   "enabled": true,
+   "words": [
+    {
+     "word": "In",
+     "start": 0.1,
+     "end": 0.263
+    },
+    {
+     "word": "nineteen",
+     "start": 0.275,
+     "end": 0.775
+    },
+    {
+     "word": "hundred",
+     "start": 0.787,
+     "end": 1.125
+    },
+    {
+     "word": "and",
+     "start": 1.137,
+     "end": 1.275
+    },
+    {
+     "word": "nine,",
+     "start": 1.288,
+     "end": 1.625
+    },
+    {
+     "word": "the",
+     "start": 1.785,
+     "end": 1.897
+    },
+    {
+     "word": "Eiffel",
+     "start": 1.91,
+     "end": 2.235
+    },
+    {
+     "word": "Tower",
+     "start": 2.248,
+     "end": 2.622
+    },
+    {
+     "word": "was",
+     "start": 2.635,
+     "end": 2.785
+    },
+    {
+     "word": "supposed",
+     "start": 2.797,
+     "end": 3.272
+    },
+    {
+     "word": "to",
+     "start": 3.285,
+     "end": 3.348
+    },
+    {
+     "word": "come",
+     "start": 3.36,
+     "end": 3.56
+    },
+    {
+     "word": "down.",
+     "start": 3.573,
+     "end": 3.985
+    },
+    {
+     "word": "Gustave",
+     "start": 4.265,
+     "end": 4.728
+    },
+    {
+     "word": "Eiffel",
+     "start": 4.741,
+     "end": 5.066
+    },
+    {
+     "word": "built",
+     "start": 5.078,
+     "end": 5.303
+    },
+    {
+     "word": "the",
+     "start": 5.316,
+     "end": 5.416
+    },
+    {
+     "word": "lattice",
+     "start": 5.428,
+     "end": 5.828
+    },
+    {
+     "word": "framework",
+     "start": 5.84,
+     "end": 6.328
+    },
+    {
+     "word": "for",
+     "start": 6.34,
+     "end": 6.478
+    },
+    {
+     "word": "the",
+     "start": 6.491,
+     "end": 6.603
+    },
+    {
+     "word": "eighteen",
+     "start": 6.616,
+     "end": 7.066
+    },
+    {
+     "word": "eighty-nine",
+     "start": 7.078,
+     "end": 7.628
+    },
+    {
+     "word": "World's",
+     "start": 7.641,
+     "end": 8.003
+    },
+    {
+     "word": "Fair",
+     "start": 8.016,
+     "end": 8.278
+    },
+    {
+     "word": "in",
+     "start": 8.29,
+     "end": 8.391
+    },
+    {
+     "word": "Paris.",
+     "start": 8.403,
+     "end": 9.016
+    },
+    {
+     "word": "City",
+     "start": 9.296,
+     "end": 9.646
+    },
+    {
+     "word": "officials",
+     "start": 9.658,
+     "end": 10.121
+    },
+    {
+     "word": "granted",
+     "start": 10.134,
+     "end": 10.558
+    },
+    {
+     "word": "a",
+     "start": 10.571,
+     "end": 10.634
+    },
+    {
+     "word": "strict",
+     "start": 10.646,
+     "end": 11.009
+    },
+    {
+     "word": "twenty-year",
+     "start": 11.021,
+     "end": 11.546
+    },
+    {
+     "word": "permit",
+     "start": 11.558,
+     "end": 11.859
+    },
+    {
+     "word": "for",
+     "start": 11.871,
+     "end": 12.033
+    },
+    {
+     "word": "the",
+     "start": 12.046,
+     "end": 12.146
+    },
+    {
+     "word": "land",
+     "start": 12.158,
+     "end": 12.571
+    },
+    {
+     "word": "under",
+     "start": 12.584,
+     "end": 12.808
+    },
+    {
+     "word": "the",
+     "start": 12.821,
+     "end": 12.896
+    },
+    {
+     "word": "contract.",
+     "start": 12.908,
+     "end": 13.634
+    },
+    {
+     "word": "Maintenance",
+     "start": 13.914,
+     "end": 14.526
+    },
+    {
+     "word": "expenses",
+     "start": 14.539,
+     "end": 15.127
+    },
+    {
+     "word": "piled",
+     "start": 15.139,
+     "end": 15.502
+    },
+    {
+     "word": "up",
+     "start": 15.514,
+     "end": 15.714
+    },
+    {
+     "word": "while",
+     "start": 15.776,
+     "end": 15.952
+    },
+    {
+     "word": "the",
+     "start": 15.964,
+     "end": 16.039
+    },
+    {
+     "word": "agreed",
+     "start": 16.052,
+     "end": 16.502
+    },
+    {
+     "word": "operating",
+     "start": 16.514,
+     "end": 17.026
+    },
+    {
+     "word": "window",
+     "start": 17.039,
+     "end": 17.364
+    },
+    {
+     "word": "rushed",
+     "start": 17.377,
+     "end": 17.726
+    },
+    {
+     "word": "toward",
+     "start": 17.739,
+     "end": 18.002
+    },
+    {
+     "word": "its",
+     "start": 18.014,
+     "end": 18.151
+    },
+    {
+     "word": "final",
+     "start": 18.164,
+     "end": 18.514
+    },
+    {
+     "word": "date.",
+     "start": 18.526,
+     "end": 18.952
+    },
+    {
+     "word": "Engineers",
+     "start": 19.232,
+     "end": 19.807
+    },
+    {
+     "word": "hoisted",
+     "start": 19.82,
+     "end": 20.258
+    },
+    {
+     "word": "heavy",
+     "start": 20.27,
+     "end": 20.595
+    },
+    {
+     "word": "wireless",
+     "start": 20.607,
+     "end": 21.182
+    },
+    {
+     "word": "telegraph",
+     "start": 21.195,
+     "end": 21.77
+    },
+    {
+     "word": "equipment",
+     "start": 21.783,
+     "end": 22.295
+    },
+    {
+     "word": "up",
+     "start": 22.307,
+     "end": 22.445
+    },
+    {
+     "word": "the",
+     "start": 22.458,
+     "end": 22.557
+    },
+    {
+     "word": "soaring",
+     "start": 22.57,
+     "end": 23.033
+    },
+    {
+     "word": "iron",
+     "start": 23.045,
+     "end": 23.37
+    },
+    {
+     "word": "stairs.",
+     "start": 23.383,
+     "end": 23.97
+    },
+    {
+     "word": "Antenna",
+     "start": 24.25,
+     "end": 24.7
+    },
+    {
+     "word": "wires",
+     "start": 24.713,
+     "end": 25.101
+    },
+    {
+     "word": "stretched",
+     "start": 25.113,
+     "end": 25.488
+    },
+    {
+     "word": "across",
+     "start": 25.5,
+     "end": 25.888
+    },
+    {
+     "word": "the",
+     "start": 25.9,
+     "end": 25.988
+    },
+    {
+     "word": "high",
+     "start": 26.0,
+     "end": 26.2
+    },
+    {
+     "word": "summit",
+     "start": 26.213,
+     "end": 26.588
+    },
+    {
+     "word": "to",
+     "start": 26.601,
+     "end": 26.688
+    },
+    {
+     "word": "broadcast",
+     "start": 26.7,
+     "end": 27.325
+    },
+    {
+     "word": "signals",
+     "start": 27.338,
+     "end": 27.688
+    },
+    {
+     "word": "across",
+     "start": 27.7,
+     "end": 28.075
+    },
+    {
+     "word": "the",
+     "start": 28.088,
+     "end": 28.2
+    },
+    {
+     "word": "city.",
+     "start": 28.213,
+     "end": 28.613
+    },
+    {
+     "word": "Military",
+     "start": 28.893,
+     "end": 29.492
+    },
+    {
+     "word": "commanders",
+     "start": 29.505,
+     "end": 30.08
+    },
+    {
+     "word": "tested",
+     "start": 30.093,
+     "end": 30.48
+    },
+    {
+     "word": "those",
+     "start": 30.493,
+     "end": 30.743
+    },
+    {
+     "word": "wireless",
+     "start": 30.755,
+     "end": 31.268
+    },
+    {
+     "word": "transmissions",
+     "start": 31.28,
+     "end": 32.13
+    },
+    {
+     "word": "and",
+     "start": 32.25,
+     "end": 32.337
+    },
+    {
+     "word": "proved",
+     "start": 32.35,
+     "end": 32.687
+    },
+    {
+     "word": "the",
+     "start": 32.7,
+     "end": 32.788
+    },
+    {
+     "word": "structure",
+     "start": 32.8,
+     "end": 33.263
+    },
+    {
+     "word": "invaluable",
+     "start": 33.275,
+     "end": 33.925
+    },
+    {
+     "word": "for",
+     "start": 33.937,
+     "end": 34.1
+    },
+    {
+     "word": "national",
+     "start": 34.113,
+     "end": 34.613
+    },
+    {
+     "word": "defense.",
+     "start": 34.625,
+     "end": 35.288
+    },
+    {
+     "word": "The",
+     "start": 35.568,
+     "end": 35.693
+    },
+    {
+     "word": "city",
+     "start": 35.705,
+     "end": 35.98
+    },
+    {
+     "word": "kept",
+     "start": 35.993,
+     "end": 36.23
+    },
+    {
+     "word": "the",
+     "start": 36.243,
+     "end": 36.343
+    },
+    {
+     "word": "tower",
+     "start": 36.355,
+     "end": 36.693
+    },
+    {
+     "word": "because",
+     "start": 36.705,
+     "end": 37.031
+    },
+    {
+     "word": "its",
+     "start": 37.043,
+     "end": 37.205
+    },
+    {
+     "word": "radio",
+     "start": 37.218,
+     "end": 37.58
+    },
+    {
+     "word": "antenna",
+     "start": 37.593,
+     "end": 37.98
+    },
+    {
+     "word": "had",
+     "start": 37.993,
+     "end": 38.143
+    },
+    {
+     "word": "become",
+     "start": 38.156,
+     "end": 38.493
+    },
+    {
+     "word": "too",
+     "start": 38.505,
+     "end": 38.73
+    },
+    {
+     "word": "useful",
+     "start": 38.743,
+     "end": 39.13
+    },
+    {
+     "word": "to",
+     "start": 39.143,
+     "end": 39.268
+    },
+    {
+     "word": "lose.",
+     "start": 39.281,
+     "end": 39.843
+    }
+   ]
+  },
+  "voice": [
+   {
+    "id": "vo",
+    "src": "assets/voice.mp3",
+    "start": 0,
+    "volume": 1,
+    "gen": {
+     "tool": "edge-tts",
+     "voice": "en-US-SteffanNeural",
+     "rate": "+0%",
+     "text": "In nineteen hundred and nine, the Eiffel Tower was supposed to come down. Gustave Eiffel built the lattice framework for the eighteen eighty-nine World's Fair in Paris. City officials granted a strict twenty-year permit for the land under the contract. Maintenance expenses piled up while the agreed operating window rushed toward its final date. Engineers hoisted heavy wireless telegraph equipment up the soaring iron stairs. Antenna wires stretched across the high summit to broadcast signals across the city. Military commanders tested those wireless transmissions and proved the structure invaluable for national defense. The city kept the tower because its radio antenna had become too useful to lose."
+    }
+   }
+  ],
+  "music": [
+   {
+    "id": "m1",
+    "src": "library/music/clips/ambient-pad.mp3",
+    "start": 0,
+    "volume": 0.22,
+    "loop": true,
+    "fade_in": 0.5,
+    "fade_out": 1.0,
+    "duck": true,
+    "gen": {
+     "tool": "library",
+     "name": "ambient-pad"
+    },
+    "dips": [
+     [
+      17.97,
+      19.22
+     ],
+     [
+      34.31,
+      35.56
+     ]
+    ]
+   }
+  ],
+  "sfx": [
+   {
+    "id": "gs1",
+    "src": "library/sfx/gen/tick.wav",
+    "at": 0.1,
+    "volume": 0.28,
+    "anchor": "v1",
+    "offset": 0.1
+   },
+   {
+    "id": "gs2",
+    "src": "library/sfx/gen/swish.wav",
+    "at": 9.036,
+    "volume": 0.55,
+    "anchor": "v3",
+    "offset": -0.2
+   },
+   {
+    "id": "gs3",
+    "src": "library/sfx/clips/whoosh-wind.mp3",
+    "at": 13.584,
+    "volume": 0.289,
+    "anchor": "v4",
+    "offset": -0.27
+   },
+   {
+    "id": "gs4",
+    "src": "library/sfx/clips/hit-low-discord-leave.mp3",
+    "at": 19.172,
+    "volume": 0.323,
+    "anchor": "v6",
+    "offset": 0.0
+   },
+   {
+    "id": "gs5",
+    "src": "library/sfx/clips/hit-low-discord-leave.mp3",
+    "at": 35.508,
+    "volume": 0.323,
+    "anchor": "v10",
+    "offset": 0.0
+   },
+   {
+    "id": "gs6",
+    "src": "library/sfx/gen/pop.wav",
+    "at": 36.03,
+    "volume": 0.3,
+    "anchor": "v10",
+    "offset": 0.52
+   }
+  ],
+  "overlays": [],
+  "layers": [
+   {
+    "id": "ly1",
+    "kind": "kinetic",
+    "anchor": "v1",
+    "delay": 0.1,
+    "start": 0.1,
+    "end": 4.16,
+    "text": "nineteen",
+    "y": 0.14,
+    "keyframes": [
+     {
+      "t": 0,
+      "values": {
+       "opacity": 0,
+       "scale": 0.92
+      },
+      "ease": "out-quint"
+     },
+     {
+      "t": 0.4,
+      "values": {
+       "opacity": 1,
+       "scale": 1
+      },
+      "ease": "linear"
+     },
+     {
+      "t": 3.72,
+      "values": {
+       "opacity": 1,
+       "scale": 1
+      },
+      "ease": "in-cubic"
+     },
+     {
+      "t": 4.06,
+      "values": {
+       "opacity": 0,
+       "scale": 0.97
+      }
+     }
+    ]
+   },
+   {
+    "id": "ly2",
+    "kind": "color-wash",
+    "anchor": "v1",
+    "delay": 0.0,
+    "start": 0.0,
+    "end": 4.16,
+    "opacity": 0.2,
+    "seed": 0.02
+   },
+   {
+    "id": "ly3",
+    "kind": "illustration",
+    "anchor": "v10",
+    "delay": 0.4,
+    "start": 35.91,
+    "end": 40.73,
+    "asset": "building",
+    "x": 0.8,
+    "y": 0.2,
+    "w": 0.3,
+    "keyframes": [
+     {
+      "t": 0,
+      "values": {
+       "opacity": 0,
+       "scale": 0.92
+      },
+      "ease": "out-cubic"
+     },
+     {
+      "t": 0.44,
+      "values": {
+       "opacity": 1,
+       "scale": 1
+      },
+      "ease": "linear"
+     },
+     {
+      "t": 4.54,
+      "values": {
+       "opacity": 1,
+       "scale": 1
+      },
+      "ease": "in-cubic"
+     },
+     {
+      "t": 4.82,
+      "values": {
+       "opacity": 0,
+       "scale": 0.97
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "meta": {
+  "created": 1796453197757,
+  "updated": 1796453197775,
+  "topic": "Why the Eiffel Tower was almost demolished. Use lemo dark",
+  "hook": "Nineteen hundred and nine brought wrecking crews to the Eiffel Tower.",
+  "image_style": "painterly historical illustration, dramatic chiaroscuro lighting, muted earth tones, aged paper texture, museum-diorama depth",
+  "format": "landscape",
+  "assets_release": "project-the-tower-built-to-be-destroyed-mxa1q9fr",
+  "spec": {
+   "accent": "#FF5A5F",
+   "allow_plain": false,
+   "brand_url": "",
+   "canvas": "16:9",
+   "category": "story",
+   "format": "landscape",
+   "fps": 30,
+   "gemini_images": false,
+   "hook": "Nineteen hundred and nine brought wrecking crews to the Eiffel Tower.",
+   "music": "ambient-pad",
+   "project_id": "the-tower-built-to-be-destroyed-mxa1q9fr",
+   "style": "painterly historical illustration, dramatic chiaroscuro lighting, muted earth tones, aged paper texture, museum-diorama depth",
+   "style_preset": "documentary",
+   "title": "The Tower Built To Be Destroyed",
+   "topic": "Why the Eiffel Tower was almost demolished. Use lemo dark",
+   "voice": "en-US-SteffanNeural",
+   "user_assets": [],
+   "treatment": {
+    "structures": [
+     {
+      "name": "The Condemned Prisoner Countdown",
+      "outline": "Treats the tower not as a landmark, but as a condemned structure on death row whose lifespan was pre-calculated down to the year. Follows the inexorable tick of the 20-year lease running out, through decay and municipal impatience, until a last-minute technological pardon grants it immortality."
+     },
+     {
+      "name": "The Scrap Heap Audit",
+      "outline": "A forensic economic balance sheet: opening on the price per ton of scrap iron in Paris, calculating the tower purely as recyclable metal and municipal debt, before the invisible economic and tactical value of radio waves breaks the accountant's ledger."
+     },
+     {
+      "name": "The Accidental Fortress",
+      "outline": "A transformation narrative framing the tower first as an airy, frivolous ornament of the Belle Époque entertainment industry, then plunging into military urgency as national defense converts a tourist folly into an electromagnetic spearhead."
+     }
+    ],
+    "chosen": "The Condemned Prisoner Countdown",
+    "why": "It creates immediate dramatic chiaroscuro tension and existential stakes, matching the lemo dark aesthetic by treating the looming 1909 deadline as an impending execution that can only be stopped by an unexpected technological lifeline.",
+    "logline": "Slated for scrap when its twenty-year fair permit expires in 1909, the Eiffel Tower escapes the wrecking ball only by transforming its soaring iron spire into the French military's most critical radio antenna.",
+    "shots": [
+     {
+      "i": 1,
+      "framing": "wide",
+      "camera": "push",
+      "why": "Hooks the audience instantly with an ominous, fog-drenched 1909 Paris skyline where the tower looms in silhouette like a condemned gallows rather than a beloved landmark."
+     },
+     {
+      "i": 2,
+      "framing": "full",
+      "camera": "pan",
+      "why": "Establishes historical contrast by sweeping across the festive, gaslit 1889 World's Fair crowds enjoying what was explicitly designed as temporary scaffolding."
+     },
+     {
+      "i": 3,
+      "framing": "insert",
+      "camera": "hold",
+      "why": "Locks onto the cold legal reality: an ink-and-quill contract marked with the fatal 20-year limit beside a pocket watch, conveying bureaucratic finality in deep chiaroscuro."
+     },
+     {
+      "i": 4,
+      "framing": "close",
+      "camera": "track",
+      "why": "Glides along flaking paint, rain-streaked iron girders, and rusted rivet heads to make maintenance costs look heavy, gritty, and physically unsustainable."
+     },
+     {
+      "i": 5,
+      "framing": "medium",
+      "camera": "zoom",
+      "why": "Rapidly tightens on a municipal calendar flipping toward 1909 against an overcast sky, heightening deadline claustrophobia just before the turning point."
+     },
+     {
+      "i": 6,
+      "framing": "full",
+      "camera": "crane",
+      "why": "Ascends vertically alongside strained cables and workers hauling bulky brass wireless gear up the lattice girders, shifting the narrative direction upward into technological salvation."
+     },
+     {
+      "i": 7,
+      "framing": "close",
+      "camera": "pull",
+      "why": "Starts on vibrating copper cables sparking against the night sky, pulling back to show invisible radio waves rippling over Parisian rooftops."
+     },
+     {
+      "i": 8,
+      "framing": "medium",
+      "camera": "push",
+      "why": "Drives into a shadowed subterranean bunker lit only by vacuum tube glow, centering on military telegraphers listening intently through Bakelite headpieces."
+     },
+     {
+      "i": 9,
+      "framing": "wide",
+      "camera": "pan",
+      "why": "Sweeps across tactical defense charts radiating out from Paris, demonstrating visually that the spire has become the nerve center of French military communications."
+     },
+     {
+      "i": 10,
+      "framing": "wide",
+      "camera": "pull",
+      "why": "Directly echoes beat 1's composition by pulling backward into the mist, but now reveals the tower crowned in soft dawn light, pardoned and permanently rooted in the skyline."
+     }
+    ],
+    "silences": [
+     {
+      "before_beat": 6,
+      "why": "A stark pause after the countdown runs out, cutting the narration to let the wind and clanking iron cables register before the wireless initiative begins."
+     },
+     {
+      "before_beat": 10,
+      "why": "A brief stillness where telegraph chirps fade, letting the visual realization that the tower was saved settle in before the final resolving statement."
+     }
+    ]
+   }
+  },
+  "renders": [],
+  "director": [
+   "Directing style: restrained (few layers, lots of air).",
+   "Beat 1 (\"In nineteen hundred and nine, the E...\"): the hook. No subject cutout, so I put NINETEEN in the top band where it cannot cover the face.",
+   "Beat 10 (\"The city kept the tower because its...\"): a \"building\" illustration builds itself on the right after the words land.",
+   "Left 8 beat(s) clean on purpose: no random lines, no map lines, nothing over a face.",
+   "Curves: entrance out-cubic x1, entrance out-quint x1; 1 layer(s) left alone (washes, short layers, or script-set motion)."
+  ],
+  "camera": [
+   "Beat 2: drift (treatment: Establishes historical contrast by sweeping across the festive, gaslit 1889 World's Fair crowds enjoying what ).",
+   "Beat 3: hold (treatment: Locks onto the cold legal reality: an ink-and-quill contract marked with the fatal 20-year limit beside a pock).",
+   "Beat 4: truck (treatment: Glides along flaking paint, rain-streaked iron girders, and rusted rivet heads to make maintenance costs look ).",
+   "Beat 5: push-in (treatment: Rapidly tightens on a municipal calendar flipping toward 1909 against an overcast sky, heightening deadline cl).",
+   "Beat 6: drift (treatment: Ascends vertically alongside strained cables and workers hauling bulky brass wireless gear up the lattice gird).",
+   "Beat 7: pull-out (treatment: Starts on vibrating copper cables sparking against the night sky, pulling back to show invisible radio waves r).",
+   "Beat 8: push-in (treatment: Drives into a shadowed subterranean bunker lit only by vacuum tube glow, centering on military telegraphers li).",
+   "Beat 9: drift (treatment: Sweeps across tactical defense charts radiating out from Paris, demonstrating visually that the spire has beco)."
+  ],
+  "treatment": {
+   "chosen": "The Condemned Prisoner Countdown",
+   "logline": "Slated for scrap when its twenty-year fair permit expires in 1909, the Eiffel Tower escapes the wrecking ball only by transforming its soaring iron spire into the French military's most critical radio antenna.",
+   "shots": [
+    {
+     "i": 1,
+     "framing": "wide",
+     "camera": "push",
+     "why": "Hooks the audience instantly with an ominous, fog-drenched 1909 Paris skyline where the tower looms in silhouette like a condemned gallows rather than a beloved landmark."
+    },
+    {
+     "i": 2,
+     "framing": "full",
+     "camera": "pan",
+     "why": "Establishes historical contrast by sweeping across the festive, gaslit 1889 World's Fair crowds enjoying what was explicitly designed as temporary scaffolding."
+    },
+    {
+     "i": 3,
+     "framing": "insert",
+     "camera": "hold",
+     "why": "Locks onto the cold legal reality: an ink-and-quill contract marked with the fatal 20-year limit beside a pocket watch, conveying bureaucratic finality in deep chiaroscuro."
+    },
+    {
+     "i": 4,
+     "framing": "close",
+     "camera": "track",
+     "why": "Glides along flaking paint, rain-streaked iron girders, and rusted rivet heads to make maintenance costs look heavy, gritty, and physically unsustainable."
+    },
+    {
+     "i": 5,
+     "framing": "medium",
+     "camera": "zoom",
+     "why": "Rapidly tightens on a municipal calendar flipping toward 1909 against an overcast sky, heightening deadline claustrophobia just before the turning point."
+    },
+    {
+     "i": 6,
+     "framing": "full",
+     "camera": "crane",
+     "why": "Ascends vertically alongside strained cables and workers hauling bulky brass wireless gear up the lattice girders, shifting the narrative direction upward into technological salvation."
+    },
+    {
+     "i": 7,
+     "framing": "close",
+     "camera": "pull",
+     "why": "Starts on vibrating copper cables sparking against the night sky, pulling back to show invisible radio waves rippling over Parisian rooftops."
+    },
+    {
+     "i": 8,
+     "framing": "medium",
+     "camera": "push",
+     "why": "Drives into a shadowed subterranean bunker lit only by vacuum tube glow, centering on military telegraphers listening intently through Bakelite headpieces."
+    },
+    {
+     "i": 9,
+     "framing": "wide",
+     "camera": "pan",
+     "why": "Sweeps across tactical defense charts radiating out from Paris, demonstrating visually that the spire has become the nerve center of French military communications."
+    },
+    {
+     "i": 10,
+     "framing": "wide",
+     "camera": "pull",
+     "why": "Directly echoes beat 1's composition by pulling backward into the mist, but now reveals the tower crowned in soft dawn light, pardoned and permanently rooted in the skyline."
+    }
+   ],
+   "silences": [
+    {
+     "before_beat": 6,
+     "why": "A stark pause after the countdown runs out, cutting the narration to let the wind and clanking iron cables register before the wireless initiative begins."
+    },
+    {
+     "before_beat": 10,
+     "why": "A brief stillness where telegraph chirps fade, letting the visual realization that the tower was saved settle in before the final resolving statement."
+    }
+   ]
+  },
+  "identify": {
+   "clips": {},
+   "retried": [],
+   "summary": "0 of 0 pictures clean"
+  },
+  "qa": [],
+  "sound": "6 effects: hit_low, pop, swish, tick, whoosh_soft"
+ }
+}
