@@ -878,6 +878,10 @@ def main():
         lib = library.load(os.environ.get("PM_LIB") or str(ROOT / "lib" / "index.json"))
         hints = library.format_hints(library.search(lib, prompt))
         log(f"art library: {len(lib)} entries, {hints.count(chr(10) + '- ')} hint(s) for this prompt")
+    if RENDERER == "remotion":
+        import director
+        hints += director.brief(
+            call, system, prompt, OUT, log)
     messages = [{"role": "user", "text": "Video prompt from the user:\n\n" + prompt + hints}]
     lines = title = timings = None
     good_code = None
