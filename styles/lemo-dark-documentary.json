@@ -45,7 +45,7 @@
   },
   "grade": "contrast(1.12) saturate(0.85) brightness(0.92)",
   "backdrop": "none",
-  "vignette": true,
+  "vignette": false,
   "progress_bar": false
  },
  "music": "ambient-pad",

@@ -22,12 +22,13 @@
    "#FF3D9E"
   ],
   "caption": {
-   "preset": "bold-pop",
+   "preset": "subtitle",
    "font": "Poppins",
    "weight": 700,
    "case": "none",
    "position": "bottom",
    "color": "#FFFFFF",
+   "background": "rgba(10,22,38,0.85)",
    "highlight": "#FF3D9E"
   },
   "motion": "kenburns",
@@ -44,7 +45,7 @@
   },
   "grade": "contrast(1.1) saturate(1.25)",
   "backdrop": "none",
-  "vignette": true,
+  "vignette": false,
   "progress_bar": false
  },
  "music": "tech-pulse",
