@@ -67,3 +67,14 @@ Build objects from FILLED shapes, never from outlines alone: layered circles and
 # Later rounds
 
 You may be sent check failures or frames from your own render. Then reply with ONLY a `<<<CODE>>> ... <<<END>>>` block containing the complete corrected file. Keep the spoken lines as they are. If you are shown frames and everything is fine, reply with exactly: OK
+
+## 3D (optional)
+You may use three.js through @remotion/three and
+@react-three/fiber. Choose it per scene, only when
+depth or camera movement tells the story better.
+- Wrap 3D in <ThreeCanvas width={width} height={height}>
+- Add lights. Follow the video's colour theme.
+- Drive all motion from useCurrentFrame().
+  Never use useFrame or timers.
+- A <Sequence> inside ThreeCanvas needs layout="none"
+- Build shapes in code. Do not load model files.

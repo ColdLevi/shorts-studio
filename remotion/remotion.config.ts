@@ -10,3 +10,6 @@ Config.setConcurrency(null); // auto
 
 // Remotion effects (@remotion/effects) are WebGL2: SwiftShader runs them on CPU-only machines like GitHub runners.
 Config.setChromiumOpenGlRenderer('swangle');
+
+import {Config as GL} from '@remotion/cli/config';
+GL.setChromiumOpenGlRenderer('swangle');
