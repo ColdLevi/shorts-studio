@@ -126,3 +126,20 @@ Choose per scene and per cut. Using none is fine.
   TransitionSeries.Sequence durationInFrames={s.dur + T}. The last
   scene, and any scene without a transition after it, gets s.dur.
   Keep T between 8 and 20.
+
+# Choosing a cut
+
+Every cut takes `from`, `to` and `progress` (0 to 1, drive it with interpolate over 8 to 14 frames).
+Pick the cut for what the next beat is, not at random:
+
+- `<IrisWipe x y />` reveal or answer. Aim x and y at the thing that matters in the new scene.
+- `<WhipPan direction />` time jump or next point in a list. Alternate left and right.
+- `<FlashCut />` shock, big number or punchline. Use it at most once per video.
+- `<ZoomThrough />` new topic or a bigger idea. Works best when both scenes have a centred subject.
+- `<GlitchCut />` twist, contrast or "but". Use it at most once per video.
+- `<OccluderWipe />` when the scene has a world and something in it can pass the camera.
+- Plain fade only for a calm ending.
+
+Rules: never use the same cut twice in a row. No more than one cut every 3 seconds. Every cut lands
+on a beat of the narration. The last scene has no cut after it. For each cut write one line in the
+brief saying which beat it serves.
