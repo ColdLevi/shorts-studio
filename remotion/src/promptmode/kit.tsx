@@ -29,3 +29,6 @@ export const Globe: React.FC<GlobeProps> = ({ size = 900, lon = 0, lat = 18, cut
 
 export { Terrain } from "./terrain";
 export { PillarWipe, PullBack, CrtScreen } from "./film";
+
+export { Terrain } from "./terrain";
+export { PillarWipe, PullBack, CrtScreen } from "./film";
