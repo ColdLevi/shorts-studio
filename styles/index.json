@@ -29,6 +29,699 @@
       "base": "cinematic",
       "summary": "A moody, cinematic desk-setup aesthetic paired with sleek UI motion graphics and sci-fi HUD elements. Desaturated, high-contrast live-action",
       "learned_at": 1794151690847
+    },
+    "lemo-archive-lighttable": {
+      "name": "Archive Lighttable",
+      "base": "",
+      "summary": "Real archive objects (glass negatives, slides, letters, telegrams, clippings, drawings) lie on a cool, backlit light table. A loupe comes down on one of them, a",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-art-deco": {
+      "name": "Art Deco",
+      "base": "",
+      "summary": "Black lacquer, engraved gold line and airbrushed geometry: a 1930s poster that moves. Every composition has a centre axis, transitions open or close along it, a",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-ascii-crt": {
+      "name": "Ascii Crt",
+      "base": "",
+      "summary": "Everything on screen is a real character on a monospace grid, lit by the phosphor of an old monochrome CRT",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-assembly-line-diagram": {
+      "name": "Assembly Line Diagram",
+      "base": "",
+      "summary": "A process explained as a factory cut open in elevation: a silhouette (a body, a machine, a building, a city) is sliced like a doll's house into rooms on floors,",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-backrooms": {
+      "name": "Backrooms",
+      "base": "",
+      "summary": "Camcorder tapes recovered from empty, endless, fluorescent-lit spaces. Rules instead of monsters",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-bauhaus-shapes": {
+      "name": "Bauhaus Shapes",
+      "base": "",
+      "summary": "An explainer told only with circles, squares, triangles, arcs and straight lines, set in opaque colour on a light, matte paper. Every shape is a quantity drawn ",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-blueprint": {
+      "name": "Blueprint",
+      "base": "",
+      "summary": "Engineering drawings that come alive on a sheet of cyanotype paper: white technical line work on Prussian blue, drawn in drafting order, with annotations that m",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-brick-toy": {
+      "name": "Brick Toy",
+      "base": "",
+      "summary": "Stop-motion toy-brick films shot like macro photography on a real desk: a world built from interlocking plastic bricks with round studs, animated a pose at a ti",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-briefing-board": {
+      "name": "Briefing Board",
+      "base": "",
+      "summary": "One real whiteboard wall, filmed: window light on enamel, ghosts of erased marker, frame and tray. Cut-out photographs of real things land on it with weight; ta",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-caption-news": {
+      "name": "Caption News",
+      "base": "",
+      "summary": "Social-video news that reads with the sound off. Real footage, photos and the source document are the ground; huge captions are the lead actor, slammed in a chu",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-cel-anime-80s": {
+      "name": "Cel Anime 80S",
+      "base": "",
+      "summary": "Hand-painted cel animation from the golden age of Japanese OVAs, re-created in code: flat two-tone cels over airbrushed backgrounds, backlit neon, limited-anima",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-chalkboard": {
+      "name": "Chalkboard",
+      "base": "",
+      "summary": "A real classroom blackboard on which chalk writes itself, stroke by stroke in true stroke order, with no hand, no chalk stick and no eraser in sight. One idea i",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-circuit-board": {
+      "name": "Circuit Board",
+      "base": "",
+      "summary": "The subject is drawn as a printed circuit board seen from straight above: the world is copper under green solder mask, routes are traces, places are pads, words",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-city-symphony": {
+      "name": "City Symphony",
+      "base": "",
+      "summary": "A city film cut like a piece of minimalist music: time-lapse turns traffic, crowds and clouds into rivers of light, the cuts get denser with the score's subdivi",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-colored-pencil": {
+      "name": "Colored Pencil",
+      "base": "",
+      "summary": "A real 3D cutaway world (ground, soil horizons, stones, buried structures, living things) redrawn every frame as a colored-pencil plate on toothed paper: four l",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-comic-history": {
+      "name": "Comic History",
+      "base": "",
+      "summary": "Countries are paper puppets joined with brass split pins, standing on a map printed on paper; whoever takes a piece of land cuts a scrap of paper and slaps it o",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-countdown": {
+      "name": "Countdown",
+      "base": "",
+      "summary": "An edit style, not a look. Real footage of one event with a known zero (a launch, a verdict, a final whistle, polls closing), shown in real time: screen time eq",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-crayon-book": {
+      "name": "Crayon Book",
+      "base": "",
+      "summary": "A picture-book page drawn live in wax crayon on toothy paper, with a watercolour wash that reveals what the crayon was hiding",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-crayon-world": {
+      "name": "Crayon World",
+      "base": "",
+      "summary": "A whole world built in 3D and redrawn in wax crayon, by a child's hand, twelve times a second, while a camera moves through it: real depth and parallax, a fligh",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-dark-documentary": {
+      "name": "Dark Documentary",
+      "base": "",
+      "summary": "The world is black until a scan passes. A plane of light sweeps across terrain, machines and rooms; what it has touched lights up, then settles into echoes (con",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-dark-keynote": {
+      "name": "Dark Keynote",
+      "base": "",
+      "summary": "A software launch film where the interface itself is the star: near-black gradient, hairline grid, soft light, one brand accent, and UI that moves with snap-gri",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-data-physical": {
+      "name": "Data Physical",
+      "base": "",
+      "summary": "Real statistics built as real objects: every unit is a countable piece of material (a plate, a block, a coin, a bar) stacked to exact scale on a crafted base, s",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-dataviz": {
+      "name": "Dataviz",
+      "base": "",
+      "summary": "A chart that tells a story: real data, drawn mark by mark on cream paper by a red–blue pencil, with handwritten notes pinned to the numbers. The chart itself is",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-desktop-flythrough": {
+      "name": "Desktop Flythrough",
+      "base": "",
+      "summary": "App screens and tools lie on a sunlit desk as printed paper cards; small pixel characters, popped up into voxel toys, carry the work from card to card, while on",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-double-exposure": {
+      "name": "Double Exposure",
+      "base": "",
+      "summary": "A silhouette is a window. A dark animal shape from the first exposure holds a second photograph, the place that animal carries with it, while the world outside ",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-engraving": {
+      "name": "Engraving",
+      "base": "",
+      "summary": "An intaglio plate that engraves itself: a burin cuts swelling lines into copper, a proof is pulled, and the figure builds up — outline, hatching, cross-hatching",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-firefly-pointillism": {
+      "name": "Firefly Pointillism",
+      "base": "",
+      "summary": "Thousands of soft, breathing points of light on black make up the people, animals, grass, moon, rain and words. The points are never created or destroyed: they ",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-flat-space-explainer": {
+      "name": "Flat Space Explainer",
+      "base": "",
+      "summary": "Solid flat shapes on a deep night-blue ground, each with one shade step and hard-edged ring \"glows\", drawn to true scale inside each frame, guided by a small ch",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-flow-field": {
+      "name": "Flow Field",
+      "base": "",
+      "summary": "An invisible field — wind, current, traffic, any flow — made visible as thousands of thin ink streamlines engraved on warm paper, with darker strokes running al",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-game-show": {
+      "name": "Game Show",
+      "base": "",
+      "summary": "A rhythm-game variety show in flat vector: toy-like mascots with thick ink outlines on candy-coloured stripes and sunbursts, every hit landing on a fixed tempo ",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-gilded-illumination": {
+      "name": "Gilded Illumination",
+      "base": "",
+      "summary": "The whole frame is one gilded miniature painting, and the story happens inside it: flat mineral pigments inside firm ink outlines, white-lead highlights and dot",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-glass-product": {
+      "name": "Glass Product",
+      "base": "",
+      "summary": "Launch-film product rendering in transparent and frosted glass: a dark-field studio, strip-light sweeps, dispersion, caustics, light travelling inside the objec",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-halftone-dossier": {
+      "name": "Halftone Dossier",
+      "base": "",
+      "summary": "A retro print case file: cream archive paper, overprinted halftone dots in a few flat inks, huge heavy headlines with misregistered shadows, rubber stamps that ",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-hardcore-info": {
+      "name": "Hardcore Info",
+      "base": "",
+      "summary": "A real-sized object, modelled in 3D and traced live into a black-line technical drawing on warm white paper: it turns, comes apart, is cut open and is flown int",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-hd-2d": {
+      "name": "Hd 2D",
+      "base": "",
+      "summary": "Hand-made pixel sprites standing like paper cut-outs inside a lit, fogged, fully 3D diorama, shot from a high three-quarter angle through a tilt-shift lens: a t",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-hologram-hud": {
+      "name": "Hologram Hud",
+      "base": "",
+      "summary": "An object is scanned into a glowing wireframe. Target boxes lock onto its parts; each opens in a local exploded view, a leader pulls out, and its number rolls f",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-impasto": {
+      "name": "Impasto",
+      "base": "",
+      "summary": "). Look it up in [ styles/README.md ](styles/README.md). If nothing matches clearly, show the closest two or three and ask",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-ink-wash": {
+      "name": "Ink Wash",
+      "base": "",
+      "summary": "Xieyi ink painting on rice paper, animated: blank paper is space, one brushstroke is a mountain, a wave, a gesture or a cut",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-instruction-manual": {
+      "name": "Instruction Manual",
+      "base": "",
+      "summary": "The film is a printed assembly manual: one sheet of off-white paper, black line art in true isometric (45°), flat white parts, faceless people at real proportio",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-ipad-sketch": {
+      "name": "Ipad Sketch",
+      "base": "",
+      "summary": "The whole frame is a cream drawing canvas on a tablet, seen while someone draws and explains: grainy pencil lines go down first, flat colour blocks come after, ",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-iso-infographic": {
+      "name": "Iso Infographic",
+      "base": "",
+      "summary": "A system diagram comes alive: an isometric diorama of flat three-tone blocks, thin ink labels and Isotype numbers, where things open up to show their insides an",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-isometric-picture-book": {
+      "name": "Isometric Picture Book",
+      "base": "",
+      "summary": "A calm explainer of an everyday rule, set in one real place drawn in true isometric with flat colour: small faceless people seen from behind do the thing in ord",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-kino-montage": {
+      "name": "Kino Montage",
+      "base": "",
+      "summary": "Real archive footage, photographs and documents, printed as one ink-and-paper poster with a single red, and cut on a machine beat. Diagonal bands carry the type",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-lidar-survey": {
+      "name": "Lidar Survey",
+      "base": "",
+      "summary": "Real airborne laser points of a real place, floating in the dark as a measured cloud; a scan line or a cutting plane passes through them and the points condense",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-living-screencast": {
+      "name": "Living Screencast",
+      "base": "",
+      "summary": "A product walkthrough that looks like a real screen recording, where a low-resolution mascot lives inside a high-resolution interface and acts out what the soft",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-lowpoly-island": {
+      "name": "Lowpoly Island",
+      "base": "",
+      "summary": "A tiny faceted world seen through an orthographic isometric lens: everything is a geometric block, and everything that appears arrives with a bounce and a note",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-manga-panels": {
+      "name": "Manga Panels",
+      "base": "",
+      "summary": "A black-and-white Japanese manga page that moves: G-pen ink, screentone dots, one spot colour, panels that open on the beat, sound effects slammed in letter by ",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-map-explainer": {
+      "name": "Map Explainer",
+      "base": "",
+      "summary": "Real elevation and real imagery built into a three-dimensional map with the vertical exaggerated, lit by one warm, low sun; a sea coloured by its real depth; an",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-marker-paper": {
+      "name": "Marker Paper",
+      "base": "",
+      "summary": "A pad of matte white paper and one bullet-tip permanent marker in black, with a red and a blue marker for meaning only: blue is what we know, red is what we wan",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-memphis-diorama": {
+      "name": "Memphis Diorama",
+      "base": "",
+      "summary": "A place built as a tabletop model: on warm white paper an organic, grainy frame grows open, and inside it a small world in flat Memphis colours, ink outlines, h",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-microgame": {
+      "name": "Microgame",
+      "base": "",
+      "summary": "A rapid-fire party-game film: one command word, a few seconds, one action. Every microgame is drawn in a completely different art style, and the film keeps gett",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-microscope": {
+      "name": "Microscope",
+      "base": "",
+      "summary": "Real, licence-clean microscopy of a real specimen, seen as it is, and one continuous change of scale that carries the viewer from the glass slide in the hand to",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-midcentury-toon": {
+      "name": "Midcentury Toon",
+      "base": "",
+      "summary": "1950s flat colour and limited animation for \"follow along\" films: colour printed a few pixels off its broken ink line, bodies that hold still while hands do the",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-neon-tubes": {
+      "name": "Neon Tubes",
+      "base": "",
+      "summary": "Real neon signs on a rainy night street: bent glass tubes filled with gas on painted boards, striking with a flicker, lighting the wet walls and doubling in eve",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-news-package": {
+      "name": "News Package",
+      "base": "",
+      "summary": "A television newsroom's on-air package, built entirely in code: a sting that becomes the channel bug, a rundown of today's stories that opens and closes the bul",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-newsreel": {
+      "name": "Newsreel",
+      "base": "",
+      "summary": "A sound newsreel of the late 1920s, cut from real archive material: a searchlight-and-globe ident with a brass fanfare, a newspaper that spins into the lens, a ",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-one-bit-dither": {
+      "name": "One Bit Dither",
+      "base": "",
+      "summary": "A real 3D world shown with exactly two inks: every grey becomes a pattern of dots that is fixed to the surfaces, outlines come from depth and normal breaks, and",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-one-line": {
+      "name": "One Line",
+      "base": "",
+      "summary": "A single ink line that never leaves the paper. Everything on screen is that one line being drawn; scenes don't cut, they morph",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-oscilloscope-math": {
+      "name": "Oscilloscope Math",
+      "base": "",
+      "summary": "Mathematics drawn by an electron beam on a phosphor screen: thin glowing green lines on near-black, a dotted graticule, monospace readouts and TeX formulas, eve",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-paper-lantern": {
+      "name": "Paper Lantern",
+      "base": "",
+      "summary": "A layered paper-cut shadow box (纸雕灯) lit from behind: 6–9 sheets of cut card stacked in a shallow box, a warm light glowing through the paper, windows and moons",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-paper-popup": {
+      "name": "Paper Popup",
+      "base": "",
+      "summary": "A pop-up book on a real desk becomes a stage: flat cut-paper actors with white borders perform in front of paper sets that spring up from the page, under real l",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-papercut-red": {
+      "name": "Papercut Red",
+      "base": "",
+      "summary": "Chinese window-flower paper-cuts brought to life: jointed red cut-outs on paper grounds, where the cut is the drawing and the holes are where the light gets in",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-pen-plotter": {
+      "name": "Pen Plotter",
+      "base": "",
+      "summary": "A pen plotter on a desk draws the subject one stroke at a time: real pens, real ink on paper, real machine motion. Maps, charts and lettering appear as polyline",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-pictogram-motion": {
+      "name": "Pictogram Motion",
+      "base": "",
+      "summary": "A beat-locked film built from three things only: a square-grid \"core graphic\" of circles, half-discs and tiny patterned cells whose rows slide past each other; ",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-pip-simulation": {
+      "name": "Pip Simulation",
+      "base": "",
+      "summary": "A crowd of small flocked characters, the Pips, runs a real simulation on a warm paper lab board: evolution, games, epidemics, queues, markets. The rules are wri",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-pixel-rpg": {
+      "name": "Pixel Rpg",
+      "base": "",
+      "summary": "A short film that looks, sounds and behaves like a mid-90s console role-playing game: 320×180 pixels, a limited indexed palette, text boxes that type, menus, sa",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-pop-art": {
+      "name": "Pop Art",
+      "base": "",
+      "summary": "Sixties screen-print and pop-art poster language used to tell something: Ben-Day dots fixed to the paper, heavy black key lines, flat red, yellow and blue, plat",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-precise-mechanism": {
+      "name": "Precise Mechanism",
+      "base": "",
+      "summary": "A real mechanism built in 3D and coloured like an anatomy plate: a pale ground, one flat colour per subsystem, the part being explained in a single accent. The ",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-printed-long-take": {
+      "name": "Printed Long Take",
+      "base": "",
+      "summary": "A three-dimensional world rendered as a scratchboard print, ink and paper with one red, crossed by one unbroken camera move. Depth, weather and light are all cu",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-risograph": {
+      "name": "Risograph",
+      "base": "",
+      "summary": "Animation that looks printed, frame by frame, on a stencil duplicator: two or three translucent spot inks overprinted on warm paper, halftone dots, ink grain, a",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-rubber-hose": {
+      "name": "Rubber Hose",
+      "base": "",
+      "summary": "Black-and-white hand-inked cartoons where every object is alive and swings to a hot jazz band",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-satellite-briefing": {
+      "name": "Satellite Briefing",
+      "base": "",
+      "summary": "Real satellite imagery of a real place, graded down to an analyst's grey, with thin white measurement lines drawn on the ground: a lock-on reticle, outlines, a ",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-scifi-toon": {
+      "name": "Scifi Toon",
+      "base": "",
+      "summary": "Adult-animation sci-fi sitcom: thick boiling outlines, flat colour, a duo whose reactions don't match, a glowing portal, and one palette per world",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-scratch-film": {
+      "name": "Scratch Film",
+      "base": "",
+      "summary": "Direct animation: every picture looks scratched through black emulsion with a needle and tinted with transparent dye, redrawn by hand fifteen times a second and",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-security-xray": {
+      "name": "Security Xray",
+      "base": "",
+      "summary": "The film is seen through a baggage-screening console: objects are never shown, only their dual-energy X-ray image, where every material has its colour (organic ",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-shadow-puppet": {
+      "name": "Shadow Puppet",
+      "base": "",
+      "summary": "Chinese shadow theatre: translucent dyed-hide puppets, carved like lace, pressed against a cotton screen and lit from behind by oil lamps",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-silent-film": {
+      "name": "Silent Film",
+      "base": "",
+      "summary": "An engraved-illustration silent film projected in a picture house: ink line and silver wash, a 4:3 print that flickers and weaves between velvet curtains, inter",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-silhouette-rhythm": {
+      "name": "Silhouette Rhythm",
+      "base": "",
+      "summary": "Pure black silhouettes against a saturated sunset, changing pose on every beat; on the key beat everything freezes and only the sky keeps moving. The water is t",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-silkscreen-poster": {
+      "name": "Silkscreen Poster",
+      "base": "",
+      "summary": "Opaque, hard-edged flat inks pulled one colour at a time through a screen: 4–6 inks per poster, stepped colour bands instead of gradients, thin paper-white gaps",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-sketchnote": {
+      "name": "Sketchnote",
+      "base": "",
+      "summary": "One page of visual notes on dot-grid paper, drawn while you watch: a black fineliner writes and draws, a grey marker gives volume and shadow, one yellow marker ",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-spreadsheet": {
+      "name": "Spreadsheet",
+      "base": "",
+      "summary": "A whole film inside one spreadsheet window. Cells are the pixels, conditional formatting paints the pictures, the formula bar speaks the lines, and the camera i",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-spy-titles": {
+      "name": "Spy Titles",
+      "base": "",
+      "summary": "A cut-paper, four-ink opening title sequence for a film that never existed: silhouettes move through sets built out of the credits themselves, every brass stab ",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-stained-glass": {
+      "name": "Stained Glass",
+      "base": "",
+      "summary": "A medieval stained-glass window seen from inside a dark stone hall, alive only where the sun touches it: light is the clock, the camera and the story",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-stick-explainer": {
+      "name": "Stick Explainer",
+      "base": "",
+      "summary": "Plain stick people on warm paper, one accent colour, and a logic you can watch: people stand on a \"system line\", react to each other, and hold hands. A held han",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-swiss-motion": {
+      "name": "Swiss Motion",
+      "base": "",
+      "summary": "International Typographic Style in motion: a modular grid, one typeface, one signal colour, and movement as exact as a printing press",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-teardown": {
+      "name": "Teardown",
+      "base": "",
+      "summary": "A real product, built from its own engineering files (CAD, PCB layout, bill of materials), lit like a studio packshot and taken apart in front of the camera: th",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-telestrator": {
+      "name": "Telestrator",
+      "base": "",
+      "summary": "The TV football analysis segment: play the clip at full speed, rewind, freeze it, and draw on the broadcast picture — rings under players' feet, marker arrows f",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-text-flash-cuts": {
+      "name": "Text Flash Cuts",
+      "base": "",
+      "summary": "Avant-garde TV anime in the manner of the early-2000s \"text frame\" school: full-screen heavy Mincho title cards cut in for two to nine frames, architecture redu",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-thermal-camera": {
+      "name": "Thermal Camera",
+      "base": "",
+      "summary": "The film is seen through a radiometric thermal camera: a low-resolution, slightly noisy picture in an iron palette where brightness means temperature, with the ",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-tilt-shift": {
+      "name": "Tilt Shift",
+      "base": "",
+      "summary": "A real-looking place photographed from high above with a tilted lens and a time-lapse camera, so the whole world reads as a tabletop model",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-transit-map": {
+      "name": "Transit Map",
+      "base": "",
+      "summary": "A metro schematic printed on a physical sheet: lines held to eight directions, white stops, black-outlined interchange capsules, water as a flat blue band. The ",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-ukiyoe": {
+      "name": "Ukiyoe",
+      "base": "",
+      "summary": "Edo-period woodblock prints brought to life: flat colour blocks, carved ink lines, bokashi skies, paper you can feel, and a camera that moves over the print lik",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-urban-sketch": {
+      "name": "Urban Sketch",
+      "base": "",
+      "summary": "A sketchbook page drawn on location: fine sepia fineliner lines that wobble, overshoot and never quite close, with loose transparent watercolour dropped on top.",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-vintage-collage": {
+      "name": "Vintage Collage",
+      "base": "",
+      "summary": "A magazine collage made on a paper table: public-domain engravings, stamps, old photographs and printed ephemera are cut out with a white paper margin and laid ",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-visual-investigation": {
+      "name": "Visual Investigation",
+      "base": "",
+      "summary": "A cold investigation desk: footage, photographs, documents, sound and maps from one real event, laid out on one shared clock so they check each other. The clock",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-watercolor": {
+      "name": "Watercolor",
+      "base": "",
+      "summary": "A hand-painted journal page that paints itself: translucent brush strokes with dry-brush flying white on warm cotton paper, hand-written notes beside what is pa",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-white-model": {
+      "name": "White Model",
+      "base": "",
+      "summary": "A pure white massing model of a real place stands on a plinth in a dark room, and a projector paints data onto it as light: one layer at a time, falling on the ",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-whiteboard": {
+      "name": "Whiteboard",
+      "base": "",
+      "summary": "An explainer drawn live on one glossy dry-erase board: single-line handwriting that is actually written stroke by stroke, floating markers with no hand, magnets",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
+    },
+    "lemo-woodcut": {
+      "name": "Woodcut",
+      "base": "",
+      "summary": "A relief print that carves itself: every frame is a black wood block, and light only exists where a knife has cut it away. One colour at most, and only for the ",
+      "learned_at": 1796449976527,
+      "source": "lemo-opuscar"
     }
   }
 }
