@@ -27,7 +27,7 @@ import library  # noqa: E402
 
 RM = ROOT / "remotion"
 SRC = RM / "src" / "promptmode"
-OUT = ROOT / "pm-out"
+OUT = pathlib.Path(os.environ.get("PM_OUT") or ROOT / "pm-out")
 ENTRY = "src/promptmode/entry.tsx"
 COMP = "PromptVideo"
 MAX_ROUNDS = int(os.environ.get("PM_MAX_ROUNDS", "4"))
@@ -878,12 +878,17 @@ def main():
         lib = library.load(os.environ.get("PM_LIB") or str(ROOT / "lib" / "index.json"))
         hints = library.format_hints(library.search(lib, prompt))
         log(f"art library: {len(lib)} entries, {hints.count(chr(10) + '- ')} hint(s) for this prompt")
-    if RENDERER == "remotion":
+    if os.environ.get("PM_CONTEXT"):
+        hints += pathlib.Path(os.environ["PM_CONTEXT"]).read_text()
+    elif RENDERER == "remotion":
         import director
         hints += director.brief(
             call, system, prompt, OUT, log)
     messages = [{"role": "user", "text": "Video prompt from the user:\n\n" + prompt + hints}]
     lines = title = timings = None
+    if os.environ.get("PM_LINES"):    # long videos: the chapter plan fixes the narration
+        lines = json.loads(pathlib.Path(os.environ["PM_LINES"]).read_text())
+        title = os.environ.get("PM_TITLE") or lines[0][:60]
     good_code = None
     soft_code = None
     review_ok = False
@@ -993,4 +998,8 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    import longform
+    if not os.environ.get("PM_LINES") and longform.TAG.match(get_prompt()):
+        longform.main()
+    else:
+        main()
