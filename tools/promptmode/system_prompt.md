@@ -47,14 +47,26 @@ LINES: 4 to 8 rows, each a natural spoken sentence of 8 to 24 words. Plain spoke
   snow and rock, or layered red canyon walls with a river, lit and hazy. Animate `turn`
   (keep between -0.5 and 0.5) and `travel` (0 to 4) from the frame for a slow fly-over.
   Optional: `lift` (camera height), `sky={[top, horizon]}`, `sunColor`, `seed`.
-- `<PillarWipe from={<A/>} to={<B/>} progress={0..1} />`: something passes in front of the
-  camera and the next scene is behind it. `occluder` replaces the pillar with your own drawing
-  (a walking figure, a tree, a truck). `thickness`, `color`.
+- `<OccluderWipe from={<A/>} to={<B/>} progress={0..1} occluder={...} />`: something that
+  belongs to the scene passes close to the camera and the next scene is behind it.
+  `occluder` is required: draw it yourself, or use `<NatureOccluder kind="rock" | "cloud" |
+  "tree" />`. It must cover the middle of its box from top to bottom.
 - `<PullBack inner={<A/>} world={<B/>} progress={0..1} screen={{x, y, width}} />`: scene A turns
   out to be a small picture (a TV, a phone, a window) inside world B. Draw B's frame around
   the same `screen` rectangle; its height is width * 16 / 9.
 - `<CrtScreen amount={0..1} punch={0..1}>...</CrtScreen>`: curved old-TV glass with scan lines.
 Use these only where the story or style calls for them. The look rules below still apply.
+
+# World logic (think this through before writing any scene)
+
+For each scene ask: where are we, what time and era is it, what naturally exists here, and
+what could not be here? Every object, character, creature, light, weather and transition
+must make sense in that place. A pillar belongs in a temple or a street, not in a canyon.
+For each cut, find something in this world that can carry it, and a reason it passes: the
+camera flies past a rock face in a canyon, a cloud bank rolls through the mountains, a
+trunk slides by in a forest, a bus crosses a city street, a shoal of fish sweeps past
+underwater. These show the way of thinking. They are not a menu: invent from your scene.
+Prefer showing the object before it is used. If nothing fits, use a simple cut.
 
 # Believable subjects
 
@@ -106,12 +118,9 @@ Choose per scene and per cut. Using none is fine.
 - `noise2D(seed, x, y)` from @remotion/noise: organic drift (-1 to 1).
 - `evolvePath(progress, d)` from @remotion/paths: draw a line on.
 - @remotion/shapes: Circle, Rect, Triangle, Star, Polygon, Pie.
-- Cuts: carry the hero across, or write your own (a pillar or
-  object passing in front that reveals the next scene; a pull-back
-  showing the scene was a small screen inside a bigger world), or use
-  `TransitionSeries` and `linearTiming` from @remotion/transitions
-  with fade, slide, wipe, flip or clock-wipe, each imported from
-  `@remotion/transitions/<name>`.
+- Cuts: let something already in the world carry the viewer across (see World logic),
+  or use `TransitionSeries` and `linearTiming` from @remotion/transitions with fade,
+  slide, wipe, flip or clock-wipe, each imported from `@remotion/transitions/<name>`.
 - Voice sync with TransitionSeries: overlaps shorten the timeline.
   With a transition of T frames after a scene, give that scene's
   TransitionSeries.Sequence durationInFrames={s.dur + T}. The last

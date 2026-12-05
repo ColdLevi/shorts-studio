@@ -4,27 +4,19 @@ import { AbsoluteFill, useVideoConfig } from "remotion";
 
 const clamp = (v: number) => Math.max(0, Math.min(1, v));
 
-// Something passes in front of the camera and the next scene appears behind it.
-export const PillarWipe: React.FC<{ from: React.ReactNode; to: React.ReactNode; progress: number;
-  thickness?: number; color?: string; occluder?: React.ReactNode }> = ({ from, to, progress, thickness = 460,
-  color = "#171310", occluder }) => {
+// Something that belongs to the scene passes in front of the camera; the next scene is behind it.
+export const OccluderWipe: React.FC<{ from: React.ReactNode; to: React.ReactNode; progress: number;
+  occluder: React.ReactNode; thickness?: number }> = ({ from, to, progress, occluder, thickness = 760 }) => {
   const { width } = useVideoConfig();
   const p = clamp(progress);
   const left = width - p * (width + thickness);
-  const edge = Math.max(0, left + thickness / 2); // new scene shows to the right of the pillar's middle
-  const seam = p >= 1 ? 0 : p <= 0 ? width : edge;
+  const seam = p >= 1 ? 0 : p <= 0 ? width : Math.max(0, left + thickness / 2);
   return (
     <AbsoluteFill>
       <AbsoluteFill>{from}</AbsoluteFill>
       <AbsoluteFill style={{ clipPath: `inset(0 0 0 ${seam}px)` }}>{to}</AbsoluteFill>
       {p > 0 && p < 1 ? (
-        <div style={{ position: "absolute", top: 0, bottom: 0, left, width: thickness }}>
-          {occluder ?? (
-            <div style={{ width: "100%", height: "100%", background:
-              `linear-gradient(90deg, #000 0%, ${color} 30%, ${color} 55%, #000 100%)`,
-              boxShadow: "0 0 60px 20px rgba(0,0,0,0.45)" }} />
-          )}
-        </div>
+        <div style={{ position: "absolute", top: -40, bottom: -40, left, width: thickness }}>{occluder}</div>
       ) : null}
     </AbsoluteFill>
   );

@@ -1,6 +1,6 @@
 import React from 'react';
 import {AbsoluteFill, Composition, Sequence, interpolate, registerRoot, useCurrentFrame} from 'remotion';
-import {CrtScreen, PillarWipe, PullBack, Terrain} from './promptmode/kit';
+import {CrtScreen, NatureOccluder, OccluderWipe, PullBack, Terrain} from './promptmode/kit';
 
 const W = 1080;
 const H = 1920;
@@ -10,10 +10,12 @@ const Land: React.FC<{kind: 'mountains' | 'canyon'}> = ({kind}) => {
   return <Terrain kind={kind} width={W} height={H} turn={f * 0.002} travel={f * 0.02} />;
 };
 
-const Cut: React.FC = () => {
+const Cut: React.FC<{rock?: boolean}> = ({rock}) => {
   const f = useCurrentFrame();
-  return <PillarWipe progress={interpolate(f, [5, 40], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}
-    from={<Land kind="mountains" />} to={<Land kind="canyon" />} />;
+  const a = <Land kind={rock ? 'canyon' : 'mountains'} />;
+  const b = <Land kind={rock ? 'mountains' : 'canyon'} />;
+  return <OccluderWipe progress={interpolate(f, [5, 40], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}
+    from={a} to={b} occluder={<NatureOccluder kind={rock ? 'rock' : 'cloud'} />} />;
 };
 
 const Back: React.FC = () => {
@@ -29,10 +31,11 @@ const Scene: React.FC = () => (
     <Sequence from={120} durationInFrames={45}><Cut /></Sequence>
     <Sequence from={165} durationInFrames={60}><Back /></Sequence>
     <Sequence from={225} durationInFrames={45}><CrtScreen><Land kind="mountains" /></CrtScreen></Sequence>
+    <Sequence from={270} durationInFrames={45}><Cut rock /></Sequence>
   </AbsoluteFill>
 );
 
 registerRoot(() => (
-  <Composition id="KitTest" component={Scene} durationInFrames={270} fps={30} width={W} height={H} />
+  <Composition id="KitTest" component={Scene} durationInFrames={315} fps={30} width={W} height={H} />
 ));
 // rerun

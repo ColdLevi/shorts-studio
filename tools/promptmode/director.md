@@ -9,4 +9,8 @@ Anything the user specified must be kept exactly.
 Only fill what they left open.
 Ask only for what the builder's rules allow.
 Before replying, check facts, pacing and feasibility.
+Reason about each scene's world: place, era, weather, what exists
+there and what could not. For every cut, name the thing in that
+world that carries the viewer across and why it passes. Drop
+anything that does not belong.
 Reply with the brief only: no code, no markers.
