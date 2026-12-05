@@ -1,37 +1,161 @@
 {
-  "name": "Neon Tubes",
-  "source": "lemo-opuscar",
-  "summary": "Real neon signs on a rainy night street: bent glass tubes filled with gas on painted boards, striking with a flicker, lighting the wet walls and doubling in eve",
-  "base": "",
-  "format": "vertical",
-  "style_tokens": {
-    "caption": {
-      "font": "Inter",
-      "color": "#FFFFFF",
-      "highlight": "#2c4a3c"
-    },
-    "font": "Inter",
-    "motion": "static",
-    "fx": {
-      "hold": 1,
-      "jitter": 0,
-      "letterbox": 0,
-      "texture": "none",
-      "flicker": false
-    },
-    "backdrop": "none",
-    "accent": "#2c4a3c",
-    "palette": [
-      "#000000",
-      "#2a2a2e",
-      "#3a3836"
-    ],
-    "progress_bar": false,
-    "vignette": false,
-    "transition": {
-      "type": "cut",
-      "duration": 0
-    }
+ "id": "lemo-neon-tubes",
+ "name": "Lemo Neon Tubes",
+ "base": "lemo-neon-tubes",
+ "summary": "A rainy night street lit only by neon glass: signs strike with a flicker, double in wet asphalt, and figures switch pose on the beat.",
+ "learned_at": 0,
+ "triggers": [
+  "lemo-neon-tubes",
+  "lemo neon tubes"
+ ],
+ "source": "Adapted from lemomo-ai/lemo-opuscar, styles/neon-tubes/STYLE.md, by LemoLab. Condensed and changed for Shorts Studio. Licence: check the upstream repository before commercial use.",
+ "image_style": "Real neon sign photographed on a rainy night street: bent glass tubes with a saturated gas glow, painted dark boards, wet asphalt and puddles doubling the light, brick and tile tinted by the glow",
+ "image_finish": "one clear glowing subject drawn as a single bent tube, deep dark desaturated background, one hero hue with one contrasting hue, strong halo and reflections, empty dark space across the top fifth, not a vector glow line, not LED flex, no text, no watermark",
+ "style_tokens": {
+  "font": "Poppins",
+  "title": {
+   "font": "Poppins"
   },
-  "image_style": "Real neon signs on a rainy night street: bent glass tubes filled with gas on painted boards, striking with a flicker, lighting the wet walls and doubling in eve. Color palette #000000, #2a2a2e, #3a3836, accent #2c4a3c. Consistent look across every frame, no text, no logos."
+  "accent": "#1FF2D9",
+  "palette": [
+   "#0A1626",
+   "#FF3D9E"
+  ],
+  "caption": {
+   "preset": "bold-pop",
+   "font": "Poppins",
+   "weight": 700,
+   "case": "none",
+   "position": "bottom",
+   "color": "#FFFFFF",
+   "highlight": "#FF3D9E"
+  },
+  "motion": "kenburns",
+  "transition": {
+   "type": "cut",
+   "duration": 0
+  },
+  "transitions": [
+   "cut",
+   "slide-up"
+  ],
+  "gfx": {
+   "grain": 0.05
+  },
+  "grade": "contrast(1.1) saturate(1.25)",
+  "backdrop": "none",
+  "vignette": true,
+  "progress_bar": false
+ },
+ "music": "tech-pulse",
+ "music_volume": 0.25,
+ "max_hold": 3.5,
+ "director_style": "restrained",
+ "layers_off": [
+  "color-wash",
+  "icon-pop",
+  "depth-text",
+  "illustration",
+  "draw-line"
+ ],
+ "camera_style": {
+  "base": [
+   "drift",
+   "truck",
+   "push-in"
+  ],
+  "amp_mul": 0.8,
+  "whips": 0,
+  "last": "pull-out",
+  "truck_every": 3
+ },
+ "transitions": {
+  "sentence": [
+   [
+    "cut",
+    0
+   ],
+   [
+    "slide-up",
+    0.25
+   ]
+  ],
+  "mid": [
+   "settle",
+   0.22
+  ]
+ },
+ "sounds": {
+  "every": 6.0,
+  "on_transition": {
+   "wipe": "swish",
+   "page-turn": "whoosh_soft"
+  },
+  "roles": {
+   "swish": [
+    [
+     "page-flip.mp3",
+     0.5
+    ],
+    [
+     "pencil-scribble.mp3",
+     0.3
+    ]
+   ],
+   "whoosh_soft": [
+    [
+     "page-flip.mp3",
+     0.8
+    ]
+   ],
+   "tick": [
+    [
+     "pencil-scribble.mp3",
+     0.5
+    ]
+   ],
+   "hit_low": [
+    [
+     "impact-soft.mp3",
+     0.5
+    ]
+   ],
+   "pop": [
+    [
+     "sparkle-soft.mp3",
+     0.5
+    ]
+   ]
+  }
+ },
+ "director": {
+  "essence": "A rainy night street lit only by neon signs. Figures are single bent tubes that switch pose on the beat and never morph. The wet street answers the music in reflections.",
+  "never": "daylight, vector glow lines on plain black, LED flex look, smooth in-between animation, screen or hologram light, real brand signs or characters",
+  "camera": "Street level, low and slow, signs as the only strong light. A slight handheld drift, a push on a strike, a pull back to the whole street.",
+  "camera_words": "push, pull, track, hold, tilt",
+  "sound": "Rain hiss and mains hum, a buzz and click on every strike, music with a clear grid, silence when a tube dies.",
+  "pace": "Rhythmic: cuts and pose switches on the beat, short holds.",
+  "moves": [
+   "Strike: a sign flickers on, goes dark, then comes to full glow",
+   "Pose switch: the figure jumps to a new pose on the beat, no tween",
+   "Chaser: light runs along a tube or a border",
+   "Puddle double: the sign mirrored in wet asphalt",
+   "Failure: flicker, a crack, the glow retreats toward the electrodes"
+  ],
+  "structures": [
+   "One night walk from sign to sign",
+   "A character's story told only through signs",
+   "A countdown that dies a tube at a time"
+  ],
+  "openings": [
+   "Darkness, then a sign strikes with a flicker",
+   "A single tube traces the first pose",
+   "Rain on asphalt, a glow arriving in the puddle"
+  ],
+  "endings": [
+   "The last sign dies tube by tube",
+   "One tube stays lit in the rain",
+   "Pull back to the whole wet street"
+  ]
+ }
 }

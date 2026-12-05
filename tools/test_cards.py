@@ -23,9 +23,9 @@ def check(name, ok, extra=""):
     print("PASS" if ok else "FAIL", name, "" if ok else extra)
 
 
-IDS = ["lemo-risograph", "lemo-shadow-puppet", "lemo-watercolor"]
+IDS = ["lemo-dark-documentary", "lemo-neon-tubes", "lemo-risograph", "lemo-shadow-puppet", "lemo-watercolor"]
 cards = {c["id"]: c for c in LS.cards()}
-check("three cards load", sorted(cards) == IDS, sorted(cards))
+check("all cards load", sorted(cards) == IDS, sorted(cards))
 missing = [f for c in cards.values() for v in c["sounds"]["roles"].values() for f, _ in v
            if not os.path.exists(os.path.join(ROOT, "media/library/sfx/clips", f))]
 check("every card sound exists", not missing, missing)
