@@ -31,5 +31,6 @@ export { Terrain } from "./terrain";
 export { OccluderWipe, PullBack, CrtScreen } from "./film";
 export { NatureOccluder } from "./occluder";
 export { Snowfall, Forest, Meadow } from "./scenery";
+export { Look, useLook } from "./look";
 
 export { IrisWipe, WhipPan, FlashCut, ZoomThrough, GlitchCut } from "./cuts";

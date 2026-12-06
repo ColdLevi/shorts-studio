@@ -264,6 +264,10 @@ def check_remotion(code):
         errs.append("missing `export const Video` (or `export function Video`)")
     if "scenes" not in code:
         errs.append("code never uses the `scenes` prop; timing must come from it")
+    if "<Look" not in code:
+        errs.append("wrap everything the Video returns in ONE <Look mood=...> from ./kit (outside any TransitionSeries) so every scene shares one grade and light")
+    elif code.count("<Look ") + code.count("<Look>") > 1:
+        errs.append("use <Look> only once, around the whole video, not once per scene")
     for words, tag, name in (
         (r"\b(mountains?|canyons?|cliffs?|glaciers?)\b", "<Terrain", "Terrain"),
         (r"\b(forests?|woodlands?|jungles?|pines?|trees?)\b", "<Forest", "Forest"),
@@ -766,7 +770,7 @@ REVIEW_FREEFORM = ("These are frames from your rendered video, in order: for eac
                "75% of the scene (scene 1 first). The picture is portrait 1080x1920.\n"
                "Check against the hard bans and the quality rules: does any scene look like a UI card, "
                "panel or dashboard? Are there kicker labels, tags, pills, a title, or a printed sentence "
-               "of the spoken line? Does any scene use flat stripes, blobs or panels for real scenery (mountain, canyon, river, plains, forest, sky, snow, clouds)? Does one big subject sit in the centre of every scene and hide the world? Does any cut use an object that does not belong in that place? Is the subject too large for a journey or place video? Does text overlap the subject? Is text clipped, overlapping or small? "
+               "of the spoken line? Does any scene use flat stripes, blobs or panels for real scenery (mountain, canyon, river, plains, forest, sky, snow, clouds)? Does one big subject sit in the centre of every scene and hide the world? Does any cut use an object that does not belong in that place? Is the subject too large for a journey or place video? Does text overlap the subject? Do all scenes share one look (colour grade, light, haze, grain), or does one scene look drawn in a different style? Is text clipped, overlapping or small? "
                "Are there empty or nearly empty frames, low contrast, colours outside your palette, or a "
                "scene that does not show what its line says?\n"
                "If everything is fine, reply with exactly: OK\n"
