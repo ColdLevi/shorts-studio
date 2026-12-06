@@ -30,6 +30,7 @@ jobs:
           python3 tools/promptmode/photos.py remotion/public/gen \
             canyon "deep red sandstone canyon with a small river winding through it, golden hour" \
             river "wide river delta with green reeds flowing into the ocean at sunset"
+          ls -la remotion/public/gen; file remotion/public/gen/*
       - run: npm ci --no-audit --no-fund
         working-directory: remotion
       - run: npx remotion render src/depth-test.tsx DepthTest out/depth.mp4 --gl=swangle

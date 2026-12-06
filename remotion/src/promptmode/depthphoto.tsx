@@ -13,14 +13,22 @@ export type DepthPhotoProps = {
   duration?: number;     // frames the move lasts; default: the whole scene
 };
 
-const load = (url: string) =>
-  new Promise<HTMLImageElement>((res, rej) => {
+const load = (url: string) => fetchImage(url);
+
+// Fetch the file as raw data first, so a failure can say what the server answered.
+const fetchImage = async (url: string): Promise<HTMLImageElement> => {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(`${url} answered ${r.status}`);
+  const blob = await r.blob();
+  if (blob.size < 100) throw new Error(`${url} is only ${blob.size} bytes`);
+  const obj = URL.createObjectURL(blob);
+  return await new Promise<HTMLImageElement>((res, rej) => {
     const im = new Image();
-    im.crossOrigin = "anonymous";
     im.onload = () => res(im);
-    im.onerror = () => rej(new Error("could not load " + url));
-    im.src = url;
+    im.onerror = () => rej(new Error(`${url} (${blob.type || "no type"}, ${blob.size} bytes) is not a picture the browser can open`));
+    im.src = obj;
   });
+};
 
 // A photo bent into shallow 3D by its depth map, with the camera moving through it.
 export const DepthPhoto: React.FC<DepthPhotoProps> = ({ id, move = "push", amount = 1, focus = 0.45, duration }) => {
