@@ -106,6 +106,8 @@ jobs:
           GEMINI_MODEL: ${{ vars.PM_GEMINI_MODEL }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           APINEX_API_KEY: ${{ secrets.APINEX_API_KEY }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           APINEX_MODEL: ${{ vars.APINEX_MODEL }}
           APINEX_PRIMARY: ${{ vars.APINEX_PRIMARY }}
         run: python3 tools/promptmode/run.py
