@@ -830,17 +830,48 @@ def call_openai_style(system, messages):
     return content
 
 
+def call_apinex(system, messages):
+    """APInex (OpenAI-compatible) through the same code as call_openai_style."""
+    global LAST_MODEL
+    key = (os.environ.get("APINEX_API_KEY") or "").strip()
+    if not key:
+        raise ModelUnavailable("APINEX_API_KEY is not set", permanent=True)
+    model = (os.environ.get("APINEX_MODEL") or "free/deepseek-v4-pro-0813").strip()
+    names = ("OPENROUTER_API_KEY", "PM_OPENROUTER_URL", "PM_OPENROUTER_MODEL")
+    saved = {k: os.environ.get(k) for k in names}
+    os.environ["OPENROUTER_API_KEY"] = key
+    os.environ["PM_OPENROUTER_URL"] = "https://api.apinex.bond/v1/chat/completions"
+    os.environ["PM_OPENROUTER_MODEL"] = model
+    try:
+        out = call_openai_style(system, messages)
+    finally:
+        for k, v in saved.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+    LAST_MODEL = "apinex:" + model
+    return out
+
+
 def call_with_fallback(primary):
-    """Use the primary provider; if it is down or out of quota and OPENROUTER_API_KEY is set,
-    answer the same request through OpenRouter instead."""
+    """Use the primary provider; if it is down or out of quota, try APInex (APINEX_API_KEY),
+    then OpenRouter (OPENROUTER_API_KEY)."""
     def call(system, messages):
         try:
             return primary(system, messages)
         except RuntimeError as e:
+            name = getattr(primary, "__name__", "primary")
+            log("fallback: " + name + " failed (" + str(e)[:160].replace("\n", " ") + ")")
+            if primary is not call_apinex and (os.environ.get("APINEX_API_KEY") or "").strip():
+                log("fallback: trying APInex")
+                try:
+                    return call_apinex(system, messages)
+                except RuntimeError as e2:
+                    log("fallback: APInex failed (" + str(e2)[:160].replace("\n", " ") + ")")
             if not (os.environ.get("OPENROUTER_API_KEY") or "").strip():
                 raise
-            log("fallback: " + getattr(primary, "__name__", "primary") + " failed ("
-                + str(e)[:160].replace("\n", " ") + "); trying OpenRouter")
+            log("fallback: trying OpenRouter")
             return call_openai_style(system, messages)
     return call
 # PM2_PROVIDER END
@@ -863,7 +894,16 @@ def get_prompt():
 def main():
     OUT.mkdir(exist_ok=True)
     prompt = get_prompt()
-    if PROVIDER in ("openrouter", "openai"):
+    if PROVIDER == "apinex" or ((os.environ.get("APINEX_PRIMARY") or "").strip() == "1"
+                                and (os.environ.get("APINEX_API_KEY") or "").strip()):
+        # APInex first; Gemini then OpenRouter if it fails
+        def call(system, messages):
+            try:
+                return call_apinex(system, messages)
+            except RuntimeError as e:
+                log("apinex failed (" + str(e)[:160].replace("\n", " ") + "); using Gemini")
+                return call_with_fallback(call_gemini)(system, messages)
+    elif PROVIDER in ("openrouter", "openai"):
         call = call_openai_style
     else:
         call = call_with_fallback(call_claude if PROVIDER in ("claude", "anthropic") else call_gemini)
