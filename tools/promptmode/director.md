@@ -17,6 +17,4 @@ For places and journeys: the world is the star and the subject is small. Name th
 camera in each scene (wide, low, following, pulling back). Name the ground, plants,
 sky and weather of each place, and keep one world across scenes. Never repeat one big
 centred object in every scene.
-Choose ONE look for the whole video and name it in the brief: dawn, day, golden, dusk, night,
-overcast or mist. Pick it from the topic and the story's time of day, never by habit.
 Reply with the brief only: no code, no markers.

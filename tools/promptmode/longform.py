@@ -75,7 +75,7 @@ def context(plan, i, first_code):
     if i < len(plan["chapters"]) - 1:
         text += "\nDo not wrap up or say goodbye."
     if first_code:
-        text += ("\n\nChapter 1's code, so colours, fonts, light and the world look the same. Use the same <Look mood> as chapter 1 unless the time of day truly changes. Do not copy its layout of one big centred subject: keep the subject small and move the camera; build every place from the kit scenery (Terrain, Forest, Meadow, Snowfall). "
+        text += ("\n\nChapter 1's code, so colours, fonts, light and the world look the same. Do not copy its layout of one big centred subject: keep the subject small and move the camera; build every place from the kit scenery (Terrain, Forest, Meadow, Snowfall). "
                  "Do not reuse its scene ideas:\n" + first_code[:30000])
     return text
 

@@ -77,20 +77,6 @@ trunk slides by in a forest, a bus crosses a city street, a shoal of fish sweeps
 underwater. These show the way of thinking. They are not a menu: invent from your scene.
 Prefer showing the object before it is used. If nothing fits, use a simple cut.
 
-# One look per video
-
-- The whole video has ONE look: one colour grade, one light, one haze, one grain. Wrap everything the
-  `Video` returns in a single `<Look mood="...">` from ./kit, outside any TransitionSeries. Moods:
-  `dawn`, `day`, `golden`, `dusk`, `night`, `overcast`, `mist`. Take the mood from the director's brief.
-  Optional: `grain`, `vignette`, `glow`, `haze`. Never one Look per scene.
-- Scenes take their colours from the look: inside a scene call `const L = useLook()` and use `L.skyTop`,
-  `L.skyBottom` (sky gradients, and `sky={[L.skyTop, L.skyBottom]}` for Terrain), `L.fog` (haze and
-  far trees), `L.sun` (light), `L.shadow` (dark ink), `L.accent` (one highlight). Do not invent a new
-  palette per scene; every place, plant and sky shares these colours so the video feels like one film.
-- Use the same drawing quality everywhere: if one scene is built from Terrain, Forest or Meadow, the
-  others are too. Do not mix flat icons with realistic scenery.
-- The time of day moves only slowly. For a long journey you may change the mood once at most.
-
 # Journeys and places (applies to every scene set somewhere real)
 
 - A place scene is built, never suggested. Mountains, peaks, cliffs and canyons use `Terrain`
