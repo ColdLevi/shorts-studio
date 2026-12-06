@@ -191,7 +191,11 @@ Choose per scene and per cut. Using none is fine.
 # Choosing a cut
 
 Every cut takes `from`, `to` and `progress` (0 to 1, drive it with interpolate over 8 to 14 frames).
-Pick the cut for what the next beat is, not at random:
+FIRST ask where the scene is. In a real place (nature, geography, history, a journey) only cuts that
+belong to that place are allowed: `OccluderWipe`, `PullBack`, or a camera move that carries through the cut.
+Iris, whip, flash, zoom-through and glitch are ONLY for abstract, tech or explainer topics, or when the
+place really has a lens, a screen or a flash of light. A glitch or flash in a canyon is wrong.
+For those topics, pick the cut for what the next beat is, not at random:
 
 - `<IrisWipe x y />` reveal or answer. Aim x and y at the thing that matters in the new scene.
 - `<WhipPan direction />` time jump or next point in a list. Alternate left and right.
