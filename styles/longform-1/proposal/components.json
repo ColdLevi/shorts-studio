@@ -1,0 +1,38 @@
+{
+  "canvas": {
+    "aspect": "16:9",
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "list": [
+    "title_card",
+    "big_number",
+    "card",
+    "token_pill",
+    "code_chip",
+    "app_window_with_cursor",
+    "trace_or_table",
+    "mark_tick",
+    "mark_cross",
+    "mark_question"
+  ],
+  "cursor": {
+    "always_visible": true,
+    "move_ms": 450
+  },
+  "reveal": {
+    "order": [
+      "empty_box",
+      "labels",
+      "values",
+      "outcome"
+    ],
+    "step_ms": 350,
+    "dim_previous_diagram": true
+  },
+  "cuts": {
+    "max_per_minute": 1.3,
+    "prefer": "motion inside the screen"
+  }
+}

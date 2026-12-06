@@ -1,0 +1,37 @@
+{
+  "name": "Halftone Dossier",
+  "source": "lemo-opuscar",
+  "summary": "A retro print case file: cream archive paper, overprinted halftone dots in a few flat inks, huge heavy headlines with misregistered shadows, rubber stamps that ",
+  "base": "",
+  "format": "vertical",
+  "style_tokens": {
+    "caption": {
+      "font": "Inter",
+      "color": "#FFFFFF",
+      "highlight": "#1d2340"
+    },
+    "font": "Inter",
+    "motion": "static",
+    "fx": {
+      "hold": 1,
+      "jitter": 0,
+      "letterbox": 0,
+      "texture": "none",
+      "flicker": false
+    },
+    "backdrop": "none",
+    "accent": "#1d2340",
+    "palette": [
+      "#f4ecdd",
+      "#ffffff",
+      "#1d2340"
+    ],
+    "progress_bar": false,
+    "vignette": false,
+    "transition": {
+      "type": "cut",
+      "duration": 0
+    }
+  },
+  "image_style": "A retro print case file: cream archive paper, overprinted halftone dots in a few flat inks, huge heavy headlines with misregistered shadows, rubber stamps that. Color palette #f4ecdd, #ffffff, #1d2340, accent #1d2340. Consistent look across every frame, no text, no logos."
+}

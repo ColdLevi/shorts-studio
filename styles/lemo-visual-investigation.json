@@ -1,0 +1,37 @@
+{
+  "name": "Visual Investigation",
+  "source": "lemo-opuscar",
+  "summary": "A cold investigation desk: footage, photographs, documents, sound and maps from one real event, laid out on one shared clock so they check each other. The clock",
+  "base": "",
+  "format": "vertical",
+  "style_tokens": {
+    "caption": {
+      "font": "Inter",
+      "color": "#FFFFFF",
+      "highlight": "#ff4a2e"
+    },
+    "font": "Inter",
+    "motion": "static",
+    "fx": {
+      "hold": 1,
+      "jitter": 0,
+      "letterbox": 0,
+      "texture": "none",
+      "flicker": false
+    },
+    "backdrop": "none",
+    "accent": "#ff4a2e",
+    "palette": [
+      "#0b0c0e",
+      "#ffffff",
+      "#bdb8aa"
+    ],
+    "progress_bar": false,
+    "vignette": false,
+    "transition": {
+      "type": "cut",
+      "duration": 0
+    }
+  },
+  "image_style": "A cold investigation desk: footage, photographs, documents, sound and maps from one real event, laid out on one shared clock so they check each other. The clock. Color palette #0b0c0e, #ffffff, #bdb8aa, accent #ff4a2e. Consistent look across every frame, no text, no logos."
+}

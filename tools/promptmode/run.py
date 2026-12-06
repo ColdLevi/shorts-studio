@@ -292,6 +292,9 @@ def check_remotion(code):
             continue
         if any(b <= a for a, b in zip(nums, nums[1:])):
             errs.append(f"interpolate input range must be strictly increasing: [{m.group(1).strip()}]")
+    for pid in re.findall(r"<DepthPhoto[^>]*?\bid=[\"']([A-Za-z0-9_-]+)[\"']", code):
+        if not (pathlib.Path(__file__).resolve().parents[2] / "media" / "gen" / (pid + ".jpg")).exists():
+            errs.append(f"photo id '{pid}' does not exist; use only ids from 'Photos ready', otherwise Terrain/Forest")
     return errs
 
 

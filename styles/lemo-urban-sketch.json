@@ -1,0 +1,37 @@
+{
+  "name": "Urban Sketch",
+  "source": "lemo-opuscar",
+  "summary": "A sketchbook page drawn on location: fine sepia fineliner lines that wobble, overshoot and never quite close, with loose transparent watercolour dropped on top.",
+  "base": "",
+  "format": "vertical",
+  "style_tokens": {
+    "caption": {
+      "font": "Inter",
+      "color": "#111111",
+      "highlight": "#4a3a30"
+    },
+    "font": "Inter",
+    "motion": "static",
+    "fx": {
+      "hold": 1,
+      "jitter": 0,
+      "letterbox": 0,
+      "texture": "none",
+      "flicker": false
+    },
+    "backdrop": "none",
+    "accent": "#4a3a30",
+    "palette": [
+      "#f5eede",
+      "#ffffff",
+      "#4a3a30"
+    ],
+    "progress_bar": false,
+    "vignette": false,
+    "transition": {
+      "type": "cut",
+      "duration": 0
+    }
+  },
+  "image_style": "A sketchbook page drawn on location: fine sepia fineliner lines that wobble, overshoot and never quite close, with loose transparent watercolour dropped on top. Color palette #f5eede, #ffffff, #4a3a30, accent #4a3a30. Consistent look across every frame, no text, no logos."
+}

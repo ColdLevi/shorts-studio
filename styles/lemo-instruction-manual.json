@@ -1,0 +1,37 @@
+{
+  "name": "Instruction Manual",
+  "source": "lemo-opuscar",
+  "summary": "The film is a printed assembly manual: one sheet of off-white paper, black line art in true isometric (45°), flat white parts, faceless people at real proportio",
+  "base": "",
+  "format": "vertical",
+  "style_tokens": {
+    "caption": {
+      "font": "Inter",
+      "color": "#111111",
+      "highlight": "#FF424D"
+    },
+    "font": "Inter",
+    "motion": "static",
+    "fx": {
+      "hold": 1,
+      "jitter": 0,
+      "letterbox": 0,
+      "texture": "none",
+      "flicker": false
+    },
+    "backdrop": "none",
+    "accent": "#FF424D",
+    "palette": [
+      "#ffffff",
+      "#fbf9f4",
+      "#f1eee7"
+    ],
+    "progress_bar": false,
+    "vignette": false,
+    "transition": {
+      "type": "cut",
+      "duration": 0
+    }
+  },
+  "image_style": "The film is a printed assembly manual: one sheet of off-white paper, black line art in true isometric (45°), flat white parts, faceless people at real proportio. Color palette #ffffff, #fbf9f4, #f1eee7, accent #FF424D. Consistent look across every frame, no text, no logos."
+}

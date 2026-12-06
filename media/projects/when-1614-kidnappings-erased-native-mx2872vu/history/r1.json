@@ -1,0 +1,812 @@
+{
+ "schema": "shorts-studio/timeline@1",
+ "id": "when-1614-kidnappings-erased-native-mx2872vu",
+ "rev": 1,
+ "title": "When 1614 Kidnappings Erased Native Villages",
+ "duration": 28.11,
+ "canvas": {
+  "width": 1920,
+  "height": 1080,
+  "fps": 30
+ },
+ "style": {
+  "caption": {
+   "preset": "subtitle",
+   "font": "Lora",
+   "weight": 700,
+   "case": "none",
+   "position": "bottom",
+   "color": "#33291F",
+   "background": "rgba(244,236,220,0.92)",
+   "highlight": "#B4452F"
+  },
+  "transition": {
+   "type": "wipe",
+   "duration": 0.5
+  },
+  "motion": "kenburns",
+  "font": "Lora",
+  "title": {
+   "font": "Lora"
+  },
+  "accent": "#B4452F",
+  "palette": [
+   "#F2E8D5",
+   "#7C8F78"
+  ],
+  "transitions": [
+   "wipe",
+   "page-turn"
+  ],
+  "gfx": {
+   "paper": 0.3,
+   "grain": 0.05
+  },
+  "grade": "contrast(1.0) saturate(1.0)",
+  "backdrop": "none",
+  "vignette": false,
+  "progress_bar": false,
+  "learned": "lemo-watercolor",
+  "preset": "lemo-watercolor"
+ },
+ "tracks": {
+  "visuals": [
+   {
+    "id": "v1",
+    "start": 0.0,
+    "end": 5.205,
+    "narration": "Back in sixteen fourteen, English traders kidnapped Squanto to be sold as a slave.",
+    "kind": "image",
+    "src": "assets/img_01.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "Documentary archival photo, film grain, muted earth tones, English sailors pulling a native man onto a wooden coastal boat, no text, no letters, no numbers, no writing, no logos"
+    },
+    "w": 1360,
+    "h": 768,
+    "hash": "8bfc4f1e55de",
+    "cam": {
+     "move": "push-in",
+     "amp": 0.64,
+     "dir": -1
+    }
+   },
+   {
+    "id": "v2",
+    "start": 5.205,
+    "end": 8.911,
+    "narration": "Native tribes in southern New England were loaded onto boats.",
+    "kind": "image",
+    "src": "assets/img_02.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "Documentary archival photo, film grain, muted earth tones, captive indigenous people standing bound on the deck of a tall ship, no text, no letters, no numbers, no writing, no logos"
+    },
+    "w": 1360,
+    "h": 768,
+    "hash": "a31c62f48a4a",
+    "cam": {
+     "move": "truck",
+     "amp": 0.6,
+     "dir": 1
+    },
+    "transition": {
+     "type": "wipe",
+     "duration": 0.6
+    }
+   },
+   {
+    "id": "v3",
+    "start": 8.911,
+    "end": 12.142,
+    "narration": "Merchants shipped those prisoners to the West Indies and Europe.",
+    "kind": "image",
+    "src": "assets/img_03.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "Documentary archival photo, film grain, muted earth tones, an old navigation map spread across a weathered wooden table, no text, no letters, no numbers, no writing, no logos"
+    },
+    "w": 1360,
+    "h": 768,
+    "hash": "925cae532b35",
+    "cam": {
+     "move": "drift",
+     "amp": 0.55,
+     "dir": -1
+    },
+    "transition": {
+     "type": "page-turn",
+     "duration": 0.65
+    }
+   },
+   {
+    "id": "v4",
+    "start": 12.142,
+    "end": 16.36,
+    "narration": "Traders sold thousands of captives into slavery across foreign ports.",
+    "kind": "image",
+    "src": "assets/img_04.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "Documentary archival photo, film grain, muted earth tones, a crowded slave market dock in a colonial port town, no text, no letters, no numbers, no writing, no logos"
+    },
+    "w": 1360,
+    "h": 768,
+    "hash": "62fc0647be17",
+    "cam": {
+     "move": "hold",
+     "amp": 0.64,
+     "dir": 1,
+     "wobble": 0
+    },
+    "transition": {
+     "type": "wipe",
+     "duration": 0.6
+    }
+   },
+   {
+    "id": "v5",
+    "start": 16.36,
+    "end": 20.064,
+    "narration": "Entire villages in southern New England emptied overnight.",
+    "kind": "image",
+    "src": "assets/img_05.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "Documentary archival photo, film grain, muted earth tones, deserted wigwams abandoned along a misty New England riverbank, no text, no letters, no numbers, no writing, no logos"
+    },
+    "w": 1360,
+    "h": 768,
+    "hash": "9dce12a33ffa",
+    "cam": {
+     "move": "pull-out",
+     "amp": 0.6,
+     "dir": -1
+    },
+    "transition": {
+     "type": "page-turn",
+     "duration": 0.65
+    }
+   },
+   {
+    "id": "v6",
+    "start": 20.064,
+    "end": 22.169,
+    "narration": "Those tribes were crushed completely.",
+    "kind": "image",
+    "src": "assets/img_06.jpg",
+    "gen": {
+     "tool": "graphic",
+     "prompt": "Documentary archival photo, film grain, muted earth tones, overgrown ruins of an abandoned wooden stockade in the forest, no text, no letters, no numbers, no writing, no logos"
+    },
+    "w": 1360,
+    "h": 768,
+    "hash": "8e69c8025c23",
+    "cam": {
+     "move": "truck",
+     "amp": 0.44,
+     "dir": 1
+    },
+    "transition": {
+     "type": "wipe",
+     "duration": 0.6
+    }
+   },
+   {
+    "id": "v7",
+    "start": 22.169,
+    "end": 27.312,
+    "narration": "Surviving native populations never again controlled their ancestral land.",
+    "kind": "image",
+    "src": "assets/img_07.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "Documentary archival photo, film grain, muted earth tones, empty hills under a grey overcast sky in New England, no text, no letters, no numbers, no writing, no logos"
+    },
+    "w": 1360,
+    "h": 768,
+    "hash": "4b08d82858e2",
+    "cam": {
+     "move": "hold",
+     "amp": 0.64,
+     "dir": -1,
+     "wobble": 0
+    },
+    "transition": {
+     "type": "page-turn",
+     "duration": 0.65
+    }
+   }
+  ],
+  "captions": {
+   "enabled": true,
+   "words": [
+    {
+     "word": "Back",
+     "start": 0.1,
+     "end": 0.375
+    },
+    {
+     "word": "in",
+     "start": 0.388,
+     "end": 0.475
+    },
+    {
+     "word": "sixteen",
+     "start": 0.487,
+     "end": 0.975
+    },
+    {
+     "word": "fourteen,",
+     "start": 0.988,
+     "end": 1.55
+    },
+    {
+     "word": "English",
+     "start": 1.71,
+     "end": 2.123
+    },
+    {
+     "word": "traders",
+     "start": 2.136,
+     "end": 2.561
+    },
+    {
+     "word": "kidnapped",
+     "start": 2.573,
+     "end": 3.011
+    },
+    {
+     "word": "Squanto",
+     "start": 3.023,
+     "end": 3.573
+    },
+    {
+     "word": "to",
+     "start": 3.585,
+     "end": 3.71
+    },
+    {
+     "word": "be",
+     "start": 3.723,
+     "end": 3.86
+    },
+    {
+     "word": "sold",
+     "start": 3.873,
+     "end": 4.211
+    },
+    {
+     "word": "as",
+     "start": 4.223,
+     "end": 4.311
+    },
+    {
+     "word": "a",
+     "start": 4.323,
+     "end": 4.386
+    },
+    {
+     "word": "slave.",
+     "start": 4.398,
+     "end": 4.985
+    },
+    {
+     "word": "Native",
+     "start": 5.265,
+     "end": 5.703
+    },
+    {
+     "word": "tribes",
+     "start": 5.716,
+     "end": 6.166
+    },
+    {
+     "word": "in",
+     "start": 6.178,
+     "end": 6.265
+    },
+    {
+     "word": "southern",
+     "start": 6.278,
+     "end": 6.69
+    },
+    {
+     "word": "New",
+     "start": 6.703,
+     "end": 6.916
+    },
+    {
+     "word": "England",
+     "start": 6.928,
+     "end": 7.328
+    },
+    {
+     "word": "were",
+     "start": 7.341,
+     "end": 7.453
+    },
+    {
+     "word": "loaded",
+     "start": 7.466,
+     "end": 7.791
+    },
+    {
+     "word": "onto",
+     "start": 7.803,
+     "end": 8.078
+    },
+    {
+     "word": "boats.",
+     "start": 8.09,
+     "end": 8.691
+    },
+    {
+     "word": "Merchants",
+     "start": 8.971,
+     "end": 9.372
+    },
+    {
+     "word": "shipped",
+     "start": 9.384,
+     "end": 9.684
+    },
+    {
+     "word": "those",
+     "start": 9.696,
+     "end": 9.946
+    },
+    {
+     "word": "prisoners",
+     "start": 9.959,
+     "end": 10.471
+    },
+    {
+     "word": "to",
+     "start": 10.484,
+     "end": 10.584
+    },
+    {
+     "word": "the",
+     "start": 10.596,
+     "end": 10.696
+    },
+    {
+     "word": "West",
+     "start": 10.709,
+     "end": 10.997
+    },
+    {
+     "word": "Indies",
+     "start": 11.009,
+     "end": 11.359
+    },
+    {
+     "word": "and",
+     "start": 11.372,
+     "end": 11.471
+    },
+    {
+     "word": "Europe.",
+     "start": 11.484,
+     "end": 11.922
+    },
+    {
+     "word": "Traders",
+     "start": 12.202,
+     "end": 12.615
+    },
+    {
+     "word": "sold",
+     "start": 12.628,
+     "end": 12.94
+    },
+    {
+     "word": "thousands",
+     "start": 12.952,
+     "end": 13.452
+    },
+    {
+     "word": "of",
+     "start": 13.465,
+     "end": 13.54
+    },
+    {
+     "word": "captives",
+     "start": 13.552,
+     "end": 14.09
+    },
+    {
+     "word": "into",
+     "start": 14.103,
+     "end": 14.315
+    },
+    {
+     "word": "slavery",
+     "start": 14.327,
+     "end": 14.79
+    },
+    {
+     "word": "across",
+     "start": 14.802,
+     "end": 15.228
+    },
+    {
+     "word": "foreign",
+     "start": 15.24,
+     "end": 15.59
+    },
+    {
+     "word": "ports.",
+     "start": 15.603,
+     "end": 16.14
+    },
+    {
+     "word": "Entire",
+     "start": 16.42,
+     "end": 16.945
+    },
+    {
+     "word": "villages",
+     "start": 16.957,
+     "end": 17.457
+    },
+    {
+     "word": "in",
+     "start": 17.469,
+     "end": 17.57
+    },
+    {
+     "word": "southern",
+     "start": 17.582,
+     "end": 18.032
+    },
+    {
+     "word": "New",
+     "start": 18.045,
+     "end": 18.394
+    },
+    {
+     "word": "England",
+     "start": 18.407,
+     "end": 18.844
+    },
+    {
+     "word": "emptied",
+     "start": 18.857,
+     "end": 19.219
+    },
+    {
+     "word": "overnight.",
+     "start": 19.232,
+     "end": 19.844
+    },
+    {
+     "word": "Those",
+     "start": 20.124,
+     "end": 20.374
+    },
+    {
+     "word": "tribes",
+     "start": 20.386,
+     "end": 20.836
+    },
+    {
+     "word": "were",
+     "start": 20.848,
+     "end": 20.961
+    },
+    {
+     "word": "crushed",
+     "start": 20.973,
+     "end": 21.348,
+     "em": true
+    },
+    {
+     "word": "completely.",
+     "start": 21.361,
+     "end": 21.949
+    },
+    {
+     "word": "Surviving",
+     "start": 22.229,
+     "end": 22.917
+    },
+    {
+     "word": "native",
+     "start": 22.929,
+     "end": 23.28
+    },
+    {
+     "word": "populations",
+     "start": 23.292,
+     "end": 24.092
+    },
+    {
+     "word": "never",
+     "start": 24.104,
+     "end": 24.405
+    },
+    {
+     "word": "again",
+     "start": 24.417,
+     "end": 24.754
+    },
+    {
+     "word": "controlled",
+     "start": 24.767,
+     "end": 25.242
+    },
+    {
+     "word": "their",
+     "start": 25.254,
+     "end": 25.392
+    },
+    {
+     "word": "ancestral",
+     "start": 25.405,
+     "end": 25.929
+    },
+    {
+     "word": "land.",
+     "start": 25.942,
+     "end": 26.367
+    }
+   ]
+  },
+  "voice": [
+   {
+    "id": "vo",
+    "src": "assets/voice.mp3",
+    "start": 0,
+    "volume": 1,
+    "gen": {
+     "tool": "edge-tts",
+     "voice": "en-US-SteffanNeural",
+     "rate": "+0%",
+     "text": "Back in sixteen fourteen, English traders kidnapped Squanto to be sold as a slave. Native tribes in southern New England were loaded onto boats. Merchants shipped those prisoners to the West Indies and Europe. Traders sold thousands of captives into slavery across foreign ports. Entire villages in southern New England emptied overnight. Those tribes were crushed completely. Surviving native populations never again controlled their ancestral land."
+    }
+   }
+  ],
+  "music": [
+   {
+    "id": "m1",
+    "src": "library/music/clips/ambient-pad.mp3",
+    "start": 0,
+    "volume": 0.18,
+    "loop": true,
+    "fade_in": 0.5,
+    "fade_out": 1.0,
+    "duck": true,
+    "gen": {
+     "tool": "library",
+     "name": "ambient-pad"
+    }
+   }
+  ],
+  "sfx": [],
+  "overlays": [],
+  "layers": [
+   {
+    "id": "ly1",
+    "kind": "kinetic",
+    "anchor": "v1",
+    "delay": 0.1,
+    "start": 0.1,
+    "end": 5.16,
+    "text": "kidnapped",
+    "y": 0.14,
+    "keyframes": [
+     {
+      "t": 0,
+      "values": {
+       "opacity": 0,
+       "scale": 0.92
+      },
+      "ease": "out-quint"
+     },
+     {
+      "t": 0.42,
+      "values": {
+       "opacity": 1,
+       "scale": 1
+      },
+      "ease": "linear"
+     },
+     {
+      "t": 4.77,
+      "values": {
+       "opacity": 1,
+       "scale": 1
+      },
+      "ease": "in-cubic"
+     },
+     {
+      "t": 5.06,
+      "values": {
+       "opacity": 0,
+       "scale": 0.97
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "meta": {
+  "created": 1795980315789,
+  "updated": 1795980315806,
+  "topic": "How the old American original owners where wiped out",
+  "hook": "In 1614, English traders kidnapped Squanto to be sold as a slave.",
+  "image_style": "Hand-painted watercolour field-journal illustration on warm cotton paper, translucent layered brush strokes, dry-brush texture, soft darker wash edges, fine warm-brown ink details",
+  "format": "landscape",
+  "assets_release": "project-when-1614-kidnappings-erased-native-mx2872vu",
+  "spec": {
+   "accent": "#B4452F",
+   "allow_plain": false,
+   "brand_url": "",
+   "canvas": "16:9",
+   "category": "story",
+   "format": "landscape",
+   "fps": 30,
+   "gemini_images": false,
+   "hook": "In 1614, English traders kidnapped Squanto to be sold as a slave.",
+   "music": "ambient-pad",
+   "project_id": "when-1614-kidnappings-erased-native-mx2872vu",
+   "style": "Hand-painted watercolour field-journal illustration on warm cotton paper, translucent layered brush strokes, dry-brush texture, soft darker wash edges, fine warm-brown ink details",
+   "style_preset": "lemo-watercolor",
+   "title": "When 1614 Kidnappings Erased Native Villages",
+   "topic": "How the old American original owners where wiped out",
+   "voice": "en-US-SteffanNeural",
+   "music_volume": 0.18,
+   "max_hold": 6.0,
+   "user_assets": [],
+   "treatment": {
+    "structures": [
+     {
+      "name": "The Cartographer's Ledger",
+      "outline": "A single continuous coastal chart of 1614 southern New England unfolds laterally. Individual settlements, names, and trade tallies are inscribed in iron-gall ink and washed with coastal pigment, only to have their populations excised and blotted out as the timeline advances."
+     },
+     {
+      "name": "The Anatomy of an Emptied Shore",
+      "outline": "A top-to-bottom vertical study on a tall cotton sheet, moving down from European ship riggings, through coastal embarkation points, down into the interior village soils left vacant and cold."
+     },
+     {
+      "name": "The Disappearing Hearth",
+      "outline": "A focused before-and-after centered on a single Patuxet family dwelling (wetu), tracking the warm fire and woven mats as pigments slowly bleed away into barren paper fiber."
+     }
+    ],
+    "chosen": "The Cartographer's Ledger",
+    "why": "It embeds historical precision and numbers directly onto the paper ground, making the systematic erasure feel documented, cold, and irreversible through ink notes and dissolving coastal watercolor.",
+    "logline": "Across a painted nautical coastal ledger, the 1614 slave raids along southern New England systematically wipe vibrant native settlements off the map.",
+    "shots": [
+     {
+      "i": 1,
+      "framing": "close",
+      "camera": "push",
+      "why": "Opens close on wet indigo pigment forming a solitary tethered silhouette on the Patuxet shoreline; incorporates Specimen and note with an ink date '1614 — Tisquantum' written precisely in field-journal script."
+     },
+     {
+      "i": 2,
+      "framing": "medium",
+      "camera": "track",
+      "why": "Tracks laterally along the shoreline as watercolor longboats ferry captive figures through soft grey-green shallows toward waiting English galleons."
+     },
+     {
+      "i": 3,
+      "framing": "wide",
+      "camera": "pan",
+      "why": "Pans eastward across charted rhumb lines into an ocean of deep transatlantic indigo wash, showing fragile ship silhouettes charting routes toward the Caribbean and Mediterranean."
+     },
+     {
+      "i": 4,
+      "framing": "insert",
+      "camera": "hold",
+      "why": "Holds still on a painted merchant ledger page filled with dried brown ink tallies, port names, and price notations under a soft daylight wash."
+     },
+     {
+      "i": 5,
+      "framing": "full",
+      "camera": "pull",
+      "why": "Pulls out from a cluster of Patuxet coastal dwellings as a clear water wash sweeps over the pigments; employs Mist erase to lift the settlement's color and leave only blank paper where homes once stood."
+     },
+     {
+      "i": 6,
+      "framing": "wide",
+      "camera": "track",
+      "why": "Tracks over the vast expanse of southern New England's coast, where unpainted outlines and faded graphite ghosts are all that remain of thriving confederacies."
+     },
+     {
+      "i": 7,
+      "framing": "medium",
+      "camera": "hold",
+      "why": "Holds locked on a desolate coastal dune; the wet brush lifts completely from the paper, leaving the margins raw and the quiet horizon permanent."
+     }
+    ],
+    "silences": [
+     {
+      "before_beat": 5,
+      "why": "A stark silence before the narrative turn, allowing the foley of damp bristles on paper to emphasize the chilling shock of overnight disappearance."
+     },
+     {
+      "before_beat": 7,
+      "why": "Near-total acoustic silence before the conclusion, giving weight to the permanent loss of sovereign ancestral soil."
+     }
+    ]
+   }
+  },
+  "renders": [],
+  "director": [
+   "Directing style: restrained (few layers, lots of air).",
+   "Beat 1 (\"Back in sixteen fourteen, English t...\"): the hook. No subject cutout, so I put KIDNAPPED in the top band where it cannot cover the face.",
+   "Left 6 beat(s) clean on purpose: no random lines, no map lines, nothing over a face.",
+   "Curves: entrance out-quint x1; 0 layer(s) left alone (washes, short layers, or script-set motion)."
+  ],
+  "camera": [
+   "Beat 1: push-in (treatment: Opens close on wet indigo pigment forming a solitary tethered silhouette on the Patuxet shoreline; incorporate).",
+   "Beat 2: truck (treatment: Tracks laterally along the shoreline as watercolor longboats ferry captive figures through soft grey-green sha).",
+   "Beat 3: drift (treatment: Pans eastward across charted rhumb lines into an ocean of deep transatlantic indigo wash, showing fragile ship).",
+   "Beat 4: hold (treatment: Holds still on a painted merchant ledger page filled with dried brown ink tallies, port names, and price notat).",
+   "Beat 5: pull-out (treatment: Pulls out from a cluster of Patuxet coastal dwellings as a clear water wash sweeps over the pigments; employs ).",
+   "Beat 6: truck (treatment: Tracks over the vast expanse of southern New England's coast, where unpainted outlines and faded graphite ghos).",
+   "Beat 7: hold (treatment: Holds locked on a desolate coastal dune; the wet brush lifts completely from the paper, leaving the margins ra)."
+  ],
+  "treatment": {
+   "chosen": "The Cartographer's Ledger",
+   "logline": "Across a painted nautical coastal ledger, the 1614 slave raids along southern New England systematically wipe vibrant native settlements off the map.",
+   "shots": [
+    {
+     "i": 1,
+     "framing": "close",
+     "camera": "push",
+     "why": "Opens close on wet indigo pigment forming a solitary tethered silhouette on the Patuxet shoreline; incorporates Specimen and note with an ink date '1614 — Tisquantum' written precisely in field-journal script."
+    },
+    {
+     "i": 2,
+     "framing": "medium",
+     "camera": "track",
+     "why": "Tracks laterally along the shoreline as watercolor longboats ferry captive figures through soft grey-green shallows toward waiting English galleons."
+    },
+    {
+     "i": 3,
+     "framing": "wide",
+     "camera": "pan",
+     "why": "Pans eastward across charted rhumb lines into an ocean of deep transatlantic indigo wash, showing fragile ship silhouettes charting routes toward the Caribbean and Mediterranean."
+    },
+    {
+     "i": 4,
+     "framing": "insert",
+     "camera": "hold",
+     "why": "Holds still on a painted merchant ledger page filled with dried brown ink tallies, port names, and price notations under a soft daylight wash."
+    },
+    {
+     "i": 5,
+     "framing": "full",
+     "camera": "pull",
+     "why": "Pulls out from a cluster of Patuxet coastal dwellings as a clear water wash sweeps over the pigments; employs Mist erase to lift the settlement's color and leave only blank paper where homes once stood."
+    },
+    {
+     "i": 6,
+     "framing": "wide",
+     "camera": "track",
+     "why": "Tracks over the vast expanse of southern New England's coast, where unpainted outlines and faded graphite ghosts are all that remain of thriving confederacies."
+    },
+    {
+     "i": 7,
+     "framing": "medium",
+     "camera": "hold",
+     "why": "Holds locked on a desolate coastal dune; the wet brush lifts completely from the paper, leaving the margins raw and the quiet horizon permanent."
+    }
+   ],
+   "silences": [
+    {
+     "before_beat": 5,
+     "why": "A stark silence before the narrative turn, allowing the foley of damp bristles on paper to emphasize the chilling shock of overnight disappearance."
+    },
+    {
+     "before_beat": 7,
+     "why": "Near-total acoustic silence before the conclusion, giving weight to the permanent loss of sovereign ancestral soil."
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,37 @@
+{
+  "name": "Circuit Board",
+  "source": "lemo-opuscar",
+  "summary": "The subject is drawn as a printed circuit board seen from straight above: the world is copper under green solder mask, routes are traces, places are pads, words",
+  "base": "",
+  "format": "vertical",
+  "style_tokens": {
+    "caption": {
+      "font": "Inter",
+      "color": "#FFFFFF",
+      "highlight": "#4aa977"
+    },
+    "font": "Inter",
+    "motion": "static",
+    "fx": {
+      "hold": 1,
+      "jitter": 0,
+      "letterbox": 0,
+      "texture": "none",
+      "flicker": false
+    },
+    "backdrop": "none",
+    "accent": "#4aa977",
+    "palette": [
+      "#000000",
+      "#f2eee1",
+      "#4aa977"
+    ],
+    "progress_bar": false,
+    "vignette": false,
+    "transition": {
+      "type": "cut",
+      "duration": 0
+    }
+  },
+  "image_style": "The subject is drawn as a printed circuit board seen from straight above: the world is copper under green solder mask, routes are traces, places are pads, words. Color palette #000000, #f2eee1, #4aa977, accent #4aa977. Consistent look across every frame, no text, no logos."
+}

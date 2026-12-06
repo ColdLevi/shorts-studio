@@ -1,0 +1,253 @@
+name: Visual Direction Render Test
+
+on:
+  push:
+    branches:
+      - feat/visual-direction-integration
+    paths:
+      - .github/workflows/visual-direction-render-test.yml
+  workflow_dispatch:
+    inputs:
+      project_id:
+        description: Existing saved project ID to render
+        required: true
+        type: string
+        default: one-single-byte-breaks-every-server-mvkraqhb
+
+permissions:
+  contents: read
+
+concurrency:
+  group: visual-direction-render-${{ inputs.project_id || 'one-single-byte-breaks-every-server-mvkraqhb' }}
+  cancel-in-progress: false
+
+jobs:
+  render:
+    name: Render saved project with test visual direction
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout selected branch
+        uses: actions/checkout@v4
+
+      - name: Validate project ID
+        shell: bash
+        env:
+          PROJECT_ID: ${{ inputs.project_id || 'one-single-byte-breaks-every-server-mvkraqhb' }}
+        run: |
+          if [[ ! "$PROJECT_ID" =~ ^[a-z0-9-]+$ ]]; then
+            echo "Invalid project ID"
+            exit 1
+          fi
+          if [[ ! -f "media/projects/$PROJECT_ID/timeline.json" ]]; then
+            echo "Saved timeline not found"
+            exit 1
+          fi
+          echo "PROJECT_ID=$PROJECT_ID" >> "$GITHUB_ENV"
+
+      - name: Install system renderer dependency
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: remotion/package-lock.json
+
+      - name: Install Remotion dependencies
+        working-directory: remotion
+        run: npm ci
+
+      - name: Download existing project assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "media/projects/$PROJECT_ID/assets"
+          gh release download "project-$PROJECT_ID" \
+            --dir "media/projects/$PROJECT_ID/assets"
+          echo "Downloaded saved project assets."
+
+          # Remotion staticFile() resolves project media from remotion/public.
+          mkdir -p "remotion/public/projects/$PROJECT_ID/assets"
+          cp -a "media/projects/$PROJECT_ID/assets/." \
+            "remotion/public/projects/$PROJECT_ID/assets/"
+
+          echo "Copied project assets into Remotion public directory."
+          find "remotion/public/projects/$PROJECT_ID/assets" -maxdepth 1 -type f
+
+          echo "===== VERIFY IMAGE ASSETS ====="
+          python - "$PROJECT_ID" <<'PYIMAGE'
+          import sys
+          from pathlib import Path
+
+          root = Path("remotion/public/projects") / sys.argv[1] / "assets"
+          for i in range(1, 7):
+              p = root / f"img_{i:02d}.jpg"
+              if not p.is_file():
+                  raise SystemExit(f"MISSING: {p}")
+              data = p.read_bytes()
+              valid = data[:3] == bytes.fromhex("FFD8FF") and data[-2:] == bytes.fromhex("FFD9")
+              print(f"{p.name}: {len(data)} bytes; JPEG signature valid={valid}")
+              if not valid:
+                  raise SystemExit(f"Invalid JPEG: {p}")
+          PYIMAGE
+
+      - name: Prepare temporary visual direction test timeline
+        run: |
+          python - "$PROJECT_ID" <<'PY'
+          import json
+          import os
+          import sys
+
+          project_id = sys.argv[1]
+          project_dir = f"media/projects/{project_id}"
+          source = os.path.join(project_dir, "timeline.opening-duration-test.json")
+          target = os.path.join(project_dir, "timeline.visual-test.json")
+
+          from tools.visual_language import (
+              normalize_visual_direction,
+              visual_direction_to_style_tokens,
+          )
+
+          with open(source, encoding="utf-8") as f:
+              timeline = json.load(f)
+
+          visuals = timeline.get("tracks", {}).get("visuals", [])
+          if not isinstance(visuals, list) or not visuals:
+              raise SystemExit("No visual clips found in timeline")
+
+          assets_dir = os.path.realpath(os.path.join(project_dir, "assets"))
+
+          for clip in visuals:
+              src = clip.get("src")
+              if not src or not src.startswith("assets/"):
+                  raise SystemExit(f"Unexpected visual asset path: {src!r}")
+              asset = os.path.realpath(os.path.join(project_dir, src))
+              if not asset.startswith(assets_dir + os.sep):
+                  raise SystemExit(f"Unsafe asset path: {src}")
+              if not os.path.isfile(asset):
+                  raise SystemExit(f"Missing project asset: {src}")
+
+          profile = {
+              "name": "Editorial Systems — Render Test",
+              "summary": "Restrained editorial technology visual direction with deliberate composition, controlled movement and a muted technical palette.",
+              "palette": {
+                  "background": "#171B1E",
+                  "primary": "#E8E4D8",
+                  "secondary": "#718C89",
+                  "accent": "#91B7AE"
+              },
+              "typography": {
+                  "character": "condensed sans",
+                  "weight": "bold",
+                  "case": "uppercase",
+                  "placement": "clear editorial hierarchy with generous spacing"
+              },
+              "composition": {
+                  "framing": "structured, deliberate framing",
+                  "negative_space": "generous negative space around key subjects",
+                  "safe_margins": "keep important details within vertical safe margins",
+                  "depth": "subtle layered depth"
+              },
+              "shapes_and_graphics": [
+                  "fine technical rules",
+                  "precise geometric panels",
+                  "minimal node and connector motifs"
+              ],
+              "lighting_and_grade": "controlled contrast, neutral shadows, restrained highlights",
+              "motion": {
+                  "personality": "restrained",
+                  "easing": "smooth deliberate easing",
+                  "tempo": "measured pacing",
+                  "transitions": ["clean cuts", "subtle fades"]
+              },
+              "texture": ["subtle fine grain"],
+              "signature_details": [
+                  "thin technical dividers",
+                  "muted teal accent details"
+              ],
+              "avoid": [
+                  "cartoon styling",
+                  "oversized playful graphics",
+                  "excessive glow",
+                  "uncontrolled camera movement"
+              ],
+              "source_notes": "Controlled test fixture injected into a temporary timeline copy.",
+              "confidence": 0.92
+          }
+
+          direction = normalize_visual_direction(profile)
+          style = timeline.setdefault("style", {})
+          if not isinstance(style, dict):
+              raise SystemExit("Timeline style field is not an object")
+
+          # Use the same adapter called by the production timeline pipeline.
+          translated = visual_direction_to_style_tokens(direction, style)
+          translated["visual_direction"] = direction
+          timeline["style"] = translated
+
+          print(f"Prepared {len(visuals)} visual clips.")
+          print("Applied production visual-direction adapter.")
+          print("Mapped style tokens:", json.dumps({
+              key: translated.get(key)
+              for key in ("accent", "palette", "font", "caption", "motion", "transitions")
+              if key in translated
+          }))
+          print(f"Temporary timeline: {target}")
+          print("Original timeline left unchanged.")
+
+          with open(target, "w", encoding="utf-8") as f:
+              json.dump(timeline, f, indent=2)
+
+          PY
+
+      - name: Render with Remotion
+        working-directory: remotion
+        run: |
+          mkdir -p out
+          npx remotion render \
+            src/studio-index.ts \
+            Studio \
+            out/visual-direction-test.mp4 \
+            --props="../media/projects/$PROJECT_ID/timeline.visual-test.json" \
+            --gl=swangle \
+            --crf=20 \
+            --log=error
+
+      - name: Upload rendered video
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-direction-render-${{ inputs.project_id }}
+          path: remotion/out/visual-direction-test.mp4
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Send rendered video to Telegram
+        if: success()
+        env:
+          BOT_TOKEN: ${{ secrets.STUDIO_TG_TOKEN }}
+          CHAT_ID: ${{ secrets.STUDIO_CHAT_ID }}
+        shell: bash
+        run: |
+          VIDEO="remotion/out/visual-direction-test.mp4"
+
+          if [[ ! -s "$VIDEO" ]]; then
+            echo "Rendered video is missing."
+            exit 1
+          fi
+
+          SIZE=$(stat -c%s "$VIDEO")
+          if (( SIZE > 50000000 )); then
+            echo "Video exceeds Telegram's 50 MB sendVideo limit: $SIZE bytes"
+            exit 1
+          fi
+
+          curl --fail-with-body --silent --show-error \
+            -X POST "https://api.telegram.org/bot${BOT_TOKEN}/sendVideo" \
+            -F "chat_id=${CHAT_ID}" \
+            -F "video=@${VIDEO};type=video/mp4" \
+            -F "caption=Shorts Studio — Opening Duration Render Test"

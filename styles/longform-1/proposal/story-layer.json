@@ -1,0 +1,13 @@
+{
+  "enabled_by_default": false,
+  "items": [
+    "character_cutout_on_dark_bg",
+    "clock_stamps",
+    "running_counter",
+    "outro_gag"
+  ],
+  "do_not_copy": [
+    "third-party game footage",
+    "real brand logos"
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "name": "Living Screencast",
+  "source": "lemo-opuscar",
+  "summary": "A product walkthrough that looks like a real screen recording, where a low-resolution mascot lives inside a high-resolution interface and acts out what the soft",
+  "base": "",
+  "format": "vertical",
+  "style_tokens": {
+    "caption": {
+      "font": "Inter",
+      "color": "#111111",
+      "highlight": "#f2c14e"
+    },
+    "font": "Inter",
+    "motion": "static",
+    "fx": {
+      "hold": 1,
+      "jitter": 0,
+      "letterbox": 0,
+      "texture": "none",
+      "flicker": false
+    },
+    "backdrop": "none",
+    "accent": "#f2c14e",
+    "palette": [
+      "#ffffff",
+      "#f2c14e",
+      "#d97757"
+    ],
+    "progress_bar": false,
+    "vignette": false,
+    "transition": {
+      "type": "cut",
+      "duration": 0
+    }
+  },
+  "image_style": "A product walkthrough that looks like a real screen recording, where a low-resolution mascot lives inside a high-resolution interface and acts out what the soft. Color palette #ffffff, #f2c14e, #d97757, accent #f2c14e. Consistent look across every frame, no text, no logos."
+}

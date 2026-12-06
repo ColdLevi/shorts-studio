@@ -1,0 +1,37 @@
+{
+  "name": "Woodcut",
+  "source": "lemo-opuscar",
+  "summary": "A relief print that carves itself: every frame is a black wood block, and light only exists where a knife has cut it away. One colour at most, and only for the ",
+  "base": "",
+  "format": "vertical",
+  "style_tokens": {
+    "caption": {
+      "font": "Inter",
+      "color": "#FFFFFF",
+      "highlight": "#c8502a"
+    },
+    "font": "Inter",
+    "motion": "static",
+    "fx": {
+      "hold": 1,
+      "jitter": 0,
+      "letterbox": 0,
+      "texture": "none",
+      "flicker": false
+    },
+    "backdrop": "none",
+    "accent": "#c8502a",
+    "palette": [
+      "#000000",
+      "#ffffff",
+      "#efe8d8"
+    ],
+    "progress_bar": false,
+    "vignette": false,
+    "transition": {
+      "type": "cut",
+      "duration": 0
+    }
+  },
+  "image_style": "A relief print that carves itself: every frame is a black wood block, and light only exists where a knife has cut it away. One colour at most, and only for the. Color palette #000000, #ffffff, #efe8d8, accent #c8502a. Consistent look across every frame, no text, no logos."
+}

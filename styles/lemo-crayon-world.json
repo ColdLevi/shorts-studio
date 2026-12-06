@@ -1,0 +1,37 @@
+{
+  "name": "Crayon World",
+  "source": "lemo-opuscar",
+  "summary": "A whole world built in 3D and redrawn in wax crayon, by a child's hand, twelve times a second, while a camera moves through it: real depth and parallax, a fligh",
+  "base": "",
+  "format": "vertical",
+  "style_tokens": {
+    "caption": {
+      "font": "Inter",
+      "color": "#FFFFFF",
+      "highlight": "#2b2f5e"
+    },
+    "font": "Inter",
+    "motion": "static",
+    "fx": {
+      "hold": 1,
+      "jitter": 0,
+      "letterbox": 0,
+      "texture": "none",
+      "flicker": false
+    },
+    "backdrop": "none",
+    "accent": "#2b2f5e",
+    "palette": [
+      "#2b2f5e",
+      "#2c2f6b",
+      "#8cc3e8"
+    ],
+    "progress_bar": false,
+    "vignette": false,
+    "transition": {
+      "type": "cut",
+      "duration": 0
+    }
+  },
+  "image_style": "A whole world built in 3D and redrawn in wax crayon, by a child's hand, twelve times a second, while a camera moves through it: real depth and parallax, a fligh. Color palette #2b2f5e, #2c2f6b, #8cc3e8, accent #2b2f5e. Consistent look across every frame, no text, no logos."
+}

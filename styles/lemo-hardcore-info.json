@@ -1,0 +1,37 @@
+{
+  "name": "Hardcore Info",
+  "source": "lemo-opuscar",
+  "summary": "A real-sized object, modelled in 3D and traced live into a black-line technical drawing on warm white paper: it turns, comes apart, is cut open and is flown int",
+  "base": "",
+  "format": "vertical",
+  "style_tokens": {
+    "caption": {
+      "font": "Inter",
+      "color": "#FFFFFF",
+      "highlight": "#ff4d1a"
+    },
+    "font": "Inter",
+    "motion": "static",
+    "fx": {
+      "hold": 1,
+      "jitter": 0,
+      "letterbox": 0,
+      "texture": "none",
+      "flicker": false
+    },
+    "backdrop": "none",
+    "accent": "#ff4d1a",
+    "palette": [
+      "#f6f5f0",
+      "#141414",
+      "#5a5955"
+    ],
+    "progress_bar": false,
+    "vignette": false,
+    "transition": {
+      "type": "cut",
+      "duration": 0
+    }
+  },
+  "image_style": "A real-sized object, modelled in 3D and traced live into a black-line technical drawing on warm white paper: it turns, comes apart, is cut open and is flown int. Color palette #f6f5f0, #141414, #5a5955, accent #ff4d1a. Consistent look across every frame, no text, no logos."
+}

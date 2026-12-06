@@ -1,0 +1,37 @@
+{
+  "name": "Neon Tubes",
+  "source": "lemo-opuscar",
+  "summary": "Real neon signs on a rainy night street: bent glass tubes filled with gas on painted boards, striking with a flicker, lighting the wet walls and doubling in eve",
+  "base": "",
+  "format": "vertical",
+  "style_tokens": {
+    "caption": {
+      "font": "Inter",
+      "color": "#FFFFFF",
+      "highlight": "#2c4a3c"
+    },
+    "font": "Inter",
+    "motion": "static",
+    "fx": {
+      "hold": 1,
+      "jitter": 0,
+      "letterbox": 0,
+      "texture": "none",
+      "flicker": false
+    },
+    "backdrop": "none",
+    "accent": "#2c4a3c",
+    "palette": [
+      "#000000",
+      "#2a2a2e",
+      "#3a3836"
+    ],
+    "progress_bar": false,
+    "vignette": false,
+    "transition": {
+      "type": "cut",
+      "duration": 0
+    }
+  },
+  "image_style": "Real neon signs on a rainy night street: bent glass tubes filled with gas on painted boards, striking with a flicker, lighting the wet walls and doubling in eve. Color palette #000000, #2a2a2e, #3a3836, accent #2c4a3c. Consistent look across every frame, no text, no logos."
+}

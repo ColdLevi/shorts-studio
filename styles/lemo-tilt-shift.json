@@ -1,0 +1,37 @@
+{
+  "name": "Tilt Shift",
+  "source": "lemo-opuscar",
+  "summary": "A real-looking place photographed from high above with a tilted lens and a time-lapse camera, so the whole world reads as a tabletop model",
+  "base": "",
+  "format": "vertical",
+  "style_tokens": {
+    "caption": {
+      "font": "Inter",
+      "color": "#111111",
+      "highlight": "#f2b705"
+    },
+    "font": "Inter",
+    "motion": "static",
+    "fx": {
+      "hold": 1,
+      "jitter": 0,
+      "letterbox": 0,
+      "texture": "none",
+      "flicker": false
+    },
+    "backdrop": "none",
+    "accent": "#f2b705",
+    "palette": [
+      "#ffffff",
+      "#f4f4f0",
+      "#f2b705"
+    ],
+    "progress_bar": false,
+    "vignette": false,
+    "transition": {
+      "type": "cut",
+      "duration": 0
+    }
+  },
+  "image_style": "A real-looking place photographed from high above with a tilted lens and a time-lapse camera, so the whole world reads as a tabletop model. Color palette #ffffff, #f4f4f0, #f2b705, accent #f2b705. Consistent look across every frame, no text, no logos."
+}

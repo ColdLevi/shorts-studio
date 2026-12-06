@@ -1,0 +1,35 @@
+{
+  "name": "One Line",
+  "source": "lemo-opuscar",
+  "summary": "A single ink line that never leaves the paper. Everything on screen is that one line being drawn; scenes don't cut, they morph",
+  "base": "",
+  "format": "vertical",
+  "style_tokens": {
+    "caption": {
+      "font": "Poppins",
+      "color": "#FFFFFF",
+      "highlight": "#FF424D"
+    },
+    "font": "Poppins",
+    "motion": "static",
+    "fx": {
+      "hold": 1,
+      "jitter": 0,
+      "letterbox": 0,
+      "texture": "none",
+      "flicker": false
+    },
+    "backdrop": "none",
+    "accent": "#FF424D",
+    "palette": [
+      "#000000"
+    ],
+    "progress_bar": false,
+    "vignette": false,
+    "transition": {
+      "type": "cut",
+      "duration": 0
+    }
+  },
+  "image_style": "A single ink line that never leaves the paper. Everything on screen is that one line being drawn; scenes don't cut, they morph. Color palette #000000, accent #FF424D. Consistent look across every frame, no text, no logos."
+}

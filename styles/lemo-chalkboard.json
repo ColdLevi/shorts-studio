@@ -1,0 +1,37 @@
+{
+  "name": "Chalkboard",
+  "source": "lemo-opuscar",
+  "summary": "A real classroom blackboard on which chalk writes itself, stroke by stroke in true stroke order, with no hand, no chalk stick and no eraser in sight. One idea i",
+  "base": "",
+  "format": "vertical",
+  "style_tokens": {
+    "caption": {
+      "font": "Inter",
+      "color": "#FFFFFF",
+      "highlight": "#6a4a2e"
+    },
+    "font": "Inter",
+    "motion": "static",
+    "fx": {
+      "hold": 1,
+      "jitter": 0,
+      "letterbox": 0,
+      "texture": "none",
+      "flicker": false
+    },
+    "backdrop": "none",
+    "accent": "#6a4a2e",
+    "palette": [
+      "#000000",
+      "#ffffff",
+      "#d9d4c6"
+    ],
+    "progress_bar": false,
+    "vignette": false,
+    "transition": {
+      "type": "cut",
+      "duration": 0
+    }
+  },
+  "image_style": "A real classroom blackboard on which chalk writes itself, stroke by stroke in true stroke order, with no hand, no chalk stick and no eraser in sight. One idea i. Color palette #000000, #ffffff, #d9d4c6, accent #6a4a2e. Consistent look across every frame, no text, no logos."
+}

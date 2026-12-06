@@ -1,0 +1,37 @@
+{
+  "name": "Security Xray",
+  "source": "lemo-opuscar",
+  "summary": "The film is seen through a baggage-screening console: objects are never shown, only their dual-energy X-ray image, where every material has its colour (organic ",
+  "base": "",
+  "format": "vertical",
+  "style_tokens": {
+    "caption": {
+      "font": "Inter",
+      "color": "#FFFFFF",
+      "highlight": "#ff8a1a"
+    },
+    "font": "Inter",
+    "motion": "static",
+    "fx": {
+      "hold": 1,
+      "jitter": 0,
+      "letterbox": 0,
+      "texture": "none",
+      "flicker": false
+    },
+    "backdrop": "none",
+    "accent": "#ff8a1a",
+    "palette": [
+      "#000000",
+      "#0c0d10",
+      "#ff8a1a"
+    ],
+    "progress_bar": false,
+    "vignette": false,
+    "transition": {
+      "type": "cut",
+      "duration": 0
+    }
+  },
+  "image_style": "The film is seen through a baggage-screening console: objects are never shown, only their dual-energy X-ray image, where every material has its colour (organic. Color palette #000000, #0c0d10, #ff8a1a, accent #ff8a1a. Consistent look across every frame, no text, no logos."
+}

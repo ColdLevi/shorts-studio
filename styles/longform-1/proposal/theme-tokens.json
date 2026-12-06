@@ -1,0 +1,4 @@
+{
+  "dark-mono": {"mode": "dark", "accent": "#3ddc84", "accent2": "#4d9bff", "accent3": "#f2c14e", "surface": "#0b0d0c", "surface2": "#121513", "text": "#e6ebe8", "onAccent": "#0b0d0c", "muted": "#8a918d"},
+  "light-explainer": {"mode": "light", "accent": "#534ab7", "accent2": "#185fa5", "accent3": "#ba7517", "surface": "#f7f2e7", "surface2": "#ffffff", "text": "#26215c", "onAccent": "#ffffff", "muted": "#5f5e5a"}
+}

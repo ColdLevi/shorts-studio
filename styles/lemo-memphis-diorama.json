@@ -1,0 +1,37 @@
+{
+  "name": "Memphis Diorama",
+  "source": "lemo-opuscar",
+  "summary": "A place built as a tabletop model: on warm white paper an organic, grainy frame grows open, and inside it a small world in flat Memphis colours, ink outlines, h",
+  "base": "",
+  "format": "vertical",
+  "style_tokens": {
+    "caption": {
+      "font": "Inter",
+      "color": "#111111",
+      "highlight": "#ffd234"
+    },
+    "font": "Inter",
+    "motion": "static",
+    "fx": {
+      "hold": 1,
+      "jitter": 0,
+      "letterbox": 0,
+      "texture": "none",
+      "flicker": false
+    },
+    "backdrop": "none",
+    "accent": "#ffd234",
+    "palette": [
+      "#ffffff",
+      "#ffd234",
+      "#ff5a5f"
+    ],
+    "progress_bar": false,
+    "vignette": false,
+    "transition": {
+      "type": "cut",
+      "duration": 0
+    }
+  },
+  "image_style": "A place built as a tabletop model: on warm white paper an organic, grainy frame grows open, and inside it a small world in flat Memphis colours, ink outlines, h. Color palette #ffffff, #ffd234, #ff5a5f, accent #ffd234. Consistent look across every frame, no text, no logos."
+}

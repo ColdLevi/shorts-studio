@@ -1,0 +1,37 @@
+{
+  "name": "Flat Space Explainer",
+  "source": "lemo-opuscar",
+  "summary": "Solid flat shapes on a deep night-blue ground, each with one shade step and hard-edged ring \"glows\", drawn to true scale inside each frame, guided by a small ch",
+  "base": "",
+  "format": "vertical",
+  "style_tokens": {
+    "caption": {
+      "font": "Poppins",
+      "color": "#FFFFFF",
+      "highlight": "#1d2052"
+    },
+    "font": "Poppins",
+    "motion": "static",
+    "fx": {
+      "hold": 1,
+      "jitter": 0,
+      "letterbox": 0,
+      "texture": "none",
+      "flicker": false
+    },
+    "backdrop": "none",
+    "accent": "#1d2052",
+    "palette": [
+      "#1d2052",
+      "#ffffff",
+      "#000000"
+    ],
+    "progress_bar": false,
+    "vignette": false,
+    "transition": {
+      "type": "cut",
+      "duration": 0
+    }
+  },
+  "image_style": "Solid flat shapes on a deep night-blue ground, each with one shade step and hard-edged ring \"glows\", drawn to true scale inside each frame, guided by a small ch. Color palette #1d2052, #ffffff, #000000, accent #1d2052. Consistent look across every frame, no text, no logos."
+}

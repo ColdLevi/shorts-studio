@@ -1,0 +1,37 @@
+{
+  "name": "Lidar Survey",
+  "source": "lemo-opuscar",
+  "summary": "Real airborne laser points of a real place, floating in the dark as a measured cloud; a scan line or a cutting plane passes through them and the points condense",
+  "base": "",
+  "format": "vertical",
+  "style_tokens": {
+    "caption": {
+      "font": "Poppins",
+      "color": "#FFFFFF",
+      "highlight": "#1f3f35"
+    },
+    "font": "Poppins",
+    "motion": "static",
+    "fx": {
+      "hold": 1,
+      "jitter": 0,
+      "letterbox": 0,
+      "texture": "none",
+      "flicker": false
+    },
+    "backdrop": "none",
+    "accent": "#1f3f35",
+    "palette": [
+      "#05080a",
+      "#0a1013",
+      "#1f3f35"
+    ],
+    "progress_bar": false,
+    "vignette": false,
+    "transition": {
+      "type": "cut",
+      "duration": 0
+    }
+  },
+  "image_style": "Real airborne laser points of a real place, floating in the dark as a measured cloud; a scan line or a cutting plane passes through them and the points condense. Color palette #05080a, #0a1013, #1f3f35, accent #1f3f35. Consistent look across every frame, no text, no logos."
+}

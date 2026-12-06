@@ -1,0 +1,748 @@
+{
+ "schema": "shorts-studio/timeline@1",
+ "id": "why-your-fingers-wrinkle-in-water-mx33drj6",
+ "rev": 1,
+ "title": "Why Your Fingers Wrinkle in Water",
+ "duration": 25.78,
+ "canvas": {
+  "width": 1920,
+  "height": 1080,
+  "fps": 30
+ },
+ "style": {
+  "caption": {
+   "preset": "none",
+   "font": "Montserrat"
+  },
+  "transition": {
+   "type": "slide-left",
+   "duration": 0.4
+  },
+  "motion": "static",
+  "recipe": "motion-explainer",
+  "transitions": [
+   "slide-left",
+   "zoom-in",
+   "page-turn",
+   "wipe",
+   "zoom-out",
+   "slide-right"
+  ],
+  "backdrop": "grid",
+  "vignette": false,
+  "font": "Montserrat",
+  "gfx": {
+   "grain": 0.05,
+   "vignette": 0.25
+  },
+  "preset": "motion-explainer",
+  "accent": "#5AA9FF"
+ },
+ "tracks": {
+  "visuals": [
+   {
+    "id": "v1",
+    "start": 0.0,
+    "end": 3.483,
+    "narration": "Ten minutes in a bath leaves your fingertips looking like prunes.",
+    "kind": "graphic",
+    "graphic": {
+     "sub": "Nervous System Response",
+     "text": "Pruney Fingers",
+     "type": "title"
+    },
+    "gen": {
+     "tool": "graphic"
+    }
+   },
+   {
+    "id": "v2",
+    "start": 3.483,
+    "end": 6.3,
+    "narration": "You'd think your skin just soaks it up like a sponge.",
+    "kind": "graphic",
+    "graphic": {
+     "fact": "Nerves control the wrinkle response",
+     "myth": "Skin absorbs water like a sponge",
+     "type": "myth"
+    },
+    "gen": {
+     "tool": "graphic"
+    }
+   },
+   {
+    "id": "v3",
+    "start": 6.3,
+    "end": 10.455,
+    "narration": "Water entering sweat ducts triggers sensory nerve fibers underneath.",
+    "kind": "graphic",
+    "graphic": {
+     "steps": [
+      "Water enters ducts",
+      "Sensory fibers fire",
+      "Nerves signal brain"
+     ],
+     "title": "Triggering the Nerves",
+     "type": "flow"
+    },
+    "gen": {
+     "tool": "graphic"
+    }
+   },
+   {
+    "id": "v4",
+    "start": 10.455,
+    "end": 13.66,
+    "narration": "Your nervous system tells those blood vessels to narrow.",
+    "kind": "graphic",
+    "graphic": {
+     "items": [
+      {
+       "label": "Sympathetic system",
+       "prefix": "",
+       "suffix": "",
+       "value": 1
+      },
+      {
+       "label": "Vasoconstriction",
+       "prefix": "",
+       "suffix": "",
+       "value": 2
+      }
+     ],
+     "title": "Nervous Control",
+     "type": "stats"
+    },
+    "gen": {
+     "tool": "graphic"
+    }
+   },
+   {
+    "id": "v5",
+    "start": 13.66,
+    "end": 16.415,
+    "narration": "That's what forces the skin right above to fold.",
+    "kind": "graphic",
+    "graphic": {
+     "label": "Skin folding into ridges",
+     "type": "percent",
+     "value": 100
+    },
+    "gen": {
+     "tool": "graphic"
+    }
+   },
+   {
+    "id": "v6",
+    "start": 16.415,
+    "end": 19.717,
+    "narration": "Turns out, those wrinkles actually help you grip wet stuff.",
+    "kind": "graphic",
+    "graphic": {
+     "items": [
+      {
+       "label": "Dry grip",
+       "value": 50
+      },
+      {
+       "label": "Wet wrinkled grip",
+       "value": 85
+      }
+     ],
+     "prefix": "",
+     "suffix": "%",
+     "title": "Grip Efficiency",
+     "type": "bars"
+    },
+    "gen": {
+     "tool": "graphic"
+    }
+   },
+   {
+    "id": "v7",
+    "start": 19.717,
+    "end": 24.984,
+    "narration": "Cut nerves stop the reaction entirely, proving it is an evolutionary trait.",
+    "kind": "graphic",
+    "graphic": {
+     "items": [
+      "Controlled by nerves",
+      "Improves wet grip",
+      "Not simple soaking"
+     ],
+     "title": "Key Findings",
+     "type": "list"
+    },
+    "gen": {
+     "tool": "graphic"
+    }
+   }
+  ],
+  "captions": {
+   "enabled": true,
+   "words": [
+    {
+     "word": "Ten",
+     "start": 0.1,
+     "end": 0.312
+    },
+    {
+     "word": "minutes",
+     "start": 0.325,
+     "end": 0.625
+    },
+    {
+     "word": "in",
+     "start": 0.637,
+     "end": 0.725
+    },
+    {
+     "word": "a",
+     "start": 0.738,
+     "end": 0.8
+    },
+    {
+     "word": "bath",
+     "start": 0.812,
+     "end": 1.163
+    },
+    {
+     "word": "leaves",
+     "start": 1.175,
+     "end": 1.488
+    },
+    {
+     "word": "your",
+     "start": 1.5,
+     "end": 1.625
+    },
+    {
+     "word": "fingertips",
+     "start": 1.637,
+     "end": 2.212
+    },
+    {
+     "word": "looking",
+     "start": 2.225,
+     "end": 2.525
+    },
+    {
+     "word": "like",
+     "start": 2.538,
+     "end": 2.712
+    },
+    {
+     "word": "prunes.",
+     "start": 2.725,
+     "end": 3.263
+    },
+    {
+     "word": "You'd",
+     "start": 3.543,
+     "end": 3.768
+    },
+    {
+     "word": "think",
+     "start": 3.78,
+     "end": 3.968
+    },
+    {
+     "word": "your",
+     "start": 3.981,
+     "end": 4.106
+    },
+    {
+     "word": "skin",
+     "start": 4.118,
+     "end": 4.418
+    },
+    {
+     "word": "just",
+     "start": 4.431,
+     "end": 4.668
+    },
+    {
+     "word": "soaks",
+     "start": 4.681,
+     "end": 4.968
+    },
+    {
+     "word": "it",
+     "start": 4.981,
+     "end": 5.056
+    },
+    {
+     "word": "up",
+     "start": 5.068,
+     "end": 5.205
+    },
+    {
+     "word": "like",
+     "start": 5.218,
+     "end": 5.356
+    },
+    {
+     "word": "a",
+     "start": 5.368,
+     "end": 5.431
+    },
+    {
+     "word": "sponge.",
+     "start": 5.443,
+     "end": 6.08
+    },
+    {
+     "word": "Water",
+     "start": 6.36,
+     "end": 6.773
+    },
+    {
+     "word": "entering",
+     "start": 6.785,
+     "end": 7.148
+    },
+    {
+     "word": "sweat",
+     "start": 7.16,
+     "end": 7.535
+    },
+    {
+     "word": "ducts",
+     "start": 7.548,
+     "end": 7.885
+    },
+    {
+     "word": "triggers",
+     "start": 7.898,
+     "end": 8.31
+    },
+    {
+     "word": "sensory",
+     "start": 8.323,
+     "end": 8.773
+    },
+    {
+     "word": "nerve",
+     "start": 8.785,
+     "end": 9.097
+    },
+    {
+     "word": "fibers",
+     "start": 9.11,
+     "end": 9.635
+    },
+    {
+     "word": "underneath.",
+     "start": 9.648,
+     "end": 10.235
+    },
+    {
+     "word": "Your",
+     "start": 10.515,
+     "end": 10.715
+    },
+    {
+     "word": "nervous",
+     "start": 10.727,
+     "end": 11.102
+    },
+    {
+     "word": "system",
+     "start": 11.115,
+     "end": 11.528
+    },
+    {
+     "word": "tells",
+     "start": 11.54,
+     "end": 11.865
+    },
+    {
+     "word": "those",
+     "start": 11.878,
+     "end": 12.14
+    },
+    {
+     "word": "blood",
+     "start": 12.153,
+     "end": 12.44
+    },
+    {
+     "word": "vessels",
+     "start": 12.452,
+     "end": 12.865
+    },
+    {
+     "word": "to",
+     "start": 12.878,
+     "end": 12.977
+    },
+    {
+     "word": "narrow.",
+     "start": 12.99,
+     "end": 13.44
+    },
+    {
+     "word": "That's",
+     "start": 13.72,
+     "end": 13.995
+    },
+    {
+     "word": "what",
+     "start": 14.008,
+     "end": 14.17
+    },
+    {
+     "word": "forces",
+     "start": 14.182,
+     "end": 14.657
+    },
+    {
+     "word": "the",
+     "start": 14.67,
+     "end": 14.782
+    },
+    {
+     "word": "skin",
+     "start": 14.795,
+     "end": 15.12
+    },
+    {
+     "word": "right",
+     "start": 15.133,
+     "end": 15.345
+    },
+    {
+     "word": "above",
+     "start": 15.357,
+     "end": 15.62
+    },
+    {
+     "word": "to",
+     "start": 15.633,
+     "end": 15.732
+    },
+    {
+     "word": "fold.",
+     "start": 15.745,
+     "end": 16.195
+    },
+    {
+     "word": "Turns",
+     "start": 16.475,
+     "end": 16.787
+    },
+    {
+     "word": "out,",
+     "start": 16.8,
+     "end": 16.987
+    },
+    {
+     "word": "those",
+     "start": 17.147,
+     "end": 17.409
+    },
+    {
+     "word": "wrinkles",
+     "start": 17.421,
+     "end": 17.784
+    },
+    {
+     "word": "actually",
+     "start": 17.796,
+     "end": 18.197
+    },
+    {
+     "word": "help",
+     "start": 18.209,
+     "end": 18.421
+    },
+    {
+     "word": "you",
+     "start": 18.434,
+     "end": 18.521
+    },
+    {
+     "word": "grip",
+     "start": 18.534,
+     "end": 18.796
+    },
+    {
+     "word": "wet",
+     "start": 18.809,
+     "end": 18.984
+    },
+    {
+     "word": "stuff.",
+     "start": 18.997,
+     "end": 19.497
+    },
+    {
+     "word": "Cut",
+     "start": 19.777,
+     "end": 20.002
+    },
+    {
+     "word": "nerves",
+     "start": 20.014,
+     "end": 20.377
+    },
+    {
+     "word": "stop",
+     "start": 20.389,
+     "end": 20.665
+    },
+    {
+     "word": "the",
+     "start": 20.677,
+     "end": 20.777
+    },
+    {
+     "word": "reaction",
+     "start": 20.79,
+     "end": 21.239
+    },
+    {
+     "word": "entirely,",
+     "start": 21.252,
+     "end": 21.84
+    },
+    {
+     "word": "proving",
+     "start": 22.0,
+     "end": 22.363
+    },
+    {
+     "word": "it",
+     "start": 22.375,
+     "end": 22.475
+    },
+    {
+     "word": "is",
+     "start": 22.488,
+     "end": 22.625
+    },
+    {
+     "word": "an",
+     "start": 22.637,
+     "end": 22.762
+    },
+    {
+     "word": "evolutionary",
+     "start": 22.775,
+     "end": 23.55
+    },
+    {
+     "word": "trait.",
+     "start": 23.563,
+     "end": 24.05
+    }
+   ]
+  },
+  "voice": [
+   {
+    "id": "vo",
+    "src": "assets/voice.mp3",
+    "start": 0,
+    "volume": 1,
+    "gen": {
+     "tool": "edge-tts",
+     "voice": "en-US-SteffanNeural",
+     "rate": "+0%",
+     "text": "Ten minutes in a bath leaves your fingertips looking like prunes. You'd think your skin just soaks it up like a sponge. Water entering sweat ducts triggers sensory nerve fibers underneath. Your nervous system tells those blood vessels to narrow. That's what forces the skin right above to fold. Turns out, those wrinkles actually help you grip wet stuff. Cut nerves stop the reaction entirely, proving it is an evolutionary trait."
+    }
+   }
+  ],
+  "music": [
+   {
+    "id": "m1",
+    "src": "library/music/clips/lofi-warm.mp3",
+    "start": 0,
+    "volume": 0.22,
+    "loop": true,
+    "fade_in": 0.5,
+    "fade_out": 1.0,
+    "duck": true,
+    "gen": {
+     "tool": "library",
+     "name": "lofi-warm"
+    }
+   }
+  ],
+  "sfx": [
+   {
+    "id": "gs1",
+    "src": "library/sfx/clips/ui-click-soft.mp3",
+    "at": 0.1,
+    "volume": 0.252,
+    "anchor": "v1",
+    "offset": 0.1
+   }
+  ],
+  "overlays": [],
+  "layers": [
+   {
+    "id": "ly1",
+    "kind": "kinetic",
+    "anchor": "v1",
+    "delay": 0.1,
+    "start": 0.1,
+    "end": 3.43,
+    "text": "fingertips",
+    "y": 0.14,
+    "keyframes": [
+     {
+      "t": 0,
+      "values": {
+       "opacity": 0,
+       "scale": 0.92
+      },
+      "ease": "out-quint"
+     },
+     {
+      "t": 0.51,
+      "values": {
+       "opacity": 1,
+       "scale": 1
+      },
+      "ease": "linear"
+     },
+     {
+      "t": 3.0,
+      "values": {
+       "opacity": 1,
+       "scale": 1
+      },
+      "ease": "in-cubic"
+     },
+     {
+      "t": 3.33,
+      "values": {
+       "opacity": 0,
+       "scale": 0.97
+      }
+     }
+    ]
+   },
+   {
+    "id": "ly2",
+    "kind": "color-wash",
+    "anchor": "v1",
+    "delay": 0.0,
+    "start": 0.0,
+    "end": 3.43,
+    "opacity": 0.3,
+    "seed": 3.25
+   }
+  ]
+ },
+ "meta": {
+  "created": 1796032986188,
+  "updated": 1796032986200,
+  "topic": "Why your fingers wrinkle in water: your nerves control it, and it may help you grip wet things. , curious tone, hook in the first",
+  "hook": "Ten minutes in a bath leaves your fingertips looking like prunes.",
+  "image_style": "macro clinical photography, medical textbook lighting",
+  "format": "landscape",
+  "assets_release": "project-why-your-fingers-wrinkle-in-water-mx33drj6",
+  "spec": {
+   "accent": "#5AA9FF",
+   "allow_plain": false,
+   "brand_url": "",
+   "canvas": "16:9",
+   "category": "explainer",
+   "format": "landscape",
+   "fps": 30,
+   "gemini_images": false,
+   "hook": "Ten minutes in a bath leaves your fingertips looking like prunes.",
+   "music": "lofi-warm",
+   "project_id": "why-your-fingers-wrinkle-in-water-mx33drj6",
+   "style": "macro clinical photography, medical textbook lighting",
+   "style_preset": "motion-explainer",
+   "title": "Why Your Fingers Wrinkle in Water",
+   "topic": "Why your fingers wrinkle in water: your nerves control it, and it may help you grip wet things. , curious tone, hook in the first",
+   "voice": "en-US-SteffanNeural",
+   "user_assets": [],
+   "treatment": {
+    "structures": [
+     {
+      "name": "The Misconception Deconstruction",
+      "outline": "Starts with the common assumption of skin absorbing water like a passive sponge, transitions into the microscopic neurological trigger, and lands on the functional evolutionary grip mechanism."
+     },
+     {
+      "name": "The Biological Blueprint Audit",
+      "outline": "Treats the fingertip as an advanced hydrodynamic engineering project, dissecting the internal valving and neural wiring that transforms smooth skin into wet-grip tread."
+     },
+     {
+      "name": "The Medical Case File",
+      "outline": "Presents a diagnostic mystery starting with a bath time observation, probing sub-dermal vascular reactions, and concluding with nerve-damage evidence proving active neural control."
+     }
+    ],
+    "chosen": "The Misconception Deconstruction",
+    "why": "It directly engages the viewer's intuitive (but wrong) belief about skin soaking up water, creating an immediate cognitive shift when revealing the active nerve response.",
+    "logline": "A curious examination of wrinkled fingertips reveals that far from passive water absorption, a distinct nervous system response actively shapes skin into hydrodynamic treads for superior underwater grip.",
+    "shots": [
+     {
+      "i": 1,
+      "framing": "close",
+      "camera": "push",
+      "why": "Hook the audience immediately with an ultra-detailed macro view of pruned skin ridges emerging from warm water under medical spotlighting."
+     },
+     {
+      "i": 2,
+      "framing": "medium",
+      "camera": "pull",
+      "why": "Pull back to show hands submerged in a pristine clinical glass basin, visually framing the common 'sponge' assumption."
+     },
+     {
+      "i": 3,
+      "framing": "insert",
+      "camera": "zoom",
+      "why": "Zoom microscopically into a single sweat duct as water droplets trigger high-contrast lit nerve fibers."
+     },
+     {
+      "i": 4,
+      "framing": "close",
+      "camera": "pan",
+      "why": "Pan across sub-dermal blood vessels as neural signals cause smooth muscle constriction, reducing volume."
+     },
+     {
+      "i": 5,
+      "framing": "full",
+      "camera": "track",
+      "why": "Track along the outer epidermal layer as the drop in underlying volume forces the surface skin to collapse into wrinkles."
+     },
+     {
+      "i": 6,
+      "framing": "close",
+      "camera": "hold",
+      "why": "Hold completely steady on a wrinkled thumb pressing against submerged glass, showing water channeling out like rain tire treads."
+     },
+     {
+      "i": 7,
+      "framing": "wide",
+      "camera": "crane",
+      "why": "Crane upward to reveal side-by-side clinical testing basins, contrasting normal pruned fingers with smooth nerve-damaged fingers to echo the opening water shot."
+     }
+    ],
+    "silences": [
+     {
+      "before_beat": 6,
+      "why": "A silence right before revealing the tire-tread function lets the visual mechanics of the grip speak for themselves before explaining the evolutionary turn."
+     },
+     {
+      "before_beat": 7,
+      "why": "Cutting audio right before introducing the cut-nerve proof creates a dramatic pause that underscores the final scientific evidence."
+     }
+    ]
+   }
+  },
+  "renders": [],
+  "director": [
+   "Directing style: data-forward (numbers first).",
+   "Beat 1 (\"Ten minutes in a bath leaves your f...\"): the hook. No subject cutout, so I put FINGERTIPS in the top band where it cannot cover the face.",
+   "Left 6 beat(s) clean on purpose: no random lines, no map lines, nothing over a face.",
+   "Curves: entrance out-quint x1; 1 layer(s) left alone (washes, short layers, or script-set motion)."
+  ],
+  "qa": [],
+  "sound": "1 effects: tick"
+ }
+}

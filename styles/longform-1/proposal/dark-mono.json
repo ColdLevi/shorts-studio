@@ -1,0 +1,34 @@
+{
+  "status": "proposal",
+  "based_on": [
+    "GFS",
+    "FN",
+    "3AM"
+  ],
+  "colors": {
+    "bg": "#0b0d0c",
+    "card": "#121513",
+    "card_border": "#2f3431",
+    "text": "#e6ebe8",
+    "text_dim": "#8a918d",
+    "ok": "#3ddc84",
+    "bad": "#ff5a52",
+    "system": "#4d9bff",
+    "secondary": "#a78bfa",
+    "highlight": "#f2c14e"
+  },
+  "fonts": {
+    "title": "monospace",
+    "body": "monospace",
+    "numbers": "monospace"
+  },
+  "title_style": {
+    "case": "upper",
+    "weight": "medium",
+    "position": "top-left"
+  },
+  "highlight_style": "green underline or box on the key phrase",
+  "optional": {
+    "handwritten_notes": "green italic with small arrows (FN only)"
+  }
+}

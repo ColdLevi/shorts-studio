@@ -18,3 +18,11 @@ camera in each scene (wide, low, following, pulling back). Name the ground, plan
 sky and weather of each place, and keep one world across scenes. Never repeat one big
 centred object in every scene.
 Reply with the brief only: no code, no markers.
+
+Photos (optional): when the video shows real places (mountains, canyon,
+river, coast, forest, snow, city), you may end the brief with ONE line:
+PHOTOS: [{"id":"canyon","prompt":"red sandstone canyon at golden hour, wide view"}]
+Rules: 2 to 5 photos, id is 2-24 lowercase letters or digits, prompt
+describes one realistic landscape photograph with no people or text.
+Say in the brief which scene uses which photo id. Skip the line for
+abstract, diagram or space topics.

@@ -1,0 +1,37 @@
+{
+  "name": "Dark Keynote",
+  "source": "lemo-opuscar",
+  "summary": "A software launch film where the interface itself is the star: near-black gradient, hairline grid, soft light, one brand accent, and UI that moves with snap-gri",
+  "base": "",
+  "format": "vertical",
+  "style_tokens": {
+    "caption": {
+      "font": "Inter",
+      "color": "#FFFFFF",
+      "highlight": "#b7f34a"
+    },
+    "font": "Inter",
+    "motion": "static",
+    "fx": {
+      "hold": 1,
+      "jitter": 0,
+      "letterbox": 0,
+      "texture": "none",
+      "flicker": false
+    },
+    "backdrop": "none",
+    "accent": "#b7f34a",
+    "palette": [
+      "#0a0b0f",
+      "#ffffff",
+      "#1a1e28"
+    ],
+    "progress_bar": false,
+    "vignette": false,
+    "transition": {
+      "type": "cut",
+      "duration": 0
+    }
+  },
+  "image_style": "A software launch film where the interface itself is the star: near-black gradient, hairline grid, soft light, one brand accent, and UI that moves with snap-gri. Color palette #0a0b0f, #ffffff, #1a1e28, accent #b7f34a. Consistent look across every frame, no text, no logos."
+}

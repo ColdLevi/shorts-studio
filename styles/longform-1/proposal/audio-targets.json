@@ -1,0 +1,43 @@
+{
+  "status": "ranges pending the owner's listening notes",
+  "loudness_lufs": {
+    "default": [
+      -16,
+      -14
+    ],
+    "quiet_voice_only": -20,
+    "hot_music_bed": -8
+  },
+  "peak_db_max": -1.0,
+  "loudness_range_lu": [
+    2.0,
+    3.3
+  ],
+  "measured": {
+    "GFS": {
+      "lufs": -13.3,
+      "lra": 2.2,
+      "peak_db": -0.4,
+      "silences": 22
+    },
+    "FN": {
+      "lufs": -8.2,
+      "lra": 2.0,
+      "peak_db": 0.0,
+      "silences": 2
+    },
+    "3AM": {
+      "lufs": -15.5,
+      "lra": 3.3,
+      "peak_db": 1.7,
+      "silences": 15
+    },
+    "NCM": {
+      "lufs": -20.0,
+      "lra": 2.4,
+      "peak_db": -1.6,
+      "silences": 141
+    }
+  },
+  "note": "Silence counts and band energies are only roughly comparable across reports."
+}

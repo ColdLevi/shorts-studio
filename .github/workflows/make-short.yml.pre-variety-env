@@ -1,0 +1,306 @@
+name: Make short (from Shorts Studio bot)
+
+# Two ways in:
+#   make-short      {chat_id, spec}                          new video: spec -> project timeline -> render
+#   render-project  {chat_id, project_id, patch?, message?}  saved project: apply the JSON patch, remake only
+#                                                            changed assets, re-render (re-edits, reformat, restyle)
+#                   {chat_id, project_id, edits:[{id, patch|revert, message}]}   step 2 (chat re-edit agent):
+#                                                            the bot's queued edits; ones already in history are
+#                                                            skipped, each new one becomes a version (v<rev>)
+on:
+  repository_dispatch:
+    types: [make-short, render-project]
+  workflow_dispatch:
+    inputs:
+      spec:
+        description: "Spec JSON (title, style, music, accent, canvas, beats[{narration,image_prompt}]); leave empty to re-render a project"
+        required: false
+      project_id:
+        description: "Saved project to re-render (instead of a spec)"
+        required: false
+      patch:
+        description: "Optional JSON patch for that project, e.g. [{\"op\":\"replace\",\"path\":\"/canvas\",\"value\":{\"width\":1920,\"height\":1080,\"fps\":30}}]"
+        required: false
+      chat_id:
+        description: "Telegram chat id"
+        required: false
+
+permissions:
+  contents: write
+
+# Edits to the same project run one after another; new shorts and other projects run in parallel.
+# (A newer edit can replace a queued one: the bot re-sends every unconfirmed edit, so none is lost.)
+concurrency:
+  group: studio-${{ github.event.client_payload.project_id || github.event.inputs.project_id || github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    env:
+      TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+      CHAT_ID: ${{ github.event.client_payload.chat_id || github.event.inputs.chat_id || secrets.CHAT_ID }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      APP_URL: ${{ github.event.client_payload.app_url }}
+      PIXELLAB_API_KEY: ${{ secrets.PIXELLAB_API_KEY }}
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+      HF_API_KEY_ID: ${{ secrets.HF_API_KEY_ID }}
+      HF_API_KEY_SECRET: ${{ secrets.HF_API_KEY_SECRET }}
+      PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+      PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      TOGETHER_API_KEY: ${{ secrets.TOGETHER_API_KEY }}
+    steps:
+      - name: Save trigger for the fixer
+        if: always()
+        continue-on-error: true
+        env:
+          FIXER_EVENT: ${{ toJson(github.event) }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          e = json.loads(os.environ.get('FIXER_EVENT') or '{}')
+          t = {'event': os.environ.get('GITHUB_EVENT_NAME'), 'action': e.get('action'), 'client_payload': e.get('client_payload'),
+               'inputs': e.get('inputs'), 'ref': os.environ.get('GITHUB_REF_NAME')}
+          json.dump(t, open('/tmp/fixer-trigger.json', 'w'))
+          PY
+      - name: Keep trigger for the fixer
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: fixer-trigger
+          path: /tmp/fixer-trigger.json
+          retention-days: 5
+          overwrite: true
+      - uses: actions/checkout@v4
+
+      - name: Save the request
+        env:
+          SPEC_DISPATCH: ${{ toJson(github.event.client_payload.spec) }}
+          SPEC_INPUT: ${{ github.event.inputs.spec }}
+          PID_IN: ${{ github.event.client_payload.project_id || github.event.inputs.project_id }}
+          PATCH_DISPATCH: ${{ toJson(github.event.client_payload.patch) }}
+          PATCH_INPUT: ${{ github.event.inputs.patch }}
+          EDITS_DISPATCH: ${{ toJson(github.event.client_payload.edits) }}
+          EVENT: ${{ github.event.action }}
+        run: |
+          mkdir -p job
+          if [ "$EVENT" = "render-project" ] || { [ -n "$PID_IN" ] && [ -z "$SPEC_INPUT" ]; }; then
+            printf '%s' "$PID_IN" > job/project_id.txt
+            P="${PATCH_INPUT:-$PATCH_DISPATCH}"
+            if [ -n "$P" ] && [ "$P" != "null" ]; then printf '%s' "$P" > job/patch.json; fi
+            if [ -n "$EDITS_DISPATCH" ] && [ "$EDITS_DISPATCH" != "null" ]; then printf '%s' "$EDITS_DISPATCH" > job/edits.json; fi
+            echo "re-render project $PID_IN"
+          else
+            if [ -n "$SPEC_INPUT" ]; then printf '%s' "$SPEC_INPUT" > job/spec.json; else printf '%s' "$SPEC_DISPATCH" > job/spec.json; fi
+            python3 -c "import json,sys;s=json.load(open('job/spec.json'));s or sys.exit('No spec and no project_id. Start renders from the bot, or fill project_id when running by hand.');print(s['title'], len(s['beats']), 'beats')"
+          fi
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: remotion/package-lock.json
+
+      - name: Install tools
+        timeout-minutes: 25
+        run: |
+          pip install -q -U edge-tts gtts pillow gradio_client
+          # Skip slow mirrors: only the main Ubuntu archive, with short timeouts and retries.
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/*azure* 2>/dev/null || true
+          APT="-o Acquire::Retries=3 -o Acquire::http::Timeout=20 -o Dpkg::Use-Pty=0"
+          timeout 240 sudo apt-get $APT update -y || true
+          timeout 420 sudo apt-get $APT install -y --no-install-recommends ffmpeg fonts-dejavu-core \
+            libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libxkbcommon0 libxcomposite1 \
+            libxdamage1 libxfixes3 libxrandr2 libgbm1 libpango-1.0-0 libcairo2 || true
+          sudo apt-get install -y libasound2t64 || sudo apt-get install -y libasound2 || true
+          
+          # ffprobe hardening: '|| true' swallowed apt failures and the render died later on ffprobe
+          for i in 1 2 3; do
+            command -v ffprobe >/dev/null 2>&1 && break
+            echo "ffprobe missing (attempt $i/3) - repairing dpkg, retrying ffmpeg"
+            sudo dpkg --configure -a || true
+            timeout 300 sudo apt-get $APT install -y --reinstall ffmpeg || true
+            timeout 240 sudo apt-get $APT update -y || true
+            sleep $((i * 15))
+          done
+          if ! command -v ffprobe >/dev/null 2>&1; then
+            echo "apt did not deliver ffprobe - fetching the static ffmpeg build"
+            curl -fsSL -o /tmp/ff.tar.xz https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz || true
+            mkdir -p "$HOME/.local/bin"
+            tar -xJf /tmp/ff.tar.xz -C /tmp 2>/dev/null || true
+            cp /tmp/ffmpeg-*-amd64-static/ffprobe /tmp/ffmpeg-*-amd64-static/ffmpeg "$HOME/.local/bin/" 2>/dev/null || true
+            echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          fi
+          if ! command -v ffprobe >/dev/null 2>&1 && [ ! -x "$HOME/.local/bin/ffprobe" ]; then
+            echo "::error::ffprobe unavailable after apt retries AND the static build - not starting the render"
+            exit 1
+          fi
+          cd remotion && npm ci --no-audit --no-fund
+
+      - name: Capture the product site (promo only)
+        continue-on-error: true
+        timeout-minutes: 8
+        run: |
+          [ -f job/spec.json ] || exit 0
+          python3 tools/capture.py --check job/spec.json || exit 0
+          pip install -q playwright
+          python3 -m playwright install --with-deps chromium
+          python3 tools/capture.py job/spec.json
+      - name: Voice, images and motion (delegated per beat) -> project timeline
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EDIT_MESSAGE: ${{ github.event.client_payload.message || 'edit from the bot' }}
+          DIRECTOR_DEFER: "1"   # step1-subjects
+        run: |
+          if [ -s job/project_id.txt ] && [ ! -f job/spec.json ]; then
+            ID=$(cat job/project_id.txt)
+            python3 tools/project.py pull "$ID"
+            if [ -f job/edits.json ]; then
+              # step 2: re-voice only changed lines, repaint only changed prompts, one version per edit
+              set +e; python3 tools/project.py edits "$ID" job/edits.json; CODE=$?; set -e
+              if [ "$CODE" = "4" ] || [ "$CODE" = "5" ]; then
+                if [ "$CODE" = "4" ] && [ -n "$TELEGRAM_TOKEN" ] && [ -n "$CHAT_ID" ]; then
+                  curl -sS -X POST "https://api.telegram.org/bot$TELEGRAM_TOKEN/sendMessage" -d chat_id="$CHAT_ID" \
+                    --data-urlencode text="$(printf '⚠️ I could not apply that edit, so nothing was re-rendered:\n%s' "$(cat job/edit_report.txt)")" > /dev/null
+                fi
+                echo "SKIP_RENDER=1" >> "$GITHUB_ENV"; echo "PROJECT_ID=$ID" >> "$GITHUB_ENV"; exit 0
+              fi
+              if [ "$CODE" != "0" ]; then exit "$CODE"; fi
+            elif [ -f job/patch.json ]; then
+              python3 tools/project.py patch "$ID" job/patch.json -m "$EDIT_MESSAGE"
+            fi
+            python3 tools/project.py build "$ID" || echo "::warning::some assets could not be remade; their previous version is kept"
+            python3 tools/project.py jobspec "$ID"
+          else
+            python3 tools/build_short.py job/spec.json
+          fi
+          echo "PROJECT_ID=$(cat job/project_id.txt)" >> "$GITHUB_ENV"
+          python3 tools/project.py info "$(cat job/project_id.txt)"
+
+      - name: Paused on a quota? Hand the job back to the bot
+        if: failure() && hashFiles('job/paused.txt') != '' && env.APP_URL != ''
+        run: |
+          BASE="${APP_URL%/api/studio-app}"
+          KEY=$(printf %s "$TELEGRAM_TOKEN" | sha256sum | cut -c1-32)
+          REASON=$(head -c 200 job/paused.txt)
+          curl -sS --retry 6 --retry-delay 5 --retry-all-errors -X POST "$BASE/api/studio?event=paused" -H "x-studio-key: $KEY" -H "Content-Type: application/json" \
+            --data "$(python3 -c 'import json,sys;print(json.dumps({"service":"images","reason":sys.argv[1]}))' "$REASON")"
+
+      - name: Identify what is in each picture (remake the wrong ones)
+        if: env.SKIP_RENDER != '1' && github.event.action != 'render-project'
+        continue-on-error: true
+        timeout-minutes: 8
+        run: python3 tools/identify.py "$PROJECT_ID" || true   # stage7: picture check, fresh builds only
+
+      - name: Subject cutout for the hook (text behind subject)
+        if: env.SKIP_RENDER != '1'
+        continue-on-error: true
+        timeout-minutes: 8
+        run: |
+          pip install -q "rembg[cpu]" onnxruntime || echo "::warning::rembg did not install, no cutouts this run"
+          python3 tools/subjects.py "$PROJECT_ID" || true
+          python3 tools/assets_step.py "$PROJECT_ID" || true   # step3-assets
+          python3 tools/make_cutouts.py "$PROJECT_ID" || true
+          python3 tools/qa.py pre "$PROJECT_ID" || true            # step4-sound: restraint budget
+          python3 tools/sfx_gen.py || true
+          python3 tools/sound_pass.py "$PROJECT_ID" || true
+          python3 tools/sound_whatif.py "$PROJECT_ID" || true   # stage5: What If sound
+
+      - name: Render
+        if: env.SKIP_RENDER != '1'
+        working-directory: remotion
+        # "Studio" renders the project timeline at its own canvas size (9:16, 16:9, 1:1, 4:5, any WxH).
+        # --gl=swangle: Remotion's WebGL effects (style.gfx) on the runner's CPU. If they fail, render once more without them.
+        run: |
+          P=../media/projects/$PROJECT_ID/timeline.json
+          if ! npx remotion render src/studio-index.ts Studio out/short.mp4 --props=$P --gl=swangle --crf=20 --log=error; then
+            echo "::warning::render with Remotion effects failed, retrying without them"
+            python3 -c "import json,sys;t=json.load(open(sys.argv[1]));t.setdefault('style',{}).setdefault('gfx',{})['off']=True;json.dump(t,open('/tmp/nofx.json','w'))" "$P"
+            npx remotion render src/studio-index.ts Studio out/short.mp4 --props=/tmp/nofx.json --gl=swangle --crf=20 --log=error || {
+              echo "::warning::still failing, retrying without the new layers"
+              python3 -c "import json,sys;t=json.load(open(sys.argv[1]));t['tracks'].pop('layers',None);[(v.pop('cam',None),v.pop('cutout',None),v.update(transition={'type':'fade','duration':0.35})) for v in t['tracks']['visuals']];t.setdefault('style',{}).setdefault('gfx',{})['off']=True;json.dump(t,open('/tmp/nolayers.json','w'))" "$P"
+              npx remotion render src/studio-index.ts Studio out/short.mp4 --props=/tmp/nolayers.json --gl=swangle --crf=20 --log=error
+            }
+          fi
+
+      - name: Loudness to -14 LUFS, poster frame
+        if: env.SKIP_RENDER != '1'
+        run: |
+          python3 tools/qa.py post remotion/out/short.mp4 "$PROJECT_ID" || true   # step4-sound: QA after the render
+          GVF=$(python3 tools/grade.py "$PROJECT_ID" 2>/dev/null || true)   # step-grade: per-style colour grade
+          if [ -n "$GVF" ] && ffmpeg -y -loglevel error -i remotion/out/short.mp4 -vf "$GVF" -c:v libx264 -crf 18 -preset veryfast -pix_fmt yuv420p -af loudnorm=I=-14:TP=-1.5:LRA=11 -c:a aac -b:a 192k -movflags +faststart job/final.mp4; then
+            echo "grade applied: $GVF"
+          else
+            ffmpeg -y -loglevel error -i remotion/out/short.mp4 -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 -c:a aac -b:a 192k -movflags +faststart job/final.mp4
+          fi
+          ffmpeg -y -loglevel error -ss 1.2 -i job/final.mp4 -frames:v 1 -vf scale=540:-2 -q:v 3 job/poster.jpg
+          ls -la job/final.mp4 job/poster.jpg
+
+      - name: Publish to the Studio library
+        if: env.SKIP_RENDER != '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: short-${{ github.run_number }}
+        run: |
+          cp job/final.mp4 "job/$TAG.mp4"; cp job/poster.jpg "job/$TAG.jpg"
+          TITLE=$(python3 -c "import json;print(json.load(open('job/spec.json'))['title'])")
+          gh release create "$TAG" "job/$TAG.mp4" "job/$TAG.jpg" --title "$TITLE" --notes "Made by the Shorts Studio bot"
+          python3 tools/library_add.py "$TAG"
+          # Keep the project: assets on release project-<id>, timeline + version history in git.
+          python3 tools/project.py push "$PROJECT_ID" || echo "::warning::project assets not saved"
+          python3 tools/library_add.py --render "$TAG"
+          # Commit back; survives other renders pushing at the same time (re-adds our library entry on a fresh copy).
+          bash tools/commit_back.sh "$TAG" "$PROJECT_ID" "library: $TITLE [skip ci]"
+
+      - name: Send to Telegram
+        if: env.SKIP_RENDER != '1' && env.TELEGRAM_TOKEN != '' && env.CHAT_ID != ''
+        run: |
+          TITLE=$(python3 -c "import json;print(json.load(open('job/spec.json'))['title'])")
+          USED=$(python3 -c "import json;u=json.load(open('media/projects/$PROJECT_ID/assets/usage.json'));p=[];c=u.get('motion_used',0);px=u.get('pixellab_usd',0)
+          c and p.append(f'{c} Hugging Face clip(s), free'); px and p.append(f'PixelLab \${px:.2f}'); print(' · Paid: '+', '.join(p) if p else '')" 2>/dev/null)
+          MARKUP=$(python3 tools/library_add.py --button)
+          MARKUP=$(PROJECT_ID="$PROJECT_ID" MK="$MARKUP" python3 -c "import json,os;pid=os.environ['PROJECT_ID'][:54]
+          try:
+           m=json.loads(os.environ['MK'] or '{\"inline_keyboard\":[]}');m['inline_keyboard'].append([{'text':'👍 Nailed it','callback_data':'r:u:'+pid},{'text':'👎 Meh','callback_data':'r:d:'+pid}]);print(json.dumps(m))
+          except Exception:
+           print(os.environ['MK'])")
+          REV=$(python3 -c "import json;print(json.load(open('media/projects/$PROJECT_ID/timeline.json')).get('rev',''))")
+          EDITS=""
+          if [ -s job/edit_report.txt ]; then EDITS=$(printf '\n%s' "$(cat job/edit_report.txt)"); fi
+          CAPTION=$(printf '🎬 %s%s · v%s · project %s%s\n✏️ Reply with any change ("swap scene 3", "bigger captions"). /scenes /history /undo' "$TITLE" "$USED" "$REV" "$PROJECT_ID" "$EDITS" | python3 -c "import sys;print(sys.stdin.read()[:1000])")
+          # Telegram bots can upload 50 MB at most: long videos get a smaller copy for the chat (full quality stays on the release).
+          SEND=job/final.mp4
+          if [ "$(stat -c %s job/final.mp4)" -gt 49000000 ]; then
+            DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 job/final.mp4 | cut -d. -f1)
+            KBPS=$(( 44000 * 8 / (DUR > 0 ? DUR : 1) - 160 ))
+            ffmpeg -y -loglevel error -i job/final.mp4 -c:v libx264 -preset veryfast -b:v ${KBPS}k -maxrate ${KBPS}k -bufsize $((KBPS*2))k -c:a aac -b:a 128k -movflags +faststart job/tg.mp4 && SEND=job/tg.mp4
+          fi
+          curl -sS -F chat_id="$CHAT_ID" -F supports_streaming=true -F video=@$SEND \
+            --form-string caption="$CAPTION" -F reply_markup="$MARKUP" \
+            "https://api.telegram.org/bot$TELEGRAM_TOKEN/sendVideo" | head -c 300
+
+      - name: Keep a copy (artifact)
+        if: env.SKIP_RENDER != '1'
+        uses: actions/upload-artifact@v4
+        with:
+          name: short-${{ github.run_number }}
+          path: |
+            job/final.mp4
+            job/spec.json
+            media/projects/${{ env.PROJECT_ID }}/timeline.json
+          retention-days: 14
+
+      - name: Tell Telegram it failed
+        if: failure() && hashFiles('job/paused.txt') == '' && env.TELEGRAM_TOKEN != '' && env.CHAT_ID != ''
+        run: |
+          curl -sS -X POST "https://api.telegram.org/bot$TELEGRAM_TOKEN/sendMessage" \
+            -d chat_id="$CHAT_ID" \
+            --data-urlencode text="⚠️ The render failed${PROJECT_ID:+ (project $PROJECT_ID; the edit was not saved, the project stays as it was)}. Log: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"

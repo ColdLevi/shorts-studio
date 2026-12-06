@@ -1,0 +1,63 @@
+{
+  "pack_version": 1,
+  "id": "longform-1",
+  "name": "longform-1",
+  "summary": "Long-form explainer pack (15 to 17 minute videos). Only values measured from three reference clips; everything else is deliberately left unset.",
+  "look": {
+    "caption": {
+      "position": "bottom",
+      "preset": null,
+      "font": null,
+      "case": null,
+      "highlight": null,
+      "color": null
+    },
+    "font": null,
+    "backdrop": null,
+    "grade": null,
+    "accent": null,
+    "palette": null
+  },
+  "pacing": {
+    "beat_seconds_per_clip": [
+      3.4,
+      4.2,
+      126.8
+    ],
+    "cuts_per_minute_per_clip": [
+      2.1,
+      0.8,
+      0.1
+    ],
+    "shot_mix_by_time": {
+      "code": 0.94,
+      "ai": 0.04,
+      "live": 0.02
+    },
+    "graphic_ratio": 0.98,
+    "note": "Per-clip values on purpose: one clip is a nearly static shot (126.8 s median), so an average would mislead. By-section pattern not yet measured.",
+    "beat_seconds": "not measured: per-clip medians are 3.4, 4.2 and 126.8 s, too far apart for one number"
+  },
+  "measured_from": {
+    "workflow_run": "44750810198",
+    "clips": 3,
+    "resolution": "426x240",
+    "caption_band_seconds": {
+      "bottom": 337,
+      "middle": 116,
+      "top": 78
+    },
+    "skipped": "beat sync (26% of cuts on the beat, needs 50%)",
+    "undecided_shots": 12
+  },
+  "motion": {
+    "base": null,
+    "transitions": [],
+    "motion": null,
+    "recipes": []
+  },
+  "sounds": {
+    "mode": "pack-only",
+    "roles": {}
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "status": "proposal",
+  "based_on": [
+    "NCM"
+  ],
+  "colors": {
+    "bg": "#f7f2e7",
+    "card": "#ffffff",
+    "card_border": "#e4ddc9",
+    "text": "#26215c",
+    "text_dim": "#5f5e5a",
+    "ok": "#3b6d11",
+    "bad": "#a32d2d",
+    "system": "#185fa5",
+    "secondary": "#534ab7",
+    "highlight": "#ba7517"
+  },
+  "fonts": {
+    "title": "bold sans",
+    "body": "sans",
+    "numbers": "bold sans"
+  },
+  "title_style": {
+    "case": "sentence",
+    "weight": "bold",
+    "position": "top-left",
+    "accent_word": "one word per title in the secondary colour"
+  },
+  "corner_logo": {
+    "position": "top-right",
+    "on_every_slide": true
+  }
+}

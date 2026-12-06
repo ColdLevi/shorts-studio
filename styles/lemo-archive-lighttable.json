@@ -1,0 +1,37 @@
+{
+  "name": "Archive Lighttable",
+  "source": "lemo-opuscar",
+  "summary": "Real archive objects (glass negatives, slides, letters, telegrams, clippings, drawings) lie on a cool, backlit light table. A loupe comes down on one of them, a",
+  "base": "",
+  "format": "vertical",
+  "style_tokens": {
+    "caption": {
+      "font": "Inter",
+      "color": "#FFFFFF",
+      "highlight": "#ff5a1f"
+    },
+    "font": "Inter",
+    "motion": "static",
+    "fx": {
+      "hold": 1,
+      "jitter": 0,
+      "letterbox": 0,
+      "texture": "none",
+      "flicker": false
+    },
+    "backdrop": "none",
+    "accent": "#ff5a1f",
+    "palette": [
+      "#ff5a1f",
+      "#15171a",
+      "#16171a"
+    ],
+    "progress_bar": false,
+    "vignette": false,
+    "transition": {
+      "type": "cut",
+      "duration": 0
+    }
+  },
+  "image_style": "Real archive objects (glass negatives, slides, letters, telegrams, clippings, drawings) lie on a cool, backlit light table. A loupe comes down on one of them, a. Color palette #ff5a1f, #15171a, #16171a, accent #ff5a1f. Consistent look across every frame, no text, no logos."
+}

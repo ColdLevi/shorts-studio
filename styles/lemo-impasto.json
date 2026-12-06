@@ -1,0 +1,37 @@
+{
+  "name": "Impasto",
+  "source": "lemo-opuscar",
+  "summary": "). Look it up in [ styles/README.md ](styles/README.md). If nothing matches clearly, show the closest two or three and ask",
+  "base": "",
+  "format": "vertical",
+  "style_tokens": {
+    "caption": {
+      "font": "Inter",
+      "color": "#FFFFFF",
+      "highlight": "#f8c850"
+    },
+    "font": "Inter",
+    "motion": "static",
+    "fx": {
+      "hold": 1,
+      "jitter": 0,
+      "letterbox": 0,
+      "texture": "none",
+      "flicker": false
+    },
+    "backdrop": "none",
+    "accent": "#f8c850",
+    "palette": [
+      "#f8c850",
+      "#ffe08a",
+      "#1a0a06"
+    ],
+    "progress_bar": false,
+    "vignette": false,
+    "transition": {
+      "type": "cut",
+      "duration": 0
+    }
+  },
+  "image_style": "). Look it up in [ styles/README.md ](styles/README.md). If nothing matches clearly, show the closest two or three and ask. Color palette #f8c850, #ffe08a, #1a0a06, accent #f8c850. Consistent look across every frame, no text, no logos."
+}

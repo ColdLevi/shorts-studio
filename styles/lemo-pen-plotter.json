@@ -1,0 +1,37 @@
+{
+  "name": "Pen Plotter",
+  "source": "lemo-opuscar",
+  "summary": "A pen plotter on a desk draws the subject one stroke at a time: real pens, real ink on paper, real machine motion. Maps, charts and lettering appear as polyline",
+  "base": "",
+  "format": "vertical",
+  "style_tokens": {
+    "caption": {
+      "font": "Poppins",
+      "color": "#FFFFFF",
+      "highlight": "#e8473a"
+    },
+    "font": "Poppins",
+    "motion": "static",
+    "fx": {
+      "hold": 1,
+      "jitter": 0,
+      "letterbox": 0,
+      "texture": "none",
+      "flicker": false
+    },
+    "backdrop": "none",
+    "accent": "#e8473a",
+    "palette": [
+      "#efe7d6",
+      "#000000",
+      "#8a7a60"
+    ],
+    "progress_bar": false,
+    "vignette": false,
+    "transition": {
+      "type": "cut",
+      "duration": 0
+    }
+  },
+  "image_style": "A pen plotter on a desk draws the subject one stroke at a time: real pens, real ink on paper, real machine motion. Maps, charts and lettering appear as polyline. Color palette #efe7d6, #000000, #8a7a60, accent #e8473a. Consistent look across every frame, no text, no logos."
+}

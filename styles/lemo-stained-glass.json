@@ -1,0 +1,37 @@
+{
+  "name": "Stained Glass",
+  "source": "lemo-opuscar",
+  "summary": "A medieval stained-glass window seen from inside a dark stone hall, alive only where the sun touches it: light is the clock, the camera and the story",
+  "base": "",
+  "format": "vertical",
+  "style_tokens": {
+    "caption": {
+      "font": "Inter",
+      "color": "#FFFFFF",
+      "highlight": "#1d3a9c"
+    },
+    "font": "Inter",
+    "motion": "static",
+    "fx": {
+      "hold": 1,
+      "jitter": 0,
+      "letterbox": 0,
+      "texture": "none",
+      "flicker": false
+    },
+    "backdrop": "none",
+    "accent": "#1d3a9c",
+    "palette": [
+      "#000000",
+      "#2a2a2e",
+      "#dddddd"
+    ],
+    "progress_bar": false,
+    "vignette": false,
+    "transition": {
+      "type": "cut",
+      "duration": 0
+    }
+  },
+  "image_style": "A medieval stained-glass window seen from inside a dark stone hall, alive only where the sun touches it: light is the clock, the camera and the story. Color palette #000000, #2a2a2e, #dddddd, accent #1d3a9c. Consistent look across every frame, no text, no logos."
+}

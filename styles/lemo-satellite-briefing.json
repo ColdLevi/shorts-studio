@@ -1,0 +1,37 @@
+{
+  "name": "Satellite Briefing",
+  "source": "lemo-opuscar",
+  "summary": "Real satellite imagery of a real place, graded down to an analyst's grey, with thin white measurement lines drawn on the ground: a lock-on reticle, outlines, a ",
+  "base": "",
+  "format": "vertical",
+  "style_tokens": {
+    "caption": {
+      "font": "Inter",
+      "color": "#FFFFFF",
+      "highlight": "#1f3f6b"
+    },
+    "font": "Inter",
+    "motion": "static",
+    "fx": {
+      "hold": 1,
+      "jitter": 0,
+      "letterbox": 0,
+      "texture": "none",
+      "flicker": false
+    },
+    "backdrop": "none",
+    "accent": "#1f3f6b",
+    "palette": [
+      "#ffffff",
+      "#3a2e26",
+      "#1f3f6b"
+    ],
+    "progress_bar": false,
+    "vignette": false,
+    "transition": {
+      "type": "cut",
+      "duration": 0
+    }
+  },
+  "image_style": "Real satellite imagery of a real place, graded down to an analyst's grey, with thin white measurement lines drawn on the ground: a lock-on reticle, outlines, a. Color palette #ffffff, #3a2e26, #1f3f6b, accent #1f3f6b. Consistent look across every frame, no text, no logos."
+}

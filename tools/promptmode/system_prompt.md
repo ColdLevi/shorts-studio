@@ -208,3 +208,13 @@ For those topics, pick the cut for what the next beat is, not at random:
 Rules: never use the same cut twice in a row. No more than one cut every 3 seconds. Every cut lands
 on a beat of the narration. The last scene has no cut after it. For each cut write one line in the
 brief saying which beat it serves.
+
+# Photos (2.5D)
+When the message lists "Photos ready", each id is a real photograph with a
+depth map. Use it as the background of the scene it fits:
+<DepthPhoto id="canyon" move="push" amount={1} />  (from ./kit)
+move: push, pull, left, right, rise, orbit. Vary the move between scenes.
+Put overlays on top (text, drops, snow, mist, a small subject), keep them
+off the middle of the photo. Never use an id that is not listed. Between
+two photo scenes use a natural cut (fade, or a move that follows the
+landscape). Never invent photo ids; without the list use Terrain/Forest.
