@@ -40,9 +40,17 @@ const build = (kind: Kind, seed: string) => {
   return g;
 };
 
+const buildCache = new Map<string, THREE.BufferGeometry>();
+const cachedBuild = (kind: Kind, seed: string) => {
+  const k = kind + "|" + seed;
+  let g = buildCache.get(k);
+  if (!g) { g = build(kind, seed); buildCache.set(k, g); }
+  return g;
+};
+
 export const Terrain: React.FC<TerrainProps> = ({ kind, width, height: h, turn = 0, travel = 0, lift,
   sky, sunColor = "#ffe2b8", seed = "land" }) => {
-  const geometry = useMemo(() => build(kind, seed), [kind, seed]);
+  const geometry = useMemo(() => cachedBuild(kind, seed), [kind, seed]);
   const [top, horizon] = sky ?? (kind === "canyon" ? ["#4f86c6", "#f1d3b0"] : ["#3f6fb5", "#cfe0f0"]);
   const camY = lift ?? (kind === "canyon" ? 7.5 : 6.5);
   return (

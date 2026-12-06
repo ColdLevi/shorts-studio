@@ -301,8 +301,12 @@ def run(cmd, cwd, timeout):
         p = subprocess.run(cmd, cwd=str(cwd), env=SAFE_ENV, capture_output=True,
                            text=True, timeout=timeout)
         return p.returncode, (p.stdout or "") + "\n" + (p.stderr or "")
-    except subprocess.TimeoutExpired:
-        return 124, f"timed out after {timeout}s"
+    except subprocess.TimeoutExpired as e:
+        part = ""
+        for s_ in (e.stdout, e.stderr):
+            if s_:
+                part += (s_ if isinstance(s_, str) else s_.decode("utf-8", "replace")) + "\n"
+        return 124, f"timed out after {timeout}s. Last output:\n" + part[-2500:]
 
 
 def tail(text, n=2800):
@@ -322,7 +326,7 @@ def render_preview_remotion(code):
     preview = OUT / "preview.mp4"
     preview.unlink(missing_ok=True)
     rc, out = run(["npx", "remotion", "render", ENTRY, COMP, str(preview), "--scale=0.35",
-                   "--crf=32", "--concurrency=2", "--log=warn"], RM, 900)
+                   "--crf=32", "--concurrency=2", "--log=info"], RM, 900)
     if rc != 0 or not preview.exists():
         return ["The render failed. Tail of the render log:\n" + tail(out)]
     return []
