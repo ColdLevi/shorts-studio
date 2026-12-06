@@ -27,10 +27,10 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: |
-          python3 tools/promptmode/photos.py remotion/public/gen \
+          python3 tools/promptmode/photos.py media/gen \
             canyon "deep red sandstone canyon with a small river winding through it, golden hour" \
             river "wide river delta with green reeds flowing into the ocean at sunset"
-          ls -la remotion/public/gen; file remotion/public/gen/*
+          ls -la media/gen; file media/gen/*
       - run: npm ci --no-audit --no-fund
         working-directory: remotion
       - run: npx remotion render src/depth-test.tsx DepthTest out/depth.mp4 --gl=swangle
@@ -40,7 +40,7 @@ jobs:
           name: depth-test
           path: |
             remotion/out/depth.mp4
-            remotion/public/gen
+            media/gen
       - name: Send to Telegram
         if: always()
         env:
@@ -48,4 +48,4 @@ jobs:
           CHAT: ${{ secrets.CHAT_ID }}
         run: |
           test -f remotion/out/depth.mp4 && curl -s -F chat_id="$CHAT" -F caption="2.5D test" -F video=@remotion/out/depth.mp4 "https://api.telegram.org/bot$TG/sendVideo" > /dev/null || true
-          for f in remotion/public/gen/*_depth.png; do test -f "$f" && curl -s -F chat_id="$CHAT" -F caption="depth map: $f" -F photo=@"$f" "https://api.telegram.org/bot$TG/sendPhoto" > /dev/null || true; done
+          for f in media/gen/*_depth.png; do test -f "$f" && curl -s -F chat_id="$CHAT" -F caption="depth map: $f" -F photo=@"$f" "https://api.telegram.org/bot$TG/sendPhoto" > /dev/null || true; done
