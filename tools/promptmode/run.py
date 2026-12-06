@@ -814,7 +814,7 @@ def call_openai_style(system, messages):
         return msgs
 
     headers = {"Authorization": "Bearer " + key, "X-Title": "shorts-studio prompt-mode"}
-    body = {"model": model, "messages": build(True), "max_tokens": 16000, "temperature": 0.9}
+    body = {"model": model, "messages": build(True), "max_tokens": 32000, "temperature": 0.9}
     has_images = any(m.get("images") for m in messages)
     try:
         data = post_json(url, headers, body, timeout=400, attempts=2)
