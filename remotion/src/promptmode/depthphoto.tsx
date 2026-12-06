@@ -1,0 +1,91 @@
+import React, { useEffect, useMemo, useState } from "react";
+import { continueRender, delayRender, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { ThreeCanvas } from "@remotion/three";
+import * as THREE from "three";
+
+export type DepthMove = "push" | "pull" | "left" | "right" | "rise" | "orbit";
+
+export type DepthPhotoProps = {
+  id: string;            // photo id; files gen/<id>.jpg and gen/<id>_depth.png were made before the render
+  move?: DepthMove;      // camera move: push in, pull back, drift left or right, rise, or a slow orbit
+  amount?: number;       // strength of the move and of the depth, 0.3 to 1.5, default 1
+  focus?: number;        // 0 far to 1 near: the depth that stays still, default 0.45
+  duration?: number;     // frames the move lasts; default: the whole scene
+};
+
+const load = (url: string) =>
+  new Promise<HTMLImageElement>((res, rej) => {
+    const im = new Image();
+    im.crossOrigin = "anonymous";
+    im.onload = () => res(im);
+    im.onerror = () => rej(new Error("could not load " + url));
+    im.src = url;
+  });
+
+// A photo bent into shallow 3D by its depth map, with the camera moving through it.
+export const DepthPhoto: React.FC<DepthPhotoProps> = ({ id, move = "push", amount = 1, focus = 0.45, duration }) => {
+  const f = useCurrentFrame();
+  const { width, height, durationInFrames } = useVideoConfig();
+  const [data, setData] = useState<{ tex: THREE.Texture; depth: Float32Array; cols: number; rows: number; aspect: number } | null>(null);
+  const [handle] = useState(() => delayRender("depth photo " + id));
+
+  useEffect(() => {
+    let alive = true;
+    (async () => {
+      try {
+        const [photo, dm] = await Promise.all([load(staticFile(`gen/${id}.jpg`)), load(staticFile(`gen/${id}_depth.png`))]);
+        const cols = 160, rows = Math.round(cols * (photo.height / photo.width));
+        const c = document.createElement("canvas");
+        c.width = cols + 1; c.height = rows + 1;
+        const ctx = c.getContext("2d")!;
+        ctx.drawImage(dm, 0, 0, cols + 1, rows + 1);
+        const px = ctx.getImageData(0, 0, cols + 1, rows + 1).data;
+        const depth = new Float32Array((cols + 1) * (rows + 1));
+        for (let i = 0; i < depth.length; i++) depth[i] = px[i * 4] / 255;
+        const tex = new THREE.Texture(photo);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        tex.needsUpdate = true;
+        if (alive) setData({ tex, depth, cols, rows, aspect: photo.width / photo.height });
+      } catch (e) {
+        console.error(e);
+      } finally {
+        continueRender(handle);
+      }
+    })();
+    return () => { alive = false; };
+  }, [id, handle]);
+
+  const geo = useMemo(() => {
+    if (!data) return null;
+    const { cols, rows, depth, aspect } = data;
+    const h = 10, w = h * aspect;
+    const g = new THREE.PlaneGeometry(w, h, cols, rows);
+    const p = g.attributes.position as THREE.BufferAttribute;
+    for (let i = 0; i < p.count; i++) p.setZ(i, (depth[i] - focus) * 2.4 * amount);
+    p.needsUpdate = true;
+    return g;
+  }, [data, amount, focus]);
+
+  if (!data || !geo) return null;
+  const len = duration ?? durationInFrames;
+  const t = interpolate(f, [0, len], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: (x) => x * x * (3 - 2 * x) });
+  const a = amount;
+  const pos: [number, number, number] = [0, 0, 0];
+  const rot: [number, number, number] = [0, 0, 0];
+  let z = 9.2;
+  if (move === "push") z = 11.6 - 3.0 * a * t;
+  else if (move === "pull") z = 8.6 + 3.0 * a * t;
+  else if (move === "left") { pos[0] = (0.9 - 1.8 * t) * a; z = 9.6; }
+  else if (move === "right") { pos[0] = (-0.9 + 1.8 * t) * a; z = 9.6; }
+  else if (move === "rise") { pos[1] = (-0.8 + 1.6 * t) * a; z = 9.8; }
+  else { pos[0] = Math.sin(t * Math.PI * 2 * 0.5) * 0.9 * a; rot[1] = -pos[0] * 0.03; z = 9.6 - 0.8 * t * a; }
+  const fov = 2 * Math.atan((10 / 2) / 11.2) * (180 / Math.PI);
+
+  return (
+    <ThreeCanvas width={width} height={height} camera={{ position: [pos[0], pos[1], z], fov, near: 0.1, far: 60 }}>
+      <mesh geometry={geo} rotation={rot}>
+        <meshBasicMaterial map={data.tex} toneMapped={false} />
+      </mesh>
+    </ThreeCanvas>
+  );
+};

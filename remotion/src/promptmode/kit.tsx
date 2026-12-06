@@ -34,3 +34,4 @@ export { Snowfall, Forest, Meadow } from "./scenery";
 export { Look, useLook } from "./look";
 
 export { IrisWipe, WhipPan, FlashCut, ZoomThrough, GlitchCut } from "./cuts";
+export { DepthPhoto } from "./depthphoto";

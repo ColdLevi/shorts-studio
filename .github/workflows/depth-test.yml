@@ -1,0 +1,50 @@
+name: depth-test
+on:
+  push:
+    paths:
+      - '.github/workflows/depth-test.yml'
+      - 'remotion/src/depth-test.tsx'
+      - 'remotion/src/promptmode/depthphoto.tsx'
+      - 'tools/promptmode/depth.py'
+      - 'tools/promptmode/photos.py'
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Python tools
+        run: |
+          pip install pillow numpy
+          pip install torch --index-url https://download.pytorch.org/whl/cpu || true
+          pip install transformers || true
+      - name: Photos and depth maps
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          python3 tools/promptmode/photos.py remotion/public/gen \
+            canyon "deep red sandstone canyon with a small river winding through it, golden hour" \
+            river "wide river delta with green reeds flowing into the ocean at sunset"
+      - run: npm ci --no-audit --no-fund
+        working-directory: remotion
+      - run: npx remotion render src/depth-test.tsx DepthTest out/depth.mp4 --gl=swangle
+        working-directory: remotion
+      - uses: actions/upload-artifact@v4
+        with:
+          name: depth-test
+          path: |
+            remotion/out/depth.mp4
+            remotion/public/gen
+      - name: Send to Telegram
+        if: always()
+        env:
+          TG: ${{ secrets.TELEGRAM_TOKEN }}
+          CHAT: ${{ secrets.CHAT_ID }}
+        run: |
+          test -f remotion/out/depth.mp4 && curl -s -F chat_id="$CHAT" -F caption="2.5D test" -F video=@remotion/out/depth.mp4 "https://api.telegram.org/bot$TG/sendVideo" > /dev/null || true
+          for f in remotion/public/gen/*_depth.png; do test -f "$f" && curl -s -F chat_id="$CHAT" -F caption="depth map: $f" -F photo=@"$f" "https://api.telegram.org/bot$TG/sendPhoto" > /dev/null || true; done
