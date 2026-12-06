@@ -7,7 +7,9 @@
     "studio": "remotion studio src/studio-index.ts"
   },
   "dependencies": {
+    "@react-three/drei": "^9.122.0",
     "@react-three/fiber": "8.18.0",
+    "@react-three/postprocessing": "^2.19.1",
     "@remotion/bundler": "4.0.538",
     "@remotion/cli": "^4.0.538",
     "@remotion/effects": "4.0.538",
@@ -21,6 +23,7 @@
     "@types/three": "0.187.0",
     "chroma-js": "^3.2.0",
     "lucide-react": "^1.23.0",
+    "postprocessing": "^6.39.6",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "remotion": "^4.0.538",
