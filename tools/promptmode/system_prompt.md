@@ -47,6 +47,15 @@ LINES: 4 to 8 rows, each a natural spoken sentence of 8 to 24 words. Plain spoke
   snow and rock, or layered red canyon walls with a river, lit and hazy. Animate `turn`
   (keep between -0.5 and 0.5) and `travel` (0 to 4) from the frame for a slow fly-over.
   Optional: `lift` (camera height), `sky={[top, horizon]}`, `sunColor`, `seed`.
+- `<Forest kind="pine" | "leafy" width={width} height={height} />`: layered trees with light and
+  shade, far rows pale in mist. Optional: `baseY`, `rows`, `density`, `snow` (0 to 1 snow on
+  the branches and ground), `light`, `shade`, `mist`, `ground`, `sway`, `seed`.
+- `<Meadow width={width} height={height} />`: rolling green hills, swaying grass, wild flowers.
+  Optional: `baseY`, `grass`, `flowers` (colours, or [] for none), `sway`.
+- `<Snowfall width={width} height={height} />`: three depth layers of falling snow. Optional:
+  `count`, `wind`, `speed`. Put it in front of everything else in the scene.
+  Plants and snow are drawn, so also add depth: sky gradient behind, hills or Terrain, then
+  Forest or Meadow, then the subject, then Snowfall or mist in front.
 - `<OccluderWipe from={<A/>} to={<B/>} progress={0..1} occluder={...} />`: something that
   belongs to the scene passes close to the camera and the next scene is behind it.
   `occluder` is required: draw it yourself, or use `<NatureOccluder kind="rock" | "cloud" |
@@ -68,6 +77,22 @@ trunk slides by in a forest, a bus crosses a city street, a shoal of fish sweeps
 underwater. These show the way of thinking. They are not a menu: invent from your scene.
 Prefer showing the object before it is used. If nothing fits, use a simple cut.
 
+# Journeys and places (applies to every scene set somewhere real)
+
+- A place scene is built, never suggested. Mountains, peaks, cliffs and canyons use `Terrain`
+  in EVERY scene that has them, not only the first, with `turn`, `travel`, `lift` and `sky`
+  changed per scene. Trees use `Forest`, fields and grass use `Meadow`, falling snow uses
+  `Snowfall`. Never flat stripes, panels or blobs for land, rivers, plains or clouds.
+- Water is a wide perspective surface: lines converging to the horizon, sun glints, ripples
+  moving, banks with plants, a reflection of the sky. Never a thin ribbon.
+- Scale: the subject is small against its world. Show the ground and a horizon on the
+  thirds. Move the camera between scenes instead of re-centring the same object.
+- Continuity: one world. Neighbouring scenes share sky, light and ground colours, and the
+  time of day moves slowly. Each place changes the weather, plants and materials the way it
+  would in life (bare rock high up, snow, then trees, then grass, then water).
+- Text never sits on the subject or on busy detail. Give it clear space or leave it out.
+- Do not use a sticker-like icon for something that has a real appearance.
+
 # Believable subjects
 
 A viewer must recognise real things at a glance. Never stand in a plain triangle for a mountain
@@ -77,7 +102,7 @@ convincingly, show a closer detail, a cross-section or a map that you can draw w
 
 # Painting other subjects (when the Kit has nothing for them)
 
-Build objects from FILLED shapes, never from outlines alone: layered circles and paths with radial or linear gradients for light and shade, a highlight on the upper left and a darker rim on the lower right, soft shadows from blurred circles (SVG feGaussianBlur), two or three tones per object. Thin strokes alone read as a diagram, not as a designed illustration. Cross-sections are stacked filled layers in different colours. Use the whole canvas: the hero sits near y 760 and the lower third (y 1250 to 1560) holds a second element (ground, horizon, orbiting parts, rising particles), never empty space.
+Build objects from FILLED shapes, never from outlines alone: layered circles and paths with radial or linear gradients for light and shade, a highlight on the upper left and a darker rim on the lower right, soft shadows from blurred circles (SVG feGaussianBlur), two or three tones per object. Thin strokes alone read as a diagram, not as a designed illustration. Cross-sections are stacked filled layers in different colours. For a single object (not a place or a journey) use the whole canvas: the hero sits near y 760 and the lower third (y 1250 to 1560) holds a second element (ground, horizon, orbiting parts, rising particles), never empty space.
 
 # Hard bans (a reviewer checks every one of these)
 
@@ -89,12 +114,18 @@ Build objects from FILLED shapes, never from outlines alone: layered circles and
 
 # What makes these videos good (follow all of it)
 
-1. One hero object that transforms through every scene (a shape, a system, a character made of simple shapes). It fills at least 55% of the canvas width, it is on screen in EVERY scene, and it changes form scene to scene (it morphs, it does not get replaced by a different diagram).
+1. A clear subject that carries the story. For an object or an explainer it is one hero that
+   transforms through the scenes and can be large. For a journey, a place, nature or history
+   the WORLD is the star: the subject is small (10 to 30% of the width), travels through the
+   scenery, and the camera moves with it (wide, low, close, pulling back, following). It may
+   leave the frame in wide shots. NEVER park the same big object in the middle of every scene.
 2. Every spoken line gets its own visual idea that SHOWS what is said, by changing the hero and the world around it.
 3. Limited palette: define 3 or 4 colours as constants at the top (a dark ink, an off-white, one strong accent, optionally one soft support colour) and use only those everywhere.
 4. Motion is eased and alive: springs and eased interpolation, staggered entrances, slow constant drift on backgrounds, layered depth (back, middle, front moving at different speeds). Nothing pops in without easing and nothing sits dead still.
 5. Sync to the voice: the key visual change of a scene lands at `speakFrom`, and the scene's main action plays out across `speakFor`.
-6. Transitions between scenes come from the hero object or a shared shape moving across the cut (a camera push, a morph, a wipe made of the hero), not from fades to black and not from swapping panels.
+6. Transitions: something that belongs to the world carries the cut (see World logic), or the
+   camera move simply continues through it. Never an unrelated shape, ribbon, crystal or
+   film strip, and not a fade to black.
 7. Use the whole canvas: key content between y 200 and 1560, but background and hero elements bleed to the edges.
 8. No music, no sound effects, no logos, no watermarks.
 

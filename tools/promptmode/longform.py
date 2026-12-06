@@ -18,7 +18,7 @@ PLAN = """You are the director of a long vertical video made in chapters.
 Think about THIS topic; do not reuse a house style. Keep anything the user
 specified exactly (script wording, order, design directions).
 Reply with JSON only:
-{"title": "...", "style": "colour hex codes, type, recurring hero and motion language",
+{"title": "...", "style": "colour hex codes, type, the world and its light, motion language; no big centred hero for journeys",
  "chapters": [{"name": "...", "lines": ["spoken sentence", "..."],
                "visuals": "scene by scene: what we see, how it moves, where 3D truly helps"}]}
 Rules: %d to %d words of narration in total. 2 to 10 chapters. Each chapter has
@@ -75,7 +75,7 @@ def context(plan, i, first_code):
     if i < len(plan["chapters"]) - 1:
         text += "\nDo not wrap up or say goodbye."
     if first_code:
-        text += ("\n\nChapter 1's code, so colours, fonts and the hero look the same. "
+        text += ("\n\nChapter 1's code, so colours, fonts, light and the world look the same. Do not copy its layout of one big centred subject: keep the subject small and move the camera; build every place from the kit scenery (Terrain, Forest, Meadow, Snowfall). "
                  "Do not reuse its scene ideas:\n" + first_code[:30000])
     return text
 

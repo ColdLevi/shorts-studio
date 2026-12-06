@@ -261,6 +261,14 @@ def check_remotion(code):
         errs.append("missing `export const Video` (or `export function Video`)")
     if "scenes" not in code:
         errs.append("code never uses the `scenes` prop; timing must come from it")
+    for words, tag, name in (
+        (r"\b(mountains?|canyons?|cliffs?|glaciers?)\b", "<Terrain", "Terrain"),
+        (r"\b(forests?|woodlands?|jungles?|pines?|trees?)\b", "<Forest", "Forest"),
+        (r"\b(meadows?|grasslands?|prairies?|pastures?|grass)\b", "<Meadow", "Meadow"),
+        (r"\b(snowfall|snowing|blizzard)\b", "<Snowfall", "Snowfall")):
+        if re.search(words, code.replace('kind="tree"', ''), re.I) and tag not in code:
+            errs.append(f"the code shows {name.lower()}-type scenery but never uses <{name}> from ./kit. "
+                        f"Use <{name}> (see the Kit docs) instead of drawing flat shapes, or remove it")
     for pat, label in BANNED:
         if re.search(pat, code):
             errs.append(f"not allowed: {label}")
@@ -755,8 +763,7 @@ REVIEW_FREEFORM = ("These are frames from your rendered video, in order: for eac
                "75% of the scene (scene 1 first). The picture is portrait 1080x1920.\n"
                "Check against the hard bans and the quality rules: does any scene look like a UI card, "
                "panel or dashboard? Are there kicker labels, tags, pills, a title, or a printed sentence "
-               "of the spoken line? Is the hero object missing, small (under 55% of the width) or "
-               "replaced by a different diagram in some scene? Is text clipped, overlapping or small? "
+               "of the spoken line? Does any scene use flat stripes, blobs or panels for real scenery (mountain, canyon, river, plains, forest, sky, snow, clouds)? Does one big subject sit in the centre of every scene and hide the world? Does any cut use an object that does not belong in that place? Is the subject too large for a journey or place video? Does text overlap the subject? Is text clipped, overlapping or small? "
                "Are there empty or nearly empty frames, low contrast, colours outside your palette, or a "
                "scene that does not show what its line says?\n"
                "If everything is fine, reply with exactly: OK\n"
