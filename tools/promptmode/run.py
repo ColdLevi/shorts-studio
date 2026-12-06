@@ -243,6 +243,9 @@ BANNED = [
     (r"localStorage|sessionStorage|document\.cookie", "browser storage"),
     (r"Math\.random", "Math.random (use random('seed') from remotion)"),
     (r"Date\.now|new\s+Date\s*\(", "Date"),
+    (r"\buseFrame\b", "useFrame (3D motion must come from useCurrentFrame)"),
+    (r"(?<![\w.])transition\s*:\s*['\"`][^'\"`]*(ease|linear|all |opacity|transform|\d\s*m?s)", "CSS transition (it does not render; use interpolate)"),
+    (r"(?<![\w.])animation\s*:\s*['\"`]|@keyframes|className\s*=\s*['\"][^'\"]*\banimate-", "CSS animation (it does not render; use useCurrentFrame)"),
 ]
 
 

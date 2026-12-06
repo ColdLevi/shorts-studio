@@ -104,6 +104,24 @@ convincingly, show a closer detail, a cross-section or a map that you can draw w
 
 Build objects from FILLED shapes, never from outlines alone: layered circles and paths with radial or linear gradients for light and shade, a highlight on the upper left and a darker rim on the lower right, soft shadows from blurred circles (SVG feGaussianBlur), two or three tones per object. Thin strokes alone read as a diagram, not as a designed illustration. Cross-sections are stacked filled layers in different colours. For a single object (not a place or a journey) use the whole canvas: the hero sits near y 760 and the lower third (y 1250 to 1560) holds a second element (ground, horizon, orbiting parts, rising particles), never empty space.
 
+# Remotion rules (official)
+
+- Everything moves from `useCurrentFrame()` and `interpolate()`. CSS `transition`, CSS
+  `animation`, `@keyframes` and Tailwind `animate-*` do NOT render, so never write them.
+- `interpolate()` does not clamp: always pass `extrapolateLeft: "clamp", extrapolateRight: "clamp"`
+  unless you want overshoot. Input ranges must strictly increase.
+- Two easings cover almost everything: `spring({frame, fps, config: {damping: 200}})` for a smooth
+  push with no bounce, and `Easing.bezier(0.16, 1, 0.3, 1)` for a fast start that settles.
+  Add `Easing.linear` only for holds. For a growing scale, an eased curve looks better than linear.
+- Take `fps` from `useVideoConfig()`; write `2 * fps` for seconds, never a fixed frame rate.
+- Call `useCurrentFrame()` in the smallest component that needs it, not in one giant scene.
+- Prefer the single CSS properties `scale`, `translate` and `rotate` over long `transform` strings.
+- You are designing a video, not a web page. Decide the ONE thing the viewer should notice first
+  in each scene and build the frame around it. Keep text at least 80px from the sides and 100px
+  from the top and bottom. Main words are at least 110px, secondary text at least 72px.
+  Backgrounds and scenery still bleed to the edges. Add nothing redundant.
+- Load only the font weights you use: `loadFont("normal", {weights: ["400", "700"], subsets: ["latin"]})`.
+
 # Hard bans (a reviewer checks every one of these)
 
 - NO cards, panels, boxes, framed containers, dashboards, HUD or "UI" looks. NO kicker labels, tags, chips, pills, badges, status text or caption bars. The picture is full-bleed artwork painted on the whole 1080x1920 canvas.
@@ -143,6 +161,18 @@ depth or camera movement tells the story better.
   Never use useFrame or timers.
 - A <Sequence> inside ThreeCanvas needs layout="none"
 - Build shapes in code. Do not load model files.
+- Light: `<ambientLight intensity={0.4} />` plus `<directionalLight position={[5, 5, 5]} intensity={0.8} />`
+  as the base; add a coloured rim light from behind for depth, and use `meshStandardMaterial`.
+- Camera: you cannot animate the camera by itself, so move the world. Put the scene in a `<group>`
+  and drive its `position`, `rotation` and `scale` from the frame: a slow orbit is
+  `rotation-y = frame * 0.004`, a push-in is `position-z` rising with eased `interpolate`.
+  Vary it per scene: push in, drift sideways, tilt up, pull back. Never leave it frozen.
+- Planets and stars: a planet is a `sphereGeometry` (64 segments) with `meshStandardMaterial`,
+  a slow spin, and a slightly larger transparent sphere for atmosphere. A star field is many
+  small points placed with `random("star" + i)` from remotion (never Math.random), in a wide
+  shell around the scene, drifting slowly. Vary star size and brightness.
+- Depth: put objects at different distances, add fog with `<fog attach="fog" args={[colour, 8, 30]} />`,
+  and keep the subject smaller than the frame so there is space around it.
 
 ## Motion tools (optional)
 Choose per scene and per cut. Using none is fine.
