@@ -27,7 +27,9 @@ export const DepthPhoto: React.FC<DepthPhotoProps> = ({ id, move = "push", amoun
   const f = useCurrentFrame();
   const { width, height, durationInFrames } = useVideoConfig();
   const [data, setData] = useState<{ tex: THREE.Texture; depth: Float32Array; cols: number; rows: number; aspect: number } | null>(null);
-  const [handle] = useState(() => delayRender("depth photo " + id));
+  const [handle] = useState(() => delayRender("depth photo " + id, { timeoutInMilliseconds: 60000 }));
+  const [err, setErr] = useState<string | null>(null);
+  const [released, setReleased] = useState(false);
 
   useEffect(() => {
     let alive = true;
@@ -48,17 +50,28 @@ export const DepthPhoto: React.FC<DepthPhotoProps> = ({ id, move = "push", amoun
         if (alive) setData({ tex, depth, cols, rows, aspect: photo.width / photo.height });
       } catch (e) {
         console.error(e);
-      } finally {
-        continueRender(handle);
+        if (alive) setErr(String((e as Error)?.message || e));
       }
     })();
     return () => { alive = false; };
-  }, [id, handle]);
+  }, [id]);
+
+  // release the render only after the picture is on screen and the 3D scene had time to draw it
+  useEffect(() => {
+    if (!data && !err) return;
+    let a = 0, b = 0, t = 0;
+    a = requestAnimationFrame(() => {
+      b = requestAnimationFrame(() => {
+        t = window.setTimeout(() => { if (!released) { setReleased(true); continueRender(handle); } }, 300);
+      });
+    });
+    return () => { cancelAnimationFrame(a); cancelAnimationFrame(b); window.clearTimeout(t); };
+  }, [data, err, handle, released]);
 
   const geo = useMemo(() => {
     if (!data) return null;
     const { cols, rows, depth, aspect } = data;
-    const h = 10, w = h * aspect;
+    const h = 12.5, w = h * aspect;   // a little larger than the frame so the camera never sees an edge
     const g = new THREE.PlaneGeometry(w, h, cols, rows);
     const p = g.attributes.position as THREE.BufferAttribute;
     for (let i = 0; i < p.count; i++) p.setZ(i, (depth[i] - focus) * 2.4 * amount);
@@ -66,6 +79,9 @@ export const DepthPhoto: React.FC<DepthPhotoProps> = ({ id, move = "push", amoun
     return g;
   }, [data, amount, focus]);
 
+  if (err) {
+    return <div style={{ position: "absolute", inset: 0, background: "#300", color: "#fff", font: "bold 44px monospace", padding: 60 }}>depth photo error: {err}</div>;
+  }
   if (!data || !geo) return null;
   const len = duration ?? durationInFrames;
   const t = interpolate(f, [0, len], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: (x) => x * x * (3 - 2 * x) });
