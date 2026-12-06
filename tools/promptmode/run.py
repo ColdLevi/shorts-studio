@@ -329,9 +329,11 @@ def render_preview_remotion(code):
     preview = OUT / "preview.mp4"
     preview.unlink(missing_ok=True)
     rc, out = run(["npx", "remotion", "render", ENTRY, COMP, str(preview), "--scale=0.35",
-                   "--crf=32", "--concurrency=2", "--log=info"], RM, 900)
+                   "--crf=32", "--concurrency=2", "--log=verbose"], RM, 900)
     if rc != 0 or not preview.exists():
-        return ["The render failed. Tail of the render log:\n" + tail(out)]
+        OUT.mkdir(parents=True, exist_ok=True)
+        (OUT / "render_log.txt").write_text(f"exit code {rc}\n" + out)
+        return [f"The render failed (exit code {rc}). Tail of the render log:\n" + (tail(out) or "(no output at all)")]
     return []
 
 
