@@ -1,17 +1,17 @@
 import React from 'react';
 import {AbsoluteFill, Composition, Sequence, registerRoot} from 'remotion';
-import {DepthPhoto, Look} from './promptmode/kit';
+import {DepthPhoto} from './promptmode/kit';
 
 const W = 1080;
 const H = 1920;
 
 const Scene: React.FC = () => (
-  <Look mood="golden">
+  <>
     <AbsoluteFill style={{background: '#000'}}>
       <Sequence from={0} durationInFrames={90}><DepthPhoto id="canyon" move="push" /></Sequence>
       <Sequence from={90} durationInFrames={90}><DepthPhoto id="river" move="left" /></Sequence>
     </AbsoluteFill>
-  </Look>
+  </>
 );
 
 registerRoot(() => (
