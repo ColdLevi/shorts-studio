@@ -34,3 +34,5 @@ export { Snowfall, Forest, Meadow } from "./scenery";
 
 export { IrisWipe, WhipPan, FlashCut, ZoomThrough, GlitchCut } from "./cuts";
 export { DepthPhoto } from "./depthphoto";
+
+export { Shape, Icon, IconBadge, GreenStage, GREEN, ICONS, SHAPE_KINDS } from "./graphics";

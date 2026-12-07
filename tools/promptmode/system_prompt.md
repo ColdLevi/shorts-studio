@@ -218,3 +218,16 @@ Put overlays on top (text, drops, snow, mist, a small subject), keep them
 off the middle of the photo. Never use an id that is not listed. Between
 two photo scenes use a natural cut (fade, or a move that follows the
 landscape). Never invent photo ids; without the list use Terrain/Forest.
+
+# Graphics kit (shapes, icons, green stage)
+
+- `<Shape kind x y size color outline rotate from />` kind is one of: circle, square, rounded,
+  pill, ellipse, triangle, hexagon, star, heart, pie. x and y are the centre on the 1080 by 1920
+  canvas. `from` is the frame it pops in.
+- `<Icon name x y size color weight from />` name must be one of: arrow-right, bell, brain, camera,
+  check, clock, coins, crown, dollar, eye, flame, globe, heart, lightbulb, lock, mic, music, play,
+  rocket, shield, skull, star, target, thumbs-up, trending-up, trophy, x, zap. Never invent a name.
+- `<IconBadge name fill color size from />` is an icon on a filled circle.
+- `<GreenStage>` is a flat green backdrop. Use it when asked for a green screen or chroma key.
+- Build bigger graphics by combining these. Stagger `from` by 4 to 6 frames so objects arrive one
+  after another. Keep each object at least 240px wide.
