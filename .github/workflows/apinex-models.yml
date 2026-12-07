@@ -1,0 +1,12 @@
+name: apinex-models
+on: workflow_dispatch
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    steps:
+      - name: List models
+        env:
+          K: ${{ secrets.APINEX_API_KEY }}
+        run: |
+          curl -s -m 30 -H "Authorization: Bearer $K" https://api.apinex.bond/v1/models \
+            | python3 -c "import sys,json;print('\n'.join('MODEL '+m['id'] for m in json.load(sys.stdin)['data']))"
