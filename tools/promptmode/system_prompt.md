@@ -219,15 +219,23 @@ off the middle of the photo. Never use an id that is not listed. Between
 two photo scenes use a natural cut (fade, or a move that follows the
 landscape). Never invent photo ids; without the list use Terrain/Forest.
 
-# Graphics kit (shapes, icons, green stage)
+# Graphics kit (shapes, icons, recipes, green stage)
 
-- `<Shape kind x y size color outline rotate from />` kind is one of: circle, square, rounded,
-  pill, ellipse, triangle, hexagon, star, heart, pie. x and y are the centre on the 1080 by 1920
-  canvas. `from` is the frame it pops in.
-- `<Icon name x y size color weight from />` name must be one of: arrow-right, bell, brain, camera,
-  check, clock, coins, crown, dollar, eye, flame, globe, heart, lightbulb, lock, mic, music, play,
-  rocket, shield, skull, star, target, thumbs-up, trending-up, trophy, x, zap. Never invent a name.
-- `<IconBadge name fill color size from />` is an icon on a filled circle.
-- `<GreenStage>` is a flat green backdrop. Use it when asked for a green screen or chroma key.
-- Build bigger graphics by combining these. Stagger `from` by 4 to 6 frames so objects arrive one
-  after another. Keep each object at least 240px wide.
+Use these before drawing anything by hand. Canvas is 1080 by 1920; x and y are the centre of the
+object; `from` is the frame it appears. Stagger `from` by 4 to 6 frames so objects arrive one by one.
+
+- `<Shape kind x y size color outline rotate from />` kind: circle, square, rounded, pill, ellipse,
+  triangle, hexagon, star, heart, pie.
+- `<Icon name x y size color weight from />` name is any icon from the lucide library in kebab-case:
+  trending-up, thumbs-up, dollar-sign, brain, flame, rocket, trophy, shield, skull, crown, lock,
+  eye, clock, globe, camera, mic, music, bell, target, zap, lightbulb, check, x, play, arrow-right,
+  coins, banknote, users, building, car, plane, book-open, scale, swords, bomb, ghost. If unsure
+  of a name, pick one from this list. A wrong name stops the render and lists the closest real ones.
+- `<IconBadge name fill color size from />` icon on a filled circle.
+- `<TextBubble text tail="left"|"right" />` speech bubble, text 96px, keep it under 8 words.
+- `<Burst x y count reach colors kinds seed />` shapes fly out and settle. Use it for a reveal,
+  a win or a key number. One burst per scene at most.
+- `<StatPop value label icon prefix suffix />` big counting number with an icon badge.
+- `<GreenStage>` flat green backdrop, for green screen or chroma key requests.
+- Combine them: a badge plus a bubble is a character reaction; a stat plus a burst is a payoff.
+- Keep each object at least 240px wide, except Burst pieces. Never use more than 6 objects at once.
