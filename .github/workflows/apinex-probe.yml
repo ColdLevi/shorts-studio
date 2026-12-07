@@ -1,0 +1,28 @@
+name: apinex-probe
+on: workflow_dispatch
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Probe free models
+        env:
+          K: ${{ secrets.APINEX_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import os, json, urllib.request, urllib.error, time
+          K = os.environ["K"]
+          H = {"Authorization": "Bearer " + K, "Content-Type": "application/json"}
+          req = urllib.request.Request("https://api.apinex.bond/v1/models", headers=H)
+          ids = [m["id"] for m in json.load(urllib.request.urlopen(req, timeout=30))["data"] if m["id"].startswith("free/")]
+          for m in ids:
+              body = json.dumps({"model": m, "max_tokens": 30, "messages": [{"role": "user", "content": "Reply with the word OK"}]}).encode()
+              t = time.time()
+              try:
+                  r = urllib.request.urlopen(urllib.request.Request("https://api.apinex.bond/v1/chat/completions", body, H), timeout=90)
+                  d = json.load(r)
+                  print("PROBE OK   %-34s %.0fs" % (m, time.time() - t))
+              except urllib.error.HTTPError as e:
+                  print("PROBE FAIL %-34s HTTP %s" % (m, e.code))
+              except Exception as e:
+                  print("PROBE FAIL %-34s %s" % (m, str(e)[:40]))
+          PY
