@@ -49,7 +49,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: prompt-mode
+          ref: ${{ github.event.client_payload.ref || 'prompt-mode' }}
           persist-credentials: false
 
       - name: Art library (what earlier videos taught the system)
