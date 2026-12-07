@@ -82,7 +82,7 @@ export const DepthPhoto: React.FC<DepthPhotoProps> = ({ id, move = "push", amoun
     const h = 12.5, w = h * aspect;   // a little larger than the frame so the camera never sees an edge
     const g = new THREE.PlaneGeometry(w, h, cols, rows);
     const p = g.attributes.position as THREE.BufferAttribute;
-    for (let i = 0; i < p.count; i++) p.setZ(i, (depth[i] - focus) * 2.4 * amount);
+    for (let i = 0; i < p.count; i++) p.setZ(i, (depth[i] - focus) * 3.2 * amount);
     p.needsUpdate = true;
     return g;
   }, [data, amount, focus]);
@@ -93,12 +93,12 @@ export const DepthPhoto: React.FC<DepthPhotoProps> = ({ id, move = "push", amoun
   if (!data || !geo) return null;
   const len = duration ?? durationInFrames;
   const t = interpolate(f, [0, len], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: (x) => x * x * (3 - 2 * x) });
-  const a = amount;
+  const a = amount * 1.7;   // bolder: photos must clearly move, not sit like slides
   const pos: [number, number, number] = [0, 0, 0];
   const rot: [number, number, number] = [0, 0, 0];
   let z = 9.2;
-  if (move === "push") z = 11.6 - 3.0 * a * t;
-  else if (move === "pull") z = 8.6 + 3.0 * a * t;
+  if (move === "push") { z = 11.8 - 3.4 * a * t; pos[0] = (-0.5 + 1.0 * t) * a; pos[1] = 0.25 * a * t; }
+  else if (move === "pull") { z = 7.4 + 3.4 * a * t; pos[0] = (0.5 - 1.0 * t) * a; pos[1] = -0.25 * a * t; }
   else if (move === "left") { pos[0] = (0.9 - 1.8 * t) * a; z = 9.6; }
   else if (move === "right") { pos[0] = (-0.9 + 1.8 * t) * a; z = 9.6; }
   else if (move === "rise") { pos[1] = (-0.8 + 1.6 * t) * a; z = 9.8; }
