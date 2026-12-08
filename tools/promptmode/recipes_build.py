@@ -11,6 +11,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 SHAPES = ["circle", "squircle", "square", "diamond", "hexagon", "triangle", "star", "blob"]
 RECIPES = ["orbit", "split", "push", "scan", "smear", "ripple", "layers", "flow"]
 SLOTS = ["ink", "soft", "paper", "accent"]
+FORCED_PALETTE = None   # set by run.py when a style pack locks the palette
 DIRS = ["left", "right", "up", "down"]
 HEX = re.compile(r"^#[0-9a-fA-F]{6}$")
 
@@ -41,7 +42,7 @@ def validate_storyboard(text, n):
     except Exception as e:  # noqa: BLE001
         return None, [f"the STORYBOARD is not valid JSON ({e})"]
     errs = []
-    pal = data.get("palette") or {}
+    pal = FORCED_PALETTE or data.get("palette") or {}
     clean_pal = {}
     for k in SLOTS:
         v = pal.get(k)

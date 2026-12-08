@@ -24,6 +24,7 @@ import recipes_build  # noqa: E402
 import art  # noqa: E402
 import artcheck  # noqa: E402
 import library  # noqa: E402
+import stylepack  # noqa: E402
 
 RM = ROOT / "remotion"
 SRC = RM / "src" / "promptmode"
@@ -561,6 +562,7 @@ _story_cache = {}
 _art_rejects = 0
 _round = 1
 BEST_OF = max(1, min(3, int(os.environ.get("PM_BEST_OF") or "1")))
+STYLE = None   # set in main() when a style pack is chosen
 
 
 def score_candidate(text):
@@ -604,6 +606,8 @@ def get_story(text, n):
         return _story_cache[key]
     story, errs = recipes_build.validate_storyboard(text, n)
     if story:
+        if STYLE:
+            story["style"] = STYLE["id"]
         probs, notes = art.prepare_art(story)
         for note in notes:
             log("art note: " + note)
@@ -903,6 +907,9 @@ def get_prompt():
 def main():
     OUT.mkdir(exist_ok=True)
     prompt = get_prompt()
+    prompt, _sty = stylepack.pick(prompt, ROOT, recipes_active(), log)
+    globals()["STYLE"] = _sty
+    recipes_build.FORCED_PALETTE = _sty["palette"] if _sty else None
     if PROVIDER == "apinex" or ((os.environ.get("APINEX_PRIMARY") or "").strip() == "1"
                                 and (os.environ.get("APINEX_API_KEY") or "").strip()):
         # APInex first; Gemini then OpenRouter if it fails
@@ -924,6 +931,8 @@ def main():
     else:
         sysfile = "system_prompt_hf.md" if RENDERER == "hyperframes" else "system_prompt.md"
     system = (HERE / sysfile).read_text()
+    if STYLE:
+        system += "\n\n" + STYLE["addendum"]
     log(f"renderer={RENDERER} mode={MODE} provider={PROVIDER} rounds<={MAX_ROUNDS} review={REVIEW}")
     if RENDERER == "hyperframes":
         global _lint_ok

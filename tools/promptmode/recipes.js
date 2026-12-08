@@ -299,6 +299,11 @@
 
       var back = abs(stage, 0, 0, W, H, "z-index:500;");
       abs(stage, 0, 0, W, H, "z-index:900;background:radial-gradient(ellipse at 50% 52%,rgba(0,0,0,0) 55%,rgba(0,0,0,0.28) 100%);");
+      if (story.style === "paper-noir") {   // style pack: wood planks, lamp glow, heavy vignette
+        abs(stage, 0, 0, W, H, "z-index:250;background:repeating-linear-gradient(180deg,rgba(255,235,200,0.05) 0px,rgba(0,0,0,0.45) 3px,rgba(0,0,0,0.08) 40px,rgba(0,0,0,0) 72px,rgba(255,235,200,0.05) 76px);");
+        abs(stage, 0, 0, W, H, "z-index:260;background:radial-gradient(ellipse 80% 46% at 50% 46%,rgba(228,215,189,0.38) 0%,rgba(192,128,76,0.24) 30%,rgba(75,64,60,0.10) 55%,rgba(0,0,0,0) 76%);");
+        abs(stage, 0, 0, W, H, "z-index:950;background:radial-gradient(ellipse at 50% 50%,rgba(7,7,11,0) 38%,rgba(7,7,11,0.8) 100%);");
+      }
       var fx = abs(stage, 0, 0, W, H, "z-index:1100;");
 
       // hero: outer (position/scale) > spin (continuous rotation) > body (morph, breathing)
