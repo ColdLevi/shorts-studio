@@ -1,0 +1,116 @@
+{
+  "id": "paper-noir",
+  "name": "Paper Noir (Evidence File)",
+  "source": "Hyperautomation Labs, youtu.be/-x3Ync_s1Xk",
+  "status": "data only - not wired into run.py yet",
+  "canvas": {
+    "design": "1920x1080",
+    "note": "source is 16:9; for 9:16 keep the same stage and stack props vertically"
+  },
+  "tokens": {
+    "void": "#07070b",
+    "ink": "#0e0d13",
+    "charcoal": "#19181c",
+    "warmgray": "#2a2729",
+    "umber": "#4b403c",
+    "toast": "#756255",
+    "sand": "#ab9885",
+    "glowcore": "#e4d7bd",
+    "paper": "#e3d8c8",
+    "inkbrown": "#30251a",
+    "red": "#cb503e",
+    "green": "#0fa254",
+    "yellow": "#d2aa56",
+    "amber": "#c0804c",
+    "logoOrange": "#e8712f",
+    "blue": "#505efc"
+  },
+  "ratio": {
+    "darkStage": 0.7,
+    "paper": 0.2,
+    "accents": 0.1
+  },
+  "fonts": {
+    "mono": "JetBrains Mono",
+    "sans": "Inter 900",
+    "display": "Archivo Black"
+  },
+  "stageCss": "background:radial-gradient(ellipse 60% 45% at 50% 42%,rgba(228,215,189,.20) 0%,rgba(192,128,76,.13) 28%,rgba(75,64,60,.05) 55%,transparent 75%),repeating-linear-gradient(180deg,#19181c 0px,#131217 38px,#19181c 76px),#0e0d13;box-shadow:inset 0 0 240px 60px rgba(7,7,11,.9)",
+  "props": {
+    "evidenceCard": "cream #e3d8c8 card, red #cb503e top strip, mono CASE # top-right, mono URL under thin rule, huge #30251a Inter 900 headline, ruled lines every 28px #a59c84, translucent tape corner, rotate -4..+6deg, shadow 0 18px 40px rgba(0,0,0,.55)",
+    "evidenceBag": "#19181c pouch, red EVIDENCE - DO NOT OPEN tape strip, white name plate in mono, hangs from top edge, swings",
+    "catchTag": "red #cb503e price-tag shape, white string, CATCH? in white bold, swings in and parks at -8..+8deg",
+    "stamp": "WORKS green #0fa254, HALF-WORKS yellow #d2aa56, HYPE red #cb503e, FREE green; Archivo Black, +0.06em tracking, 80-92% opacity, rotate -14 to -6deg",
+    "caption": "JetBrains Mono 600, UPPERCASE, tracking .35em, color #c0804c, top-centre",
+    "pill": "small tilted dark pill, white mono text, rotate -12..+12deg",
+    "receipt": "paper receipt, mono rows, TOTAL struck through, orange marker circle on the number",
+    "redaction": "black bars over text plus red REDACTED stamp",
+    "screenshotWindow": "rounded window with 3 traffic-light dots, tilt <=6deg, marker boxes/arrows added after it lands"
+  },
+  "motions": {
+    "typeOn": {
+      "durationPerLine": "0.5-1.2s",
+      "msPerChar": "25-40",
+      "ease": "linear"
+    },
+    "stampSlam": {
+      "duration": 0.35,
+      "scale": [
+        2.2,
+        1.0
+      ],
+      "rotateDeg": [
+        -14,
+        -6
+      ],
+      "ease": "out",
+      "bounces": 1
+    },
+    "markerDraw": {
+      "duration": "0.4-0.8s",
+      "ease": "in-out",
+      "cap": "round"
+    },
+    "pendulum": {
+      "duration": "1.2-2.5s",
+      "startDeg": 14,
+      "settleDeg": 0,
+      "pivot": "top center"
+    },
+    "verdictFlip": {
+      "duration": 0.45,
+      "rotateY": [
+        90,
+        0
+      ],
+      "stagger": "90-140ms"
+    },
+    "slideIn": {
+      "duration": "0.6-0.9s",
+      "from": "off-frame along the stage plane",
+      "note": "never fade in"
+    },
+    "cameraDrift": {
+      "scale": [
+        1.0,
+        1.03
+      ],
+      "per": "take"
+    }
+  },
+  "rules": [
+    "One fixed dark stage for the whole video; only props change.",
+    "One hero motion per beat; everything else idles; motions never overlap on the same prop.",
+    "Verdicts are stamped, never only spoken; every item gets a red CATCH tag.",
+    "No pure white text except terminal glyphs and tiny labels; paper text is #30251a.",
+    "Nothing at exactly 0deg: paper -6..+6, chips -12..+12; no two cards share an angle.",
+    "Long takes, few cuts (<=6 hard cuts per 3 minutes); change content by animating props in and out.",
+    "Frame budget: >=70% dark, ~20% paper, <=10% accents. If a frame reads bright, it is wrong."
+  ],
+  "inspectorChecks": {
+    "darkRatioMin": 0.7,
+    "accentMax": 0.1,
+    "note": "extend inspect_art.mjs with a palette/brightness check once wired"
+  },
+  "recipeMap": null
+}
