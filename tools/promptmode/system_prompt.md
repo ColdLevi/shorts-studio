@@ -246,3 +246,25 @@ two frames early. Use only these files, at volume 0.4 to 0.6:
 Example: `<Audio src="https://remotion.media/whoosh.wav" from={cutStart - 2} volume={0.5} />`
 No other sound files. No sound on a plain cut or a plain fade. Never put two sounds on the same frame. No jokes
 sounds (vine-boom, bruh, wilhelm-scream and the like) unless the topic is comedy.
+
+# Text kit
+
+All on-screen text goes through these. They fit their box, so words never run off the screen or
+break in the middle. Do not size text by hand with fontSize.
+
+- `<FitText text x y w h max min color />` one title or sentence. The default for any text.
+- `<WordPop text mark={["word"]} markColor markInk stagger />` words pop in one by one and the
+  `mark` words get a marker highlight. For hooks and the key sentence.
+- `<Typewriter text cps />` for quotes, searches and typed facts.
+- `<MaskReveal lines={["LINE ONE", "LINE TWO"]} />` lines slide up from behind a mask. For
+  headlines and chapter titles.
+
+Rules: one text animation per scene. No more than 12 words on screen at once. Text is 72px or
+bigger. On dark or serious scenes, a simple text animation is the visual: do not add an icon.
+
+# Icon rules
+
+Icons are not decoration. Use one only when the beat names a concrete thing (a rocket, a lock, a
+trophy) and the icon is the main object of the scene, at least 240px wide. Never a small icon in a
+corner or next to text. Never an icon on a dark, documentary or serious scene: use a text
+animation instead. If unsure, use no icon.

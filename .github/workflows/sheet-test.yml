@@ -26,6 +26,8 @@ jobs:
       - run: npx remotion render src/sheet-test.tsx SheetGraphics out/sheet-graphics.mp4 --gl=swangle
       - run: npx remotion render src/sheet-test.tsx SheetCuts out/sheet-cuts.mp4 --gl=swangle
         if: always()
+      - run: npx remotion render src/sheet-test.tsx SheetText out/sheet-text.mp4 --gl=swangle
+        if: always()
       - uses: actions/upload-artifact@v4
         if: always()
         with:

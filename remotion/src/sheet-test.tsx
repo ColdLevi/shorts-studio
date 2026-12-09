@@ -5,6 +5,8 @@ import { Audio } from "@remotion/media";
 import { Burst, FlashCut, GlitchCut, GreenStage, IconBadge, IrisWipe, NatureOccluder, OccluderWipe,
   SHAPE_KINDS, Shape, StatPop, TextBubble, WhipPan, ZoomThrough } from "./promptmode/kit";
 
+import { FitText, MaskReveal, Typewriter, WordPop } from "./promptmode/text";
+
 const COLORS = ["#ffd400", "#ff4d6d", "#ffffff", "#7c4dff", "#ff9100"];
 const ICON_NAMES = ["arrow-right", "bell", "brain", "camera", "check", "clock", "coins", "crown",
   "dollar-sign", "eye", "flame", "globe", "heart", "lightbulb", "lock", "mic", "music", "play",
@@ -103,8 +105,26 @@ const SheetCuts: React.FC = () => (
   </AbsoluteFill>
 );
 
+const SheetText: React.FC = () => (
+  <AbsoluteFill style={{ backgroundColor: "#111111" }}>
+    <Sequence from={0} durationInFrames={70}>
+      <FitText text="The Great Depression Wiped Out Almost Everything Americans Owned in Just Four Years" />
+    </Sequence>
+    <Sequence from={70} durationInFrames={70}>
+      <WordPop text="Nobody saw the crash coming" mark={["crash"]} />
+    </Sequence>
+    <Sequence from={140} durationInFrames={70}>
+      <Typewriter text="why did the market fall in 1929?" />
+    </Sequence>
+    <Sequence from={210} durationInFrames={70}>
+      <MaskReveal lines={["BLACK", "TUESDAY"]} />
+    </Sequence>
+  </AbsoluteFill>
+);
+
 registerRoot(() => (
   <>
+    <Composition id="SheetText" component={SheetText} durationInFrames={280} fps={30} width={1080} height={1920} />
     <Composition id="SheetGraphics" component={SheetGraphics} durationInFrames={240} fps={30} width={1080} height={1920} />
     <Composition id="SheetCuts" component={SheetCuts} durationInFrames={270} fps={30} width={1080} height={1920} />
   </>
