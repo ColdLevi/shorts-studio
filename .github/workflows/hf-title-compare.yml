@@ -54,7 +54,7 @@ jobs:
         with:
           name: title-compare-${{ matrix.size }}
           path: out_cmp
-          retention-days: 14
+          retention-days: 1
       - name: Send the sheet to Telegram
         if: env.TELEGRAM_TOKEN != '' && env.CHAT_ID != ''
         run: |

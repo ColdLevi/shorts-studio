@@ -66,7 +66,7 @@ jobs:
             job/hyperframes.mp4
             job/hf/index.html
             job/hf/report.txt
-          retention-days: 14
+          retention-days: 1
       - name: Send to Telegram
         if: env.TELEGRAM_TOKEN != '' && env.CHAT_ID != ''
         run: |
