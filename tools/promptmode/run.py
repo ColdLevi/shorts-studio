@@ -237,7 +237,7 @@ def parse_reply(text):
 BANNED = [
     (r"\bfetch\s*\(", "fetch()"), (r"XMLHttpRequest", "XMLHttpRequest"), (r"WebSocket", "WebSocket"),
     (r"staticFile\s*\(", "staticFile()"), (r"<Img\b", "<Img>"),
-    (r"<(Audio|OffthreadVideo)\b", "<Audio>/<OffthreadVideo>"),
+    (r"<OffthreadVideo\b", "<OffthreadVideo>"),
     (r"\brequire\s*\(", "require()"), (r"\bimport\s*\(", "dynamic import()"),
     (r"\beval\s*\(", "eval()"), (r"new\s+Function\b", "new Function"),
     (r"\bprocess\.", "process.*"), (r"child_process", "child_process"),
@@ -284,7 +284,7 @@ def check_remotion(code):
         errs.append("pixel borderRadius used repeatedly: that is the card/pill look. "
                     "Draw shapes with SVG or borderRadius '50%' only")
     for url in re.findall(r"https?://[^\s'\"`)]+", code):
-        if not url.startswith("http://www.w3.org/"):
+        if not (url.startswith("http://www.w3.org/") or (url.startswith("https://remotion.media/") and url.endswith(".wav"))):
             errs.append(f"URL in code not allowed: {url[:60]}")
     for m in re.finditer(r"interpolate\s*\(\s*[^,]+,\s*\[([^\]]+)\]", code):
         try:
