@@ -268,3 +268,19 @@ Icons are not decoration. Use one only when the beat names a concrete thing (a r
 trophy) and the icon is the main object of the scene, at least 240px wide. Never a small icon in a
 corner or next to text. Never an icon on a dark, documentary or serious scene: use a text
 animation instead. If unsure, use no icon.
+
+# Captions
+
+`<Captions text="the exact narration line" scene={0} />` shows the spoken words in short chunks
+and highlights the word being said. `scene` is the scene's number, counting from 0; it reads that
+scene's speaking time by itself. `text` must be the narration line for that scene, word for word.
+
+Decide once for the whole video and say it on its own line in the brief:
+`Captions: on, because <reason>` or `Captions: off, because <reason>`.
+
+- On: fast, social, hype, explainer or story videos with a voice-over and little on-screen text.
+- Off: calm or serious videos where the picture is the point, videos that already show the whole
+  sentence as big text, and anything without a voice-over.
+- If on, every scene has them. They sit at the default y of 1400. Keep other text in that scene
+  above y 1100 and under 6 words.
+- Never repeat the caption sentence with WordPop, Typewriter or FitText.

@@ -6,6 +6,7 @@ import { Burst, FlashCut, GlitchCut, GreenStage, IconBadge, IrisWipe, NatureOccl
   SHAPE_KINDS, Shape, StatPop, TextBubble, WhipPan, ZoomThrough } from "./promptmode/kit";
 
 import { FitText, MaskReveal, Typewriter, WordPop } from "./promptmode/text";
+import { Captions } from "./promptmode/captions";
 
 const COLORS = ["#ffd400", "#ff4d6d", "#ffffff", "#7c4dff", "#ff9100"];
 const ICON_NAMES = ["arrow-right", "bell", "brain", "camera", "check", "clock", "coins", "crown",
@@ -122,8 +123,15 @@ const SheetText: React.FC = () => (
   </AbsoluteFill>
 );
 
+const SheetCaptions: React.FC = () => (
+  <AbsoluteFill style={{ backgroundColor: "#111111" }}>
+    <Captions text="Nobody saw the crash coming, and by Tuesday it was too late." from={10} dur={120} />
+  </AbsoluteFill>
+);
+
 registerRoot(() => (
   <>
+    <Composition id="SheetCaptions" component={SheetCaptions} durationInFrames={150} fps={30} width={1080} height={1920} />
     <Composition id="SheetText" component={SheetText} durationInFrames={280} fps={30} width={1080} height={1920} />
     <Composition id="SheetGraphics" component={SheetGraphics} durationInFrames={240} fps={30} width={1080} height={1920} />
     <Composition id="SheetCuts" component={SheetCuts} durationInFrames={270} fps={30} width={1080} height={1920} />
