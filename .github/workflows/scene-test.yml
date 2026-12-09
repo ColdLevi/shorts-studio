@@ -44,6 +44,7 @@ jobs:
           ffmpeg -y -v error -framerate 1 -i out/s%02d.png -filter_complex "tile=5x2:padding=4:color=black" -frames:v 1 out/sheet.png
       - uses: actions/upload-artifact@v4
         with:
+          retention-days: 1
           name: whatif-test
           path: |
             remotion/out/whatif-test.mp4

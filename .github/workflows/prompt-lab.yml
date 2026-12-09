@@ -30,6 +30,7 @@ jobs:
         run: python3 lab/voice.py
       - uses: actions/upload-artifact@v4
         with:
+          retention-days: 1
           name: prompt-lab
           path: lab-out/final.mp4
       - name: Send to Telegram

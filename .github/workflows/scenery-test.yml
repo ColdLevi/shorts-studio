@@ -18,5 +18,6 @@ jobs:
       - run: npx remotion render src/scenery-test.tsx SceneryTest out/scenery.mp4 --gl=swangle
       - uses: actions/upload-artifact@v4
         with:
+          retention-days: 1
           name: scenery-test
           path: remotion/out/scenery.mp4

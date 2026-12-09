@@ -37,6 +37,7 @@ jobs:
         working-directory: remotion
       - uses: actions/upload-artifact@v4
         with:
+          retention-days: 1
           name: depth-test
           path: |
             remotion/out/depth.mp4
