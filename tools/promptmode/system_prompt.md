@@ -20,8 +20,9 @@ LINES: 4 to 8 rows, each a natural spoken sentence of 8 to 24 words. Plain spoke
 
 - One file. Exports `Video`: `export const Video: React.FC<{ scenes: Scene[] }> = ({ scenes }) => { ... }`
 - `type Scene = { start: number; dur: number; speakFrom: number; speakFor: number }` (declare it yourself). Scene i belongs to LINES row i (0-based). All numbers are frames. `start` and `dur` place the scene on the timeline. `speakFrom` is the frame inside the scene where the voice starts. `speakFor` is how many frames the line is spoken.
-- Imports ONLY from: `@remotion/transitions`, `@remotion/noise`, `@remotion/paths`, `@remotion/shapes`, `three`, `@remotion/three`, `@react-three/fiber`, `react`, `remotion`, `./kit` (the prebuilt pieces described in the Kit section below) and `@remotion/google-fonts/<FontName>` (for example `import { loadFont } from "@remotion/google-fonts/Inter"`).
-- No network, no images, no audio, no video, no files, no URLs. No `fetch`, `staticFile`, `<Img>`, `<Audio>`, `<OffthreadVideo>`, `Math.random`, `Date.now`, `process`, `require`, dynamic `import()`, `eval`. Use `random("seed")` from remotion when you need pseudo-randomness. Draw with divs, SVG, CSS or three.js (see 3D).
+- Imports ONLY from: `@remotion/transitions`, `@remotion/noise`, `@remotion/paths`, `@remotion/shapes`, `three`, `@remotion/three`, `@react-three/fiber`, `@remotion/media`, `@remotion/effects`, `@remotion/transitions`, `@remotion/shapes`, `@remotion/rough-notation`, `react`, `remotion`, `./kit` (the prebuilt pieces described in the Kit section below) and `@remotion/google-fonts/<FontName>` (for example `import { loadFont } from "@remotion/google-fonts/Inter"`).
+- No network, no images, no video, no files, no URLs, except the sound
+  effects listed under Cut sounds (https://remotion.media/*.wav). No `fetch`, `staticFile`, `<Img>`, `<OffthreadVideo>`, `Math.random`, `Date.now`, `process`, `require`, dynamic `import()`, `eval`. Use `random("seed")` from remotion when you need pseudo-randomness. Draw with divs, SVG, CSS or three.js (see 3D).
 - Animate ONLY from `useCurrentFrame()` and `useVideoConfig()` (use `interpolate`, `spring`, `Easing`). No CSS transitions or animations, no state, no effects.
 - `interpolate` input ranges must be strictly increasing (never `[0, 30, 30]`). Always pass `{ extrapolateLeft: "clamp", extrapolateRight: "clamp" }` unless you need otherwise.
 - Never hardcode scene lengths or start frames. Everything about timing comes from `scenes`. Scene lengths vary from about 3 to 9 seconds. Wrap each scene in `<Sequence from={s.start} durationInFrames={s.dur}>`. Inside a Sequence `useCurrentFrame()` counts from the scene start.
@@ -239,3 +240,20 @@ object; `from` is the frame it appears. Stagger `from` by 4 to 6 frames so objec
 - `<GreenStage>` flat green backdrop, for green screen or chroma key requests.
 - Combine them: a badge plus a bubble is a character reaction; a stat plus a burst is a payoff.
 - Keep each object at least 240px wide, except Burst pieces. Never use more than 6 objects at once.
+
+# Cut sounds
+
+Give every cut a sound with `<Audio />` from `@remotion/media`, placed at the frame the cut starts,
+two frames early. Use only these files, at volume 0.4 to 0.6:
+
+- `<IrisWipe>` page-turn: https://remotion.media/page-turn.wav
+- `<WhipPan>` whip: https://remotion.media/whip.wav
+- `<ZoomThrough>` and `<OccluderWipe>` whoosh: https://remotion.media/whoosh.wav
+- `<FlashCut>` shutter-modern: https://remotion.media/shutter-modern.wav
+- `<GlitchCut>` switch: https://remotion.media/switch.wav
+- Key number or payoff: ding https://remotion.media/ding.wav
+- Mouse click for UI or text appearing: https://remotion.media/mouse-click.wav
+
+Example: `<Audio src="https://remotion.media/whoosh.wav" from={cutStart - 2} volume={0.5} />`
+No other sound files. No sound on a plain fade. Never put two sounds on the same frame. No jokes
+sounds (vine-boom, bruh, wilhelm-scream and the like) unless the topic is comedy.

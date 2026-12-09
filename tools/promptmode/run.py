@@ -256,11 +256,11 @@ def check_remotion(code):
         errs.append("file is too large (over 90 KB); simplify")
     for mod in re.findall(r"(?:from|import)\s*['\"]([^'\"]+)['\"]", code):
         ok = mod in ("react", "remotion", "./kit",
-            "three", "@remotion/three", "@react-three/fiber",
+            "three", "@remotion/three", "@react-three/fiber", "@remotion/media", "@remotion/effects", "@remotion/transitions", "@remotion/shapes", "@remotion/rough-notation",
             "@remotion/paths", "@remotion/shapes", "@remotion/noise") or re.fullmatch(
             r"@remotion/transitions(/(fade|slide|wipe|flip|clock-wipe))?", mod) or re.fullmatch(r"@remotion/google-fonts/[A-Za-z0-9]+", mod)
         if not ok:
-            errs.append(f"import not allowed: '{mod}' (only react, remotion, ./kit, @remotion/google-fonts/<Font>, three, @remotion/three, @react-three/fiber, @remotion/paths, shapes, noise, transitions)")
+            errs.append(f"import not allowed: '{mod}' (only react, remotion, ./kit, @remotion/google-fonts/<Font>, three, @remotion/three, @react-three/fiber, @remotion/media, @remotion/effects, @remotion/transitions, @remotion/shapes, @remotion/rough-notation, @remotion/paths, shapes, noise, transitions)")
     if not re.search(r"export\s+(const|function)\s+Video\b", code):
         errs.append("missing `export const Video` (or `export function Video`)")
     if "scenes" not in code:
