@@ -1,0 +1,34 @@
+name: sheet-test
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/sheet-test.yml'
+      - 'remotion/src/sheet-test.tsx'
+      - 'remotion/src/promptmode/graphics.tsx'
+      - 'remotion/src/promptmode/cuts.tsx'
+      - 'remotion/src/promptmode/film.tsx'
+      - 'remotion/src/promptmode/occluder.tsx'
+      - 'remotion/src/promptmode/kit.tsx'
+jobs:
+  sheet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: remotion
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --no-audit --no-fund
+      - run: npx remotion render src/sheet-test.tsx SheetGraphics out/sheet-graphics.mp4 --gl=swangle
+      - run: npx remotion render src/sheet-test.tsx SheetCuts out/sheet-cuts.mp4 --gl=swangle
+        if: always()
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sheet-test
+          path: remotion/out/*.mp4
+          if-no-files-found: ignore
