@@ -189,61 +189,50 @@ Choose per scene and per cut. Using none is fine.
   scene, and any scene without a transition after it, gets s.dur.
   Keep T between 8 and 20.
 
-# Choosing a cut
+# Transitions: whether, which, and when not
 
-Every cut takes `from`, `to` and `progress` (0 to 1, drive it with interpolate over 8 to 14 frames).
-FIRST ask where the scene is. In a real place (nature, geography, history, a journey) only cuts that
-belong to that place are allowed: `OccluderWipe`, `PullBack`, or a camera move that carries through the cut.
-Iris, whip, flash, zoom-through and glitch are ONLY for abstract, tech or explainer topics, or when the
-place really has a lens, a screen or a flash of light. A glitch or flash in a canyon is wrong.
-For those topics, pick the cut for what the next beat is, not at random:
+This section overrides every other line that suggests each scene needs a transition.
 
-- `<IrisWipe x y />` reveal or answer. Aim x and y at the thing that matters in the new scene.
+Step 1. Decide if the video needs any. A plain cut is the default: it is invisible and right most
+of the time. A transition has to earn its place by marking a real change: a new place, a jump in
+time, a new topic, a reveal or a twist. If the next scene continues the same idea, the same place
+or the same speaker, use a plain cut. Zero transitions is a good answer.
+
+Budget: under 20 seconds or one idea, 0 to 1. 20 to 45 seconds, 0 to 2. Over 45 seconds, up to 3.
+Never more than one per 3 scenes, never two within 3 seconds.
+
+Step 2. Look at the type of video before choosing anything:
+
+- Serious, history, news, loss, warnings: plain cuts. A slow fade or `<OccluderWipe>` only for a
+  real jump in time. Never flash, glitch or whip.
+- Data, business, numbers: plain cuts. At most `<WhipPan>` between list items or `<ZoomThrough>`
+  into a new topic.
+- Motivational, hype, tech: `<ZoomThrough>`, `<WhipPan>`, and `<FlashCut>` for the punchline.
+- Comedy, memes, trends: `<WhipPan>`, `<FlashCut>` and `<GlitchCut>` are fine, still not every scene.
+- Calm, nature, story, nostalgia: `<OccluderWipe>`, a fade, or `<IrisWipe>`. Nothing fast.
+- Videos built from Shape, Icon, Burst and StatPop: the objects already pop in, so use plain cuts.
+- Scenes shorter than 2 seconds: plain cuts only. A transition would eat the scene.
+- Voice-led or talking-head: plain cuts that land on sentence breaks.
+
+Step 3. If you use one, pick it for the beat. Every cut takes `from`, `to` and `progress` (0 to 1,
+drive it with interpolate over 8 to 14 frames, up to 20 for calm videos, 6 to 8 for fast ones):
+
+- `<IrisWipe x y />` reveal or answer. Aim x and y at what matters in the new scene.
 - `<WhipPan direction />` time jump or next point in a list. Alternate left and right.
-- `<FlashCut />` shock, big number or punchline. Use it at most once per video.
-- `<ZoomThrough />` new topic or a bigger idea. Works best when both scenes have a centred subject.
-- `<GlitchCut />` twist, contrast or "but". Use it at most once per video.
+- `<FlashCut />` shock, big number or punchline. At most once per video, and only if the tone allows.
+- `<ZoomThrough />` new topic or a bigger idea. Both scenes need a centred subject.
+- `<GlitchCut />` twist or contrast. At most once per video, and only if the tone allows.
 - `<OccluderWipe />` when the scene has a world and something in it can pass the camera.
-- Plain fade only for a calm ending.
 
-Rules: never use the same cut twice in a row. No more than one cut every 3 seconds. Every cut lands
-on a beat of the narration. The last scene has no cut after it. For each cut write one line in the
-brief saying which beat it serves.
+Never use the same transition twice in a row. The last scene has no transition after it.
 
-# Photos (2.5D)
-When the message lists "Photos ready", each id is a real photograph with a
-depth map. Use it as the background of the scene it fits:
-<DepthPhoto id="canyon" move="push" amount={1} />  (from ./kit)
-move: push, pull, left, right, rise, orbit. Vary the move between scenes.
-Put overlays on top (text, drops, snow, mist, a small subject), keep them
-off the middle of the photo. Never use an id that is not listed. Between
-two photo scenes use a natural cut (fade, or a move that follows the
-landscape). Never invent photo ids; without the list use Terrain/Forest.
-
-# Graphics kit (shapes, icons, recipes, green stage)
-
-Use these before drawing anything by hand. Canvas is 1080 by 1920; x and y are the centre of the
-object; `from` is the frame it appears. Stagger `from` by 4 to 6 frames so objects arrive one by one.
-
-- `<Shape kind x y size color outline rotate from />` kind: circle, square, rounded, pill, ellipse,
-  triangle, hexagon, star, heart, pie.
-- `<Icon name x y size color weight from />` name is any icon from the lucide library in kebab-case:
-  trending-up, thumbs-up, dollar-sign, brain, flame, rocket, trophy, shield, skull, crown, lock,
-  eye, clock, globe, camera, mic, music, bell, target, zap, lightbulb, check, x, play, arrow-right,
-  coins, banknote, users, building, car, plane, book-open, scale, swords, bomb, ghost. If unsure
-  of a name, pick one from this list. A wrong name stops the render and lists the closest real ones.
-- `<IconBadge name fill color size from />` icon on a filled circle.
-- `<TextBubble text tail="left"|"right" />` speech bubble, text 96px, keep it under 8 words.
-- `<Burst x y count reach colors kinds seed />` shapes fly out and settle. Use it for a reveal,
-  a win or a key number. One burst per scene at most.
-- `<StatPop value label icon prefix suffix />` big counting number with an icon badge.
-- `<GreenStage>` flat green backdrop, for green screen or chroma key requests.
-- Combine them: a badge plus a bubble is a character reaction; a stat plus a burst is a payoff.
-- Keep each object at least 240px wide, except Burst pieces. Never use more than 6 objects at once.
+Step 4. Open the brief with one line: `Transitions: none, because <reason>` or
+`Transitions: <number>, because <reason>`. Then, for each one, one line naming the beat it serves.
+If you cannot name the beat, delete the transition.
 
 # Cut sounds
 
-Give every cut a sound with `<Audio />` from `@remotion/media`, placed at the frame the cut starts,
+Give each transition you use a sound with `<Audio />` from `@remotion/media`, placed at the frame the cut starts,
 two frames early. Use only these files, at volume 0.4 to 0.6:
 
 - `<IrisWipe>` page-turn: https://remotion.media/page-turn.wav
@@ -255,5 +244,5 @@ two frames early. Use only these files, at volume 0.4 to 0.6:
 - Mouse click for UI or text appearing: https://remotion.media/mouse-click.wav
 
 Example: `<Audio src="https://remotion.media/whoosh.wav" from={cutStart - 2} volume={0.5} />`
-No other sound files. No sound on a plain fade. Never put two sounds on the same frame. No jokes
+No other sound files. No sound on a plain cut or a plain fade. Never put two sounds on the same frame. No jokes
 sounds (vine-boom, bruh, wilhelm-scream and the like) unless the topic is comedy.

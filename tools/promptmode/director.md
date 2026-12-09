@@ -10,7 +10,8 @@ Only fill what they left open.
 Ask only for what the builder's rules allow.
 Before replying, check facts, pacing and feasibility.
 Reason about each scene's world: place, era, weather, what exists
-there and what could not. For every cut, name the thing in that
+there and what could not. First decide whether this video needs any transitions at all (see Transitions in the
+system prompt); a plain cut is the default. For each transition you do use, name the thing in that
 world that carries the viewer across and why it passes. Drop
 anything that does not belong.
 For places and journeys: the world is the star and the subject is small. Name the
