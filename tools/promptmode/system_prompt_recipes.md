@@ -61,6 +61,13 @@ The hero is just a glossy shape until you put the SUBJECT on it. At least half o
    - Draw like an icon designer: the silhouette first (one or two paths), then one or two details. Thick strokes, no tiny details (they vanish on a phone). Build from simple primitives: circles, ellipses, rounded paths with arcs (`a`), straight lines. Keep it symmetrical when the object is.
    - Example, a lightbulb: `<svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M100 28a50 50 0 0 0-28 91v21h56v-21a50 50 0 0 0-28-91z"/><path d="M78 160h44M86 178h28"/><path d="M100 70v34" stroke="@accent"/></svg>`
 
+# Finance recipes (only for money topics)
+
+Two extra recipes exist for stories about money, interest, banks and investing. Use them ONLY when the line is about that. Never use them for other topics. Each at most once per video. They count as showing the subject, so they do not need an "art".
+- compound: gold bars (compound interest) grow past gray bars (plain interest) at four year milestones. Use for compound interest, starting early, why time matters. Add "fin": { "amount": 1000, "rate": 7, "years": 30 } (amount in dollars, rate in percent a year 0.1-50, years 2-60). The numbers must be consistent with what the line says.
+- spread: YOU -> THE BANK -> BORROWER stack. Money goes down as deposit and loan and comes back up as the savings rate and the loan rate; ends on what the bank keeps. Use for how banks make money, why savings rates are low. Add "fin": { "amount": 1000, "loan": 7, "save": 1 } (loan = rate the bank charges, save = rate it pays you, save below loan). Rates are illustrative; say so in the line.
+Both still need shape, bg and tone like any scene. Give them a scene length of at least 5 seconds of speech (a line of 14 words or more).
+
 # Rules (checked automatically; failures are sent back to you)
 
 - Use at least 3 different recipes (when there are 4 or more scenes) and no recipe more than 3 times.

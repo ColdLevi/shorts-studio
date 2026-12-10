@@ -241,6 +241,90 @@
     c.T(box, { y: 0 }, { y: -18, duration: Math.max(0.5, c.dur - 0.7), ease: "none" }, c.t0 + 0.6);
   }
 
+  // ------------------------------------------------------------ finance recipes (installed by install_finance_recipes.py)
+  // compound: gold bars (compound interest) grow past plain-interest bars at four year milestones.  cfg.fin = {amount, rate, years}
+  // spread:   YOU -> BANK -> BORROWER stack; money goes down as deposit and loan, comes back up as 1% and 7%.  cfg.fin = {amount, loan, save}
+  var FIN_FONT = "Inter,'DejaVu Sans',Arial,sans-serif";
+  function fin_money(x) {
+    if (x >= 1e6) return "$" + (x / 1e6).toFixed(1) + "M";
+    if (x >= 1e5) return "$" + Math.round(x / 1e3) + "K";
+    return "$" + String(Math.round(x)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  }
+  function fin_pct(x) { return String(Math.round(x * 100) / 100) + "%"; }
+  function fin_label(parent, cx, y, w, txt, size, color, weight) {
+    var e = abs(parent, cx - w / 2, y, w, size * 1.3,
+      "text-align:center;white-space:nowrap;line-height:" + Math.round(size * 1.3) + "px;font:" + (weight || 800) + " " + size + "px/" + Math.round(size * 1.3) + "px " + FIN_FONT + ";color:" + color + ";");
+    e.textContent = txt;
+    return e;
+  }
+
+  RECIPES.compound = function (c) {
+    var f = c.cfg.fin || {}, amount = f.amount || 1000, rate = f.rate || 7, years = f.years || 30, r = rate / 100, k;
+    var ms = [], comp = [], plain = [], top;
+    for (k = 1; k <= 4; k++) { var m = Math.max(1, Math.round(years * k / 4)); if (ms.indexOf(m) < 0) ms.push(m); }
+    for (k = 0; k < ms.length; k++) { comp.push(amount * Math.pow(1 + r, ms[k])); plain.push(amount * (1 + r * ms[k])); }
+    top = comp[comp.length - 1];
+    var base = 1500, maxH = 700, slot = 800 / ms.length, step = Math.max(0.3, (c.dur - 2.0) / ms.length), grow = Math.min(1.0, step * 1.2);
+    var line = abs(c.gb, 100, base, 880, 4, "background-color:" + rgba(c.fg, 0.5) + ";transform-origin:0 50%;");
+    c.T(line, { scaleX: 0 }, { scaleX: 1, duration: 0.7, ease: "power3.out" }, c.t0 + 0.3);
+    for (k = 0; k < ms.length; k++) {
+      var cx = 140 + slot * (k + 0.5), t = c.sp + 0.2 + k * step, hc = Math.max(8, maxH * comp[k] / top), hp = Math.max(8, maxH * plain[k] / top);
+      var bp = abs(c.gb, cx - 84, base - hp, 76, hp, "background-color:" + rgba(c.fg, 0.38) + ";border-radius:10px 10px 0 0;transform-origin:50% 100%;");
+      var bc = abs(c.gb, cx + 8, base - hc, 76, hc, "background-color:" + c.ac + ";border-radius:10px 10px 0 0;transform-origin:50% 100%;");
+      c.T(bp, { scaleY: 0 }, { scaleY: 1, duration: grow, ease: "power3.out" }, t);
+      c.T(bc, { scaleY: 0 }, { scaleY: 1, duration: grow, ease: "back.out(1.2)" }, t + 0.1);
+      var v = fin_label(c.gf, cx + 46, base - hc - 62, 200, fin_money(comp[k]), 44, c.ac, 800);
+      c.T(v, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, t + grow);
+      var yr = fin_label(c.gf, cx, base + 26, 200, "YR " + ms[k], 36, rgba(c.fg, 0.75), 700);
+      c.T(yr, { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, t);
+    }
+    var lg = abs(c.gf, 150, 1640, 780, 60, "");
+    abs(lg, 0, 14, 32, 32, "border-radius:8px;background-color:" + c.ac + ";");
+    var l1 = fin_label(lg, 250, 6, 340, "Compound", 40, c.fg, 700); l1.style.left = "50px"; l1.style.textAlign = "left";
+    abs(lg, 400, 14, 32, 32, "border-radius:8px;background-color:" + rgba(c.fg, 0.38) + ";");
+    var l2 = fin_label(lg, 640, 6, 340, "Plain interest", 40, c.fg, 700); l2.style.left = "450px"; l2.style.textAlign = "left";
+    c.T(lg, { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, c.sp);
+    var fin = fin_label(c.gf, CX, 1730, 960, years + " years: " + fin_money(comp[comp.length - 1]) + " vs " + fin_money(plain[plain.length - 1]), 52, c.ac, 800);
+    c.T(fin, { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(1.6)" }, Math.min(c.t0 + c.dur - 0.9, c.sp + 0.2 + ms.length * step + grow));
+    c.heroTo(c.t0, 0.95, { x: 0, y: -640, scale: 0.34 }, "power3.inOut");
+  };
+
+  RECIPES.spread = function (c) {
+    var f = c.cfg.fin || {}, amount = f.amount || 1000, loan = f.loan || 7, save = Math.min(f.save == null ? 1 : f.save, loan);
+    var ys = [560, 960, 1360], NW = 560, NH = 190, names = [["YOU", "saver"], ["THE BANK", "middleman"], ["BORROWER", "needs a loan"]], k;
+    for (k = 0; k < 3; k++) {
+      var card = abs(c.gb, CX - NW / 2, ys[k], NW, NH,
+        "border-radius:28px;background-color:" + rgba(c.fg, 0.1) + ";box-shadow:inset 0 0 0 5px " + (k === 1 ? c.ac : rgba(c.fg, 0.8)) + ";");
+      c.T(card, { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.6, ease: "back.out(1.5)" }, c.sp + k * 0.35 * Math.min(1, c.dur / 5));
+      var tt = fin_label(c.gf, CX, ys[k] + 38, NW, names[k][0], 64, c.fg, 800);
+      var ss = fin_label(c.gf, CX, ys[k] + 120, NW, names[k][1], 36, rgba(c.fg, 0.7), 600);
+      c.T(tt, { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, c.sp + k * 0.35 + 0.3);
+      c.T(ss, { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, c.sp + k * 0.35 + 0.3);
+    }
+    function pipe(i, x, down, col, txt, at) {
+      var y0 = ys[i] + NH + 6, len = ys[i + 1] - y0 - 6;
+      var ln = abs(c.gb, x - 3, y0, 6, len, "background-color:" + col + ";transform-origin:50% " + (down ? "0%" : "100%") + ";");
+      c.T(ln, { scaleY: 0 }, { scaleY: 1, duration: 0.6, ease: "power3.out" }, at);
+      for (var j = 0; j < 2; j++) {
+        var dot = abs(c.gf, x - 14, down ? y0 - 14 : y0 + len - 14, 28, 28, "border-radius:50%;background-color:" + col + ";");
+        c.T(dot, { y: 0, opacity: 0 }, { y: down ? len : -len, opacity: 1, duration: 1.3, ease: "none", repeat: cyc(c.dur - (at - c.t0) - 0.6, 1.3) }, at + 0.5 + j * 0.65);
+      }
+      var tx = fin_label(c.gf, x + (down ? -200 : 200), y0 + len / 2 - 22, 360, txt, 38, col, 700);
+      c.T(tx, { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, at + 0.5);
+    }
+    var inkSoft = rgba(c.fg, 0.9), q = Math.min(1, Math.max(0.3, (c.dur - 1.2) / 5.4));   // squeeze the build-up into short scenes
+    pipe(0, CX - 130, true, inkSoft, "deposit " + fin_money(amount), c.sp + 1.2 * q);
+    pipe(1, CX - 130, true, inkSoft, "loan " + fin_money(amount), c.sp + 1.8 * q);
+    pipe(0, CX + 130, false, c.ac, fin_pct(save) + " = " + fin_money(amount * save / 100), c.sp + 2.6 * q);
+    pipe(1, CX + 130, false, c.ac, fin_pct(loan) + " = " + fin_money(amount * loan / 100), c.sp + 3.2 * q);
+    var keep = abs(c.gb, 140, 1610, 800, 120, "border-radius:22px;background-color:" + c.ac + ";");
+    var kt = fin_label(c.gf, CX, 1632, 780, "BANK KEEPS " + fin_money(amount * (loan - save) / 100), 66, c.bg, 800);
+    var at = Math.min(c.t0 + c.dur - 1.0, c.sp + 4.2 * q);
+    c.T(keep, { scale: 0.7, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "back.out(1.6)" }, at);
+    c.T(kt, { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, at + 0.15);
+    c.heroTo(c.t0, 0.95, { x: 0, y: -640, scale: 0.34 }, "power3.inOut");
+  };
+
   // -------------------------------------------------------------------- build
   window.PMR = {
     recipes: Object.keys(RECIPES),

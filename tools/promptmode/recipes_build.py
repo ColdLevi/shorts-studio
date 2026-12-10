@@ -9,7 +9,7 @@ import re
 
 HERE = pathlib.Path(__file__).resolve().parent
 SHAPES = ["circle", "squircle", "square", "diamond", "hexagon", "triangle", "star", "blob"]
-RECIPES = ["orbit", "split", "push", "scan", "smear", "ripple", "layers", "flow"]
+RECIPES = ["orbit", "split", "push", "scan", "smear", "ripple", "layers", "flow", "compound", "spread"]
 SLOTS = ["ink", "soft", "paper", "accent"]
 DIRS = ["left", "right", "up", "down"]
 HEX = re.compile(r"^#[0-9a-fA-F]{6}$")
@@ -32,6 +32,19 @@ def extract_json(text):
     text = re.sub(r"^```[a-zA-Z]*[ \t]*\n", "", text)
     text = re.sub(r"\n```\s*$", "", text)
     return text.strip()
+
+
+FIN_RECIPES = ("compound", "spread")   # finance scenes (see install_finance_recipes.py)
+
+
+def _fnum(v, lo, hi, d):
+    try:
+        x = float(v)
+    except (TypeError, ValueError):
+        return d
+    if x != x:   # NaN
+        return d
+    return max(lo, min(hi, x))
 
 
 def validate_storyboard(text, n):
@@ -114,6 +127,14 @@ def validate_storyboard(text, n):
                 errs.append(f"scene {i + 1}: word must be 1 to 3 words of at most 9 letters each")
             else:
                 out["word"] = " ".join(ws)
+        if out["recipe"] in FIN_RECIPES:
+            fin = s.get("fin") if isinstance(s.get("fin"), dict) else {}
+            amount = _fnum(fin.get("amount"), 1, 1e7, 1000)
+            if out["recipe"] == "compound":
+                out["fin"] = {"amount": amount, "rate": _fnum(fin.get("rate"), 0.1, 50, 7), "years": int(_fnum(fin.get("years"), 2, 60, 30))}
+            else:
+                loan = _fnum(fin.get("loan"), 0.1, 99, 7)
+                out["fin"] = {"amount": amount, "loan": loan, "save": min(_fnum(fin.get("save"), 0, 99, 1), loan)}
         scenes.append(out)
     if errs:
         return None, errs
@@ -129,7 +150,7 @@ def validate_storyboard(text, n):
     if len({s["bg"] for s in scenes}) < 2:
         errs.append("use at least 2 different bg colours across the scenes")
     need = (n + 1) // 2
-    if sum(1 for s in scenes if s.get("art")) < need:
+    if sum(1 for s in scenes if s.get("art") or s.get("recipe") in FIN_RECIPES) < need:
         errs.append(f"at least {need} of the {n} scenes need an \"art\" (an icon or a drawn svg) that shows what the line talks about")
     if sum(1 for s in scenes if s.get("word")) > max(2, int(n * 0.7)):
         errs.append("too many scenes carry a word; keep words for the key moments only")
