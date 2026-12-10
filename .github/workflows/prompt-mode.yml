@@ -1,5 +1,3 @@
-name: prompt-mode
-
 # Prompt in, video out. An AI writes a fresh HyperFrames (HTML + GSAP) or Remotion (React) composition for each prompt.
 #  - Telegram bot: repository_dispatch, event type "prompt-video" (workflow must be on main)
 #  - Manual: Actions tab -> prompt-mode -> Run workflow (workflow must be on main)
@@ -112,27 +110,38 @@ jobs:
           APINEX_PRIMARY: ${{ vars.APINEX_PRIMARY }}
         run: python3 tools/promptmode/run.py
 
-      - name: Upload video
+      # Sent from this job so delivery does not depend on artifact storage.
+      # The token is set only on this step, which runs after the model's code has finished.
+      - name: Send video to Telegram
         if: success()
-        uses: actions/upload-artifact@v4
-        with:
-          name: video
-          path: |
-            pm-out/final.mp4
-            pm-out/caption.txt
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          CHAT: ${{ github.event.inputs.chat_id || github.event.client_payload.chat_id || secrets.CHAT_ID }}
+        run: |
+          curl -sS --fail-with-body \
+            --form-string chat_id="$CHAT" -F video=@pm-out/final.mp4 \
+            -F supports_streaming=true -F width=1080 -F height=1920 \
+            --form-string caption="$(head -c 300 pm-out/caption.txt)" \
+            "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendVideo"
 
+      # Artifacts are now optional extras. If storage is full, these steps are skipped
+      # without failing the run, so the video still reaches Telegram.
       - name: Upload learnings
         if: success()
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
+          retention-days: 1
           name: learn
           if-no-files-found: ignore
           path: pm-out/learn.json
 
       - name: Upload debug files
         if: always()
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
+          retention-days: 1
           name: debug
           if-no-files-found: ignore
           path: |
@@ -144,38 +153,23 @@ jobs:
             pm-out/reply_*.txt
             pm-out/frame_*.jpg
 
+  # Only reports failures now; the finished video is sent from the make job.
   deliver:
     needs: make
-    if: always()
+    if: always() && needs.make.result != 'success'
     runs-on: ubuntu-latest
     steps:
-      - name: Get the video
-        if: needs.make.result == 'success'
-        uses: actions/download-artifact@v4
-        with:
-          name: video
-          path: video
-
-      # Only the finished MP4 reaches this job; the Telegram token never meets model-written code.
-      - name: Send to Telegram
+      - name: Report failure to Telegram
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           CHAT: ${{ github.event.inputs.chat_id || github.event.client_payload.chat_id || secrets.CHAT_ID }}
           RESULT: ${{ needs.make.result }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
-          if [ "$RESULT" = "success" ]; then
-            curl -sS --fail-with-body \
-              -F chat_id="$CHAT" -F video=@video/final.mp4 \
-              -F supports_streaming=true -F width=1080 -F height=1920 \
-              -F caption="$(head -c 300 video/caption.txt)" \
-              "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendVideo"
-          else
-            curl -sS --fail-with-body \
-              --data-urlencode chat_id="$CHAT" \
-              --data-urlencode "text=Prompt video failed ($RESULT). Details: $RUN_URL" \
-              "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage"
-          fi
+          curl -sS --fail-with-body \
+            --data-urlencode chat_id="$CHAT" \
+            --data-urlencode "text=Prompt video failed ($RESULT). Details: $RUN_URL" \
+            "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage"
 
   # The system gets better with use: drawings and icon choices from videos that passed every check
   # are merged into the art-library branch and shown to the model as examples next time.
