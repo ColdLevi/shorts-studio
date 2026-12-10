@@ -762,6 +762,34 @@ def fix_text(problems):
             f"with {what}. Keep the spoken lines unchanged; do not output LINES.")
 
 
+# SKETCH BEGIN
+SKETCH = False
+SKETCH_REVIEW = ("These are frames from your rendered video, in order: for each scene, a frame at 25% and at "
+                 "75% of the scene (scene 1 first). The picture is landscape 16:9, 1920x1080, a dark-sketch "
+                 "explainer on a black canvas.\n"
+                 "Check: is text clipped, overlapping or too small to read? Do arrows start and end on the boxes "
+                 "they connect? Does each scene show what its spoken line says, in the order it says it? Is a "
+                 "scene crowded (more than 8 boxes) or nearly empty? Is red used for anything but failure? Are "
+                 "labels missing on arrows? Is there an element that appears before the line names it?\n"
+                 "If everything is fine, reply with exactly: OK\n"
+                 "Otherwise reply with ONLY a <<<CODE>>> ... <<<END>>> block with the complete corrected "
+                 "file, changing only what is needed. Keep the spoken lines unchanged.")
+
+
+def want_sketch(prompt):
+    if (os.environ.get("PM_STYLE") or "").strip().lower() == "sketch":
+        return True
+    return bool(re.search(r"dark[- ]?sketch|sketch explainer|16\s*:\s*9|landscape|youtube", prompt, re.I))
+
+
+def sketch_system(base):
+    head = base.split("# Kit:")[0]
+    head = head.replace("a vertical video (1080x1920)", "a 16:9 video (1920x1080)")
+    head = re.sub(r"^- Canvas is 1080x1920.*\n", "", head, flags=re.M)
+    return head.rstrip() + "\n\n" + (HERE / "system_prompt_sketch.md").read_text()
+# SKETCH END
+
+
 def review_text():
     if recipes_active():
         return ("These are frames from your rendered video, in order: for each scene, a frame at 25% and at "
@@ -931,6 +959,12 @@ def main():
     else:
         sysfile = "system_prompt_hf.md" if RENDERER == "hyperframes" else "system_prompt.md"
     system = (HERE / sysfile).read_text()
+    global SKETCH, REVIEW_FREEFORM, MAX_STILL
+    SKETCH = RENDERER == "remotion" and want_sketch(prompt)
+    if SKETCH:
+        system = sketch_system(system)
+        REVIEW_FREEFORM = SKETCH_REVIEW
+        MAX_STILL = max(MAX_STILL, 3.0)
     if STYLE:
         system += "\n\n" + STYLE["addendum"]
     log(f"renderer={RENDERER} mode={MODE} provider={PROVIDER} rounds<={MAX_ROUNDS} review={REVIEW}")
@@ -950,7 +984,7 @@ def main():
         log(f"art library: {len(lib)} entries, {hints.count(chr(10) + '- ')} hint(s) for this prompt")
     if os.environ.get("PM_CONTEXT"):
         hints += pathlib.Path(os.environ["PM_CONTEXT"]).read_text()
-    elif RENDERER == "remotion":
+    elif RENDERER == "remotion" and not SKETCH:
         import director
         hints += director.brief(
             call, system, prompt, OUT, log)
@@ -992,11 +1026,14 @@ def main():
         if not problems:
             if timings is None:
                 log("voice first: " + json.dumps(lines)[:400])
-                timings = voice_first.build(lines, OUT / "voice", fps=30, voice=VOICE)
+                timings = voice_first.build(lines, OUT / "voice", fps=30, voice=VOICE,
+                                            width=1920 if SKETCH else 1080, height=1080 if SKETCH else 1920)
                 write_timings(timings)
                 log(f"timings: {timings['seconds']}s total, speech {timings['speech_seconds']}s, "
                     f"scenes(frames)={[s['dur'] for s in timings['scenes']]}")
             problems = check_code(parsed["code"], len(lines))
+            if SKETCH and not problems and "<Sketch" not in parsed["code"]:
+                problems = ["Every scene must be wrapped in <Sketch> from ./kit (dark-sketch style)."]
             if not problems:
                 problems = try_render(parsed["code"], timings)
             if not problems:

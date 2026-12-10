@@ -40,3 +40,5 @@ export { Shape, Icon, IconBadge, TextBubble, Burst, StatPop, GreenStage, GREEN, 
 export { FitText, WordPop, Typewriter, MaskReveal, fitFontSize } from "./text";
 
 export { Captions } from "./captions";
+
+export * from "./sketch";
