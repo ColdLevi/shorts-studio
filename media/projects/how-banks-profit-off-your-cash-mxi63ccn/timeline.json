@@ -1,0 +1,1306 @@
+{
+ "schema": "shorts-studio/timeline@1",
+ "id": "how-banks-profit-off-your-cash-mxi63ccn",
+ "rev": 1,
+ "title": "How Banks Profit Off Your Cash",
+ "duration": 46.57,
+ "canvas": {
+  "width": 1920,
+  "height": 1080,
+  "fps": 30
+ },
+ "style": {
+  "caption": {
+   "preset": "none",
+   "font": "Montserrat"
+  },
+  "transition": {
+   "type": "slide-left",
+   "duration": 0.4
+  },
+  "motion": "static",
+  "recipe": "motion-explainer",
+  "transitions": [
+   "slide-left",
+   "zoom-in",
+   "page-turn",
+   "wipe",
+   "zoom-out",
+   "slide-right"
+  ],
+  "backdrop": "grid",
+  "vignette": false,
+  "font": "Montserrat",
+  "gfx": {
+   "grain": 0.05,
+   "vignette": 0.25
+  },
+  "preset": "motion-explainer",
+  "accent": "#FFD43B"
+ },
+ "tracks": {
+  "visuals": [
+   {
+    "id": "v1",
+    "start": 0.0,
+    "end": 5.118,
+    "narration": "Zero point three eight percent is the average interest an American savings account pays.",
+    "kind": "graphic",
+    "graphic": {
+     "label": "Average Savings Interest",
+     "type": "percent",
+     "value": 0
+    },
+    "gen": {
+     "tool": "graphic"
+    }
+   },
+   {
+    "id": "v2",
+    "start": 5.118,
+    "end": 9.086,
+    "narration": "Most people picture their savings sitting safely inside a bank vault.",
+    "kind": "graphic",
+    "graphic": {
+     "sub": "Where cash goes",
+     "text": "The Vault Myth",
+     "type": "title"
+    },
+    "gen": {
+     "tool": "graphic"
+    }
+   },
+   {
+    "id": "v3",
+    "start": 9.086,
+    "end": 13.515,
+    "narration": "In reality, banks immediately lend that deposited money out to borrowers.",
+    "kind": "graphic",
+    "graphic": {
+     "steps": [
+      "Deposit",
+      "Lend",
+      "Earn"
+     ],
+     "title": "Deposit to Loan",
+     "type": "flow"
+    },
+    "gen": {
+     "tool": "graphic"
+    }
+   },
+   {
+    "id": "v4",
+    "start": 13.515,
+    "end": 17.383,
+    "narration": "Those car loans charge borrowers around six percent interest.",
+    "kind": "image",
+    "src": "assets/img_04.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "Clean flat vector illustration of a sleek modern sedan parked under a glowing streetlamp."
+    },
+    "w": 1360,
+    "h": 768,
+    "hash": "39f437f7ac98",
+    "cutout": "assets/img_04_cut.png",
+    "cam": {
+     "move": "truck",
+     "amp": 0.65,
+     "dir": -1
+    }
+   },
+   {
+    "id": "v5",
+    "start": 17.383,
+    "end": 21.776,
+    "narration": "The financial gap between interest paid to savers and loans is called the spread.",
+    "kind": "graphic",
+    "graphic": {
+     "left": {
+      "label": "Savings",
+      "sub": "Paid to you",
+      "value": 0
+     },
+     "prefix": "",
+     "right": {
+      "label": "Loans",
+      "sub": "Charged out",
+      "value": 6
+     },
+     "suffix": "%",
+     "title": "The Interest Spread",
+     "type": "versus"
+    },
+    "gen": {
+     "tool": "graphic"
+    }
+   },
+   {
+    "id": "v6",
+    "start": 21.776,
+    "end": 27.705,
+    "narration": "Historically, banks held about sixteen dollars for every one hundred dollars deposited as reserves.",
+    "kind": "graphic",
+    "graphic": {
+     "items": [
+      {
+       "label": "Held in reserve",
+       "prefix": "$",
+       "suffix": "",
+       "value": 16
+      },
+      {
+       "label": "Total deposits",
+       "prefix": "$",
+       "suffix": "",
+       "value": 100
+      }
+     ],
+     "title": "Historical Reserves",
+     "type": "stats"
+    },
+    "gen": {
+     "tool": "graphic"
+    }
+   },
+   {
+    "id": "v7",
+    "start": 27.705,
+    "end": 31.035,
+    "narration": "Those cash reserves sat safely at the Federal Reserve.",
+    "kind": "graphic",
+    "graphic": {
+     "sub": "Central bank reserves",
+     "text": "The Federal Reserve",
+     "type": "title"
+    },
+    "gen": {
+     "tool": "graphic"
+    }
+   },
+   {
+    "id": "v8",
+    "start": 31.035,
+    "end": 37.061,
+    "narration": "Since March 2020, the reserve requirement ratio for US banks was reduced to zero percent.",
+    "kind": "graphic",
+    "graphic": {
+     "day": "20",
+     "label": "Ratio cut to zero",
+     "month": "March",
+     "title": "",
+     "type": "date",
+     "year": "2020"
+    },
+    "gen": {
+     "tool": "graphic"
+    }
+   },
+   {
+    "id": "v9",
+    "start": 37.061,
+    "end": 40.741,
+    "narration": "Banks now keep nearly all deposited cash moving outward.",
+    "kind": "graphic",
+    "graphic": {
+     "steps": [
+      "Deposits",
+      "Loans",
+      "Profit"
+     ],
+     "title": "Continuous Lending",
+     "type": "flow"
+    },
+    "gen": {
+     "tool": "graphic"
+    }
+   },
+   {
+    "id": "v10",
+    "start": 40.741,
+    "end": 45.768,
+    "narration": "That profit engine turns your quiet savings account into a corporate asset.",
+    "kind": "graphic",
+    "graphic": {
+     "sub": "Your cash at work",
+     "text": "Corporate Profit",
+     "type": "title"
+    },
+    "gen": {
+     "tool": "graphic"
+    }
+   }
+  ],
+  "captions": {
+   "enabled": true,
+   "words": [
+    {
+     "word": "Zero",
+     "start": 0.1,
+     "end": 0.5
+    },
+    {
+     "word": "point",
+     "start": 0.512,
+     "end": 0.825
+    },
+    {
+     "word": "three",
+     "start": 0.838,
+     "end": 1.125
+    },
+    {
+     "word": "eight",
+     "start": 1.137,
+     "end": 1.3
+    },
+    {
+     "word": "percent",
+     "start": 1.312,
+     "end": 1.75
+    },
+    {
+     "word": "is",
+     "start": 1.762,
+     "end": 1.9
+    },
+    {
+     "word": "the",
+     "start": 1.913,
+     "end": 2.013
+    },
+    {
+     "word": "average",
+     "start": 2.025,
+     "end": 2.45
+    },
+    {
+     "word": "interest",
+     "start": 2.462,
+     "end": 2.812
+    },
+    {
+     "word": "an",
+     "start": 2.825,
+     "end": 2.925
+    },
+    {
+     "word": "American",
+     "start": 2.938,
+     "end": 3.413
+    },
+    {
+     "word": "savings",
+     "start": 3.425,
+     "end": 3.9
+    },
+    {
+     "word": "account",
+     "start": 3.913,
+     "end": 4.25
+    },
+    {
+     "word": "pays.",
+     "start": 4.263,
+     "end": 4.838
+    },
+    {
+     "word": "Most",
+     "start": 5.118,
+     "end": 5.468
+    },
+    {
+     "word": "people",
+     "start": 5.481,
+     "end": 5.768
+    },
+    {
+     "word": "picture",
+     "start": 5.78,
+     "end": 6.118
+    },
+    {
+     "word": "their",
+     "start": 6.131,
+     "end": 6.268
+    },
+    {
+     "word": "savings",
+     "start": 6.28,
+     "end": 6.743
+    },
+    {
+     "word": "sitting",
+     "start": 6.756,
+     "end": 7.03
+    },
+    {
+     "word": "safely",
+     "start": 7.043,
+     "end": 7.543
+    },
+    {
+     "word": "inside",
+     "start": 7.556,
+     "end": 7.993
+    },
+    {
+     "word": "a",
+     "start": 8.005,
+     "end": 8.068
+    },
+    {
+     "word": "bank",
+     "start": 8.081,
+     "end": 8.355
+    },
+    {
+     "word": "vault.",
+     "start": 8.368,
+     "end": 8.806
+    },
+    {
+     "word": "In",
+     "start": 9.086,
+     "end": 9.249
+    },
+    {
+     "word": "reality,",
+     "start": 9.262,
+     "end": 9.812
+    },
+    {
+     "word": "banks",
+     "start": 9.972,
+     "end": 10.335
+    },
+    {
+     "word": "immediately",
+     "start": 10.347,
+     "end": 10.835
+    },
+    {
+     "word": "lend",
+     "start": 10.847,
+     "end": 11.134
+    },
+    {
+     "word": "that",
+     "start": 11.147,
+     "end": 11.31
+    },
+    {
+     "word": "deposited",
+     "start": 11.322,
+     "end": 11.922
+    },
+    {
+     "word": "money",
+     "start": 11.935,
+     "end": 12.247
+    },
+    {
+     "word": "out",
+     "start": 12.259,
+     "end": 12.435
+    },
+    {
+     "word": "to",
+     "start": 12.447,
+     "end": 12.534
+    },
+    {
+     "word": "borrowers.",
+     "start": 12.547,
+     "end": 13.235
+    },
+    {
+     "word": "Those",
+     "start": 13.515,
+     "end": 13.79
+    },
+    {
+     "word": "car",
+     "start": 13.803,
+     "end": 14.09
+    },
+    {
+     "word": "loans",
+     "start": 14.102,
+     "end": 14.44
+    },
+    {
+     "word": "charge",
+     "start": 14.453,
+     "end": 14.865
+    },
+    {
+     "word": "borrowers",
+     "start": 14.877,
+     "end": 15.34
+    },
+    {
+     "word": "around",
+     "start": 15.353,
+     "end": 15.665
+    },
+    {
+     "word": "six",
+     "start": 15.678,
+     "end": 15.952
+    },
+    {
+     "word": "percent",
+     "start": 15.965,
+     "end": 16.428
+    },
+    {
+     "word": "interest.",
+     "start": 16.44,
+     "end": 17.103
+    },
+    {
+     "word": "The",
+     "start": 17.383,
+     "end": 17.508
+    },
+    {
+     "word": "financial",
+     "start": 17.521,
+     "end": 18.083
+    },
+    {
+     "word": "gap",
+     "start": 18.095,
+     "end": 18.396
+    },
+    {
+     "word": "between",
+     "start": 18.408,
+     "end": 18.758
+    },
+    {
+     "word": "interest",
+     "start": 18.771,
+     "end": 19.133
+    },
+    {
+     "word": "paid",
+     "start": 19.146,
+     "end": 19.383
+    },
+    {
+     "word": "to",
+     "start": 19.396,
+     "end": 19.47
+    },
+    {
+     "word": "savers",
+     "start": 19.483,
+     "end": 19.983
+    },
+    {
+     "word": "and",
+     "start": 19.996,
+     "end": 20.108
+    },
+    {
+     "word": "loans",
+     "start": 20.121,
+     "end": 20.483
+    },
+    {
+     "word": "is",
+     "start": 20.496,
+     "end": 20.633
+    },
+    {
+     "word": "called",
+     "start": 20.646,
+     "end": 20.946
+    },
+    {
+     "word": "the",
+     "start": 20.958,
+     "end": 21.033
+    },
+    {
+     "word": "spread.",
+     "start": 21.045,
+     "end": 21.496
+    },
+    {
+     "word": "Historically,",
+     "start": 21.776,
+     "end": 22.475
+    },
+    {
+     "word": "banks",
+     "start": 22.601,
+     "end": 22.925
+    },
+    {
+     "word": "held",
+     "start": 22.938,
+     "end": 23.151
+    },
+    {
+     "word": "about",
+     "start": 23.163,
+     "end": 23.413
+    },
+    {
+     "word": "sixteen",
+     "start": 23.425,
+     "end": 23.938
+    },
+    {
+     "word": "dollars",
+     "start": 23.951,
+     "end": 24.375
+    },
+    {
+     "word": "for",
+     "start": 24.388,
+     "end": 24.563
+    },
+    {
+     "word": "every",
+     "start": 24.576,
+     "end": 24.826
+    },
+    {
+     "word": "one",
+     "start": 24.838,
+     "end": 25.125
+    },
+    {
+     "word": "hundred",
+     "start": 25.138,
+     "end": 25.488
+    },
+    {
+     "word": "dollars",
+     "start": 25.5,
+     "end": 25.888
+    },
+    {
+     "word": "deposited",
+     "start": 25.901,
+     "end": 26.526
+    },
+    {
+     "word": "as",
+     "start": 26.538,
+     "end": 26.713
+    },
+    {
+     "word": "reserves.",
+     "start": 26.725,
+     "end": 27.425
+    },
+    {
+     "word": "Those",
+     "start": 27.705,
+     "end": 27.967
+    },
+    {
+     "word": "cash",
+     "start": 27.98,
+     "end": 28.33
+    },
+    {
+     "word": "reserves",
+     "start": 28.342,
+     "end": 28.83
+    },
+    {
+     "word": "sat",
+     "start": 28.842,
+     "end": 29.092
+    },
+    {
+     "word": "safely",
+     "start": 29.105,
+     "end": 29.618
+    },
+    {
+     "word": "at",
+     "start": 29.63,
+     "end": 29.73
+    },
+    {
+     "word": "the",
+     "start": 29.743,
+     "end": 29.83
+    },
+    {
+     "word": "Federal",
+     "start": 29.843,
+     "end": 30.193
+    },
+    {
+     "word": "Reserve.",
+     "start": 30.205,
+     "end": 30.755
+    },
+    {
+     "word": "Since",
+     "start": 31.035,
+     "end": 31.373
+    },
+    {
+     "word": "March 2020",
+     "start": 31.386,
+     "end": 32.548
+    },
+    {
+     "word": "the",
+     "start": 32.668,
+     "end": 32.768
+    },
+    {
+     "word": "reserve",
+     "start": 32.781,
+     "end": 33.205
+    },
+    {
+     "word": "requirement",
+     "start": 33.218,
+     "end": 33.756
+    },
+    {
+     "word": "ratio",
+     "start": 33.768,
+     "end": 34.193
+    },
+    {
+     "word": "for",
+     "start": 34.205,
+     "end": 34.343
+    },
+    {
+     "word": "US",
+     "start": 34.355,
+     "end": 34.705
+    },
+    {
+     "word": "banks",
+     "start": 34.718,
+     "end": 35.105
+    },
+    {
+     "word": "was",
+     "start": 35.118,
+     "end": 35.293
+    },
+    {
+     "word": "reduced",
+     "start": 35.305,
+     "end": 35.693
+    },
+    {
+     "word": "to",
+     "start": 35.705,
+     "end": 35.768
+    },
+    {
+     "word": "zero",
+     "start": 35.781,
+     "end": 36.131
+    },
+    {
+     "word": "percent.",
+     "start": 36.143,
+     "end": 36.781
+    },
+    {
+     "word": "Banks",
+     "start": 37.061,
+     "end": 37.411
+    },
+    {
+     "word": "now",
+     "start": 37.424,
+     "end": 37.611
+    },
+    {
+     "word": "keep",
+     "start": 37.623,
+     "end": 37.899
+    },
+    {
+     "word": "nearly",
+     "start": 37.911,
+     "end": 38.348
+    },
+    {
+     "word": "all",
+     "start": 38.361,
+     "end": 38.636
+    },
+    {
+     "word": "deposited",
+     "start": 38.649,
+     "end": 39.261
+    },
+    {
+     "word": "cash",
+     "start": 39.274,
+     "end": 39.674
+    },
+    {
+     "word": "moving",
+     "start": 39.686,
+     "end": 40.074
+    },
+    {
+     "word": "outward.",
+     "start": 40.086,
+     "end": 40.461
+    },
+    {
+     "word": "That",
+     "start": 40.741,
+     "end": 40.979
+    },
+    {
+     "word": "profit",
+     "start": 40.991,
+     "end": 41.391
+    },
+    {
+     "word": "engine",
+     "start": 41.404,
+     "end": 41.704
+    },
+    {
+     "word": "turns",
+     "start": 41.717,
+     "end": 42.041
+    },
+    {
+     "word": "your",
+     "start": 42.054,
+     "end": 42.179
+    },
+    {
+     "word": "quiet",
+     "start": 42.192,
+     "end": 42.592
+    },
+    {
+     "word": "savings",
+     "start": 42.604,
+     "end": 43.079
+    },
+    {
+     "word": "account",
+     "start": 43.092,
+     "end": 43.504
+    },
+    {
+     "word": "into",
+     "start": 43.516,
+     "end": 43.779
+    },
+    {
+     "word": "a",
+     "start": 43.791,
+     "end": 43.842
+    },
+    {
+     "word": "corporate",
+     "start": 43.854,
+     "end": 44.279
+    },
+    {
+     "word": "asset.",
+     "start": 44.291,
+     "end": 44.829
+    }
+   ]
+  },
+  "voice": [
+   {
+    "id": "vo",
+    "src": "assets/voice.mp3",
+    "start": 0,
+    "volume": 1,
+    "gen": {
+     "tool": "edge-tts",
+     "voice": "en-US-SteffanNeural",
+     "rate": "+0%",
+     "text": "Zero point three eight percent is the average interest an American savings account pays. Most people picture their savings sitting safely inside a bank vault. In reality, banks immediately lend that deposited money out to borrowers. Those car loans charge borrowers around six percent interest. The financial gap between interest paid to savers and loans is called the spread. Historically, banks held about sixteen dollars for every one hundred dollars deposited as reserves. Those cash reserves sat safely at the Federal Reserve. Since March 2020, the reserve requirement ratio for US banks was reduced to zero percent. Banks now keep nearly all deposited cash moving outward. That profit engine turns your quiet savings account into a corporate asset."
+    }
+   }
+  ],
+  "music": [
+   {
+    "id": "m1",
+    "src": "library/music/clips/tech-pulse.mp3",
+    "start": 0,
+    "volume": 0.22,
+    "loop": true,
+    "fade_in": 0.5,
+    "fade_out": 1.0,
+    "duck": true,
+    "gen": {
+     "tool": "library",
+     "name": "tech-pulse"
+    },
+    "dips": [
+     [
+      29.84,
+      31.09
+     ],
+     [
+      39.54,
+      40.79
+     ]
+    ]
+   }
+  ],
+  "sfx": [
+   {
+    "id": "gs1",
+    "src": "library/sfx/gen/pop.wav",
+    "at": 9.61,
+    "volume": 0.3,
+    "anchor": "v3",
+    "offset": 0.52
+   },
+   {
+    "id": "gs2",
+    "src": "library/sfx/clips/hit-low-discord-leave.mp3",
+    "at": 31.035,
+    "volume": 0.323,
+    "anchor": "v8",
+    "offset": 0.0
+   },
+   {
+    "id": "gs3",
+    "src": "library/sfx/clips/hit-low-discord-leave.mp3",
+    "at": 40.741,
+    "volume": 0.323,
+    "anchor": "v10",
+    "offset": 0.0
+   },
+   {
+    "id": "gs4",
+    "src": "library/sfx/clips/pop-reveal.mp3",
+    "at": 41.26,
+    "volume": 0.255,
+    "anchor": "v10",
+    "offset": 0.52
+   }
+  ],
+  "overlays": [],
+  "layers": [
+   {
+    "id": "ly1",
+    "kind": "color-wash",
+    "anchor": "v1",
+    "delay": 0.0,
+    "start": 0.0,
+    "end": 5.07,
+    "opacity": 0.15,
+    "seed": 0.87
+   },
+   {
+    "id": "ly2",
+    "kind": "illustration",
+    "anchor": "v3",
+    "delay": 0.4,
+    "start": 9.49,
+    "end": 13.46,
+    "asset": "bank",
+    "x": 0.8,
+    "y": 0.2,
+    "w": 0.3,
+    "keyframes": [
+     {
+      "t": 0,
+      "values": {
+       "opacity": 0,
+       "scale": 0.92
+      },
+      "ease": "out-quint"
+     },
+     {
+      "t": 0.43,
+      "values": {
+       "opacity": 1,
+       "scale": 1
+      },
+      "ease": "linear"
+     },
+     {
+      "t": 3.71,
+      "values": {
+       "opacity": 1,
+       "scale": 1
+      },
+      "ease": "in-cubic"
+     },
+     {
+      "t": 3.97,
+      "values": {
+       "opacity": 0,
+       "scale": 0.97
+      }
+     }
+    ]
+   },
+   {
+    "id": "ly3",
+    "kind": "kinetic",
+    "anchor": "v8",
+    "delay": 0.2,
+    "start": 31.23,
+    "end": 37.01,
+    "text": "2020",
+    "y": 0.14,
+    "keyframes": [
+     {
+      "t": 0,
+      "values": {
+       "opacity": 0,
+       "scale": 0.92
+      },
+      "ease": "out-cubic"
+     },
+     {
+      "t": 0.51,
+      "values": {
+       "opacity": 1,
+       "scale": 1
+      },
+      "ease": "linear"
+     },
+     {
+      "t": 5.45,
+      "values": {
+       "opacity": 1,
+       "scale": 1
+      },
+      "ease": "in-cubic"
+     },
+     {
+      "t": 5.78,
+      "values": {
+       "opacity": 0,
+       "scale": 0.97
+      }
+     }
+    ]
+   },
+   {
+    "id": "ly4",
+    "kind": "draw-line",
+    "anchor": "v8",
+    "delay": 0.7,
+    "start": 31.73,
+    "end": 37.01,
+    "shape": "underline",
+    "x": 0.2,
+    "y": 0.21,
+    "w": 0.6,
+    "keyframes": [
+     {
+      "t": 0,
+      "values": {
+       "opacity": 0,
+       "scale": 0.92
+      },
+      "ease": "out-cubic"
+     },
+     {
+      "t": 0.42,
+      "values": {
+       "opacity": 1,
+       "scale": 1
+      },
+      "ease": "linear"
+     },
+     {
+      "t": 4.95,
+      "values": {
+       "opacity": 1,
+       "scale": 1
+      },
+      "ease": "in-cubic"
+     },
+     {
+      "t": 5.28,
+      "values": {
+       "opacity": 0,
+       "scale": 0.97
+      }
+     }
+    ]
+   },
+   {
+    "id": "ly5",
+    "kind": "illustration",
+    "anchor": "v10",
+    "delay": 0.4,
+    "start": 41.14,
+    "end": 45.72,
+    "asset": "chart-up",
+    "x": 0.2,
+    "y": 0.2,
+    "w": 0.3,
+    "keyframes": [
+     {
+      "t": 0,
+      "values": {
+       "opacity": 0,
+       "scale": 0.92
+      },
+      "ease": "out-cubic"
+     },
+     {
+      "t": 0.53,
+      "values": {
+       "opacity": 1,
+       "scale": 1
+      },
+      "ease": "linear"
+     },
+     {
+      "t": 4.26,
+      "values": {
+       "opacity": 1,
+       "scale": 1
+      },
+      "ease": "in-cubic"
+     },
+     {
+      "t": 4.58,
+      "values": {
+       "opacity": 0,
+       "scale": 0.97
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "meta": {
+  "created": 1796944163564,
+  "updated": 1796944163578,
+  "topic": "how banks money from your savings",
+  "hook": "Zero point three eight percent is the average interest an American savings account pays.",
+  "image_style": "clean flat vector illustration, bold simple shapes, dark background, high contrast",
+  "format": "landscape",
+  "assets_release": "project-how-banks-profit-off-your-cash-mxi63ccn",
+  "spec": {
+   "accent": "#FFD43B",
+   "allow_plain": false,
+   "brand_url": "",
+   "canvas": "16:9",
+   "category": "explainer",
+   "format": "landscape",
+   "fps": 30,
+   "gemini_images": false,
+   "hook": "Zero point three eight percent is the average interest an American savings account pays.",
+   "music": "tech-pulse",
+   "project_id": "how-banks-profit-off-your-cash-mxi63ccn",
+   "style": "clean flat vector illustration, bold simple shapes, dark background, high contrast",
+   "style_preset": "motion-explainer",
+   "title": "How Banks Profit Off Your Cash",
+   "topic": "how banks money from your savings",
+   "voice": "en-US-SteffanNeural",
+   "user_assets": [],
+   "treatment": {
+    "structures": [
+     {
+      "name": "The Vanishing Vault (Myth vs Reality)",
+      "outline": "Begins with the psychological comfort of static money resting in a safe, systematically peels back vault walls to reveal outbound loan turbines, and turns when the regulatory safety net hits zero percent, ending with the bank standing tall on the saver's dime."
+     },
+     {
+      "name": "The Velocity Circuit (Single Continuous Journey)",
+      "outline": "Follows a single green dollar token from the moment it is deposited, watching it get instantly cloned and routed into outward vehicle loans, ending with the exhausted original token earning pennies while the clones generate fortunes."
+     },
+     {
+      "name": "The Widening Chasm (Geometric Scale)",
+      "outline": "Uses a split screen balance-meter comparing 0.38% against 6.00%, where the visual chasm expands and cracks the bank floor until the historical 16% safety pillar dissolves entirely."
+     }
+    ],
+    "chosen": "The Vanishing Vault (Myth vs Reality)",
+    "why": "It directly subverts the viewer's common mental model of banking as storage, transforming a static safe into an aggressive lending engine and delivering the sharpest visual contrast against a dark background.",
+    "logline": "A saver's belief in a secure, static bank vault is dismantled into a zero-reserve loan machine that turns personal savings into institutional leverage.",
+    "shots": [
+     {
+      "i": 1,
+      "framing": "close",
+      "camera": "push",
+      "why": "Push slowly into an isolated glowing number '0.38%' on an obsidian background to establish the insultingly small return and hook viewer curiosity within three seconds."
+     },
+     {
+      "i": 2,
+      "framing": "wide",
+      "camera": "pull",
+      "why": "Pull back to reveal the romanticized myth: a heavy, impenetrable bank vault cradling a single solitary gold coin in complete stillness."
+     },
+     {
+      "i": 3,
+      "framing": "medium",
+      "camera": "pan",
+      "why": "Pan sideways as the rear vault wall slides open into darkness, revealing high-speed mechanical conveyors sweeping deposited money outward."
+     },
+     {
+      "i": 4,
+      "framing": "full",
+      "camera": "track",
+      "why": "Track alongside a sleek neon line-art car driving along an outbound pipeline, stamped with an aggressive glowing '6.00%' interest rate tag."
+     },
+     {
+      "i": 5,
+      "framing": "wide",
+      "camera": "crane",
+      "why": "Crane vertically upward to emphasize the towering visual chasm between the microscopic 0.38% base floor and the massive 6.00% loan peak, defining the spread."
+     },
+     {
+      "i": 6,
+      "framing": "medium",
+      "camera": "hold",
+      "why": "Hold static on a neat 100-tile grid where 16 cyan tiles sit segregated behind an old reinforced security gate, demonstrating historical reserve norms."
+     },
+     {
+      "i": 7,
+      "framing": "full",
+      "camera": "push",
+      "why": "Push forward into the imposing geometric silhouette of the Federal Reserve dome holding those reserve vaults under lock and key."
+     },
+     {
+      "i": 8,
+      "framing": "insert",
+      "camera": "zoom",
+      "why": "Snap zoom onto a digital ledger readout collapsing from historical numbers directly to a stark, unblinking '0.00%', delivering the structural turn."
+     },
+     {
+      "i": 9,
+      "framing": "wide",
+      "camera": "pan",
+      "why": "Pan dynamically across a web of multi-directional pipes pulsing with neon cash, showing zero percent held back and total outward capital velocity."
+     },
+     {
+      "i": 10,
+      "framing": "close",
+      "camera": "pull",
+      "why": "Pull out from the identical 0.38% coin from shot 1, echoing the opening but revealing it trapped deep inside the foundation of a colossal corporate banking monolith."
+     }
+    ],
+    "silences": [
+     {
+      "before_beat": 8,
+      "why": "A sudden halt in ambient sound right before the March 2020 regulatory pivot makes the drop to zero percent feel sudden, stark, and consequential."
+     },
+     {
+      "before_beat": 10,
+      "why": "A clean pause before the final beat allows the scale of the money-flow diagram to settle before framing the viewer's savings as pure corporate leverage."
+     }
+    ]
+   }
+  },
+  "renders": [],
+  "director": [
+   "Directing style: cold-open (opens quiet and lets the picture speak).",
+   "Beat 1 (\"Zero point three eight percent is t...\"): a quiet open. No hook text, the picture and the voice carry it.",
+   "Beat 3 (\"In reality, banks immediately lend ...\"): a \"bank\" illustration builds itself on the right after the words land.",
+   "Beat 8 (\"Since March 2020, the reserve requi...\"): 2020 goes big in the top band with an underline, clear of the subject.",
+   "Beat 10 (\"That profit engine turns your quiet...\"): a \"chart-up\" illustration builds itself on the left after the words land.",
+   "Left 6 beat(s) clean on purpose: no random lines, no map lines, nothing over a face.",
+   "Curves: entrance out-cubic x3, entrance out-quint x1; 1 layer(s) left alone (washes, short layers, or script-set motion)."
+  ],
+  "camera": [
+   "Beat 4: truck (treatment: Track alongside a sleek neon line-art car driving along an outbound pipeline, stamped with an aggressive glowi)."
+  ],
+  "treatment": {
+   "chosen": "The Vanishing Vault (Myth vs Reality)",
+   "logline": "A saver's belief in a secure, static bank vault is dismantled into a zero-reserve loan machine that turns personal savings into institutional leverage.",
+   "shots": [
+    {
+     "i": 1,
+     "framing": "close",
+     "camera": "push",
+     "why": "Push slowly into an isolated glowing number '0.38%' on an obsidian background to establish the insultingly small return and hook viewer curiosity within three seconds."
+    },
+    {
+     "i": 2,
+     "framing": "wide",
+     "camera": "pull",
+     "why": "Pull back to reveal the romanticized myth: a heavy, impenetrable bank vault cradling a single solitary gold coin in complete stillness."
+    },
+    {
+     "i": 3,
+     "framing": "medium",
+     "camera": "pan",
+     "why": "Pan sideways as the rear vault wall slides open into darkness, revealing high-speed mechanical conveyors sweeping deposited money outward."
+    },
+    {
+     "i": 4,
+     "framing": "full",
+     "camera": "track",
+     "why": "Track alongside a sleek neon line-art car driving along an outbound pipeline, stamped with an aggressive glowing '6.00%' interest rate tag."
+    },
+    {
+     "i": 5,
+     "framing": "wide",
+     "camera": "crane",
+     "why": "Crane vertically upward to emphasize the towering visual chasm between the microscopic 0.38% base floor and the massive 6.00% loan peak, defining the spread."
+    },
+    {
+     "i": 6,
+     "framing": "medium",
+     "camera": "hold",
+     "why": "Hold static on a neat 100-tile grid where 16 cyan tiles sit segregated behind an old reinforced security gate, demonstrating historical reserve norms."
+    },
+    {
+     "i": 7,
+     "framing": "full",
+     "camera": "push",
+     "why": "Push forward into the imposing geometric silhouette of the Federal Reserve dome holding those reserve vaults under lock and key."
+    },
+    {
+     "i": 8,
+     "framing": "insert",
+     "camera": "zoom",
+     "why": "Snap zoom onto a digital ledger readout collapsing from historical numbers directly to a stark, unblinking '0.00%', delivering the structural turn."
+    },
+    {
+     "i": 9,
+     "framing": "wide",
+     "camera": "pan",
+     "why": "Pan dynamically across a web of multi-directional pipes pulsing with neon cash, showing zero percent held back and total outward capital velocity."
+    },
+    {
+     "i": 10,
+     "framing": "close",
+     "camera": "pull",
+     "why": "Pull out from the identical 0.38% coin from shot 1, echoing the opening but revealing it trapped deep inside the foundation of a colossal corporate banking monolith."
+    }
+   ],
+   "silences": [
+    {
+     "before_beat": 8,
+     "why": "A sudden halt in ambient sound right before the March 2020 regulatory pivot makes the drop to zero percent feel sudden, stark, and consequential."
+    },
+    {
+     "before_beat": 10,
+     "why": "A clean pause before the final beat allows the scale of the money-flow diagram to settle before framing the viewer's savings as pure corporate leverage."
+    }
+   ]
+  },
+  "identify": {
+   "clips": {},
+   "retried": [],
+   "summary": "0 of 0 pictures clean"
+  },
+  "qa": [],
+  "sound": "4 effects: hit_low, pop"
+ }
+}
