@@ -1,0 +1,23 @@
+{
+  "title": "Where does your money go?",
+  "segments": [
+    {"type": "explainer_hook", "big_text": "$1,000", "sub_text": "you deposit it", "node_label": "BANK VAULT",
+     "doubt": "just sitting there?", "stamp": "IT DOESN'T SIT.",
+     "captions": [{"t0": 0.2, "t1": 2.4, "text": "You put $1,000 in the bank."},
+                  {"t0": 2.4, "t1": 4.0, "text": "It feels like it just sits there."},
+                  {"t0": 4.0, "t1": 6.0, "text": "It doesn't."}]},
+    {"type": "retro_bank", "amount": 1000, "loan_rate": 7, "save_rate": 1,
+     "stage_label": "STAGE 2: THE BANK", "slam": "THE BIG BANK", "borrower": "BORROWER"},
+    {"type": "explainer_flow", "title": "THE SPREAD", "subtitle": "how the bank makes its money",
+     "nodes": [{"title": "YOU", "sub": "saver"}, {"title": "BANK", "sub": "middleman"}, {"title": "BORROWER", "sub": "needs a loan"}],
+     "top_labels": ["deposit $1,000", "loan $1,000"],
+     "bottom_labels": [{"text": "1% = $10 / yr", "color": "yellow"}, {"text": "7% = $70 / yr", "color": "green"}],
+     "highlight": "BANK KEEPS $60", "aphorism": "Your deposit is the bank's inventory.",
+     "footnote": "illustrative rates. real rates vary; costs and defaults ignored.",
+     "captions": [{"t0": 0.3, "t1": 3.5, "text": "On $1,000: you earn $10 a year."},
+                  {"t0": 3.5, "t1": 6.5, "text": "The bank earns $70 on the same money."},
+                  {"t0": 6.5, "t1": 9.5, "text": "That gap is how banks make money."}]},
+    {"type": "endcard", "big": "PART 2", "line": "WHERE SHOULD YOUR MONEY GO?", "cta": "SAVE THIS  +  FOLLOW",
+     "captions": [{"t0": 0.0, "t1": 3.5, "text": "Part two: where your money should go."}]}
+  ]
+}

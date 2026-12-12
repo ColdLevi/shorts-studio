@@ -1,0 +1,5 @@
+{"title": "Why starting early matters", "segments": [
+ {"type": "explainer_hook", "big_text": "$1,000", "sub_text": "just sits at 7% a year", "node_label": "TIME", "doubt": "how big can it get?", "stamp": "BIGGER THAN YOU THINK."},
+ {"type": "retro_compound", "amount": 1000, "rate": 7, "years": 30, "stage_label": "STAGE 3: TIME", "slam": "COMPOUNDING"},
+ {"type": "endcard", "big": "PART 3", "line": "START EARLY, START SMALL", "cta": "SAVE THIS  +  FOLLOW"}
+]}

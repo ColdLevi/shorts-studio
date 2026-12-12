@@ -1,0 +1,83 @@
+name: Finance video (from Shorts Studio bot)
+# Telegram bot: /finance <topic>  ->  repository_dispatch "finance-video"  ->  16:9 explainer in your chat.
+# Manual: Actions tab -> finance-video -> Run workflow (the workflow must be on main).
+on:
+  repository_dispatch:
+    types: [finance-video]
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: "What the video is about (add 'use remotion' / 'use hyperframes' to ask for those engines)"
+        required: true
+        type: string
+      chat_id:
+        description: "Telegram chat id (blank = default chat)"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install
+        run: pip install -q -r tools/finance/requirements.txt
+
+      - name: Write the spec and render
+        env:
+          FIN_TOPIC: ${{ github.event.inputs.topic || github.event.client_payload.topic }}
+          PROXY_URL: ${{ secrets.PROXY_URL }}
+          PROXY_KEY: ${{ secrets.PROXY_KEY }}
+        run: python3 tools/finance/run.py
+
+      - name: Send video to Telegram
+        if: success()
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          CHAT: ${{ github.event.inputs.chat_id || github.event.client_payload.chat_id || secrets.CHAT_ID }}
+        run: |
+          curl -sS --fail-with-body \
+            --form-string chat_id="$CHAT" -F video=@fin-out/final.mp4 \
+            -F supports_streaming=true -F width=1280 -F height=720 \
+            --form-string caption="$(head -c 400 fin-out/caption.txt)" \
+            "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendVideo"
+
+      - name: Upload debug files
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          retention-days: 1
+          name: finance-debug
+          if-no-files-found: ignore
+          path: |
+            fin-out/spec.json
+            fin-out/summary.json
+
+  report-failure:
+    needs: make
+    if: always() && needs.make.result != 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Report failure to Telegram
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          CHAT: ${{ github.event.inputs.chat_id || github.event.client_payload.chat_id || secrets.CHAT_ID }}
+          RESULT: ${{ needs.make.result }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          curl -sS --fail-with-body \
+            --data-urlencode chat_id="$CHAT" \
+            --data-urlencode "text=Finance video failed ($RESULT). Details: $RUN_URL" \
+            "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage"
