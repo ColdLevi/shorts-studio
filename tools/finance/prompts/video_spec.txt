@@ -9,7 +9,7 @@ SEGMENT TEMPLATES (fixed durations). Use 2 to 6 segments. Start with explainer_h
 - explainer_flow (9.5s): a 3-node diagram. title (<=18), subtitle (<=48), nodes [{title<=8, sub<=16} x3], top_labels [a<=15, b<=15] (arrow labels, left-to-right money flow), bottom_labels [{text<=16, color: yellow|green|white|red} x2] (return-flow labels), highlight (<=15, the key takeaway number/phrase), aphorism (<=50, one quotable line), footnote (<=70).
 - endcard (3.5s): big (<=8), line (<=30), cta (<=30).
 
-CAPTIONS: every segment may include "captions": [{"t0":sec,"t1":sec,"text":<=70 chars}] with times relative to the segment start (inside its duration). They are the narration, shown as subtitles. Give explainer_hook, explainer_flow and endcard captions. Short, spoken sentences. 2 to 4 per segment.
+CAPTIONS = THE VOICE-OVER. Every segment, including the retro ones, gets "captions": [{"t0":sec,"t1":sec,"text":<=70 chars}]. They are read aloud by a narrator and shown as subtitles; the timing is adjusted to the speech, so just keep them in order. Write natural spoken sentences, 5 to 14 words each, 2 to 4 per segment. A narrator speaks about 2.6 words a second, so budget the TOTAL words per segment: explainer_hook up to 15, retro_bank up to 36, retro_compound up to 30, explainer_flow up to 24, endcard up to 8. Write numbers the way you would say them ("one thousand dollars" can stay "$1,000"). Never put emoji or symbols in captions.
 
 RULES
 - Educational only. No investment advice, no promises of returns, no "you should buy X".

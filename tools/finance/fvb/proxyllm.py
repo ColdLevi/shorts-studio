@@ -29,15 +29,28 @@ def extract_json(s):
     if a < 0 or b <= a: raise ValueError('no JSON object found')
     return json.loads(s[a:b + 1])
 
-def make_spec(topic, retries=2):
+RETRO_BLOCK = '''
+
+RETRO FINANCE MODE (the viewer asked for the retro pixel-art style). Rules for this video:
+- Build it as: explainer_hook, then one or two retro scenes, then optionally explainer_flow, then endcard.
+- You MUST include at least one retro scene. Use retro_bank for stories about banks, deposits, loans, savings rates, how banks make money. Use retro_compound for compound interest, starting early, time, investing for the long run. If the topic fits neither exactly, pick the nearest one and choose numbers that illustrate the topic.
+- At least half of the total runtime must be retro scenes. Keep the narration consistent with the numbers on screen.
+'''
+
+def has_retro(spec):
+    return any(str(sg.get('type', '')).startswith('retro') for sg in (spec.get('segments') or []) if isinstance(sg, dict))
+
+def make_spec(topic, retries=2, style=None):
     """Ask the model for a spec; validate with the renderer's own checks and let it repair errors."""
-    system = (ROOT / 'prompts' / 'video_spec.txt').read_text()
+    system = (ROOT / 'prompts' / 'video_spec.txt').read_text() + (RETRO_BLOCK if style == 'retro' else '')
     msgs = [{'role': 'system', 'content': system}, {'role': 'user', 'content': f'Topic: {topic[:300]}'}]
     last = None
     for _ in range(retries + 1):
         out = _chat(msgs)
         try:
-            spec = extract_json(out); normalize_spec(spec); return spec
+            spec = extract_json(out); normalize_spec(spec)
+            if style == 'retro' and not has_retro(spec): raise ValueError('retro finance needs at least one retro_bank or retro_compound scene')
+            return spec
         except (ValueError, SpecError) as e:
             last = e
             msgs += [{'role': 'assistant', 'content': out}, {'role': 'user', 'content': f'That spec was invalid: {e}. Return the corrected JSON object only.'}]

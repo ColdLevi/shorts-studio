@@ -10,6 +10,12 @@ on:
         description: "What the video is about (add 'use remotion' / 'use hyperframes' to ask for those engines)"
         required: true
         type: string
+      style:
+        description: "auto = AI picks the scenes, retro = the pixel-art Professor look"
+        required: false
+        default: auto
+        type: choice
+        options: [auto, retro]
       chat_id:
         description: "Telegram chat id (blank = default chat)"
         required: false
@@ -39,6 +45,8 @@ jobs:
           FIN_TOPIC: ${{ github.event.inputs.topic || github.event.client_payload.topic }}
           PROXY_URL: ${{ secrets.PROXY_URL }}
           PROXY_KEY: ${{ secrets.PROXY_KEY }}
+          FIN_VOICE: ${{ vars.FIN_VOICE }}
+          FIN_STYLE: ${{ github.event.inputs.style || github.event.client_payload.style }}
         run: python3 tools/finance/run.py
 
       - name: Send video to Telegram

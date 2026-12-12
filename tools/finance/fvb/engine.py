@@ -25,6 +25,7 @@ def _caps(raw, dur, defaults):
     caps = raw if isinstance(raw, list) and raw else defaults
     out = []
     for c in caps[:6]:
+        if isinstance(c, (list, tuple)) and len(c) == 3: c = {'t0': c[0], 't1': c[1], 'text': c[2]}   # already-normalised form, so normalising twice is safe
         if not isinstance(c, dict): continue
         t0, t1 = _num(c.get('t0'), 0, dur, 0), _num(c.get('t1'), 0, dur, dur)
         txt = _s(c.get('text'), 70)
@@ -87,11 +88,36 @@ def normalize_spec(spec):
 def _pixelate(im, b):
     return im if b <= 1 else im.resize((OW//b, OH//b), Image.BOX).resize((OW, OH), Image.NEAREST)
 
-_CAPF = ImageFont.truetype(ex.MONO, 30)
+_CAPF = ImageFont.truetype(ex.MONO, 34)
+def _wrap(words, maxw):
+    lines, w = [[]], 0
+    for wd in words:
+        ww = _CAPF.getlength(wd + ' ')
+        if w + ww > maxw and lines[-1]: lines.append([]); w = 0
+        lines[-1].append(wd); w += ww
+    return lines
+
 def _caption(im, caps, local):
+    """Word-by-word captions: spoken words white, current word on a yellow box, coming words grey."""
     for a, b, s in caps:
-        if a <= local < b:
-            ImageDraw.Draw(im).text((OW//2, 600), s, font=_CAPF, fill=(255, 255, 255), anchor='mm', stroke_width=5, stroke_fill=(0, 0, 0))
+        if not (a <= local < b): continue
+        words = s.split()
+        if not words: continue
+        d = ImageDraw.Draw(im); wts = [len(w) + 1 for w in words]; tot = sum(wts); p = (local - a) / max(.01, b - a)
+        act, acc = len(words) - 1, 0
+        for i, wt in enumerate(wts):
+            if p < (acc + wt) / tot: act = i; break
+            acc += wt
+        lines = _wrap(words, OW - 140); lh = 52; y0 = 600 - (len(lines) - 1) * lh // 2; idx = 0
+        for li, ln in enumerate(lines):
+            tw = sum(_CAPF.getlength(w + ' ') for w in ln) - _CAPF.getlength(' '); x = (OW - tw) / 2; y = y0 + li * lh
+            for w in ln:
+                wl = _CAPF.getlength(w)
+                if idx == act:
+                    d.rounded_rectangle([x - 9, y - 27, x + wl + 9, y + 27], 9, fill=(255, 204, 0)); d.text((x, y), w, font=_CAPF, fill=(0, 0, 0), anchor='lm')
+                else:
+                    d.text((x, y), w, font=_CAPF, fill=(255, 255, 255) if idx < act else (185, 185, 185), anchor='lm', stroke_width=5, stroke_fill=(0, 0, 0))
+                x += _CAPF.getlength(w + ' '); idx += 1
     return im
 
 def _ffmpeg():
