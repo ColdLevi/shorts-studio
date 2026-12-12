@@ -1,0 +1,1362 @@
+{
+ "schema": "shorts-studio/timeline@1",
+ "id": "how-banks-profit-from-your-savings-mxjnsnns",
+ "rev": 1,
+ "title": "How Banks Profit From Your Savings",
+ "duration": 49.93,
+ "canvas": {
+  "width": 1920,
+  "height": 1080,
+  "fps": 30
+ },
+ "style": {
+  "caption": {
+   "preset": "neon",
+   "font": "Rubik Mono One",
+   "weight": 400
+  },
+  "transition": {
+   "type": "blur",
+   "duration": 0.3
+  },
+  "motion": "kenburns",
+  "recipe": "retro-vhs",
+  "transitions": [
+   "blur",
+   "flash",
+   "slide-left",
+   "cut"
+  ],
+  "fx": {
+   "texture": "vhs",
+   "jitter": 2
+  },
+  "gfx": {
+   "scanlines": 0.4,
+   "grain": 0.16,
+   "chroma": 5,
+   "barrel": 0.08,
+   "vignette": 0.6
+  },
+  "backdrop": "grid",
+  "grade": "saturate(1.35) contrast(1.12) hue-rotate(-8deg)",
+  "font": "Rubik Mono One",
+  "preset": "retro-vhs",
+  "accent": "#FFD43B"
+ },
+ "tracks": {
+  "visuals": [
+   {
+    "id": "v1",
+    "start": 0.0,
+    "end": 5.445,
+    "narration": "Ten thousand dollars sitting in a traditional savings account earns a tiny fraction of a percent.",
+    "kind": "image",
+    "src": "assets/img_01.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "1980s retro photo, VHS tape look, neon colours, film grain, a close-up of a bank ledger showing a tiny interest rate under harsh fluorescent lights, no text, no letters, no numbers, no writing, no logos"
+    },
+    "w": 1360,
+    "h": 768,
+    "hash": "306089f49515",
+    "cam": {
+     "move": "push-in",
+     "amp": 0.68,
+     "dir": -1
+    }
+   },
+   {
+    "id": "v2",
+    "start": 5.445,
+    "end": 8.577,
+    "narration": "People think a savings deposit sits quietly in a vault,",
+    "kind": "image",
+    "src": "assets/img_02.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "1980s retro photo, VHS tape look, neon colours, film grain, a metal vault door standing open in a dark neon-lit bank basement, no text, no letters, no numbers, no writing, no logos"
+    },
+    "w": 1360,
+    "h": 768,
+    "hash": "f2288cde140f",
+    "cam": {
+     "move": "hold",
+     "amp": 0.57,
+     "dir": 1,
+     "wobble": 0
+    },
+    "transition": {
+     "type": "push-through",
+     "duration": 0.45
+    }
+   },
+   {
+    "id": "v3",
+    "start": 8.577,
+    "end": 11.109,
+    "narration": "but banks immediately lend those funds out.",
+    "kind": "image",
+    "src": "assets/img_02.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "1980s retro photo, VHS tape look, neon colours, film grain, a metal vault door standing open in a dark neon-lit bank basement, no text, no letters, no numbers, no writing, no logos"
+    },
+    "w": 1360,
+    "h": 768,
+    "hash": "f2288cde140f",
+    "cam": {
+     "move": "drift",
+     "amp": 0.51,
+     "dir": -1
+    },
+    "transition": {
+     "type": "settle",
+     "duration": 0.22
+    }
+   },
+   {
+    "id": "v4",
+    "start": 11.109,
+    "end": 13.902,
+    "narration": "Borrowers take out auto loans, home loans,",
+    "kind": "image",
+    "src": "assets/img_03.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "1980s retro photo, VHS tape look, neon colours, film grain, a glowing neon of a suburban house and car over a loan application desk, no text, no letters, no numbers, no writing, no logos"
+    },
+    "w": 1360,
+    "h": 768,
+    "hash": "32b7543f6912",
+    "cam": {
+     "move": "truck",
+     "amp": 0.54,
+     "dir": 1
+    },
+    "transition": {
+     "type": "carry-right",
+     "duration": 0.4
+    }
+   },
+   {
+    "id": "v5",
+    "start": 13.902,
+    "end": 17.097,
+    "narration": "and personal credit funded by those exact deposits.",
+    "kind": "image",
+    "src": "assets/img_03.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "1980s retro photo, VHS tape look, neon colours, film grain, a glowing neon of a suburban house and car over a loan application desk, no text, no letters, no numbers, no writing, no logos"
+    },
+    "w": 1360,
+    "h": 768,
+    "hash": "32b7543f6912",
+    "cam": {
+     "move": "push-in",
+     "amp": 0.58,
+     "dir": -1
+    },
+    "transition": {
+     "type": "settle",
+     "duration": 0.22
+    }
+   },
+   {
+    "id": "v6",
+    "start": 17.097,
+    "end": 21.802,
+    "narration": "Banks generate profit from the margin between loan interest and deposit interest.",
+    "kind": "image",
+    "src": "assets/img_04.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "1980s retro photo, VHS tape look, neon colours, film grain, a glowing dual currency ticker glowing on a dark brick wall, no text, no letters, no numbers, no writing, no logos"
+    },
+    "w": 1360,
+    "h": 768,
+    "hash": "1a0f21c75aa5",
+    "cam": {
+     "move": "drift",
+     "amp": 0.68,
+     "dir": 1
+    },
+    "transition": {
+     "type": "push-through",
+     "duration": 0.45
+    }
+   },
+   {
+    "id": "v7",
+    "start": 21.802,
+    "end": 26.955,
+    "narration": "In nineteen seventy-one, the dollar international convertibility into gold was suspended.",
+    "kind": "image",
+    "src": "assets/img_05.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "1980s retro photo, VHS tape look, neon colours, film grain, a heavy gold bullion bar resting on a dark glass table under red neon, no text, no letters, no numbers, no writing, no logos"
+    },
+    "w": 1360,
+    "h": 768,
+    "hash": "31f01d2516d8",
+    "cam": {
+     "move": "hold",
+     "amp": 0.68,
+     "dir": -1,
+     "wobble": 0
+    },
+    "transition": {
+     "type": "carry-left",
+     "duration": 0.4
+    }
+   },
+   {
+    "id": "v8",
+    "start": 26.955,
+    "end": 32.673,
+    "narration": "Savers receive low returns while financial institutions collect higher rates from active borrowers.",
+    "kind": "image",
+    "src": "assets/img_06.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "1980s retro photo, VHS tape look, neon colours, film grain, a vintage calculator resting on a wooden desk next to a stack of bank statements, no text, no letters, no numbers, no writing, no logos"
+    },
+    "w": 1360,
+    "h": 768,
+    "hash": "316d5aac8673",
+    "cam": {
+     "move": "drift",
+     "amp": 0.68,
+     "dir": 1
+    },
+    "transition": {
+     "type": "settle",
+     "duration": 0.5
+    }
+   },
+   {
+    "id": "v9",
+    "start": 32.673,
+    "end": 38.541,
+    "narration": "Modern monetary systems operate by using customer balances to finance everyday commercial credit.",
+    "kind": "image",
+    "src": "assets/img_07.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "1980s retro photo, VHS tape look, neon colours, film grain, a retro computer monitor displaying glowing account balances in a dark room, no text, no letters, no numbers, no writing, no logos"
+    },
+    "w": 1360,
+    "h": 768,
+    "hash": "0ec4d8e10d54",
+    "cam": {
+     "move": "truck",
+     "amp": 0.68,
+     "dir": -1
+    },
+    "transition": {
+     "type": "settle",
+     "duration": 0.5
+    }
+   },
+   {
+    "id": "v10",
+    "start": 38.541,
+    "end": 41.345,
+    "narration": "Your account balance exists as a digital entry",
+    "kind": "image",
+    "src": "assets/img_08.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "1980s retro photo, VHS tape look, neon colours, film grain, a digital keypad glowing green on a secure teller window, no text, no letters, no numbers, no writing, no logos"
+    },
+    "w": 1360,
+    "h": 768,
+    "hash": "d3d9c24edbd9",
+    "cam": {
+     "move": "push-in",
+     "amp": 0.54,
+     "dir": 1
+    },
+    "transition": {
+     "type": "carry-right",
+     "duration": 0.4
+    }
+   },
+   {
+    "id": "v11",
+    "start": 41.345,
+    "end": 43.627,
+    "narration": "while physical cash remains scarce.",
+    "kind": "image",
+    "src": "assets/img_08.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "1980s retro photo, VHS tape look, neon colours, film grain, a digital keypad glowing green on a secure teller window, no text, no letters, no numbers, no writing, no logos"
+    },
+    "w": 1360,
+    "h": 768,
+    "hash": "d3d9c24edbd9",
+    "cam": {
+     "move": "pull-out",
+     "amp": 0.49,
+     "dir": -1
+    },
+    "transition": {
+     "type": "settle",
+     "duration": 0.22
+    }
+   },
+   {
+    "id": "v12",
+    "start": 43.627,
+    "end": 47.074,
+    "narration": "Every deposit fuels the broader cycle of consumer debt",
+    "kind": "image",
+    "src": "assets/img_09.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "1980s retro photo, VHS tape look, neon colours, film grain, a neon street reflecting off a wet asphalt road outside a corporate bank, no text, no letters, no numbers, no writing, no logos"
+    },
+    "w": 1360,
+    "h": 768,
+    "hash": "7e22d12c1045",
+    "cam": {
+     "move": "drift",
+     "amp": 0.61,
+     "dir": 1
+    },
+    "transition": {
+     "type": "settle",
+     "duration": 0.5
+    }
+   },
+   {
+    "id": "v13",
+    "start": 47.074,
+    "end": 49.128,
+    "narration": "and corporate lending.",
+    "kind": "image",
+    "src": "assets/img_09.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "1980s retro photo, VHS tape look, neon colours, film grain, a neon street reflecting off a wet asphalt road outside a corporate bank, no text, no letters, no numbers, no writing, no logos"
+    },
+    "w": 1360,
+    "h": 768,
+    "hash": "7e22d12c1045",
+    "cam": {
+     "move": "push-in",
+     "amp": 0.46,
+     "dir": -1
+    },
+    "transition": {
+     "type": "settle",
+     "duration": 0.22
+    }
+   }
+  ],
+  "captions": {
+   "enabled": true,
+   "words": [
+    {
+     "word": "Ten",
+     "start": 0.1,
+     "end": 0.35
+    },
+    {
+     "word": "thousand",
+     "start": 0.362,
+     "end": 0.775
+    },
+    {
+     "word": "dollars",
+     "start": 0.787,
+     "end": 1.163
+    },
+    {
+     "word": "sitting",
+     "start": 1.175,
+     "end": 1.475
+    },
+    {
+     "word": "in",
+     "start": 1.488,
+     "end": 1.587
+    },
+    {
+     "word": "a",
+     "start": 1.6,
+     "end": 1.65
+    },
+    {
+     "word": "traditional",
+     "start": 1.663,
+     "end": 2.2
+    },
+    {
+     "word": "savings",
+     "start": 2.212,
+     "end": 2.7
+    },
+    {
+     "word": "account",
+     "start": 2.712,
+     "end": 3.125
+    },
+    {
+     "word": "earns",
+     "start": 3.138,
+     "end": 3.425
+    },
+    {
+     "word": "a",
+     "start": 3.438,
+     "end": 3.5
+    },
+    {
+     "word": "tiny",
+     "start": 3.513,
+     "end": 3.875
+    },
+    {
+     "word": "fraction",
+     "start": 3.888,
+     "end": 4.438
+    },
+    {
+     "word": "of",
+     "start": 4.45,
+     "end": 4.562
+    },
+    {
+     "word": "a",
+     "start": 4.575,
+     "end": 4.625
+    },
+    {
+     "word": "percent.",
+     "start": 4.638,
+     "end": 5.225
+    },
+    {
+     "word": "People",
+     "start": 5.505,
+     "end": 5.805
+    },
+    {
+     "word": "think",
+     "start": 5.817,
+     "end": 6.042
+    },
+    {
+     "word": "a",
+     "start": 6.055,
+     "end": 6.117
+    },
+    {
+     "word": "savings",
+     "start": 6.13,
+     "end": 6.63
+    },
+    {
+     "word": "deposit",
+     "start": 6.642,
+     "end": 7.154
+    },
+    {
+     "word": "sits",
+     "start": 7.167,
+     "end": 7.404
+    },
+    {
+     "word": "quietly",
+     "start": 7.417,
+     "end": 7.892
+    },
+    {
+     "word": "in",
+     "start": 7.904,
+     "end": 8.004
+    },
+    {
+     "word": "a",
+     "start": 8.017,
+     "end": 8.055
+    },
+    {
+     "word": "vault,",
+     "start": 8.067,
+     "end": 8.417
+    },
+    {
+     "word": "but",
+     "start": 8.577,
+     "end": 8.751
+    },
+    {
+     "word": "banks",
+     "start": 8.764,
+     "end": 9.139
+    },
+    {
+     "word": "immediately",
+     "start": 9.151,
+     "end": 9.664
+    },
+    {
+     "word": "lend",
+     "start": 9.677,
+     "end": 9.964
+    },
+    {
+     "word": "those",
+     "start": 9.976,
+     "end": 10.189
+    },
+    {
+     "word": "funds",
+     "start": 10.202,
+     "end": 10.539
+    },
+    {
+     "word": "out.",
+     "start": 10.552,
+     "end": 10.889
+    },
+    {
+     "word": "Borrowers",
+     "start": 11.169,
+     "end": 11.619
+    },
+    {
+     "word": "take",
+     "start": 11.632,
+     "end": 11.844
+    },
+    {
+     "word": "out",
+     "start": 11.856,
+     "end": 11.994
+    },
+    {
+     "word": "auto",
+     "start": 12.007,
+     "end": 12.269
+    },
+    {
+     "word": "loans,",
+     "start": 12.282,
+     "end": 12.819
+    },
+    {
+     "word": "home",
+     "start": 12.979,
+     "end": 13.242
+    },
+    {
+     "word": "loans,",
+     "start": 13.254,
+     "end": 13.742
+    },
+    {
+     "word": "and",
+     "start": 13.902,
+     "end": 14.04
+    },
+    {
+     "word": "personal",
+     "start": 14.052,
+     "end": 14.565
+    },
+    {
+     "word": "credit",
+     "start": 14.578,
+     "end": 14.903
+    },
+    {
+     "word": "funded",
+     "start": 14.915,
+     "end": 15.265
+    },
+    {
+     "word": "by",
+     "start": 15.278,
+     "end": 15.415
+    },
+    {
+     "word": "those",
+     "start": 15.427,
+     "end": 15.715
+    },
+    {
+     "word": "exact",
+     "start": 15.728,
+     "end": 16.115
+    },
+    {
+     "word": "deposits.",
+     "start": 16.127,
+     "end": 16.877
+    },
+    {
+     "word": "Banks",
+     "start": 17.157,
+     "end": 17.495
+    },
+    {
+     "word": "generate",
+     "start": 17.507,
+     "end": 17.945
+    },
+    {
+     "word": "profit",
+     "start": 17.957,
+     "end": 18.394
+    },
+    {
+     "word": "from",
+     "start": 18.407,
+     "end": 18.557
+    },
+    {
+     "word": "the",
+     "start": 18.57,
+     "end": 18.644
+    },
+    {
+     "word": "margin",
+     "start": 18.657,
+     "end": 19.045
+    },
+    {
+     "word": "between",
+     "start": 19.057,
+     "end": 19.482
+    },
+    {
+     "word": "loan",
+     "start": 19.495,
+     "end": 19.732
+    },
+    {
+     "word": "interest",
+     "start": 19.745,
+     "end": 20.195
+    },
+    {
+     "word": "and",
+     "start": 20.245,
+     "end": 20.32
+    },
+    {
+     "word": "deposit",
+     "start": 20.332,
+     "end": 20.882
+    },
+    {
+     "word": "interest.",
+     "start": 20.894,
+     "end": 21.582
+    },
+    {
+     "word": "In",
+     "start": 21.862,
+     "end": 22.013
+    },
+    {
+     "word": "nineteen",
+     "start": 22.025,
+     "end": 22.513
+    },
+    {
+     "word": "seventy-one,",
+     "start": 22.525,
+     "end": 23.187
+    },
+    {
+     "word": "the",
+     "start": 23.347,
+     "end": 23.472
+    },
+    {
+     "word": "dollar",
+     "start": 23.485,
+     "end": 23.822
+    },
+    {
+     "word": "international",
+     "start": 23.835,
+     "end": 24.547
+    },
+    {
+     "word": "convertibility",
+     "start": 24.559,
+     "end": 25.309
+    },
+    {
+     "word": "into",
+     "start": 25.322,
+     "end": 25.535
+    },
+    {
+     "word": "gold",
+     "start": 25.547,
+     "end": 25.91
+    },
+    {
+     "word": "was",
+     "start": 25.922,
+     "end": 26.085
+    },
+    {
+     "word": "suspended.",
+     "start": 26.097,
+     "end": 26.735
+    },
+    {
+     "word": "Savers",
+     "start": 27.015,
+     "end": 27.553
+    },
+    {
+     "word": "receive",
+     "start": 27.565,
+     "end": 27.977
+    },
+    {
+     "word": "low",
+     "start": 27.99,
+     "end": 28.215
+    },
+    {
+     "word": "returns",
+     "start": 28.227,
+     "end": 28.678
+    },
+    {
+     "word": "while",
+     "start": 28.69,
+     "end": 28.878
+    },
+    {
+     "word": "financial",
+     "start": 28.89,
+     "end": 29.465
+    },
+    {
+     "word": "institutions",
+     "start": 29.477,
+     "end": 30.203
+    },
+    {
+     "word": "collect",
+     "start": 30.215,
+     "end": 30.565
+    },
+    {
+     "word": "higher",
+     "start": 30.577,
+     "end": 30.928
+    },
+    {
+     "word": "rates",
+     "start": 30.94,
+     "end": 31.227
+    },
+    {
+     "word": "from",
+     "start": 31.24,
+     "end": 31.403
+    },
+    {
+     "word": "active",
+     "start": 31.415,
+     "end": 31.765
+    },
+    {
+     "word": "borrowers.",
+     "start": 31.778,
+     "end": 32.453
+    },
+    {
+     "word": "Modern",
+     "start": 32.733,
+     "end": 33.108
+    },
+    {
+     "word": "monetary",
+     "start": 33.12,
+     "end": 33.658
+    },
+    {
+     "word": "systems",
+     "start": 33.671,
+     "end": 34.183
+    },
+    {
+     "word": "operate",
+     "start": 34.196,
+     "end": 34.633
+    },
+    {
+     "word": "by",
+     "start": 34.645,
+     "end": 34.758
+    },
+    {
+     "word": "using",
+     "start": 34.77,
+     "end": 35.108
+    },
+    {
+     "word": "customer",
+     "start": 35.12,
+     "end": 35.583
+    },
+    {
+     "word": "balances",
+     "start": 35.596,
+     "end": 36.171
+    },
+    {
+     "word": "to",
+     "start": 36.183,
+     "end": 36.283
+    },
+    {
+     "word": "finance",
+     "start": 36.296,
+     "end": 36.833
+    },
+    {
+     "word": "everyday",
+     "start": 36.895,
+     "end": 37.308
+    },
+    {
+     "word": "commercial",
+     "start": 37.321,
+     "end": 37.821
+    },
+    {
+     "word": "credit.",
+     "start": 37.833,
+     "end": 38.321
+    },
+    {
+     "word": "Your",
+     "start": 38.601,
+     "end": 38.826
+    },
+    {
+     "word": "account",
+     "start": 38.838,
+     "end": 39.201
+    },
+    {
+     "word": "balance",
+     "start": 39.213,
+     "end": 39.601
+    },
+    {
+     "word": "exists",
+     "start": 39.613,
+     "end": 40.125
+    },
+    {
+     "word": "as",
+     "start": 40.245,
+     "end": 40.407
+    },
+    {
+     "word": "a",
+     "start": 40.42,
+     "end": 40.508
+    },
+    {
+     "word": "digital",
+     "start": 40.52,
+     "end": 40.97
+    },
+    {
+     "word": "entry",
+     "start": 40.983,
+     "end": 41.332
+    },
+    {
+     "word": "while",
+     "start": 41.345,
+     "end": 41.557
+    },
+    {
+     "word": "physical",
+     "start": 41.57,
+     "end": 42.057
+    },
+    {
+     "word": "cash",
+     "start": 42.07,
+     "end": 42.395
+    },
+    {
+     "word": "remains",
+     "start": 42.407,
+     "end": 42.807
+    },
+    {
+     "word": "scarce.",
+     "start": 42.82,
+     "end": 43.407
+    },
+    {
+     "word": "Every",
+     "start": 43.687,
+     "end": 43.974
+    },
+    {
+     "word": "deposit",
+     "start": 43.987,
+     "end": 44.525
+    },
+    {
+     "word": "fuels",
+     "start": 44.537,
+     "end": 44.925
+    },
+    {
+     "word": "the",
+     "start": 44.937,
+     "end": 45.037
+    },
+    {
+     "word": "broader",
+     "start": 45.05,
+     "end": 45.412
+    },
+    {
+     "word": "cycle",
+     "start": 45.425,
+     "end": 45.862
+    },
+    {
+     "word": "of",
+     "start": 45.875,
+     "end": 45.987
+    },
+    {
+     "word": "consumer",
+     "start": 46.0,
+     "end": 46.525
+    },
+    {
+     "word": "debt",
+     "start": 46.537,
+     "end": 46.9
+    },
+    {
+     "word": "and",
+     "start": 47.074,
+     "end": 47.212
+    },
+    {
+     "word": "corporate",
+     "start": 47.224,
+     "end": 47.699
+    },
+    {
+     "word": "lending.",
+     "start": 47.712,
+     "end": 48.187
+    }
+   ]
+  },
+  "voice": [
+   {
+    "id": "vo",
+    "src": "assets/voice.mp3",
+    "start": 0,
+    "volume": 1,
+    "gen": {
+     "tool": "edge-tts",
+     "voice": "en-US-SteffanNeural",
+     "rate": "+0%",
+     "text": "Ten thousand dollars sitting in a traditional savings account earns a tiny fraction of a percent. People think a savings deposit sits quietly in a vault, but banks immediately lend those funds out. Borrowers take out auto loans, home loans, and personal credit funded by those exact deposits. Banks generate profit from the margin between loan interest and deposit interest. In nineteen seventy-one, the dollar international convertibility into gold was suspended. Savers receive low returns while financial institutions collect higher rates from active borrowers. Modern monetary systems operate by using customer balances to finance everyday commercial credit. Your account balance exists as a digital entry while physical cash remains scarce. Every deposit fuels the broader cycle of consumer debt and corporate lending."
+    }
+   }
+  ],
+  "music": [
+   {
+    "id": "m1",
+    "src": "library/music/clips/lofi-warm.mp3",
+    "start": 0,
+    "volume": 0.22,
+    "loop": true,
+    "fade_in": 0.5,
+    "fade_out": 1.0,
+    "duck": true,
+    "gen": {
+     "tool": "library",
+     "name": "lofi-warm"
+    }
+   }
+  ],
+  "sfx": [],
+  "overlays": [],
+  "layers": [
+   {
+    "id": "ly1",
+    "kind": "kinetic",
+    "anchor": "v1",
+    "delay": 0.1,
+    "start": 0.1,
+    "end": 5.4,
+    "text": "traditional",
+    "y": 0.14,
+    "keyframes": [
+     {
+      "t": 0,
+      "values": {
+       "opacity": 0,
+       "scale": 0.92
+      },
+      "ease": "out-quint"
+     },
+     {
+      "t": 0.52,
+      "values": {
+       "opacity": 1,
+       "scale": 1
+      },
+      "ease": "linear"
+     },
+     {
+      "t": 4.98,
+      "values": {
+       "opacity": 1,
+       "scale": 1
+      },
+      "ease": "in-cubic"
+     },
+     {
+      "t": 5.3,
+      "values": {
+       "opacity": 0,
+       "scale": 0.97
+      }
+     }
+    ]
+   },
+   {
+    "id": "ly2",
+    "kind": "color-wash",
+    "anchor": "v1",
+    "delay": 0.0,
+    "start": 0.0,
+    "end": 5.4,
+    "opacity": 0.35,
+    "seed": 3.5
+   },
+   {
+    "id": "ly3",
+    "kind": "illustration",
+    "anchor": "v3",
+    "delay": 0.4,
+    "start": 8.98,
+    "end": 11.06,
+    "asset": "bank",
+    "x": 0.8,
+    "y": 0.2,
+    "w": 0.3,
+    "keyframes": [
+     {
+      "t": 0,
+      "values": {
+       "opacity": 0,
+       "scale": 0.92
+      },
+      "ease": "out-cubic"
+     },
+     {
+      "t": 0.42,
+      "values": {
+       "opacity": 1,
+       "scale": 1
+      },
+      "ease": "linear"
+     },
+     {
+      "t": 1.79,
+      "values": {
+       "opacity": 1,
+       "scale": 1
+      },
+      "ease": "in-cubic"
+     },
+     {
+      "t": 2.08,
+      "values": {
+       "opacity": 0,
+       "scale": 0.97
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "meta": {
+  "created": 1797034371023,
+  "updated": 1797034371032,
+  "topic": "/retrofinance how banks money from your savings",
+  "hook": "Ten thousand dollars sitting in a traditional savings account earns a tiny fraction of a percent.",
+  "image_style": "1980s retro photo, VHS tape look, neon colours, film grain",
+  "format": "landscape",
+  "assets_release": "project-how-banks-profit-from-your-savings-mxjnsnns",
+  "spec": {
+   "accent": "#FFD43B",
+   "allow_plain": false,
+   "brand_url": "",
+   "canvas": "16:9",
+   "category": "explainer",
+   "format": "landscape",
+   "fps": 30,
+   "gemini_images": false,
+   "hook": "Ten thousand dollars sitting in a traditional savings account earns a tiny fraction of a percent.",
+   "music": "lofi-warm",
+   "project_id": "how-banks-profit-from-your-savings-mxjnsnns",
+   "style": "1980s retro photo, VHS tape look, neon colours, film grain",
+   "style_preset": "retro-vhs",
+   "title": "How Banks Profit From Your Savings",
+   "topic": "/retrofinance how banks money from your savings",
+   "voice": "en-US-SteffanNeural",
+   "user_assets": [],
+   "treatment": {
+    "structures": [
+     {
+      "name": "The Heist in Plain Sight",
+      "outline": "Follows a single physical 1980s paper deposit slip from the safe teller window down into an abstract neon pipeline where unseen hands repackage it into corporate paper."
+     },
+     {
+      "name": "The Static Vault Illusion",
+      "outline": "Begins with the romantic perception of savings locked in an impenetrable bank vault, shatters the myth at the midpoint, and reveals the high-velocity debt engine running beneath."
+     },
+     {
+      "name": "The Spread Countdown",
+      "outline": "A numerical split-screen countdown comparing the saver's tiny interest accumulation against the bank's exponential loan yields, tracking down to zero physical backing."
+     }
+    ],
+    "chosen": "The Static Vault Illusion",
+    "why": "It plays directly into the 1980s retro corporate aesthetics, contrasting comforting bank commercial nostalgia with the cold, hyper-kinetic reality of fractional reserve credit.",
+    "logline": "A nostalgic 1980s depositor discovers their locked-away savings never stayed in the vault, fueling a neon-lit debt engine instead.",
+    "shots": [
+     {
+      "i": 1,
+      "framing": "insert",
+      "camera": "zoom",
+      "why": "Immediate 3-second hook: snap zoom into a green-phosphor CRT screen displaying $10,000 with a pathetic $0.42 interest payout."
+     },
+     {
+      "i": 2,
+      "framing": "wide",
+      "camera": "hold",
+      "why": "Establishes the myth with a cinematic, golden-lit shot of a monolithic 1980s steel vault door looking completely permanent and undisturbed."
+     },
+     {
+      "i": 3,
+      "framing": "medium",
+      "camera": "pan",
+      "why": "Fast whip-pan away from the vault to a busy teller window with an employee aggressively stamping loan paperwork, breaking the illusion."
+     },
+     {
+      "i": 4,
+      "framing": "full",
+      "camera": "track",
+      "why": "Tracks smoothly along a showroom of brand-new 1980s sedans and suburban real estate billboards illuminated by magenta neon streetlights."
+     },
+     {
+      "i": 5,
+      "framing": "insert",
+      "camera": "push",
+      "why": "Slow, hypnotic push on glossy, embossed vintage credit cards and signed promissory notes scattered across a smoky smoked-glass desk."
+     },
+     {
+      "i": 6,
+      "framing": "wide",
+      "camera": "crane",
+      "why": "Cranes upward inside a corporate high-rise boardroom overlooking glowing city towers, emphasizing institutional scale and profit margins."
+     },
+     {
+      "i": 7,
+      "framing": "close",
+      "camera": "hold",
+      "why": "The Turn: A still, eerie shot of an old cathode-ray TV monitor showing archival footage of 1971; the gold standard era dissolves into VHS tracking static."
+     },
+     {
+      "i": 8,
+      "framing": "medium",
+      "camera": "pan",
+      "why": "Slow horizontal pan contrasting an ordinary saver waiting on a lobby bench with slick loan officers signing contracts under harsh fluorescent tubes."
+     },
+     {
+      "i": 9,
+      "framing": "full",
+      "camera": "track",
+      "why": "Glides through an 80s trading floor drenched in cyan and amber lighting, wires tangling across carpeted desks as credit moves instantly."
+     },
+     {
+      "i": 10,
+      "framing": "insert",
+      "camera": "push",
+      "why": "Intimate push on a glowing green dot-matrix terminal cursor flickering beside digital numbers, showing wealth reduced to electronic digits."
+     },
+     {
+      "i": 11,
+      "framing": "close",
+      "camera": "pull",
+      "why": "Pulls backward out of an open, shadowy safe-deposit box that contains nothing but air and dust motes illuminated by tape grain."
+     },
+     {
+      "i": 12,
+      "framing": "wide",
+      "camera": "crane",
+      "why": "Elevated view sweeping over a bustling neon shopping mall and traffic interchange, depicting the endless churn of consumer debt."
+     },
+     {
+      "i": 13,
+      "framing": "insert",
+      "camera": "zoom",
+      "why": "Echoes the opening beat: a slow zoom-out from the green-phosphor CRT screen, now displaying massive institutional profit while the depositor's balance remains frozen."
+     }
+    ],
+    "silences": [
+     {
+      "before_beat": 7,
+      "why": "A stark beat of dead room-tone and tape hiss before the historical pivot point of the 1971 gold decoupling."
+     },
+     {
+      "before_beat": 12,
+      "why": "A brief pause to let the emptiness of digital cash sink in before the film concludes with the macro scale of systemic debt."
+     }
+    ]
+   }
+  },
+  "renders": [],
+  "director": [
+   "Directing style: classic (the standard plan).",
+   "Beat 1 (\"Ten thousand dollars sitting in a t...\"): the hook. No subject cutout, so I put TRADITIONAL in the top band where it cannot cover the face.",
+   "Beat 3 (\"but banks immediately lend those fu...\"): a \"bank\" illustration builds itself on the right after the words land.",
+   "Left 11 beat(s) clean on purpose: no random lines, no map lines, nothing over a face.",
+   "Curves: entrance out-cubic x1, entrance out-quint x1; 1 layer(s) left alone (washes, short layers, or script-set motion)."
+  ],
+  "camera": [
+   "Beat 1: push-in (treatment: Immediate 3-second hook: snap zoom into a green-phosphor CRT screen displaying $10,000 with a pathetic $0.42 i).",
+   "Beat 2: hold (treatment: Establishes the myth with a cinematic, golden-lit shot of a monolithic 1980s steel vault door looking complete).",
+   "Beat 3: drift (treatment: Fast whip-pan away from the vault to a busy teller window with an employee aggressively stamping loan paperwor).",
+   "Beat 4: truck (treatment: Tracks smoothly along a showroom of brand-new 1980s sedans and suburban real estate billboards illuminated by ).",
+   "Beat 5: push-in (treatment: Slow, hypnotic push on glossy, embossed vintage credit cards and signed promissory notes scattered across a sm).",
+   "Beat 6: drift (treatment: Cranes upward inside a corporate high-rise boardroom overlooking glowing city towers, emphasizing institutiona).",
+   "Beat 7: hold (treatment: The Turn: A still, eerie shot of an old cathode-ray TV monitor showing archival footage of 1971; the gold stan).",
+   "Beat 8: drift (treatment: Slow horizontal pan contrasting an ordinary saver waiting on a lobby bench with slick loan officers signing co).",
+   "Beat 9: truck (treatment: Glides through an 80s trading floor drenched in cyan and amber lighting, wires tangling across carpeted desks ).",
+   "Beat 10: push-in (treatment: Intimate push on a glowing green dot-matrix terminal cursor flickering beside digital numbers, showing wealth ).",
+   "Beat 11: pull-out (treatment: Pulls backward out of an open, shadowy safe-deposit box that contains nothing but air and dust motes illuminat).",
+   "Beat 12: drift (treatment: Elevated view sweeping over a bustling neon shopping mall and traffic interchange, depicting the endless churn).",
+   "Beat 13: push-in (treatment: Echoes the opening beat: a slow zoom-out from the green-phosphor CRT screen, now displaying massive institutio)."
+  ],
+  "treatment": {
+   "chosen": "The Static Vault Illusion",
+   "logline": "A nostalgic 1980s depositor discovers their locked-away savings never stayed in the vault, fueling a neon-lit debt engine instead.",
+   "shots": [
+    {
+     "i": 1,
+     "framing": "insert",
+     "camera": "zoom",
+     "why": "Immediate 3-second hook: snap zoom into a green-phosphor CRT screen displaying $10,000 with a pathetic $0.42 interest payout."
+    },
+    {
+     "i": 2,
+     "framing": "wide",
+     "camera": "hold",
+     "why": "Establishes the myth with a cinematic, golden-lit shot of a monolithic 1980s steel vault door looking completely permanent and undisturbed."
+    },
+    {
+     "i": 3,
+     "framing": "medium",
+     "camera": "pan",
+     "why": "Fast whip-pan away from the vault to a busy teller window with an employee aggressively stamping loan paperwork, breaking the illusion."
+    },
+    {
+     "i": 4,
+     "framing": "full",
+     "camera": "track",
+     "why": "Tracks smoothly along a showroom of brand-new 1980s sedans and suburban real estate billboards illuminated by magenta neon streetlights."
+    },
+    {
+     "i": 5,
+     "framing": "insert",
+     "camera": "push",
+     "why": "Slow, hypnotic push on glossy, embossed vintage credit cards and signed promissory notes scattered across a smoky smoked-glass desk."
+    },
+    {
+     "i": 6,
+     "framing": "wide",
+     "camera": "crane",
+     "why": "Cranes upward inside a corporate high-rise boardroom overlooking glowing city towers, emphasizing institutional scale and profit margins."
+    },
+    {
+     "i": 7,
+     "framing": "close",
+     "camera": "hold",
+     "why": "The Turn: A still, eerie shot of an old cathode-ray TV monitor showing archival footage of 1971; the gold standard era dissolves into VHS tracking static."
+    },
+    {
+     "i": 8,
+     "framing": "medium",
+     "camera": "pan",
+     "why": "Slow horizontal pan contrasting an ordinary saver waiting on a lobby bench with slick loan officers signing contracts under harsh fluorescent tubes."
+    },
+    {
+     "i": 9,
+     "framing": "full",
+     "camera": "track",
+     "why": "Glides through an 80s trading floor drenched in cyan and amber lighting, wires tangling across carpeted desks as credit moves instantly."
+    },
+    {
+     "i": 10,
+     "framing": "insert",
+     "camera": "push",
+     "why": "Intimate push on a glowing green dot-matrix terminal cursor flickering beside digital numbers, showing wealth reduced to electronic digits."
+    },
+    {
+     "i": 11,
+     "framing": "close",
+     "camera": "pull",
+     "why": "Pulls backward out of an open, shadowy safe-deposit box that contains nothing but air and dust motes illuminated by tape grain."
+    },
+    {
+     "i": 12,
+     "framing": "wide",
+     "camera": "crane",
+     "why": "Elevated view sweeping over a bustling neon shopping mall and traffic interchange, depicting the endless churn of consumer debt."
+    },
+    {
+     "i": 13,
+     "framing": "insert",
+     "camera": "zoom",
+     "why": "Echoes the opening beat: a slow zoom-out from the green-phosphor CRT screen, now displaying massive institutional profit while the depositor's balance remains frozen."
+    }
+   ],
+   "silences": [
+    {
+     "before_beat": 7,
+     "why": "A stark beat of dead room-tone and tape hiss before the historical pivot point of the 1971 gold decoupling."
+    },
+    {
+     "before_beat": 12,
+     "why": "A brief pause to let the emptiness of digital cash sink in before the film concludes with the macro scale of systemic debt."
+    }
+   ]
+  }
+ }
+}
