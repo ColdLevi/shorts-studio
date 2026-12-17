@@ -1,0 +1,1233 @@
+{
+ "schema": "shorts-studio/timeline@1",
+ "id": "your-bank-makes-billions-off-your-sa-mxrcdxsu",
+ "rev": 1,
+ "title": "Your Bank Makes Billions Off Your Savings",
+ "duration": 41.94,
+ "canvas": {
+  "width": 1920,
+  "height": 1080,
+  "fps": 30
+ },
+ "style": {
+  "caption": {
+   "preset": "karaoke-box",
+   "font": "Montserrat",
+   "highlight": "#FFC93C",
+   "position": "bottom"
+  },
+  "transition": {
+   "type": "slide-left",
+   "duration": 0.35
+  },
+  "motion": "parallax",
+  "recipe": "finance-explainer",
+  "transitions": [
+   "slide-left",
+   "zoom-in",
+   "wipe",
+   "push-through",
+   "slide-up",
+   "zoom-out",
+   "focus"
+  ],
+  "backdrop": "gradient",
+  "accent": "#FFD43B",
+  "palette": [
+   "#0B1F3A",
+   "#1D4ED8",
+   "#FFC93C"
+  ],
+  "gfx": {
+   "glow": 0.25,
+   "grain": 0.05,
+   "vignette": 0.3
+  },
+  "grade": "contrast(1.06) saturate(1.1)",
+  "vignette": false,
+  "progress_bar": false,
+  "font": "Montserrat",
+  "preset": "finance-explainer"
+ },
+ "tracks": {
+  "visuals": [
+   {
+    "id": "v1",
+    "start": 0.0,
+    "end": 4.42,
+    "narration": "You deposit one thousand dollars and the bank pays you under four dollars a year.",
+    "kind": "graphic",
+    "graphic": {
+     "label": "Deposit amount",
+     "prefix": "$",
+     "suffix": "",
+     "type": "counter",
+     "value": 1000
+    },
+    "gen": {
+     "tool": "graphic"
+    }
+   },
+   {
+    "id": "v2",
+    "start": 4.42,
+    "end": 8.699,
+    "narration": "The bank takes your cash and pools those deposits together to fund loans.",
+    "kind": "image",
+    "src": "assets/img_02.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "clean flat vector illustration of multiple coin stacks merging into a large vault, no text, no letters, no numbers, no writing, no logos"
+    },
+    "w": 1360,
+    "h": 768,
+    "hash": "b8c50f6a93c0",
+    "cam": {
+     "move": "truck",
+     "amp": 0.68,
+     "dir": -1
+    }
+   },
+   {
+    "id": "v3",
+    "start": 8.699,
+    "end": 12.867,
+    "narration": "Then they lend your money right back out on credit cards at twenty-two percent.",
+    "kind": "graphic",
+    "graphic": {
+     "items": [
+      {
+       "label": "Savings",
+       "value": 1
+      },
+      {
+       "label": "Credit",
+       "value": 22
+      }
+     ],
+     "prefix": "",
+     "suffix": "%",
+     "title": "Interest comparison",
+     "type": "bars"
+    },
+    "gen": {
+     "tool": "graphic"
+    }
+   },
+   {
+    "id": "v4",
+    "start": 12.867,
+    "end": 17.422,
+    "narration": "Borrowers pay about two hundred twenty dollars a year in interest on those balances.",
+    "kind": "image",
+    "src": "assets/img_04.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "clean flat vector illustration of a calculator resting on top of a ledger, no text, no letters, no numbers, no writing, no logos"
+    },
+    "w": 1360,
+    "h": 768,
+    "hash": "5c1c76aa7bcf",
+    "cam": {
+     "move": "push-in",
+     "amp": 0.68,
+     "dir": 1
+    }
+   },
+   {
+    "id": "v5",
+    "start": 17.422,
+    "end": 21.601,
+    "narration": "That difference between deposit interest and loan interest is called the spread.",
+    "kind": "image",
+    "src": "assets/img_05.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "clean flat vector illustration of a scale balancing a small coin against a large stack, no text, no letters, no numbers, no writing, no logos"
+    },
+    "w": 1360,
+    "h": 768,
+    "hash": "9891abfc95ba",
+    "cam": {
+     "move": "drift",
+     "amp": 0.68,
+     "dir": -1
+    },
+    "transition": {
+     "type": "push-through",
+     "duration": 0.45
+    }
+   },
+   {
+    "id": "v6",
+    "start": 21.601,
+    "end": 26.268,
+    "narration": "Banks also use a portion of those deposits to purchase bonds and securities.",
+    "kind": "image",
+    "src": "assets/img_06.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "clean flat vector illustration of government bond certificates stamped with gold seals, no text, no letters, no numbers, no writing, no logos"
+    },
+    "w": 1360,
+    "h": 768,
+    "hash": "e6965c4d570b",
+    "cam": {
+     "move": "truck",
+     "amp": 0.68,
+     "dir": 1
+    },
+    "transition": {
+     "type": "carry-right",
+     "duration": 0.4
+    }
+   },
+   {
+    "id": "v7",
+    "start": 26.268,
+    "end": 30.998,
+    "narration": "High interest rates let them earn more on those holdings while savings rates stay low.",
+    "kind": "graphic",
+    "graphic": {
+     "items": [
+      {
+       "label": "Loan return",
+       "prefix": "$",
+       "suffix": "",
+       "value": 220
+      },
+      {
+       "label": "Savings payout",
+       "prefix": "$",
+       "suffix": "",
+       "value": 4
+      }
+     ],
+     "title": "Annual yield",
+     "type": "stats"
+    },
+    "gen": {
+     "tool": "graphic"
+    }
+   },
+   {
+    "id": "v8",
+    "start": 30.998,
+    "end": 35.715,
+    "narration": "Billions of dollars in spread earnings flow directly into institutional profits.",
+    "kind": "image",
+    "src": "assets/img_08.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "clean flat vector illustration of a modern bank skyscraper exterior facade, no text, no letters, no numbers, no writing, no logos"
+    },
+    "w": 1360,
+    "h": 768,
+    "hash": "761703c620e0",
+    "cam": {
+     "move": "pull-out",
+     "amp": 0.68,
+     "dir": -1
+    }
+   },
+   {
+    "id": "v9",
+    "start": 35.715,
+    "end": 37.95,
+    "narration": "Your savings balance remains untouched",
+    "kind": "image",
+    "src": "assets/img_09.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "clean flat vector illustration of a digital ledger screen showing stable low balances, no text, no letters, no numbers, no writing, no logos"
+    },
+    "w": 1360,
+    "h": 768,
+    "hash": "3b1bfb80329c",
+    "cam": {
+     "move": "push-in",
+     "amp": 0.48,
+     "dir": 1
+    },
+    "transition": {
+     "type": "push-through",
+     "duration": 0.45
+    }
+   },
+   {
+    "id": "v10",
+    "start": 37.95,
+    "end": 41.141,
+    "narration": "while the bank collects the heavy interest margin.",
+    "kind": "image",
+    "src": "assets/img_09.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "clean flat vector illustration of a digital ledger screen showing stable low balances, no text, no letters, no numbers, no writing, no logos"
+    },
+    "w": 1360,
+    "h": 768,
+    "hash": "3b1bfb80329c",
+    "cam": {
+     "move": "hold",
+     "amp": 0.58,
+     "dir": -1,
+     "wobble": 0
+    },
+    "transition": {
+     "type": "settle",
+     "duration": 0.22
+    }
+   }
+  ],
+  "captions": {
+   "enabled": true,
+   "words": [
+    {
+     "word": "You",
+     "start": 0.1,
+     "end": 0.237
+    },
+    {
+     "word": "deposit",
+     "start": 0.25,
+     "end": 0.787
+    },
+    {
+     "word": "one",
+     "start": 0.8,
+     "end": 1.012
+    },
+    {
+     "word": "thousand",
+     "start": 1.025,
+     "end": 1.438
+    },
+    {
+     "word": "dollars",
+     "start": 1.45,
+     "end": 1.9
+    },
+    {
+     "word": "and",
+     "start": 1.913,
+     "end": 1.962
+    },
+    {
+     "word": "the",
+     "start": 1.975,
+     "end": 2.087
+    },
+    {
+     "word": "bank",
+     "start": 2.1,
+     "end": 2.413
+    },
+    {
+     "word": "pays",
+     "start": 2.425,
+     "end": 2.763
+    },
+    {
+     "word": "you",
+     "start": 2.775,
+     "end": 2.888
+    },
+    {
+     "word": "under",
+     "start": 2.9,
+     "end": 3.125
+    },
+    {
+     "word": "four",
+     "start": 3.138,
+     "end": 3.362
+    },
+    {
+     "word": "dollars",
+     "start": 3.375,
+     "end": 3.775
+    },
+    {
+     "word": "a",
+     "start": 3.788,
+     "end": 3.812
+    },
+    {
+     "word": "year.",
+     "start": 3.825,
+     "end": 4.2
+    },
+    {
+     "word": "The",
+     "start": 4.48,
+     "end": 4.605
+    },
+    {
+     "word": "bank",
+     "start": 4.617,
+     "end": 4.88
+    },
+    {
+     "word": "takes",
+     "start": 4.892,
+     "end": 5.142
+    },
+    {
+     "word": "your",
+     "start": 5.154,
+     "end": 5.292
+    },
+    {
+     "word": "cash",
+     "start": 5.305,
+     "end": 5.779
+    },
+    {
+     "word": "and",
+     "start": 5.792,
+     "end": 5.867
+    },
+    {
+     "word": "pools",
+     "start": 5.88,
+     "end": 6.305
+    },
+    {
+     "word": "those",
+     "start": 6.317,
+     "end": 6.592
+    },
+    {
+     "word": "deposits",
+     "start": 6.605,
+     "end": 7.167
+    },
+    {
+     "word": "together",
+     "start": 7.18,
+     "end": 7.567
+    },
+    {
+     "word": "to",
+     "start": 7.579,
+     "end": 7.68
+    },
+    {
+     "word": "fund",
+     "start": 7.692,
+     "end": 7.967
+    },
+    {
+     "word": "loans.",
+     "start": 7.979,
+     "end": 8.479
+    },
+    {
+     "word": "Then",
+     "start": 8.759,
+     "end": 8.959
+    },
+    {
+     "word": "they",
+     "start": 8.971,
+     "end": 9.084
+    },
+    {
+     "word": "lend",
+     "start": 9.096,
+     "end": 9.371
+    },
+    {
+     "word": "your",
+     "start": 9.384,
+     "end": 9.471
+    },
+    {
+     "word": "money",
+     "start": 9.484,
+     "end": 9.784
+    },
+    {
+     "word": "right",
+     "start": 9.797,
+     "end": 10.034
+    },
+    {
+     "word": "back",
+     "start": 10.047,
+     "end": 10.346
+    },
+    {
+     "word": "out",
+     "start": 10.359,
+     "end": 10.547
+    },
+    {
+     "word": "on",
+     "start": 10.559,
+     "end": 10.697
+    },
+    {
+     "word": "credit",
+     "start": 10.709,
+     "end": 11.059
+    },
+    {
+     "word": "cards",
+     "start": 11.072,
+     "end": 11.447
+    },
+    {
+     "word": "at",
+     "start": 11.459,
+     "end": 11.584
+    },
+    {
+     "word": "twenty-two",
+     "start": 11.596,
+     "end": 12.084
+    },
+    {
+     "word": "percent.",
+     "start": 12.096,
+     "end": 12.647
+    },
+    {
+     "word": "Borrowers",
+     "start": 12.927,
+     "end": 13.415
+    },
+    {
+     "word": "pay",
+     "start": 13.427,
+     "end": 13.627
+    },
+    {
+     "word": "about",
+     "start": 13.64,
+     "end": 13.939
+    },
+    {
+     "word": "two",
+     "start": 13.952,
+     "end": 14.202
+    },
+    {
+     "word": "hundred",
+     "start": 14.214,
+     "end": 14.54
+    },
+    {
+     "word": "twenty",
+     "start": 14.552,
+     "end": 14.89
+    },
+    {
+     "word": "dollars",
+     "start": 14.902,
+     "end": 15.277
+    },
+    {
+     "word": "a",
+     "start": 15.289,
+     "end": 15.327
+    },
+    {
+     "word": "year",
+     "start": 15.339,
+     "end": 15.577
+    },
+    {
+     "word": "in",
+     "start": 15.589,
+     "end": 15.69
+    },
+    {
+     "word": "interest",
+     "start": 15.702,
+     "end": 16.127
+    },
+    {
+     "word": "on",
+     "start": 16.14,
+     "end": 16.252
+    },
+    {
+     "word": "those",
+     "start": 16.265,
+     "end": 16.464
+    },
+    {
+     "word": "balances.",
+     "start": 16.477,
+     "end": 17.202
+    },
+    {
+     "word": "That",
+     "start": 17.482,
+     "end": 17.732
+    },
+    {
+     "word": "difference",
+     "start": 17.744,
+     "end": 18.119
+    },
+    {
+     "word": "between",
+     "start": 18.131,
+     "end": 18.506
+    },
+    {
+     "word": "deposit",
+     "start": 18.519,
+     "end": 19.044
+    },
+    {
+     "word": "interest",
+     "start": 19.056,
+     "end": 19.544
+    },
+    {
+     "word": "and",
+     "start": 19.569,
+     "end": 19.669
+    },
+    {
+     "word": "loan",
+     "start": 19.681,
+     "end": 19.894
+    },
+    {
+     "word": "interest",
+     "start": 19.907,
+     "end": 20.381
+    },
+    {
+     "word": "is",
+     "start": 20.394,
+     "end": 20.532
+    },
+    {
+     "word": "called",
+     "start": 20.544,
+     "end": 20.832
+    },
+    {
+     "word": "the",
+     "start": 20.844,
+     "end": 20.919
+    },
+    {
+     "word": "spread.",
+     "start": 20.931,
+     "end": 21.381
+    },
+    {
+     "word": "Banks",
+     "start": 21.661,
+     "end": 21.986
+    },
+    {
+     "word": "also",
+     "start": 21.998,
+     "end": 22.311
+    },
+    {
+     "word": "use",
+     "start": 22.323,
+     "end": 22.598
+    },
+    {
+     "word": "a",
+     "start": 22.611,
+     "end": 22.685
+    },
+    {
+     "word": "portion",
+     "start": 22.698,
+     "end": 23.148
+    },
+    {
+     "word": "of",
+     "start": 23.161,
+     "end": 23.26
+    },
+    {
+     "word": "those",
+     "start": 23.273,
+     "end": 23.51
+    },
+    {
+     "word": "deposits",
+     "start": 23.523,
+     "end": 24.111
+    },
+    {
+     "word": "to",
+     "start": 24.123,
+     "end": 24.223
+    },
+    {
+     "word": "purchase",
+     "start": 24.236,
+     "end": 24.648
+    },
+    {
+     "word": "bonds",
+     "start": 24.661,
+     "end": 25.135
+    },
+    {
+     "word": "and",
+     "start": 25.148,
+     "end": 25.236
+    },
+    {
+     "word": "securities.",
+     "start": 25.248,
+     "end": 26.048
+    },
+    {
+     "word": "High",
+     "start": 26.328,
+     "end": 26.565
+    },
+    {
+     "word": "interest",
+     "start": 26.578,
+     "end": 26.977
+    },
+    {
+     "word": "rates",
+     "start": 26.99,
+     "end": 27.29
+    },
+    {
+     "word": "let",
+     "start": 27.302,
+     "end": 27.477
+    },
+    {
+     "word": "them",
+     "start": 27.49,
+     "end": 27.703
+    },
+    {
+     "word": "earn",
+     "start": 27.715,
+     "end": 27.953
+    },
+    {
+     "word": "more",
+     "start": 27.965,
+     "end": 28.265
+    },
+    {
+     "word": "on",
+     "start": 28.277,
+     "end": 28.378
+    },
+    {
+     "word": "those",
+     "start": 28.39,
+     "end": 28.602
+    },
+    {
+     "word": "holdings",
+     "start": 28.615,
+     "end": 29.115
+    },
+    {
+     "word": "while",
+     "start": 29.128,
+     "end": 29.328
+    },
+    {
+     "word": "savings",
+     "start": 29.34,
+     "end": 29.852
+    },
+    {
+     "word": "rates",
+     "start": 29.865,
+     "end": 30.165
+    },
+    {
+     "word": "stay",
+     "start": 30.178,
+     "end": 30.44
+    },
+    {
+     "word": "low.",
+     "start": 30.453,
+     "end": 30.778
+    },
+    {
+     "word": "Billions",
+     "start": 31.058,
+     "end": 31.471
+    },
+    {
+     "word": "of",
+     "start": 31.483,
+     "end": 31.583
+    },
+    {
+     "word": "dollars",
+     "start": 31.596,
+     "end": 32.033
+    },
+    {
+     "word": "in",
+     "start": 32.045,
+     "end": 32.133
+    },
+    {
+     "word": "spread",
+     "start": 32.145,
+     "end": 32.495
+    },
+    {
+     "word": "earnings",
+     "start": 32.508,
+     "end": 32.908
+    },
+    {
+     "word": "flow",
+     "start": 32.92,
+     "end": 33.233
+    },
+    {
+     "word": "directly",
+     "start": 33.245,
+     "end": 33.708
+    },
+    {
+     "word": "into",
+     "start": 33.721,
+     "end": 33.995
+    },
+    {
+     "word": "institutional",
+     "start": 34.008,
+     "end": 34.808
+    },
+    {
+     "word": "profits.",
+     "start": 34.821,
+     "end": 35.495
+    },
+    {
+     "word": "Your",
+     "start": 35.775,
+     "end": 36.025
+    },
+    {
+     "word": "savings",
+     "start": 36.037,
+     "end": 36.513
+    },
+    {
+     "word": "balance",
+     "start": 36.525,
+     "end": 36.975
+    },
+    {
+     "word": "remains",
+     "start": 36.988,
+     "end": 37.425
+    },
+    {
+     "word": "untouched",
+     "start": 37.437,
+     "end": 37.937
+    },
+    {
+     "word": "while",
+     "start": 37.95,
+     "end": 38.088
+    },
+    {
+     "word": "the",
+     "start": 38.1,
+     "end": 38.2
+    },
+    {
+     "word": "bank",
+     "start": 38.213,
+     "end": 38.488
+    },
+    {
+     "word": "collects",
+     "start": 38.5,
+     "end": 38.925
+    },
+    {
+     "word": "the",
+     "start": 38.937,
+     "end": 39.025
+    },
+    {
+     "word": "heavy",
+     "start": 39.037,
+     "end": 39.35
+    },
+    {
+     "word": "interest",
+     "start": 39.363,
+     "end": 39.75
+    },
+    {
+     "word": "margin.",
+     "start": 39.763,
+     "end": 40.263
+    }
+   ]
+  },
+  "voice": [
+   {
+    "id": "vo",
+    "src": "assets/voice.mp3",
+    "start": 0,
+    "volume": 1,
+    "gen": {
+     "tool": "edge-tts",
+     "voice": "en-US-SteffanNeural",
+     "rate": "+0%",
+     "text": "You deposit one thousand dollars and the bank pays you under four dollars a year. The bank takes your cash and pools those deposits together to fund loans. Then they lend your money right back out on credit cards at twenty-two percent. Borrowers pay about two hundred twenty dollars a year in interest on those balances. That difference between deposit interest and loan interest is called the spread. Banks also use a portion of those deposits to purchase bonds and securities. High interest rates let them earn more on those holdings while savings rates stay low. Billions of dollars in spread earnings flow directly into institutional profits. Your savings balance remains untouched while the bank collects the heavy interest margin."
+    }
+   }
+  ],
+  "music": [
+   {
+    "id": "m1",
+    "src": "library/music/clips/docu-pluck.mp3",
+    "start": 0,
+    "volume": 0.22,
+    "loop": true,
+    "fade_in": 0.5,
+    "fade_out": 1.0,
+    "duck": true,
+    "gen": {
+     "tool": "library",
+     "name": "docu-pluck"
+    }
+   }
+  ],
+  "sfx": [],
+  "overlays": [],
+  "layers": [
+   {
+    "id": "ly1",
+    "kind": "kinetic",
+    "anchor": "v1",
+    "delay": 0.1,
+    "start": 0.1,
+    "end": 4.37,
+    "text": "thousand",
+    "y": 0.14,
+    "keyframes": [
+     {
+      "t": 0,
+      "values": {
+       "opacity": 0,
+       "scale": 0.92
+      },
+      "ease": "out-quint"
+     },
+     {
+      "t": 0.44,
+      "values": {
+       "opacity": 1,
+       "scale": 1
+      },
+      "ease": "linear"
+     },
+     {
+      "t": 3.92,
+      "values": {
+       "opacity": 1,
+       "scale": 1
+      },
+      "ease": "in-cubic"
+     },
+     {
+      "t": 4.27,
+      "values": {
+       "opacity": 0,
+       "scale": 0.97
+      }
+     }
+    ]
+   },
+   {
+    "id": "ly2",
+    "kind": "color-wash",
+    "anchor": "v1",
+    "delay": 0.0,
+    "start": 0.0,
+    "end": 4.37,
+    "opacity": 0.3,
+    "seed": 1.33
+   },
+   {
+    "id": "ly3",
+    "kind": "illustration",
+    "anchor": "v3",
+    "delay": 0.4,
+    "start": 9.1,
+    "end": 12.82,
+    "asset": "bank",
+    "x": 0.8,
+    "y": 0.2,
+    "w": 0.3,
+    "keyframes": [
+     {
+      "t": 0,
+      "values": {
+       "opacity": 0,
+       "scale": 0.92
+      },
+      "ease": "out-cubic"
+     },
+     {
+      "t": 0.43,
+      "values": {
+       "opacity": 1,
+       "scale": 1
+      },
+      "ease": "linear"
+     },
+     {
+      "t": 3.43,
+      "values": {
+       "opacity": 1,
+       "scale": 1
+      },
+      "ease": "in-cubic"
+     },
+     {
+      "t": 3.72,
+      "values": {
+       "opacity": 0,
+       "scale": 0.97
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "meta": {
+  "created": 1797499096422,
+  "updated": 1797499096431,
+  "topic": "how banks money from your savings",
+  "hook": "You deposit one thousand dollars and the bank pays you under four dollars a year.",
+  "image_style": "clean flat vector illustration of money and finance, bold simple shapes, deep navy background, gold accent, high contrast, no text",
+  "format": "landscape",
+  "assets_release": "project-your-bank-makes-billions-off-your-sa-mxrcdxsu",
+  "spec": {
+   "accent": "#FFD43B",
+   "allow_plain": false,
+   "brand_url": "",
+   "canvas": "16:9",
+   "category": "explainer",
+   "format": "landscape",
+   "fps": 30,
+   "gemini_images": false,
+   "hook": "You deposit one thousand dollars and the bank pays you under four dollars a year.",
+   "music": "docu-pluck",
+   "project_id": "your-bank-makes-billions-off-your-sa-mxrcdxsu",
+   "style": "clean flat vector illustration of money and finance, bold simple shapes, deep navy background, gold accent, high contrast, no text",
+   "style_preset": "finance-explainer",
+   "title": "Your Bank Makes Billions Off Your Savings",
+   "topic": "how banks money from your savings",
+   "voice": "en-US-SteffanNeural",
+   "user_assets": [],
+   "treatment": {
+    "structures": [
+     {
+      "name": "The Hydraulic Siphon",
+      "outline": "A mechanical fluid pipeline where a single gold droplet enters a vast navy conduit, splitting into high-pressure branches that power an immense reservoir while returning a single microscopic bead to the depositor."
+     },
+     {
+      "name": "The Divergent Balance",
+      "outline": "A minimalist graphic scale begins perfectly level with your single coin, but tilts drastically into an unscalable golden monolith as consumer debt and bond yields are loaded onto the bank's side."
+     },
+     {
+      "name": "The Nested Vault",
+      "outline": "A continuous spatial pullback that starts inside the customer's tiny, pristine safety deposit box and expands through layers of institutional trading floors, card networks, and skyscraper vaults."
+     }
+    ],
+    "chosen": "The Hydraulic Siphon",
+    "why": "It transforms abstract financial jargon like 'liquidity pooling' and 'net interest margin' into clear, tactile graphic mechanics—gold fluid moving through geometric navy pipelines makes the asymmetric transfer of wealth instantly legible.",
+    "logline": "A single thousand-dollar deposit enters the banking engine, fueling an empire of debt and securities that yields billions for the house while returning crumbs to the saver.",
+    "shots": [
+     {
+      "i": 1,
+      "framing": "insert",
+      "camera": "hold",
+      "why": "Establishes the stark contrast immediately: a crisp gold coin on deep navy drops a single microscopic flake, hooking the viewer on how pathetic the return is."
+     },
+     {
+      "i": 2,
+      "framing": "wide",
+      "camera": "track",
+      "why": "Tracks the single coin dropping down a vertical chute into a massive glowing reservoir uniting thousands of synchronized streams."
+     },
+     {
+      "i": 3,
+      "framing": "medium",
+      "camera": "pan",
+      "why": "Pans horizontally across high-pressure gold conduits snapping violently into sharp, angular credit card matrices."
+     },
+     {
+      "i": 4,
+      "framing": "close",
+      "camera": "push",
+      "why": "Pushes rapidly toward a borrower silhouette being engulfed by a towering, rapidly compounding stack of gold tokens."
+     },
+     {
+      "i": 5,
+      "framing": "wide",
+      "camera": "crane",
+      "why": "The Turn: cranes upward to reveal the shocking scale disparity—the puny four-token trickle feeding left versus the roaring 220-token geyser feeding right."
+     },
+     {
+      "i": 6,
+      "framing": "full",
+      "camera": "track",
+      "why": "Tracks secondary arterial pipes diverting heavy gold streams into rigid, tiered bond lattices and treasury blocks."
+     },
+     {
+      "i": 7,
+      "framing": "medium",
+      "camera": "zoom",
+      "why": "Snaps in dynamically on a geometric yield meter spiking upward while the bottom consumer valve stays locked shut."
+     },
+     {
+      "i": 8,
+      "framing": "wide",
+      "camera": "pull",
+      "why": "Pulls far back to show monolithic skyscraper vaults overflowing with gold fluid, visualizing the sheer volume of billions."
+     },
+     {
+      "i": 9,
+      "framing": "close",
+      "camera": "push",
+      "why": "Abrupt spatial snap back to the quiet starting chamber, pushing into the original deposit sitting completely static and undisturbed."
+     },
+     {
+      "i": 10,
+      "framing": "full",
+      "camera": "hold",
+      "why": "Echoes Beat 1 with a static final frame: the motionless coin sits isolated in its glass bell jar while the massive gold siphon pulses endlessly in the dark periphery."
+     }
+    ],
+    "silences": [
+     {
+      "before_beat": 5,
+      "why": "A dead silence after the borrower's 220-dollar charge lets the massive disparity between the bank's cost and income sink in before revealing the spread."
+     },
+     {
+      "before_beat": 9,
+      "why": "Cutting audio completely after the roaring roar of institutional billions creates an eerie, revealing stillness as we return to the saver's stagnant coin."
+     }
+    ]
+   }
+  },
+  "renders": [],
+  "director": [
+   "Directing style: data-forward (numbers first).",
+   "Beat 1 (\"You deposit one thousand dollars an...\"): the hook. No subject cutout, so I put THOUSAND in the top band where it cannot cover the face.",
+   "Beat 3 (\"Then they lend your money right bac...\"): a \"bank\" illustration builds itself on the right after the words land.",
+   "Left 8 beat(s) clean on purpose: no random lines, no map lines, nothing over a face.",
+   "Curves: entrance out-cubic x1, entrance out-quint x1; 1 layer(s) left alone (washes, short layers, or script-set motion)."
+  ],
+  "camera": [
+   "Beat 2: truck (treatment: Tracks the single coin dropping down a vertical chute into a massive glowing reservoir uniting thousands of sy).",
+   "Beat 4: push-in (treatment: Pushes rapidly toward a borrower silhouette being engulfed by a towering, rapidly compounding stack of gold to).",
+   "Beat 5: drift (treatment: The Turn: cranes upward to reveal the shocking scale disparity—the puny four-token trickle feeding left versus).",
+   "Beat 6: truck (treatment: Tracks secondary arterial pipes diverting heavy gold streams into rigid, tiered bond lattices and treasury blo).",
+   "Beat 8: pull-out (treatment: Pulls far back to show monolithic skyscraper vaults overflowing with gold fluid, visualizing the sheer volume ).",
+   "Beat 9: push-in (treatment: Abrupt spatial snap back to the quiet starting chamber, pushing into the original deposit sitting completely s).",
+   "Beat 10: hold (treatment: Echoes Beat 1 with a static final frame: the motionless coin sits isolated in its glass bell jar while the mas)."
+  ],
+  "treatment": {
+   "chosen": "The Hydraulic Siphon",
+   "logline": "A single thousand-dollar deposit enters the banking engine, fueling an empire of debt and securities that yields billions for the house while returning crumbs to the saver.",
+   "shots": [
+    {
+     "i": 1,
+     "framing": "insert",
+     "camera": "hold",
+     "why": "Establishes the stark contrast immediately: a crisp gold coin on deep navy drops a single microscopic flake, hooking the viewer on how pathetic the return is."
+    },
+    {
+     "i": 2,
+     "framing": "wide",
+     "camera": "track",
+     "why": "Tracks the single coin dropping down a vertical chute into a massive glowing reservoir uniting thousands of synchronized streams."
+    },
+    {
+     "i": 3,
+     "framing": "medium",
+     "camera": "pan",
+     "why": "Pans horizontally across high-pressure gold conduits snapping violently into sharp, angular credit card matrices."
+    },
+    {
+     "i": 4,
+     "framing": "close",
+     "camera": "push",
+     "why": "Pushes rapidly toward a borrower silhouette being engulfed by a towering, rapidly compounding stack of gold tokens."
+    },
+    {
+     "i": 5,
+     "framing": "wide",
+     "camera": "crane",
+     "why": "The Turn: cranes upward to reveal the shocking scale disparity—the puny four-token trickle feeding left versus the roaring 220-token geyser feeding right."
+    },
+    {
+     "i": 6,
+     "framing": "full",
+     "camera": "track",
+     "why": "Tracks secondary arterial pipes diverting heavy gold streams into rigid, tiered bond lattices and treasury blocks."
+    },
+    {
+     "i": 7,
+     "framing": "medium",
+     "camera": "zoom",
+     "why": "Snaps in dynamically on a geometric yield meter spiking upward while the bottom consumer valve stays locked shut."
+    },
+    {
+     "i": 8,
+     "framing": "wide",
+     "camera": "pull",
+     "why": "Pulls far back to show monolithic skyscraper vaults overflowing with gold fluid, visualizing the sheer volume of billions."
+    },
+    {
+     "i": 9,
+     "framing": "close",
+     "camera": "push",
+     "why": "Abrupt spatial snap back to the quiet starting chamber, pushing into the original deposit sitting completely static and undisturbed."
+    },
+    {
+     "i": 10,
+     "framing": "full",
+     "camera": "hold",
+     "why": "Echoes Beat 1 with a static final frame: the motionless coin sits isolated in its glass bell jar while the massive gold siphon pulses endlessly in the dark periphery."
+    }
+   ],
+   "silences": [
+    {
+     "before_beat": 5,
+     "why": "A dead silence after the borrower's 220-dollar charge lets the massive disparity between the bank's cost and income sink in before revealing the spread."
+    },
+    {
+     "before_beat": 9,
+     "why": "Cutting audio completely after the roaring roar of institutional billions creates an eerie, revealing stillness as we return to the saver's stagnant coin."
+    }
+   ]
+  }
+ }
+}
