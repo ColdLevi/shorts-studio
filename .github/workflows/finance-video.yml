@@ -11,11 +11,11 @@ on:
         required: true
         type: string
       style:
-        description: "auto = AI picks the scenes, retro = the pixel-art Professor look"
+        description: "auto = clean modern look, retro = the pixel-art Professor look, mixed = clean scenes plus a pixel scene"
         required: false
         default: auto
         type: choice
-        options: [auto, retro]
+        options: [auto, retro, mixed]
       chat_id:
         description: "Telegram chat id (blank = default chat)"
         required: false

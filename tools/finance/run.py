@@ -16,7 +16,7 @@ if engine in ('remotion', 'hyperframes'):
 if os.environ.get('FIN_SPEC'): spec = json.loads(os.environ['FIN_SPEC'])
 else:
     style = os.environ.get('FIN_STYLE', '').strip().lower() or None
-    log('writing the spec with the proxy...' + (' (retro finance)' if style == 'retro' else '')); spec = proxyllm.make_spec(topic, style=style)
+    log('writing the spec with the proxy...' + (f' (style: {style or "clean"})' if style != 'auto' else ' (clean style)')); spec = proxyllm.make_spec(topic, style=style)
 spec = normalize_spec(spec)
 vnote, stats = '', None
 if os.environ.get('FIN_VOICE_OFF') != '1':

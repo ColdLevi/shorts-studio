@@ -7,9 +7,21 @@ FONTS = Path(__file__).parent / 'fonts'
 ARCH = str(FONTS / 'ArchivoBlack-Regular.ttf')
 MONO = str(FONTS / 'DejaVuSansMono-Bold.ttf')
 HAND = str(FONTS / 'DejaVuSans-Oblique.ttf')
+from . import backgrounds as bgs
 W, H, S = 1280, 720, 2
 BG, INK, DIM = (5, 5, 5), (242, 242, 242), (156, 156, 156)
 GREEN, RED, YEL = (35, 224, 78), (255, 59, 48), (251, 188, 5)
+PANEL, HL, ACC = (16, 20, 18), (10, 70, 28), (251, 188, 5)   # card fill, highlight-box fill, theme accent
+THEME = 'classic'
+
+def set_theme(name):
+    """Switch the colour theme used by every scene (call once per video)."""
+    global BG, INK, DIM, GREEN, RED, YEL, PANEL, HL, ACC, THEME, _COL
+    th = bgs.theme(name); THEME = th['name']
+    BG, INK, DIM, GREEN, RED, YEL, ACC = th['bg'], th['ink'], th['dim'], th['good'], th['bad'], th['warn'], th['accent']
+    if THEME == 'classic': PANEL, HL = (16, 20, 18), (10, 70, 28)
+    else: PANEL = tuple(int(v) for v in bgs.mix(th['bg'], th['bg2'], .55)); HL = tuple(int(v) for v in bgs.mix(th['bg'], th['good'], .22))
+    _COL = {'yellow': YEL, 'green': GREEN, 'white': INK, 'red': RED}
 
 _f = {}
 def F(path, size):
@@ -52,7 +64,13 @@ def arrow(d, x0, y0, x1, y1, t, start, dur, col, seed=1, width=2.5):
 
 def _noise(i): return (math.sin(i*127.1)*43758.5453) % 1.0
 
-def base(tg):
+def base(tg, bg=None):
+    """Background for a scene: a named animated background in the current theme, or (classic) the dark candlestick canvas."""
+    if bg and bg != 'classic' and THEME != 'classic':
+        return bgs.render(bg, tg, THEME).resize((W*S, H*S), Image.BICUBIC)
+    return _classic_base(tg)
+
+def _classic_base(tg):
     """Dark canvas with a drifting grid, scrolling candlesticks, a flowing line and a vignette."""
     im = Image.new('RGB', (W*S, H*S), BG); d = ImageDraw.Draw(im)
     gc = (16, 22, 20); off = (tg*14) % 80
@@ -73,7 +91,7 @@ def base(tg):
     return Image.composite(im, Image.new('RGB', im.size, BG), ov)
 
 def _vault(d, x, y, w, h, a, label):
-    d.rounded_rectangle([x*S, y*S, (x+w)*S, (y+h)*S], radius=18*S, fill=lerp((16, 20, 18), a), outline=lerp(INK, a), width=3*S)
+    d.rounded_rectangle([x*S, y*S, (x+w)*S, (y+h)*S], radius=18*S, fill=lerp(PANEL, a), outline=lerp(INK, a), width=3*S)
     cx, cy = x+w/2, y+h/2
     d.ellipse([(cx-48)*S, (cy-48)*S, (cx+48)*S, (cy+48)*S], outline=lerp(GREEN, a), width=4*S)
     d.ellipse([(cx-10)*S, (cy-10)*S, (cx+10)*S, (cy+10)*S], fill=lerp(GREEN, a))
@@ -83,7 +101,7 @@ def _vault(d, x, y, w, h, a, label):
     text(d, cx, y+h+14, label, F(MONO, 18), DIM, a, anchor='ma')
 
 def hook(t, tg, p):
-    im = base(tg); d = ImageDraw.Draw(im)
+    im = base(tg, p.get('bg')); d = ImageDraw.Draw(im)
     pp = clamp(t/.5)
     if pp > 0:
         s = ease_out_back(pp); text(d, 84, 140+(1-s)*20, p['big_text'], F(ARCH, 140*max(.3, s)), GREEN, clamp(s*2.5))
@@ -104,14 +122,14 @@ def _node(d, x, y, w, h, title, sub, t, st):
     pp = clamp((t-st)/.5)
     if pp <= 0: return
     s = ease_out_back(pp); cx, cy = x+w/2, y+h/2; ww, hh = w*s, h*s
-    d.rounded_rectangle([(cx-ww/2)*S, (cy-hh/2)*S, (cx+ww/2)*S, (cy+hh/2)*S], radius=int(14*S*s), fill=lerp((16, 20, 18), clamp(s*2.5)), outline=lerp(INK, clamp(s*2.5)), width=3*S)
+    d.rounded_rectangle([(cx-ww/2)*S, (cy-hh/2)*S, (cx+ww/2)*S, (cy+hh/2)*S], radius=int(14*S*s), fill=lerp(PANEL, clamp(s*2.5)), outline=lerp(INK, clamp(s*2.5)), width=3*S)
     la = clamp((t-st-.3)/.25)
     if la > 0:
         text(d, cx, y+26, title, F(ARCH, 34), INK, la, anchor='ma'); text(d, cx, y+86, sub, F(MONO, 16), DIM, la, anchor='ma')
 
 _COL = {'yellow': YEL, 'green': GREEN, 'white': INK, 'red': RED}
 def flow(t, tg, p):
-    im = base(tg); d = ImageDraw.Draw(im)
+    im = base(tg, p.get('bg')); d = ImageDraw.Draw(im)
     pp = clamp(t/.45)
     if pp > 0: text(d, 84, 40, p['title'], F(ARCH, 54), INK, clamp(ease_out_back(pp)*2.5))
     text(d, 86, 112, p['subtitle'], F(MONO, 18), DIM, clamp((t-.4)/.3))
@@ -124,14 +142,14 @@ def flow(t, tg, p):
     arrow(d, 934, 290, 766, 290, t, 3.8, .6, c1, seed=5); text(d, 850, 300, b1['text'], F(HAND, 22), c1, clamp((t-4.3)/.25), anchor='ma')
     if t > 5.0:
         a = clamp((t-5.0)/.4)
-        d.rounded_rectangle([300*S, 388*S, 980*S, 466*S], radius=10*S, fill=lerp((10, 70, 28), a))
+        d.rounded_rectangle([300*S, 388*S, 980*S, 466*S], radius=10*S, fill=lerp(HL, a))
         text(d, 640, 392, p['highlight'], F(ARCH, 64), GREEN, a, anchor='ma')
     if t > 6.5: text(d, 640, 492, p['aphorism'], F(ARCH, 34), INK, clamp((t-6.5)/.4), anchor='ma')
     if t > 7.2: text(d, 640, 548, p['footnote'], F(MONO, 15), DIM, clamp((t-7.2)/.4), anchor='ma')
     return im.resize((W, H), Image.LANCZOS)
 
 def endcard(t, tg, p):
-    im = base(tg); d = ImageDraw.Draw(im)
+    im = base(tg, p.get('bg')); d = ImageDraw.Draw(im)
     s = ease_out_back(clamp(t/.5))
     text(d, 640, 150, p['big'], F(ARCH, 120*max(.3, s)), YEL, clamp(s*2.5), anchor='ma')
     text(d, 640, 300, p['line'], F(ARCH, 46), INK, clamp((t-.5)/.4), anchor='ma')

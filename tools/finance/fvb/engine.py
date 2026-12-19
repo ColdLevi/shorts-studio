@@ -1,14 +1,17 @@
-"""Spec (JSON) -> mp4. Templates: explainer_hook, retro_bank, retro_compound, explainer_flow, endcard."""
+"""Spec (JSON) -> mp4. Templates: explainer_hook, stat, versus, growth, steps, explainer_flow, endcard (clean) + retro_bank, retro_compound (pixel-art, optional)."""
 import shutil, subprocess
 from PIL import Image, ImageDraw, ImageFont
 import numpy as np
-from . import explainer as ex
+from . import explainer as ex, backgrounds as bgs, scenes2 as sc2
 from .retro import RetroBank, RetroCompound, fmt, pct
 
 OW, OH = 1280, 720
-DURATIONS = {'explainer_hook': 6.0, 'retro_bank': 14.0, 'explainer_flow': 9.5, 'endcard': 3.5, 'retro_compound': 12.0}
-STYLE = {'explainer_hook': 'sketch', 'explainer_flow': 'sketch', 'endcard': 'sketch', 'retro_bank': 'retro', 'retro_compound': 'retro'}
-MAX_SEGMENTS, MAX_SECONDS = 8, 60.0
+DURATIONS = {'explainer_hook': 6.0, 'retro_bank': 14.0, 'explainer_flow': 9.5, 'endcard': 3.5, 'retro_compound': 12.0,
+             'stat': 6.0, 'versus': 8.0, 'growth': 10.0, 'steps': 9.0}
+STYLE = {'explainer_hook': 'sketch', 'explainer_flow': 'sketch', 'endcard': 'sketch', 'retro_bank': 'retro', 'retro_compound': 'retro',
+         'stat': 'sketch', 'versus': 'sketch', 'growth': 'sketch', 'steps': 'sketch'}
+MAX_SEGMENTS, MAX_SECONDS = 8, 75.0
+FADE = .3   # crossfade between neighbouring non-pixel scenes
 BL = [2, 4, 8, 16, 32, 64]
 
 class SpecError(ValueError): pass
@@ -77,18 +80,50 @@ def normalize_spec(spec):
                      aphorism=_s(sg.get('aphorism'), 50, "Your deposit is the bank's inventory."),
                      footnote=_s(sg.get('footnote'), 70, 'illustrative rates. real rates vary; costs and defaults ignored.'))
             default_caps = []
+        elif t == 'stat':
+            to = _num(sg.get('to'), -1e12, 1e12, 7612); fr = _num(sg.get('from'), -1e12, 1e12, 0); pre, suf = _s(sg.get('prefix'), 4, '$'), _s(sg.get('suffix'), 6, '')
+            n.update(label=_s(sg.get('label'), 40, 'after 30 years'), to=to, **{'from': fr}, prefix=pre, suffix=suf, note=_s(sg.get('note'), 60, ''),
+                     decimals=(int(_num(sg.get('decimals'), 0, 4, 0)) if sg.get('decimals') is not None else None))
+            default_caps = [dict(t0=.3, t1=4.0, text=_s(f"{n['label']}: {sc2.num(to, pre, suf)}", 70))]
+        elif t == 'versus':
+            def side(k, dl):
+                x = sg.get(k) if isinstance(sg.get(k), dict) else {}
+                return {'label': _s(x.get('label'), 16, dl), 'value': _num(x.get('value'), 0, 1e12, 1), 'sub': _s(x.get('sub'), 24, '')}
+            L, R = side('left', 'YOU'), side('right', 'THE BANK'); pre, suf = _s(sg.get('prefix'), 4, ''), _s(sg.get('suffix'), 6, '%')
+            n.update(title=_s(sg.get('title'), 28, 'THE GAP'), left=L, right=R, prefix=pre, suffix=suf, note=_s(sg.get('note'), 60, ''))
+            default_caps = [dict(t0=.5, t1=4.5, text=_s(f"{L['label']} {sc2.num(L['value'], pre, suf)}, {R['label']} {sc2.num(R['value'], pre, suf)}.", 70))]
+        elif t == 'growth':
+            amount = _num(sg.get('amount'), 1, 1e7, 1000); rate = _num(sg.get('rate'), .1, 50, 7); years = int(_num(sg.get('years'), 2, 60, 30)); r_ = rate / 100
+            n.update(amount=amount, rate=rate, years=years, title=_s(sg.get('title'), 34, f'{fmt(amount)} at {pct(rate)} a year'))
+            default_caps = [dict(t0=.5, t1=7.0, text=f'Interest earns interest, so growth speeds up over time.'), dict(t0=7.4, t1=10.0, text=_s(f"{years} years: ${amount * (1 + r_) ** years:,.0f} vs ${amount * (1 + r_ * years):,.0f}.", 70))]
+        elif t == 'steps':
+            raw = sg.get('steps') if isinstance(sg.get('steps'), list) else []; sts = []
+            for k, x in enumerate(raw[:4]):
+                x = x if isinstance(x, dict) else {}; sts.append({'title': _s(x.get('title'), 14, f'STEP {k + 1}'), 'sub': _s(x.get('sub'), 26, '')})
+            while len(sts) < 2: sts.append({'title': f'STEP {len(sts) + 1}', 'sub': ''})
+            n.update(title=_s(sg.get('title'), 28, 'HOW IT WORKS'), steps=sts, takeaway=_s(sg.get('takeaway'), 40, ''))
+            default_caps = [dict(t0=.5, t1=8.0, text=_s('. '.join(x['title'].capitalize() for x in sts) + '.', 70))]
         else:
             n.update(big=_s(sg.get('big'), 8, 'PART 2'), line=_s(sg.get('line'), 30, 'WHAT NEXT?'), cta=_s(sg.get('cta'), 30, 'SAVE THIS  +  FOLLOW'))
             default_caps = []
         n['captions'] = _caps(sg.get('captions'), dur, default_caps)
+        n['bg'] = _s(sg.get('bg'), 14, 'auto').lower() if STYLE[t] != 'retro' else ''
         out.append(n)
     if sum(s['dur'] for s in out) > MAX_SECONDS: raise SpecError('video too long')
-    return {'title': _s(spec.get('title'), 80, 'video'), 'segments': out}
+    theme = spec.get('theme') if spec.get('theme') in bgs.THEMES else 'classic'; prev = None
+    for i, n in enumerate(out):
+        if STYLE[n['type']] == 'retro': continue
+        if theme == 'classic': n['bg'] = 'classic'
+        elif n['bg'] not in bgs.BACKGROUNDS: n['bg'] = bgs.pick_auto(i, prev)
+        prev = n['bg']
+    return {'title': _s(spec.get('title'), 80, 'video'), 'theme': theme, 'segments': out}
+
+def clamp01(x): return max(0.0, min(1.0, x))
 
 def _pixelate(im, b):
     return im if b <= 1 else im.resize((OW//b, OH//b), Image.BOX).resize((OW, OH), Image.NEAREST)
 
-_CAPF = ImageFont.truetype(ex.MONO, 34)
+_CAPF = ImageFont.truetype(ex.MONO, 32)
 def _wrap(words, maxw):
     lines, w = [[]], 0
     for wd in words:
@@ -97,7 +132,7 @@ def _wrap(words, maxw):
         lines[-1].append(wd); w += ww
     return lines
 
-def _caption(im, caps, local):
+def _caption(im, caps, local, y=600):
     """Word-by-word captions: spoken words white, current word on a yellow box, coming words grey."""
     for a, b, s in caps:
         if not (a <= local < b): continue
@@ -108,7 +143,7 @@ def _caption(im, caps, local):
         for i, wt in enumerate(wts):
             if p < (acc + wt) / tot: act = i; break
             acc += wt
-        lines = _wrap(words, OW - 140); lh = 52; y0 = 600 - (len(lines) - 1) * lh // 2; idx = 0
+        lines = _wrap(words, OW - 100); lh = 52; y0 = y - (len(lines) - 1) * lh // 2; idx = 0
         for li, ln in enumerate(lines):
             tw = sum(_CAPF.getlength(w + ' ') for w in ln) - _CAPF.getlength(' '); x = (OW - tw) / 2; y = y0 + li * lh
             for w in ln:
@@ -131,7 +166,7 @@ def _ffmpeg():
 
 def render_spec(spec, out_path, fps=24, progress=None, crf=20):
     """Render a spec to out_path (mp4). `progress(frac)` is called ~once per second of video."""
-    spec = normalize_spec(spec); segs = spec['segments']
+    spec = normalize_spec(spec); segs = spec['segments']; ex.set_theme(spec['theme'])
     starts, t = [], 0.0
     for s in segs: starts.append(t); t += s['dur']
     total = t
@@ -142,8 +177,9 @@ def render_spec(spec, out_path, fps=24, progress=None, crf=20):
         if ty in ('retro_bank', 'retro_compound'): im = retros[i].frame(local)
         elif ty == 'explainer_hook': im = ex.hook(local, tg, s)
         elif ty == 'explainer_flow': im = ex.flow(local, tg, s)
+        elif ty in ('stat', 'versus', 'growth', 'steps'): im = getattr(sc2, ty)(local, tg, s)
         else: im = ex.endcard(local, tg, s)
-        return _caption(im, s['captions'], local)
+        return _caption(im, s['captions'], local, 600 if STYLE[ty] == 'retro' else 656)
 
     pr = subprocess.Popen([_ffmpeg(), '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{OW}x{OH}', '-r', str(fps),
                            '-i', '-', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', str(crf), '-movflags', '+faststart', out_path], stdin=subprocess.PIPE)
@@ -152,6 +188,9 @@ def render_spec(spec, out_path, fps=24, progress=None, crf=20):
             tg = f/fps
             i = max(k for k in range(len(segs)) if starts[k] <= tg); local = tg - starts[i]; dur = segs[i]['dur']
             im = seg_frame(i, local, tg)
+            # soft crossfade between neighbouring non-pixel scenes
+            if i > 0 and local < FADE and STYLE[segs[i-1]['type']] != 'retro' and STYLE[segs[i]['type']] != 'retro':
+                im = Image.blend(seg_frame(i-1, segs[i-1]['dur'] - 1/fps, tg).convert('RGB'), im.convert('RGB'), ex.ease_io(clamp01(local/FADE)))
             # pixelate transition whenever the visual style changes at a boundary
             if i+1 < len(segs) and STYLE[segs[i+1]['type']] != STYLE[segs[i]['type']] and local >= dur-.3:
                 im = _pixelate(im, BL[min(5, int((local-(dur-.3))/.3*6))])

@@ -40,16 +40,46 @@ RETRO FINANCE MODE (the viewer asked for the retro pixel-art style). Rules for t
 def has_retro(spec):
     return any(str(sg.get('type', '')).startswith('retro') for sg in (spec.get('segments') or []) if isinstance(sg, dict))
 
+def clean_problem(spec):
+    """Rules for the clean style that the model must follow; returns a message to send back, or None."""
+    segs = [sg for sg in (spec.get('segments') or []) if isinstance(sg, dict)]
+    types = [sg.get('type') for sg in segs]
+    if has_retro(spec): return 'this style has no pixel-art scenes: replace retro_bank / retro_compound with stat, versus, growth, steps or explainer_flow'
+    if len(segs) >= 4 and len(set(types)) < 3: return 'use at least 3 different templates'
+    for x, y in zip(types, types[1:]):
+        if x == y: return f'two {x} scenes in a row: vary the templates'
+    return None
+
+def tidy_clean(spec):
+    """Forgiving fixes instead of another round-trip: missing theme -> navy, same explicit background twice in a row -> auto."""
+    from .backgrounds import THEMES
+    if spec.get('theme') not in THEMES or spec.get('theme') == 'classic': spec['theme'] = 'navy'
+    prev = None
+    for sg in spec.get('segments') or []:
+        if isinstance(sg, dict):
+            if sg.get('bg') and sg.get('bg') == prev: sg['bg'] = 'auto'
+            prev = sg.get('bg')
+    return spec
+
 def make_spec(topic, retries=2, style=None):
-    """Ask the model for a spec; validate with the renderer's own checks and let it repair errors."""
-    system = (ROOT / 'prompts' / 'video_spec.txt').read_text() + (RETRO_BLOCK if style == 'retro' else '')
+    """Ask the model for a spec; validate with the renderer's own checks and let it repair errors.
+    style: 'retro' = pixel-art Professor look, 'mixed' = sketch + retro blend, anything else (auto) = the clean modern look."""
+    style = (style or 'auto').lower()
+    if style == 'retro': system = (ROOT / 'prompts' / 'video_spec.txt').read_text() + RETRO_BLOCK
+    elif style == 'mixed': system = (ROOT / 'prompts' / 'video_spec.txt').read_text()
+    else: system = (ROOT / 'prompts' / 'video_spec_clean.txt').read_text()
     msgs = [{'role': 'system', 'content': system}, {'role': 'user', 'content': f'Topic: {topic[:300]}'}]
     last = None
     for _ in range(retries + 1):
         out = _chat(msgs)
         try:
-            spec = extract_json(out); normalize_spec(spec)
+            spec = extract_json(out)
+            if style not in ('retro', 'mixed'): spec = tidy_clean(spec)
+            normalize_spec(spec)
             if style == 'retro' and not has_retro(spec): raise ValueError('retro finance needs at least one retro_bank or retro_compound scene')
+            if style not in ('retro', 'mixed'):
+                msg = clean_problem(spec)
+                if msg: raise ValueError(msg)
             return spec
         except (ValueError, SpecError) as e:
             last = e
