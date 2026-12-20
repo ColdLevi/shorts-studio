@@ -1,0 +1,98 @@
+name: talkinghead-test
+on:
+  workflow_dispatch:
+    inputs:
+      video_path:
+        description: "Talking-head video inside the repo"
+        required: true
+      gap:
+        description: "Cut pauses longer than this many seconds"
+        required: false
+        default: "0.30"
+      pad:
+        description: "Keep this many seconds around each kept word"
+        required: false
+        default: "0.08"
+      model:
+        description: "Whisper model size: tiny, base or small"
+        required: false
+        default: "base"
+      focus_x:
+        description: "Horizontal crop focus 0 (left) to 1 (right)"
+        required: false
+        default: "0.5"
+      width:
+        description: "Canvas width"
+        required: false
+        default: "1080"
+      height:
+        description: "Canvas height"
+        required: false
+        default: "1920"
+
+jobs:
+  talkinghead:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y ffmpeg
+          pip install numpy faster-whisper
+      - name: Tighten
+        env:
+          VIDEO: ${{ github.event.inputs.video_path }}
+          MODEL: ${{ github.event.inputs.model }}
+          GAP: ${{ github.event.inputs.gap }}
+          PAD: ${{ github.event.inputs.pad }}
+        run: mkdir -p th-out && python3 tools/tighten.py "$VIDEO" th-out --model "$MODEL" --gap "$GAP" --pad "$PAD" | tee th-out/summary.txt
+      - name: Build props
+        env:
+          W: ${{ github.event.inputs.width }}
+          H: ${{ github.event.inputs.height }}
+          FOCUS: ${{ github.event.inputs.focus_x }}
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess
+          t = json.load(open("th-out/transcript.json"))
+          cuts = json.load(open("th-out/cuts.json"))
+          dur = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=nw=1:nk=1", "th-out/tight.mp4"]).decode())
+          r = subprocess.check_output(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=r_frame_rate", "-of", "default=nw=1:nk=1", "th-out/tight.mp4"]).decode().strip()
+          n, d = r.split("/")
+          fps = max(1, round(float(n) / float(d)))
+          props = {"src": "th/tight.mp4", "words": t["words"], "cuts": cuts, "duration": round(dur, 3), "fps": fps, "width": int(os.environ["W"]), "height": int(os.environ["H"]), "focusX": float(os.environ["FOCUS"])}
+          json.dump(props, open("th-out/props.json", "w"))
+          print("props ok words=%d cuts=%d dur=%.2f fps=%d" % (len(props["words"]), len(cuts), dur, fps))
+          PY
+          mkdir -p remotion/public/th
+          cp th-out/tight.mp4 remotion/public/th/tight.mp4
+      - run: npm ci --no-audit --no-fund
+        working-directory: remotion
+      - name: Render
+        working-directory: remotion
+        run: npx remotion render src/talkinghead-test.tsx TalkingHead out/talkinghead.mp4 --props=../th-out/props.json --crf=20 --log=error
+      - name: Loudness to -14 LUFS
+        run: ffmpeg -y -loglevel error -i remotion/out/talkinghead.mp4 -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 -c:a aac -b:a 192k -movflags +faststart th-out/final.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          retention-days: 1
+          name: talkinghead
+          path: |
+            th-out/final.mp4
+            th-out/summary.txt
+            th-out/props.json
+      - name: Send to Telegram
+        if: always()
+        env:
+          TG: ${{ secrets.TELEGRAM_TOKEN }}
+          CHAT: ${{ secrets.CHAT_ID }}
+        run: |
+          test -f th-out/final.mp4 && curl -s -F chat_id="$CHAT" -F caption="talking head test" -F video=@th-out/final.mp4 "https://api.telegram.org/bot$TG/sendVideo" > /dev/null || true

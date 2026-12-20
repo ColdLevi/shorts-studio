@@ -1,0 +1,129 @@
+import React, {useMemo} from 'react';
+import {AbsoluteFill, Composition, Easing, OffthreadVideo, interpolate, registerRoot, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import type {CalculateMetadataFunction} from 'remotion';
+
+type Word = {w: string; start: number; end: number};
+type Cut = {out_start: number; out_end: number};
+type CapLook = {maxWords: number; fontSize: number; uppercase: boolean; color: string; active: string; stroke: string; y: number; breakGap: number};
+type ZoomLook = {enabled: boolean; scale: number; minGap: number; maxGap: number; ease: number};
+type Look = {captions: CapLook; zoom: ZoomLook};
+type Props = {src: string; words: Word[]; cuts: Cut[]; duration: number; fps: number; width: number; height: number; focusX: number; look?: {captions?: Partial<CapLook>; zoom?: Partial<ZoomLook>}};
+
+const FONT = '"Liberation Sans", "DejaVu Sans", Arial, sans-serif';
+
+const DEFAULT_LOOK: Look = {
+  captions: {maxWords: 3, fontSize: 92, uppercase: true, color: '#FFFFFF', active: '#FFE14D', stroke: '#000000', y: 0.66, breakGap: 0.35},
+  zoom: {enabled: true, scale: 1.14, minGap: 1.8, maxGap: 3.5, ease: 6},
+};
+
+const DEFAULTS: Props = {src: 'th/tight.mp4', words: [], cuts: [], duration: 5, fps: 30, width: 1080, height: 1920, focusX: 0.5};
+
+const mergeLook = (l?: Props['look']): Look => ({
+  captions: {...DEFAULT_LOOK.captions, ...((l && l.captions) || {})},
+  zoom: {...DEFAULT_LOOK.zoom, ...((l && l.zoom) || {})},
+});
+
+const buildChunks = (words: Word[], c: CapLook): Word[][] => {
+  const chunks: Word[][] = [];
+  let cur: Word[] = [];
+  words.forEach((w) => {
+    const prev = cur[cur.length - 1];
+    if (prev && (cur.length >= c.maxWords || /[.!?,;:]$/.test(prev.w) || w.start - prev.end > c.breakGap)) {
+      chunks.push(cur);
+      cur = [];
+    }
+    cur.push(w);
+  });
+  if (cur.length) chunks.push(cur);
+  return chunks;
+};
+
+const buildBeats = (words: Word[], cuts: Cut[], z: ZoomLook): number[] => {
+  const cand: number[] = [];
+  cuts.forEach((c, i) => { if (i > 0) cand.push(c.out_start); });
+  words.forEach((w, i) => { if (i > 0 && /[.!?]$/.test(words[i - 1].w)) cand.push(w.start); });
+  const beats: number[] = [];
+  let last = 0;
+  for (const w of words) {
+    const t = w.start;
+    if (t - last < z.minGap) continue;
+    const near = cand.some((c) => Math.abs(c - t) < 0.15);
+    if (near || t - last >= z.maxGap) {
+      beats.push(t);
+      last = t;
+    }
+  }
+  return beats;
+};
+
+const Captions: React.FC<{chunks: Word[][]; c: CapLook}> = ({chunks, c}) => {
+  const frame = useCurrentFrame();
+  const {fps, width, height} = useVideoConfig();
+  const t = frame / fps;
+  let idx = -1;
+  for (let i = 0; i < chunks.length; i++) {
+    const ch = chunks[i];
+    const nextStart = i + 1 < chunks.length ? chunks[i + 1][0].start : Infinity;
+    const end = Math.min(nextStart, ch[ch.length - 1].end + 0.35);
+    if (t >= ch[0].start && t < end) { idx = i; break; }
+  }
+  const chunk = idx >= 0 ? chunks[idx] : null;
+  const pop = spring({frame: frame - Math.round((chunk ? chunk[0].start : 0) * fps), fps, config: {damping: 11, stiffness: 220, mass: 0.6}, durationInFrames: 10});
+  if (!chunk) return null;
+  let a = 0;
+  chunk.forEach((w, i) => { if (t >= w.start) a = i; });
+  const fs = c.fontSize * (width / 1080);
+  return (
+    <div style={{position: 'absolute', left: 0, right: 0, top: height * c.y, display: 'flex', justifyContent: 'center', padding: '0 ' + 56 * (width / 1080) + 'px', transform: 'scale(' + (0.82 + 0.18 * pop) + ')', transformOrigin: '50% 50%'}}>
+      <div style={{display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: fs * 0.12 + 'px ' + fs * 0.28 + 'px', fontFamily: FONT, fontWeight: 900, fontSize: fs, lineHeight: 1.05, textAlign: 'center'}}>
+        {chunk.map((w, i) => {
+          const txt = w.w.replace(/[.,;:!?]+$/, '');
+          return (
+            <span key={i} style={{color: i === a ? c.active : c.color, display: 'inline-block', transform: i === a ? 'scale(1.1)' : 'scale(1)', WebkitTextStroke: fs * 0.09 + 'px ' + c.stroke, paintOrder: 'stroke fill', textShadow: '0 ' + fs * 0.06 + 'px ' + fs * 0.12 + 'px rgba(0,0,0,0.6)'}}>
+              {c.uppercase ? txt.toUpperCase() : txt}
+            </span>
+          );
+        })}
+      </div>
+    </div>
+  );
+};
+
+const TalkingHead: React.FC<Props> = (p) => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const t = frame / fps;
+  const look = mergeLook(p.look);
+  const chunks = useMemo(() => buildChunks(p.words, look.captions), [p.words, p.look]);
+  const beats = useMemo(() => buildBeats(p.words, p.cuts, look.zoom), [p.words, p.cuts, p.look]);
+  let zoom = 1;
+  if (look.zoom.enabled) {
+    const k = beats.filter((b) => b <= t).length;
+    const lvl = (j: number) => (j >= 0 && j % 2 === 1 ? look.zoom.scale : 1);
+    const cur = lvl(k);
+    const prev = lvl(k - 1);
+    const since = k ? (t - beats[k - 1]) * fps : 999;
+    const e = interpolate(since, [0, look.zoom.ease], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
+    zoom = prev + (cur - prev) * e;
+  }
+  const fx = p.focusX * 100;
+  return (
+    <AbsoluteFill style={{background: '#000'}}>
+      <AbsoluteFill style={{overflow: 'hidden'}}>
+        <OffthreadVideo src={staticFile(p.src)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: fx + '% 50%', transform: 'scale(' + zoom + ')', transformOrigin: fx + '% 42%'}} />
+      </AbsoluteFill>
+      <Captions chunks={chunks} c={look.captions} />
+    </AbsoluteFill>
+  );
+};
+
+const calc: CalculateMetadataFunction<Props> = ({props}) => ({
+  durationInFrames: Math.max(1, Math.round(props.duration * props.fps)),
+  fps: props.fps,
+  width: props.width,
+  height: props.height,
+});
+
+registerRoot(() => (
+  <Composition id="TalkingHead" component={TalkingHead} durationInFrames={150} fps={30} width={1080} height={1920} defaultProps={DEFAULTS} calculateMetadata={calc} />
+));
