@@ -72,13 +72,16 @@ jobs:
           json.dump(props, open("th-out/props.json", "w"))
           print("props ok words=%d cuts=%d dur=%.2f fps=%d" % (len(props["words"]), len(cuts), dur, fps))
           PY
-          mkdir -p remotion/public/th
-          cp th-out/tight.mp4 remotion/public/th/tight.mp4
+          mkdir -p th-public/th
+          cp th-out/tight.mp4 th-public/th/tight.mp4
       - run: npm ci --no-audit --no-fund
         working-directory: remotion
       - name: Render
         working-directory: remotion
-        run: npx remotion render src/talkinghead-test.tsx TalkingHead out/talkinghead.mp4 --props=../th-out/props.json --crf=20 --log=error
+        run: |
+          echo "--- public dir"; ls -la "$GITHUB_WORKSPACE/th-public/th"
+          echo "--- remotion.config.ts"; cat remotion.config.ts || true
+          npx remotion render src/talkinghead-test.tsx TalkingHead out/talkinghead.mp4 --props=../th-out/props.json --public-dir="$GITHUB_WORKSPACE/th-public" --crf=20 --log=error
       - name: Loudness to -14 LUFS
         run: ffmpeg -y -loglevel error -i remotion/out/talkinghead.mp4 -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 -c:a aac -b:a 192k -movflags +faststart th-out/final.mp4
       - uses: actions/upload-artifact@v4
