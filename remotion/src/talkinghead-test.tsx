@@ -23,6 +23,20 @@ const mergeLook = (l?: Props['look']): Look => ({
   zoom: {...DEFAULT_LOOK.zoom, ...((l && l.zoom) || {})},
 });
 
+const mergeTokens = (words: Word[]): Word[] => {
+  const out: Word[] = [];
+  words.forEach((w) => {
+    const prev = out[out.length - 1];
+    if (prev && /^[-'\u2019]/.test(w.w)) {
+      prev.w = prev.w + w.w;
+      prev.end = w.end;
+    } else {
+      out.push({...w});
+    }
+  });
+  return out;
+};
+
 const buildChunks = (words: Word[], c: CapLook): Word[][] => {
   const chunks: Word[][] = [];
   let cur: Word[] = [];
@@ -75,7 +89,7 @@ const Captions: React.FC<{chunks: Word[][]; c: CapLook}> = ({chunks, c}) => {
   const fs = c.fontSize * (width / 1080);
   return (
     <div style={{position: 'absolute', left: 0, right: 0, top: height * c.y, display: 'flex', justifyContent: 'center', padding: '0 ' + 56 * (width / 1080) + 'px', transform: 'scale(' + (0.82 + 0.18 * pop) + ')', transformOrigin: '50% 50%'}}>
-      <div style={{display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: fs * 0.12 + 'px ' + fs * 0.28 + 'px', fontFamily: FONT, fontWeight: 900, fontSize: fs, lineHeight: 1.05, textAlign: 'center'}}>
+      <div style={{display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: fs * 0.12 + 'px ' + fs * 0.4 + 'px', fontFamily: FONT, fontWeight: 900, fontSize: fs, lineHeight: 1.05, textAlign: 'center'}}>
         {chunk.map((w, i) => {
           const txt = w.w.replace(/[.,;:!?]+$/, '');
           return (
@@ -94,7 +108,7 @@ const TalkingHead: React.FC<Props> = (p) => {
   const {fps} = useVideoConfig();
   const t = frame / fps;
   const look = mergeLook(p.look);
-  const chunks = useMemo(() => buildChunks(p.words, look.captions), [p.words, p.look]);
+  const chunks = useMemo(() => buildChunks(mergeTokens(p.words), look.captions), [p.words, p.look]);
   const beats = useMemo(() => buildBeats(p.words, p.cuts, look.zoom), [p.words, p.cuts, p.look]);
   let zoom = 1;
   if (look.zoom.enabled) {
