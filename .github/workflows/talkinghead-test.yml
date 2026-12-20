@@ -54,6 +54,8 @@ jobs:
           GAP: ${{ github.event.inputs.gap }}
           PAD: ${{ github.event.inputs.pad }}
         run: mkdir -p th-out && python3 tools/tighten.py "$VIDEO" th-out --model "$MODEL" --gap "$GAP" --pad "$PAD" | tee th-out/summary.txt
+      - name: Emphasis
+        run: python3 tools/emphasis.py th-out | tee -a th-out/summary.txt
       - name: Build props
         env:
           W: ${{ github.event.inputs.width }}

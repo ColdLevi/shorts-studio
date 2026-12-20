@@ -2,18 +2,20 @@ import React, {useMemo} from 'react';
 import {AbsoluteFill, Composition, Easing, OffthreadVideo, interpolate, registerRoot, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import type {CalculateMetadataFunction} from 'remotion';
 
-type Word = {w: string; start: number; end: number};
+type Word = {w: string; start: number; end: number; emph?: boolean};
 type Cut = {out_start: number; out_end: number};
 type CapLook = {maxWords: number; fontSize: number; uppercase: boolean; color: string; active: string; stroke: string; y: number; breakGap: number};
-type ZoomLook = {enabled: boolean; scale: number; minGap: number; maxGap: number; ease: number};
+type ZoomLook = {enabled: boolean; scale: number; minHold: number; holdMin: number; ease: number};
 type Look = {captions: CapLook; zoom: ZoomLook};
 type Props = {src: string; words: Word[]; cuts: Cut[]; duration: number; fps: number; width: number; height: number; focusX: number; look?: {captions?: Partial<CapLook>; zoom?: Partial<ZoomLook>}};
+type ZEv = {t: number; level: number; snap: boolean};
+type Item = {t: number; kind: 'cut' | 'emph' | 'end'};
 
 const FONT = '"Liberation Sans", "DejaVu Sans", Arial, sans-serif';
 
 const DEFAULT_LOOK: Look = {
   captions: {maxWords: 3, fontSize: 92, uppercase: true, color: '#FFFFFF', active: '#FFE14D', stroke: '#000000', y: 0.66, breakGap: 0.35},
-  zoom: {enabled: true, scale: 1.14, minGap: 1.8, maxGap: 3.5, ease: 6},
+  zoom: {enabled: true, scale: 1.1, minHold: 3.0, holdMin: 1.4, ease: 8},
 };
 
 const DEFAULTS: Props = {src: 'th/tight.mp4', words: [], cuts: [], duration: 5, fps: 30, width: 1080, height: 1920, focusX: 0.5};
@@ -30,6 +32,7 @@ const mergeTokens = (words: Word[]): Word[] => {
     if (prev && /^[-'\u2019]/.test(w.w)) {
       prev.w = prev.w + w.w;
       prev.end = w.end;
+      prev.emph = prev.emph || w.emph;
     } else {
       out.push({...w});
     }
@@ -52,22 +55,32 @@ const buildChunks = (words: Word[], c: CapLook): Word[][] => {
   return chunks;
 };
 
-const buildBeats = (words: Word[], cuts: Cut[], z: ZoomLook): number[] => {
-  const cand: number[] = [];
-  cuts.forEach((c, i) => { if (i > 0) cand.push(c.out_start); });
-  words.forEach((w, i) => { if (i > 0 && /[.!?]$/.test(words[i - 1].w)) cand.push(w.start); });
-  const beats: number[] = [];
-  let last = 0;
-  for (const w of words) {
-    const t = w.start;
-    if (t - last < z.minGap) continue;
-    const near = cand.some((c) => Math.abs(c - t) < 0.15);
-    if (near || t - last >= z.maxGap) {
-      beats.push(t);
-      last = t;
+const buildZoom = (words: Word[], cuts: Cut[], z: ZoomLook): ZEv[] => {
+  const items: Item[] = [];
+  cuts.forEach((c, i) => { if (i > 0) items.push({t: c.out_start, kind: 'cut'}); });
+  words.forEach((w) => {
+    if (w.emph) items.push({t: Math.max(0, w.start - 0.05), kind: 'emph'});
+    if (/[.!?]$/.test(w.w)) items.push({t: w.end + 0.08, kind: 'end'});
+  });
+  items.sort((a, b) => a.t - b.t);
+  const ev: ZEv[] = [];
+  let level = 1;
+  let lastT = -99;
+  const push = (t: number, l: number, snap: boolean) => {
+    ev.push({t, level: l, snap});
+    level = l;
+    lastT = t;
+  };
+  items.forEach((it) => {
+    if (it.kind === 'cut') {
+      if (it.t - lastT >= z.minHold) push(it.t, level === 1 ? z.scale : 1, true);
+    } else if (it.kind === 'emph') {
+      if (level === 1 && it.t - lastT >= z.minHold) push(it.t, z.scale, false);
+    } else {
+      if (level > 1 && it.t - lastT >= z.holdMin) push(it.t, 1, false);
     }
-  }
-  return beats;
+  });
+  return ev;
 };
 
 const Captions: React.FC<{chunks: Word[][]; c: CapLook}> = ({chunks, c}) => {
@@ -109,16 +122,25 @@ const TalkingHead: React.FC<Props> = (p) => {
   const t = frame / fps;
   const look = mergeLook(p.look);
   const chunks = useMemo(() => buildChunks(mergeTokens(p.words), look.captions), [p.words, p.look]);
-  const beats = useMemo(() => buildBeats(p.words, p.cuts, look.zoom), [p.words, p.cuts, p.look]);
+  const events = useMemo(() => buildZoom(p.words, p.cuts, look.zoom), [p.words, p.cuts, p.look]);
   let zoom = 1;
   if (look.zoom.enabled) {
-    const k = beats.filter((b) => b <= t).length;
-    const lvl = (j: number) => (j >= 0 && j % 2 === 1 ? look.zoom.scale : 1);
-    const cur = lvl(k);
-    const prev = lvl(k - 1);
-    const since = k ? (t - beats[k - 1]) * fps : 999;
-    const e = interpolate(since, [0, look.zoom.ease], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
-    zoom = prev + (cur - prev) * e;
+    let k = -1;
+    for (let i = 0; i < events.length; i++) {
+      if (events[i].t <= t) k = i;
+      else break;
+    }
+    if (k >= 0) {
+      const cur = events[k];
+      const prevLevel = k > 0 ? events[k - 1].level : 1;
+      if (cur.snap) {
+        zoom = cur.level;
+      } else {
+        const since = (t - cur.t) * fps;
+        const e = interpolate(since, [0, look.zoom.ease], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.cubic)});
+        zoom = prevLevel + (cur.level - prevLevel) * e;
+      }
+    }
   }
   const fx = p.focusX * 100;
   return (
