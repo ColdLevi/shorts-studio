@@ -15,6 +15,14 @@ on:
         description: "Whisper model size: tiny, base or small"
         required: false
         default: "base"
+      gap:
+        description: "Cut pauses longer than this many seconds"
+        required: false
+        default: "0.45"
+      pad:
+        description: "Keep this many seconds around each kept word"
+        required: false
+        default: "0.08"
 
 jobs:
   tighten:
@@ -47,7 +55,9 @@ jobs:
       - name: Tighten
         env:
           MODEL: ${{ github.event.inputs.model }}
-        run: mkdir -p tighten-out && python3 tools/tighten.py work/input.mp4 tighten-out --model "$MODEL" | tee tighten-out/summary.txt
+          GAP: ${{ github.event.inputs.gap }}
+          PAD: ${{ github.event.inputs.pad }}
+        run: mkdir -p tighten-out && python3 tools/tighten.py work/input.mp4 tighten-out --model "$MODEL" --gap "$GAP" --pad "$PAD" | tee tighten-out/summary.txt
       - uses: actions/upload-artifact@v4
         with:
           retention-days: 1

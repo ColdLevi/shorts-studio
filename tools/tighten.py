@@ -20,6 +20,7 @@ ap.add_argument("outdir")
 ap.add_argument("--model", default="base")
 ap.add_argument("--pad", type=float, default=0.08)
 ap.add_argument("--gap", type=float, default=0.45)
+ap.add_argument("--prompt", default="Umm, uh, so, like, you know, I mean, hmm. Okay, so, um, let me, uh, start again.")
 a = ap.parse_args()
 
 os.makedirs(a.outdir, exist_ok=True)
@@ -28,7 +29,7 @@ run(["ffmpeg", "-y", "-loglevel", "error", "-i", a.video, "-vn", "-ac", "1", "-a
 total = duration(a.video)
 
 model = WhisperModel(a.model, device="cpu", compute_type="int8")
-segs, info = model.transcribe(wav, word_timestamps=True)
+segs, info = model.transcribe(wav, word_timestamps=True, initial_prompt=a.prompt)
 words = []
 for s in segs:
     for w in (s.words or []):
