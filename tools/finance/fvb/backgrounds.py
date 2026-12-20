@@ -49,8 +49,10 @@ def _vignette():
         return np.clip(1.25 - r * .55, .45, 1)[..., None].astype(np.float32)
     return cached('vig', make)
 def _base(th): return Image.fromarray(_radial(th))
+def _scrim():
+    return cached('scrim', lambda: np.clip(1 - .38 * np.clip((_YY - H * .70) / (H * .30), 0, 1), .62, 1)[..., None].astype(np.float32))
 def _finish(im, th):
-    a = np.asarray(im, np.float32) * _vignette()
+    a = np.asarray(im, np.float32) * _vignette() * _scrim()
     return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
 def _blur_sprite(r, col, alpha, blur):
     def make():

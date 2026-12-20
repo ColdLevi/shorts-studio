@@ -47,6 +47,37 @@ class Scenes(unittest.TestCase):
         from PIL import Image
         im = E._caption(Image.new('RGB', (1280, 720)), [(0, 3, 'word ' * 20)], 1.0, 656); self.assertEqual(im.size, (1280, 720))
 
+class Numbers(unittest.TestCase):
+    def test_placeholders_are_exact_and_consistent(self):
+        from fvb import facts
+        n = E.normalize_spec({'theme': 'navy', 'segments': [
+            {'type': 'versus', 'left': {'label': 'a', 'value': '{fv:5000,8,30}'}, 'right': {'label': 'b', 'value': '{fv:5000,8,20}'}, 'note': 'x{multiple}'},
+            {'type': 'stat', 'to': '{final}', 'captions': [{'t0': 0, 't1': 3, 'text': 'It ends at {final}, not {plain}, a gap of {gap}.'}]},
+            {'type': 'growth', 'amount': 5000, 'rate': 8, 'years': 30}]})
+        v, st, g = n['segments']
+        self.assertAlmostEqual(v['left']['value'], 5000 * 1.08 ** 30); self.assertAlmostEqual(v['right']['value'], 5000 * 1.08 ** 20)
+        self.assertAlmostEqual(st['to'], 5000 * 1.08 ** 30); self.assertEqual(st['captions'][0][2], 'It ends at $50,313, not $17,000, a gap of $33,313.')
+        self.assertEqual(n, E.normalize_spec(n))
+    def test_placeholder_without_growth_scene_is_a_spec_error(self):
+        with self.assertRaises(E.SpecError): E.normalize_spec({'segments': [{'type': 'stat', 'to': '{final}'}]})
+    def test_near_miss_is_caught_but_exact_and_far_numbers_are_not(self):
+        from fvb import facts
+        g = {'type': 'growth', 'amount': 5000, 'rate': 8, 'years': 30}
+        mk = lambda txt: {'segments': [g, {'type': 'stat', 'captions': [{'t0': 0, 't1': 3, 'text': txt}]}]}
+        self.assertEqual(len(facts.near_misses(mk('It ends around $53,000.'))), 1)
+        self.assertEqual(facts.near_misses(mk('It ends around $50,313.')), [])
+        self.assertEqual(facts.near_misses(mk('Pay $200 a month.')), [])
+        self.assertEqual(facts.near_misses({'segments': [{'type': 'stat'}]}), [])
+    def test_text_is_never_cut_mid_word(self):
+        self.assertEqual(E._s('START NOW PLEASE', 12), 'START NOW')
+        self.assertEqual(E.normalize_spec({'segments': [{'type': 'endcard', 'big': 'START NOW'}]})['segments'][0]['big'], 'START NOW')
+    def test_versus_suffix_default_depends_on_prefix(self):
+        mk = lambda **kw: E.normalize_spec({'segments': [dict({'type': 'versus', 'left': {'value': 1}, 'right': {'value': 7}}, **kw)]})['segments'][0]
+        self.assertEqual((mk()['suffix'], mk(prefix='$')['suffix'], mk(prefix='$', suffix='')['suffix'], mk(suffix='x')['suffix']), ('%', '', '', 'x'))
+    def test_versus_highlights_the_bigger_result(self):
+        n = E.normalize_spec({'theme': 'navy', 'segments': [{'type': 'versus', 'left': {'label': 'A', 'value': 9}, 'right': {'label': 'B', 'value': 2}}]}); ex.set_theme('navy')
+        self.assertEqual(sc2.versus(8.0, 3.0, n['segments'][0]).size, (1280, 720)); ex.set_theme('classic')
+
 class Prompting(unittest.TestCase):
     def test_clean_rules(self):
         retro = json.loads((ROOT / 'examples' / 'bank_loan.json').read_text())
@@ -59,6 +90,7 @@ class Prompting(unittest.TestCase):
         self.assertEqual((s['theme'], s['segments'][1]['bg']), ('navy', 'auto'))
     def test_prompts_exist_and_name_every_template(self):
         t = (ROOT / 'prompts' / 'video_spec_clean.txt').read_text()
+        self.assertIn('{final}', t); self.assertIn('{fv:', t)
         for k in list(E.DURATIONS) + list(B.BACKGROUNDS) + [k for k in B.THEMES if k != 'classic']:
             if not k.startswith('retro'): self.assertIn(k, t, k)
 

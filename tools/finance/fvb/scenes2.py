@@ -44,10 +44,11 @@ def stat(t, tg, p):
 # ---------------------------------------------------------------- versus: two bars and the gap between them
 def versus(t, tg, p):
     im = ex.base(tg, p.get('bg')); d = ImageDraw.Draw(im); _title(d, t, p['title'])
-    L, R = p['left'], p['right']; mx = max(L['value'], R['value'], 1e-9); by, maxh = 548, 290; pre, suf = p['prefix'], p['suffix']
+    L, R = p['left'], p['right']; mx = max(L['value'], R['value'], 1e-9); by, maxh = 500, 270; pre, suf = p['prefix'], p['suffix']
     d.line([(150 * S, by * S), (1130 * S, by * S)], fill=lerp(ex.DIM, clamp(t / .5) * .6), width=2 * S)
     tops = []
-    for item, cx, col, st in ((L, 420, _dimmed(.62), .8), (R, 860, ex.GREEN, 1.5)):
+    for item, cx, st in ((L, 420, .8), (R, 860, 1.5)):
+        col = ex.GREEN if item['value'] >= mx else _dimmed(.62)      # the bigger result is the highlighted one
         g = ease_out(clamp((t - st) / 1.3)); h = maxh * item['value'] / mx * g; tops.append(by - maxh * item['value'] / mx)
         if g > 0:
             _rr(d, cx - 110, by - h, cx + 110, by, 16, fill=lerp(col, clamp(g * 3)))
@@ -66,7 +67,7 @@ def versus(t, tg, p):
 def growth(t, tg, p):
     im = ex.base(tg, p.get('bg')); d = ImageDraw.Draw(im); _title(d, t, p['title'])
     amount, r, years = p['amount'], p['rate'] / 100, p['years']; comp = lambda y: amount * (1 + r) ** y; plain = lambda y: amount * (1 + r * y)
-    top = comp(years); X0, X1, Y0, Y1 = 150, 1060, 190, 560
+    top = comp(years); X0, X1, Y0, Y1 = 150, 1040, 190, 560
     px = lambda y: X0 + (X1 - X0) * y / years; py = lambda v: Y1 - (Y1 - Y0) * v / top
     q = ease_io(clamp((t - .8) / 6.4)); cur = years * q; a0 = clamp(t / .5)
     for k in range(1, 5): d.line([(X0 * S, py(top * k / 4) * S), (X1 * S, py(top * k / 4) * S)], fill=lerp(_dimmed(.16), a0), width=S)
@@ -82,7 +83,7 @@ def growth(t, tg, p):
         d.line([(px(y) * S, py(comp(y)) * S) for y in ys], fill=ex.GREEN, width=6 * S, joint='curve')
         hx, hy = px(cur), py(comp(cur)); rr = 11 * S
         d.ellipse([hx * S - rr, hy * S - rr, hx * S + rr, hy * S + rr], fill=ex.INK, outline=ex.GREEN, width=4 * S)
-        if q < 1: text(d, hx - 18, hy - 66, num(comp(cur), '$'), F(ARCH, 40), ex.GREEN, 1, anchor='ra')
+        if q < 1: text(d, max(hx - 18, 330), hy - 66, num(comp(cur), '$'), F(ARCH, 40), ex.GREEN, 1, anchor='ra')
     for i, (lab, col) in enumerate((('Compound interest', ex.GREEN), ('Plain interest', ex.DIM))):
         if t > .6 + i * .15:
             a = clamp((t - .6 - i * .15) / .3); x, y = 110, 128 + i * 34

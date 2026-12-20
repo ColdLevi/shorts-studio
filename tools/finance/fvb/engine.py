@@ -2,7 +2,7 @@
 import shutil, subprocess
 from PIL import Image, ImageDraw, ImageFont
 import numpy as np
-from . import explainer as ex, backgrounds as bgs, scenes2 as sc2
+from . import explainer as ex, backgrounds as bgs, scenes2 as sc2, facts
 from .retro import RetroBank, RetroCompound, fmt, pct
 
 OW, OH = 1280, 720
@@ -17,8 +17,11 @@ BL = [2, 4, 8, 16, 32, 64]
 class SpecError(ValueError): pass
 
 def _s(v, n, default=''):
-    v = default if v is None else str(v)
-    return v.strip()[:n]
+    v = (default if v is None else str(v)).strip()
+    if len(v) <= n: return v
+    cut = v[:n]
+    if v[n] != ' ' and ' ' in cut and cut.rfind(' ') >= n * .6: cut = cut[:cut.rfind(' ')]   # never cut a word in half
+    return cut.rstrip(' ,;:-')
 def _num(v, lo, hi, default):
     try: x = float(v)
     except (TypeError, ValueError): return default
@@ -39,6 +42,8 @@ def normalize_spec(spec):
     """Validate + clamp everything an LLM (or a user) can send. Raises SpecError on structural problems."""
     if not isinstance(spec, dict) or not isinstance(spec.get('segments'), list) or not spec['segments']:
         raise SpecError("spec needs a non-empty 'segments' list")
+    try: spec = facts.resolve(spec)     # {final}, {fv:5000,8,30} ... become exact numbers
+    except ValueError as e: raise SpecError(str(e))
     segs = spec['segments'][:MAX_SEGMENTS]; out = []
     for i, sg in enumerate(segs):
         if not isinstance(sg, dict) or sg.get('type') not in DURATIONS:
@@ -89,7 +94,7 @@ def normalize_spec(spec):
             def side(k, dl):
                 x = sg.get(k) if isinstance(sg.get(k), dict) else {}
                 return {'label': _s(x.get('label'), 16, dl), 'value': _num(x.get('value'), 0, 1e12, 1), 'sub': _s(x.get('sub'), 24, '')}
-            L, R = side('left', 'YOU'), side('right', 'THE BANK'); pre, suf = _s(sg.get('prefix'), 4, ''), _s(sg.get('suffix'), 6, '%')
+            L, R = side('left', 'YOU'), side('right', 'THE BANK'); pre = _s(sg.get('prefix'), 4, ''); suf = _s(sg.get('suffix'), 6, '') if sg.get('suffix') is not None else ('' if pre else '%')   # '$' amounts get no '%'
             n.update(title=_s(sg.get('title'), 28, 'THE GAP'), left=L, right=R, prefix=pre, suffix=suf, note=_s(sg.get('note'), 60, ''))
             default_caps = [dict(t0=.5, t1=4.5, text=_s(f"{L['label']} {sc2.num(L['value'], pre, suf)}, {R['label']} {sc2.num(R['value'], pre, suf)}.", 70))]
         elif t == 'growth':
@@ -104,7 +109,7 @@ def normalize_spec(spec):
             n.update(title=_s(sg.get('title'), 28, 'HOW IT WORKS'), steps=sts, takeaway=_s(sg.get('takeaway'), 40, ''))
             default_caps = [dict(t0=.5, t1=8.0, text=_s('. '.join(x['title'].capitalize() for x in sts) + '.', 70))]
         else:
-            n.update(big=_s(sg.get('big'), 8, 'PART 2'), line=_s(sg.get('line'), 30, 'WHAT NEXT?'), cta=_s(sg.get('cta'), 30, 'SAVE THIS  +  FOLLOW'))
+            n.update(big=_s(sg.get('big'), 14, 'PART 2'), line=_s(sg.get('line'), 30, 'WHAT NEXT?'), cta=_s(sg.get('cta'), 30, 'SAVE THIS  +  FOLLOW'))
             default_caps = []
         n['captions'] = _caps(sg.get('captions'), dur, default_caps)
         n['bg'] = _s(sg.get('bg'), 14, 'auto').lower() if STYLE[t] != 'retro' else ''

@@ -2,6 +2,7 @@
 import json, os, re, time, urllib.request, urllib.error
 from pathlib import Path
 from .engine import normalize_spec, SpecError
+from . import facts
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -76,6 +77,8 @@ def make_spec(topic, retries=2, style=None):
             spec = extract_json(out)
             if style not in ('retro', 'mixed'): spec = tidy_clean(spec)
             normalize_spec(spec)
+            miss = facts.near_misses(spec)
+            if miss: raise ValueError(miss[0])
             if style == 'retro' and not has_retro(spec): raise ValueError('retro finance needs at least one retro_bank or retro_compound scene')
             if style not in ('retro', 'mixed'):
                 msg = clean_problem(spec)

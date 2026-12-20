@@ -151,7 +151,7 @@ def flow(t, tg, p):
 def endcard(t, tg, p):
     im = base(tg, p.get('bg')); d = ImageDraw.Draw(im)
     s = ease_out_back(clamp(t/.5))
-    text(d, 640, 150, p['big'], F(ARCH, 120*max(.3, s)), YEL, clamp(s*2.5), anchor='ma')
+    text(d, 640, 150, p['big'], F(ARCH, min(120, 1100/(.8*max(1, len(p['big']))))*max(.3, s)), YEL, clamp(s*2.5), anchor='ma')
     text(d, 640, 300, p['line'], F(ARCH, 46), INK, clamp((t-.5)/.4), anchor='ma')
     if int(t*3) % 2 == 0 and t > 1.0: text(d, 640, 420, p['cta'], F(MONO, 28), GREEN, 1, anchor='ma')
     return im.resize((W, H), Image.LANCZOS)
