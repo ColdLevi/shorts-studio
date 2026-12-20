@@ -7,9 +7,10 @@ type Cut = {out_start: number; out_end: number};
 type CapLook = {maxWords: number; fontSize: number; uppercase: boolean; color: string; active: string; stroke: string; y: number; breakGap: number};
 type ZoomLook = {enabled: boolean; scale: number; minHold: number; holdMin: number; ease: number};
 type Look = {captions: CapLook; zoom: ZoomLook};
-type Props = {src: string; words: Word[]; cuts: Cut[]; duration: number; fps: number; width: number; height: number; focusX: number; look?: {captions?: Partial<CapLook>; zoom?: Partial<ZoomLook>}};
+type Props = {src: string; words: Word[]; cuts: Cut[]; duration: number; fps: number; width: number; height: number; focusX: number; zoomEvents?: ZEv[]; fx?: Fx[]; look?: {captions?: Partial<CapLook>; zoom?: Partial<ZoomLook>}};
 type ZEv = {t: number; level: number; snap: boolean};
 type Item = {t: number; kind: 'cut' | 'emph' | 'end'};
+type Fx = {t: number; type: 'whip' | 'flash'; dir: number};
 
 const FONT = '"Liberation Sans", "DejaVu Sans", Arial, sans-serif';
 
@@ -122,7 +123,7 @@ const TalkingHead: React.FC<Props> = (p) => {
   const t = frame / fps;
   const look = mergeLook(p.look);
   const chunks = useMemo(() => buildChunks(mergeTokens(p.words), look.captions), [p.words, p.look]);
-  const events = useMemo(() => buildZoom(p.words, p.cuts, look.zoom), [p.words, p.cuts, p.look]);
+  const events = useMemo(() => p.zoomEvents || buildZoom(p.words, p.cuts, look.zoom), [p.words, p.cuts, p.look, p.zoomEvents]);
   let zoom = 1;
   if (look.zoom.enabled) {
     let k = -1;
@@ -142,12 +143,35 @@ const TalkingHead: React.FC<Props> = (p) => {
       }
     }
   }
-  const fx = p.focusX * 100;
+  const vcfg = useVideoConfig();
+  let blur = 0;
+  let shiftX = 0;
+  let bump = 0;
+  let flash = 0;
+  (p.fx || []).forEach((e) => {
+    if (e.type === 'whip') {
+      const pr = (t - (e.t - 0.14)) / 0.28;
+      if (pr >= 0 && pr <= 1) {
+        const sn = Math.sin(Math.PI * pr);
+        blur = Math.max(blur, 18 * sn);
+        bump = Math.max(bump, 0.07 * sn);
+        shiftX = e.dir * 130 * (vcfg.width / 1080) * (pr < 0.5 ? pr * 2 : -(1 - pr) * 2);
+      }
+    } else if (e.type === 'flash') {
+      const dd = t - e.t;
+      if (dd >= -0.04 && dd < 0) flash = Math.max(flash, 0.85 * (1 + dd / 0.04));
+      if (dd >= 0 && dd <= 0.22) flash = Math.max(flash, 0.85 * (1 - dd / 0.22));
+    }
+  });
+  const fx0 = p.focusX * 100;
   return (
-    <AbsoluteFill style={{background: '#000'}}>
-      <AbsoluteFill style={{overflow: 'hidden'}}>
-        <OffthreadVideo src={staticFile(p.src)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: fx + '% 50%', transform: 'scale(' + zoom + ')', transformOrigin: fx + '% 42%'}} />
+    <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
+      <AbsoluteFill style={{transform: 'translateX(' + shiftX + 'px) scale(' + (1 + bump) + ')', filter: blur > 0.3 ? 'blur(' + blur + 'px)' : undefined}}>
+        <AbsoluteFill style={{overflow: 'hidden'}}>
+          <OffthreadVideo src={staticFile(p.src)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: fx0 + '% 50%', transform: 'scale(' + zoom + ')', transformOrigin: fx0 + '% 42%'}} />
+        </AbsoluteFill>
       </AbsoluteFill>
+      {flash > 0.01 ? <AbsoluteFill style={{background: '#FFFFFF', opacity: flash}} /> : null}
       <Captions chunks={chunks} c={look.captions} />
     </AbsoluteFill>
   );

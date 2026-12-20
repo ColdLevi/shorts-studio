@@ -17,6 +17,10 @@ on:
         description: "Whisper model size: tiny, base or small"
         required: false
         default: "base"
+      music:
+        description: "Music bed from media/library/music/clips (name without .mp3) or none"
+        required: false
+        default: "none"
       focus_x:
         description: "Horizontal crop focus 0 (left) to 1 (right)"
         required: false
@@ -76,6 +80,8 @@ jobs:
           PY
           mkdir -p th-public/th
           cp th-out/tight.mp4 th-public/th/tight.mp4
+      - name: Effects director
+        run: set -o pipefail; python3 tools/th_director.py th-out | tee -a th-out/summary.txt
       - run: npm ci --no-audit --no-fund
         working-directory: remotion
       - name: Render
@@ -84,8 +90,10 @@ jobs:
           echo "--- public dir"; ls -la "$GITHUB_WORKSPACE/th-public/th"
           echo "--- remotion.config.ts"; cat remotion.config.ts || true
           npx remotion render src/talkinghead-test.tsx TalkingHead out/talkinghead.mp4 --props=../th-out/props.json --public-dir="$GITHUB_WORKSPACE/th-public" --crf=20 --log=error
-      - name: Loudness to -14 LUFS
-        run: ffmpeg -y -loglevel error -i remotion/out/talkinghead.mp4 -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 -c:a aac -b:a 192k -movflags +faststart th-out/final.mp4
+      - name: Mix sound
+        env:
+          MUSIC: ${{ github.event.inputs.music }}
+        run: set -o pipefail; python3 tools/th_mix.py th-out remotion/out/talkinghead.mp4 "$MUSIC" | tee -a th-out/summary.txt
       - uses: actions/upload-artifact@v4
         with:
           retention-days: 1
