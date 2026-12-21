@@ -1,5 +1,5 @@
 import React, {useMemo} from 'react';
-import {AbsoluteFill, Composition, Easing, OffthreadVideo, interpolate, registerRoot, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Composition, Easing, Img, OffthreadVideo, interpolate, registerRoot, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import type {CalculateMetadataFunction} from 'remotion';
 
 type Word = {w: string; start: number; end: number; emph?: boolean};
@@ -7,10 +7,11 @@ type Cut = {out_start: number; out_end: number};
 type CapLook = {maxWords: number; fontSize: number; uppercase: boolean; color: string; active: string; stroke: string; y: number; breakGap: number};
 type ZoomLook = {enabled: boolean; scale: number; minHold: number; holdMin: number; ease: number};
 type Look = {captions: CapLook; zoom: ZoomLook};
-type Props = {src: string; words: Word[]; cuts: Cut[]; duration: number; fps: number; width: number; height: number; focusX: number; zoomEvents?: ZEv[]; fx?: Fx[]; look?: {captions?: Partial<CapLook>; zoom?: Partial<ZoomLook>}};
 type ZEv = {t: number; level: number; snap: boolean};
-type Item = {t: number; kind: 'cut' | 'emph' | 'end'};
 type Fx = {t: number; type: 'whip' | 'flash'; dir: number};
+type Depth = {start: number; end: number; startFrame: number; frames: number; text: string};
+type Item = {t: number; kind: 'cut' | 'emph' | 'end'};
+type Props = {src: string; words: Word[]; cuts: Cut[]; duration: number; fps: number; width: number; height: number; focusX: number; zoomEvents?: ZEv[]; fx?: Fx[]; depth?: Depth[]; look?: {captions?: Partial<CapLook>; zoom?: Partial<ZoomLook>}};
 
 const FONT = '"Liberation Sans", "DejaVu Sans", Arial, sans-serif';
 
@@ -84,6 +85,18 @@ const buildZoom = (words: Word[], cuts: Cut[], z: ZoomLook): ZEv[] => {
   return ev;
 };
 
+const buildCallouts = (words: Word[]): Word[] => {
+  const out: Word[] = [];
+  let last = -99;
+  words.forEach((w) => {
+    if (/[0-9$%]/.test(w.w) && w.start - last >= 8 && out.length < 4) {
+      out.push(w);
+      last = w.start;
+    }
+  });
+  return out;
+};
+
 const Captions: React.FC<{chunks: Word[][]; c: CapLook}> = ({chunks, c}) => {
   const frame = useCurrentFrame();
   const {fps, width, height} = useVideoConfig();
@@ -117,12 +130,47 @@ const Captions: React.FC<{chunks: Word[][]; c: CapLook}> = ({chunks, c}) => {
   );
 };
 
+const Callout: React.FC<{words: Word[]}> = ({words}) => {
+  const frame = useCurrentFrame();
+  const {fps, width, height} = useVideoConfig();
+  const t = frame / fps;
+  const w = words.find((x) => t >= x.start - 0.05 && t < x.start + 1.5);
+  const s = spring({frame: frame - Math.round(((w ? w.start : 0) - 0.05) * fps), fps, config: {damping: 9, stiffness: 200, mass: 0.7}, durationInFrames: 12});
+  if (!w) return null;
+  const fs = 120 * (width / 1080);
+  const fade = interpolate(t, [w.start + 1.2, w.start + 1.5], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  return (
+    <div style={{position: 'absolute', left: 0, right: 0, top: height * 0.14, display: 'flex', justifyContent: 'center', opacity: fade}}>
+      <div style={{fontFamily: FONT, fontWeight: 900, fontSize: fs, color: '#111111', background: '#FFE14D', padding: fs * 0.12 + 'px ' + fs * 0.35 + 'px', borderRadius: fs * 0.25, transform: 'rotate(-3deg) scale(' + (0.5 + 0.5 * s) + ')', boxShadow: '0 ' + fs * 0.1 + 'px ' + fs * 0.3 + 'px rgba(0,0,0,0.45)'}}>
+        {w.w.replace(/[.,;:!?]+$/, '')}
+      </div>
+    </div>
+  );
+};
+
+const DepthText: React.FC<{text: string; local: number; total: number}> = ({text, local, total}) => {
+  const {fps, width, height} = useVideoConfig();
+  const s = spring({frame: local, fps, config: {damping: 13, stiffness: 140, mass: 0.8}, durationInFrames: 14});
+  const opIn = interpolate(local, [0, 6], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const opOut = interpolate(local, [total - 7, total - 1], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const n = Math.max(3, text.length);
+  const fs = Math.max(70 * (width / 1080), Math.min((width * 0.92) / (n * 0.62), height * 0.16));
+  return (
+    <div style={{position: 'absolute', left: 0, right: 0, top: height * 0.17, display: 'flex', justifyContent: 'center', opacity: Math.min(opIn, opOut) * 0.96}}>
+      <div style={{fontFamily: FONT, fontWeight: 900, fontSize: fs, lineHeight: 1, color: '#FFFFFF', whiteSpace: 'nowrap', letterSpacing: -fs * 0.03, transform: 'scale(' + (0.78 + 0.22 * s) + ')', textShadow: '0 ' + fs * 0.08 + 'px ' + fs * 0.25 + 'px rgba(0,0,0,0.5)'}}>
+        {text}
+      </div>
+    </div>
+  );
+};
+
 const TalkingHead: React.FC<Props> = (p) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = frame / fps;
   const look = mergeLook(p.look);
   const chunks = useMemo(() => buildChunks(mergeTokens(p.words), look.captions), [p.words, p.look]);
+  const callouts = useMemo(() => buildCallouts(p.words), [p.words]);
   const events = useMemo(() => p.zoomEvents || buildZoom(p.words, p.cuts, look.zoom), [p.words, p.cuts, p.look, p.zoomEvents]);
   let zoom = 1;
   if (look.zoom.enabled) {
@@ -164,15 +212,25 @@ const TalkingHead: React.FC<Props> = (p) => {
     }
   });
   const fx0 = p.focusX * 100;
+  const dw = (p.depth || []).find((d) => frame >= d.startFrame && frame < d.startFrame + d.frames) || null;
+  const cutSrc = dw ? 'th/cut/f_' + ('00000' + frame).slice(-5) + '.png' : '';
+  const vstyle = {width: '100%', height: '100%', objectFit: 'cover' as const, objectPosition: fx0 + '% 50%', transform: 'scale(' + zoom + ')', transformOrigin: fx0 + '% 42%'};
   return (
     <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
       <AbsoluteFill style={{transform: 'translateX(' + shiftX + 'px) scale(' + (1 + bump) + ')', filter: blur > 0.3 ? 'blur(' + blur + 'px)' : undefined}}>
         <AbsoluteFill style={{overflow: 'hidden'}}>
-          <OffthreadVideo src={staticFile(p.src)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: fx0 + '% 50%', transform: 'scale(' + zoom + ')', transformOrigin: fx0 + '% 42%'}} />
+          <OffthreadVideo src={staticFile(p.src)} style={vstyle} />
         </AbsoluteFill>
+        {dw ? <DepthText text={dw.text} local={frame - dw.startFrame} total={dw.frames} /> : null}
+        {dw ? (
+          <AbsoluteFill style={{overflow: 'hidden'}}>
+            <Img src={staticFile(cutSrc)} style={vstyle} />
+          </AbsoluteFill>
+        ) : null}
       </AbsoluteFill>
       {flash > 0.01 ? <AbsoluteFill style={{background: '#FFFFFF', opacity: flash}} /> : null}
       <Captions chunks={chunks} c={look.captions} />
+      <Callout words={callouts} />
     </AbsoluteFill>
   );
 };

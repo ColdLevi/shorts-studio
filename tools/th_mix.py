@@ -2,12 +2,15 @@ import json, os, subprocess, sys
 
 d, vid = sys.argv[1], sys.argv[2]
 music = sys.argv[3] if len(sys.argv) > 3 else "none"
+grain = sys.argv[4] if len(sys.argv) > 4 else "none"
 out = d + "/final.mp4"
 SFX = "media/library/sfx/clips/"
 MUS = "media/library/music/clips/"
+VF = {"light": "noise=alls=7:allf=t,vignette=angle=PI/5"}.get(grain, "")
+VARGS = ["-vf", VF, "-c:v", "libx264", "-crf", "18", "-preset", "veryfast", "-pix_fmt", "yuv420p"] if VF else ["-c:v", "copy"]
 
 def plain():
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", vid, "-c:v", "copy", "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out], check=True)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", vid] + VARGS + ["-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out], check=True)
 
 try:
     plan = json.load(open(d + "/sfx.json"))
@@ -20,7 +23,7 @@ if mpath and not os.path.exists(mpath):
     mpath = ""
 if not plan and not mpath:
     plain()
-    print("MIX voice only")
+    print("MIX voice only grain=%s" % (grain if VF else "none"))
     sys.exit(0)
 
 cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", vid]
@@ -45,10 +48,10 @@ if mpath:
     fl.append("[mv][sc]sidechaincompress=threshold=0.03:ratio=10:attack=15:release=500[md]")
     labels.append("[md]")
 fl.append("".join(labels) + "amix=inputs=%d:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[out]" % len(labels))
-cmd += ["-filter_complex", ";".join(fl), "-map", "0:v", "-map", "[out]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out]
+cmd += ["-filter_complex", ";".join(fl), "-map", "0:v", "-map", "[out]"] + VARGS + ["-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out]
 try:
     subprocess.run(cmd, check=True)
-    print("MIX sfx=%d music=%s" % (len(plan), music if mpath else "none"))
+    print("MIX sfx=%d music=%s grain=%s" % (len(plan), music if mpath else "none", grain if VF else "none"))
 except subprocess.CalledProcessError:
     print("MIX FAILED, voice only")
     plain()
