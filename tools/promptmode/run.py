@@ -917,6 +917,30 @@ def call_with_fallback(primary):
     return call
 # PM2_PROVIDER END
 
+def user_lines():
+    d = os.environ.get("PM_VOICE_DIR")
+    f = Path(d) / "lines.json" if d else None
+    return json.loads(f.read_text()) if f and f.exists() else None
+
+
+def user_voice_note():
+    ls = user_lines()
+    if not ls:
+        return ""
+    return ("\n\nThe narration is already recorded by the user. The LINES block must be exactly these "
+            f"{len(ls)} rows, in this order, word for word, with one scene per row:\n" + "\n".join(ls))
+
+
+def build_voice(lines, outdir, fps=30, voice=None, width=1080, height=1920):
+    if not user_lines():
+        return voice_first.build(lines, outdir, fps=fps, voice=voice, width=width, height=height)
+    outdir = Path(outdir)
+    outdir.mkdir(parents=True, exist_ok=True)
+    for i in range(len(lines)):
+        (outdir / f"raw{i}.mp3").write_bytes((Path(os.environ["PM_VOICE_DIR"]) / f"raw{i}.mp3").read_bytes())
+    return voice_first.assemble(lines, outdir, fps, width, height)
+
+
 def get_prompt():
     prompt = (os.environ.get("PM_PROMPT") or "").strip()
     global PROVIDER, RENDERER, MODE
@@ -934,7 +958,7 @@ def get_prompt():
 
 def main():
     OUT.mkdir(exist_ok=True)
-    prompt = get_prompt()
+    prompt = get_prompt() + user_voice_note()
     prompt, _sty = stylepack.pick(prompt, ROOT, recipes_active(), log)
     globals()["STYLE"] = _sty
     recipes_build.FORCED_PALETTE = _sty["palette"] if _sty else None
@@ -1018,7 +1042,7 @@ def main():
             if not 3 <= len(parsed["lines"]) <= 10:
                 problems.append("LINES block missing, or not 3 to 10 rows")
             else:
-                lines = parsed["lines"]
+                lines = user_lines() or parsed["lines"]
                 title = parsed["title"] or lines[0][:60]
         if not parsed["code"]:
             problems.append("CODE block missing or cut off (it must end with <<<END>>>)")
@@ -1026,7 +1050,7 @@ def main():
         if not problems:
             if timings is None:
                 log("voice first: " + json.dumps(lines)[:400])
-                timings = voice_first.build(lines, OUT / "voice", fps=30, voice=VOICE,
+                timings = build_voice(lines, OUT / "voice", fps=30, voice=VOICE,
                                             width=1920 if SKETCH else 1080, height=1080 if SKETCH else 1920)
                 write_timings(timings)
                 log(f"timings: {timings['seconds']}s total, speech {timings['speech_seconds']}s, "
