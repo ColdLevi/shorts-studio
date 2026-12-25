@@ -1,0 +1,807 @@
+{
+ "schema": "shorts-studio/timeline@1",
+ "id": "phone-gets-hot-when-charging-my2uo2lw",
+ "rev": 1,
+ "title": "Phone Gets Hot When Charging",
+ "duration": 26.1,
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30
+ },
+ "style": {
+  "caption": {
+   "preset": "none",
+   "font": "Montserrat"
+  },
+  "transition": {
+   "type": "slide-left",
+   "duration": 0.4
+  },
+  "motion": "static",
+  "recipe": "motion-explainer",
+  "transitions": [
+   "slide-left",
+   "zoom-in",
+   "page-turn",
+   "wipe",
+   "zoom-out",
+   "slide-right"
+  ],
+  "backdrop": "grid",
+  "vignette": false,
+  "font": "Montserrat",
+  "gfx": {
+   "grain": 0.05,
+   "vignette": 0.25
+  },
+  "preset": "motion-explainer",
+  "accent": "#5AA9FF"
+ },
+ "tracks": {
+  "visuals": [
+   {
+    "id": "v1",
+    "start": 0.0,
+    "end": 2.921,
+    "narration": "Your phone is not just charging. It's cooking.",
+    "kind": "graphic",
+    "graphic": {
+     "sub": "It's cooking",
+     "text": "Your phone is not just charging",
+     "type": "title"
+    },
+    "gen": {
+     "tool": "graphic"
+    }
+   },
+   {
+    "id": "v2",
+    "start": 2.921,
+    "end": 9.477,
+    "narration": "Electrical resistance in the battery and charging circuit turns some energy into heat during the process.",
+    "kind": "graphic",
+    "graphic": {
+     "items": [
+      {
+       "icon": "zap",
+       "label": "Electricity"
+      },
+      {
+       "icon": "shield",
+       "label": "Resistance"
+      },
+      {
+       "icon": "landmark",
+       "label": "Heat"
+      }
+     ],
+     "title": "Energy Conversion",
+     "type": "icons"
+    },
+    "gen": {
+     "tool": "graphic"
+    }
+   },
+   {
+    "id": "v3",
+    "start": 9.477,
+    "end": 12.312,
+    "narration": "Heavy use like gaming while plugged in, a thick case",
+    "kind": "graphic",
+    "graphic": {
+     "items": [
+      {
+       "label": "Gaming",
+       "value": 3
+      },
+      {
+       "label": "Thick case",
+       "value": 2
+      },
+      {
+       "label": "Bad charger",
+       "value": 4
+      }
+     ],
+     "prefix": "",
+     "suffix": "x",
+     "title": "Heat Amplifiers",
+     "type": "bars"
+    },
+    "gen": {
+     "tool": "graphic"
+    }
+   },
+   {
+    "id": "v4",
+    "start": 12.312,
+    "end": 16.651,
+    "narration": "direct sunlight, and a low-quality charger amplify temperature rise.",
+    "kind": "image",
+    "src": "assets/img_04.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "Animated icons representing a game controller, a thick phone case, a sun, and a charger with rising red heat bars, no text, no letters, no numbers, no writing, no logos"
+    },
+    "w": 768,
+    "h": 1360,
+    "hash": "19cb0d072010",
+    "cam": {
+     "move": "drift",
+     "amp": 0.96,
+     "dir": -1
+    }
+   },
+   {
+    "id": "v5",
+    "start": 16.651,
+    "end": 22.7,
+    "narration": "Remove the case, unplug during heavy gaming, and use a certified power brick to drop the temperature.",
+    "kind": "graphic",
+    "graphic": {
+     "items": [
+      "Remove thick case",
+      "Stop heavy gaming",
+      "Use certified charger"
+     ],
+     "title": "Quick Fixes",
+     "type": "list"
+    },
+    "gen": {
+     "tool": "graphic"
+    }
+   },
+   {
+    "id": "v6",
+    "start": 22.7,
+    "end": 25.296,
+    "narration": "Stay cool. Follow for more tech tips.",
+    "kind": "graphic",
+    "graphic": {
+     "type": "kinetic",
+     "words": [
+      "Stay",
+      "cool",
+      "Follow",
+      "for",
+      "more"
+     ]
+    },
+    "gen": {
+     "tool": "graphic"
+    }
+   }
+  ],
+  "captions": {
+   "enabled": true,
+   "words": [
+    {
+     "word": "Your",
+     "start": 0.1,
+     "end": 0.188
+    },
+    {
+     "word": "phone",
+     "start": 0.188,
+     "end": 0.613
+    },
+    {
+     "word": "is",
+     "start": 0.733,
+     "end": 0.845
+    },
+    {
+     "word": "not",
+     "start": 0.845,
+     "end": 1.17
+    },
+    {
+     "word": "just",
+     "start": 1.183,
+     "end": 1.383
+    },
+    {
+     "word": "charging.",
+     "start": 1.383,
+     "end": 1.908
+    },
+    {
+     "word": "It's",
+     "start": 2.188,
+     "end": 2.275
+    },
+    {
+     "word": "cooking.",
+     "start": 2.288,
+     "end": 2.701
+    },
+    {
+     "word": "Electrical",
+     "start": 2.981,
+     "end": 3.494
+    },
+    {
+     "word": "resistance",
+     "start": 3.506,
+     "end": 4.156
+    },
+    {
+     "word": "in",
+     "start": 4.169,
+     "end": 4.269
+    },
+    {
+     "word": "the",
+     "start": 4.269,
+     "end": 4.357
+    },
+    {
+     "word": "battery",
+     "start": 4.357,
+     "end": 4.894
+    },
+    {
+     "word": "and",
+     "start": 5.007,
+     "end": 5.119
+    },
+    {
+     "word": "charging",
+     "start": 5.132,
+     "end": 5.569
+    },
+    {
+     "word": "circuit",
+     "start": 5.569,
+     "end": 6.044
+    },
+    {
+     "word": "turns",
+     "start": 6.194,
+     "end": 6.531
+    },
+    {
+     "word": "some",
+     "start": 6.531,
+     "end": 6.794
+    },
+    {
+     "word": "energy",
+     "start": 6.932,
+     "end": 7.469
+    },
+    {
+     "word": "into",
+     "start": 7.531,
+     "end": 7.706
+    },
+    {
+     "word": "heat",
+     "start": 7.706,
+     "end": 8.119
+    },
+    {
+     "word": "during",
+     "start": 8.181,
+     "end": 8.431
+    },
+    {
+     "word": "the",
+     "start": 8.431,
+     "end": 8.494
+    },
+    {
+     "word": "process.",
+     "start": 8.507,
+     "end": 9.257
+    },
+    {
+     "word": "Heavy",
+     "start": 9.537,
+     "end": 9.762
+    },
+    {
+     "word": "use",
+     "start": 9.762,
+     "end": 10.062
+    },
+    {
+     "word": "like",
+     "start": 10.062,
+     "end": 10.262
+    },
+    {
+     "word": "gaming",
+     "start": 10.324,
+     "end": 10.725
+    },
+    {
+     "word": "while",
+     "start": 10.737,
+     "end": 10.912
+    },
+    {
+     "word": "plugged",
+     "start": 10.912,
+     "end": 11.262
+    },
+    {
+     "word": "in,",
+     "start": 11.275,
+     "end": 11.525
+    },
+    {
+     "word": "a",
+     "start": 11.685,
+     "end": 11.722
+    },
+    {
+     "word": "thick",
+     "start": 11.722,
+     "end": 12.034
+    },
+    {
+     "word": "case",
+     "start": 12.034,
+     "end": 12.372
+    },
+    {
+     "word": "direct",
+     "start": 12.372,
+     "end": 12.747
+    },
+    {
+     "word": "sunlight,",
+     "start": 12.759,
+     "end": 13.384
+    },
+    {
+     "word": "and",
+     "start": 13.544,
+     "end": 13.594
+    },
+    {
+     "word": "a",
+     "start": 13.594,
+     "end": 13.631
+    },
+    {
+     "word": "low-quality",
+     "start": 13.631,
+     "end": 14.269
+    },
+    {
+     "word": "charger",
+     "start": 14.269,
+     "end": 14.769
+    },
+    {
+     "word": "amplify",
+     "start": 14.844,
+     "end": 15.394
+    },
+    {
+     "word": "temperature",
+     "start": 15.469,
+     "end": 15.919
+    },
+    {
+     "word": "rise.",
+     "start": 15.919,
+     "end": 16.431
+    },
+    {
+     "word": "Remove",
+     "start": 16.711,
+     "end": 17.023
+    },
+    {
+     "word": "the",
+     "start": 17.023,
+     "end": 17.11
+    },
+    {
+     "word": "case,",
+     "start": 17.11,
+     "end": 17.648
+    },
+    {
+     "word": "unplug",
+     "start": 17.808,
+     "end": 18.508
+    },
+    {
+     "word": "during",
+     "start": 18.521,
+     "end": 18.783
+    },
+    {
+     "word": "heavy",
+     "start": 18.783,
+     "end": 19.071
+    },
+    {
+     "word": "gaming,",
+     "start": 19.071,
+     "end": 19.483
+    },
+    {
+     "word": "and",
+     "start": 19.643,
+     "end": 19.718
+    },
+    {
+     "word": "use",
+     "start": 19.718,
+     "end": 19.905
+    },
+    {
+     "word": "a",
+     "start": 19.905,
+     "end": 19.968
+    },
+    {
+     "word": "certified",
+     "start": 19.968,
+     "end": 20.618
+    },
+    {
+     "word": "power",
+     "start": 20.618,
+     "end": 20.943
+    },
+    {
+     "word": "brick",
+     "start": 20.943,
+     "end": 21.243
+    },
+    {
+     "word": "to",
+     "start": 21.393,
+     "end": 21.48
+    },
+    {
+     "word": "drop",
+     "start": 21.48,
+     "end": 21.818
+    },
+    {
+     "word": "the",
+     "start": 21.818,
+     "end": 21.881
+    },
+    {
+     "word": "temperature.",
+     "start": 21.881,
+     "end": 22.48
+    },
+    {
+     "word": "Stay",
+     "start": 22.76,
+     "end": 22.984
+    },
+    {
+     "word": "cool.",
+     "start": 22.984,
+     "end": 23.322
+    },
+    {
+     "word": "Follow",
+     "start": 23.602,
+     "end": 23.815
+    },
+    {
+     "word": "for",
+     "start": 23.815,
+     "end": 23.914
+    },
+    {
+     "word": "more",
+     "start": 23.927,
+     "end": 24.114
+    },
+    {
+     "word": "tech",
+     "start": 24.114,
+     "end": 24.352
+    },
+    {
+     "word": "tips.",
+     "start": 24.352,
+     "end": 24.877
+    }
+   ]
+  },
+  "voice": [
+   {
+    "id": "vo",
+    "src": "assets/voice.mp3",
+    "start": 0,
+    "volume": 1,
+    "gen": {
+     "tool": "edge-tts",
+     "voice": "en-US-AndrewMultilingualNeural",
+     "rate": "+0%",
+     "text": "Your phone is not just charging. It's cooking. Electrical resistance in the battery and charging circuit turns some energy into heat during the process. Heavy use like gaming while plugged in, a thick case direct sunlight, and a low-quality charger amplify temperature rise. Remove the case, unplug during heavy gaming, and use a certified power brick to drop the temperature. Stay cool. Follow for more tech tips."
+    }
+   }
+  ],
+  "music": [
+   {
+    "id": "m1",
+    "src": "library/music/clips/lofi-warm.mp3",
+    "start": 0,
+    "volume": 0.22,
+    "loop": true,
+    "fade_in": 0.5,
+    "fade_out": 1.0,
+    "duck": true,
+    "gen": {
+     "tool": "library",
+     "name": "lofi-warm"
+    }
+   }
+  ],
+  "sfx": [],
+  "overlays": [],
+  "layers": [
+   {
+    "id": "ly1",
+    "kind": "kinetic",
+    "anchor": "v1",
+    "delay": 0.1,
+    "start": 0.1,
+    "end": 2.87,
+    "text": "charging",
+    "y": 0.14,
+    "keyframes": [
+     {
+      "t": 0,
+      "values": {
+       "opacity": 0,
+       "scale": 0.92
+      },
+      "ease": "out-quint"
+     },
+     {
+      "t": 0.54,
+      "values": {
+       "opacity": 1,
+       "scale": 1
+      },
+      "ease": "linear"
+     },
+     {
+      "t": 2.47,
+      "values": {
+       "opacity": 1,
+       "scale": 1
+      },
+      "ease": "in-cubic"
+     },
+     {
+      "t": 2.77,
+      "values": {
+       "opacity": 0,
+       "scale": 0.97
+      }
+     }
+    ]
+   },
+   {
+    "id": "ly2",
+    "kind": "color-wash",
+    "anchor": "v1",
+    "delay": 0.0,
+    "start": 0.0,
+    "end": 2.87,
+    "opacity": 0.2,
+    "seed": 4.07
+   },
+   {
+    "id": "ly3",
+    "kind": "illustration",
+    "anchor": "v4",
+    "delay": 0.4,
+    "start": 12.71,
+    "end": 16.6,
+    "asset": "thermometer",
+    "x": 0.8,
+    "y": 0.2,
+    "w": 0.3,
+    "keyframes": [
+     {
+      "t": 0,
+      "values": {
+       "opacity": 0,
+       "scale": 0.92
+      },
+      "ease": "out-cubic"
+     },
+     {
+      "t": 0.44,
+      "values": {
+       "opacity": 1,
+       "scale": 1
+      },
+      "ease": "linear"
+     },
+     {
+      "t": 3.64,
+      "values": {
+       "opacity": 1,
+       "scale": 1
+      },
+      "ease": "in-cubic"
+     },
+     {
+      "t": 3.89,
+      "values": {
+       "opacity": 0,
+       "scale": 0.97
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "meta": {
+  "created": 1798194923255,
+  "updated": 1798194923267,
+  "topic": "short: \"Why does your phone get hot while charging?\"",
+  "hook": "Your phone is not just charging. It's cooking.",
+  "image_style": "dark gradient with animated battery and temperature icons",
+  "format": "vertical",
+  "assets_release": "project-phone-gets-hot-when-charging-my2uo2lw",
+  "spec": {
+   "accent": "#5AA9FF",
+   "allow_plain": false,
+   "brand_url": "",
+   "canvas": "9:16",
+   "category": "explainer",
+   "format": "vertical",
+   "fps": 30,
+   "gemini_images": false,
+   "hook": "Your phone is not just charging. It's cooking.",
+   "music": "lofi-warm",
+   "project_id": "phone-gets-hot-when-charging-my2uo2lw",
+   "style": "dark gradient with animated battery and temperature icons",
+   "style_preset": "motion-explainer",
+   "title": "Phone Gets Hot When Charging",
+   "topic": "short: \"Why does your phone get hot while charging?\"",
+   "voice": "en-US-AndrewMultilingualNeural",
+   "user_assets": [],
+   "treatment": {
+    "structures": [
+     {
+      "name": "Inside-Out Anatomy",
+      "outline": "Dives deep into the atomic resistance of the battery first, pulls back out to surface-level user traps, and finishes on an environmental reset."
+     },
+     {
+      "name": "The Thermal Escalation",
+      "outline": "Treats heat as an escalating meter from mild internal friction to critical thermal throttling, broken only by immediate physical intervention."
+     },
+     {
+      "name": "The Suspect Lineup",
+      "outline": "Frames heat as a crime, ruling out the internal battery as a natural culprit while identifying external user habits as the real conspirators."
+     }
+    ],
+    "chosen": "Inside-Out Anatomy",
+    "why": "It creates a fluid visual journey that grounds abstract physics before expanding to user-controlled factors, making the final cooling solution feel physically earned.",
+    "logline": "A hot smartphone journeys from an internal thermal boiling point to an icy equilibrium through simple charging adjustments.",
+    "shots": [
+     {
+      "i": 1,
+      "framing": "close",
+      "camera": "push",
+      "why": "Pushes aggressively onto a battery icon glowing like a red-hot stove coil to deliver an immediate, high-stakes visual hook in under three seconds."
+     },
+     {
+      "i": 2,
+      "framing": "insert",
+      "camera": "track",
+      "why": "Tracks alongside simulated electrical charges clashing into thermal resistance barriers, visualizing invisible physics."
+     },
+     {
+      "i": 3,
+      "framing": "medium",
+      "camera": "pan",
+      "why": "Pans horizontally across stylized thermal hazard glyphs (gamepad and heavy insulating case) to expand the scope to external factors."
+     },
+     {
+      "i": 4,
+      "framing": "full",
+      "camera": "crane",
+      "why": "Cranes upward to capture an overbearing radiant sun and an unstable generic charging plug overloading the temperature gauge."
+     },
+     {
+      "i": 5,
+      "framing": "wide",
+      "camera": "pull",
+      "why": "Pulls backward as cooling cyan waves purge the amber heat, providing visual breathing room and relief as actionable remedies are applied."
+     },
+     {
+      "i": 6,
+      "framing": "close",
+      "camera": "hold",
+      "why": "Holds steady on a tranquil, frost-tinted battery icon at rest, directly mirroring and resolving the turbulent heat from beat 1."
+     }
+    ],
+    "silences": [
+     {
+      "before_beat": 5,
+      "why": "A stark beat of silence right before the turn cuts the tension of escalating heat, pivoting the viewer's focus directly to the solutions."
+     },
+     {
+      "before_beat": 6,
+      "why": "A brief pause before the ending lets the visual cooling reset breathe, allowing the sign-off to echo the opening cleanly."
+     }
+    ]
+   }
+  },
+  "renders": [],
+  "director": [
+   "Directing style: restrained (few layers, lots of air).",
+   "Beat 1 (\"Your phone is not just charging. It...\"): the hook. No subject cutout, so I put CHARGING in the top band where it cannot cover the face.",
+   "Beat 4 (\"direct sunlight, and a low-quality ...\"): a \"thermometer\" illustration builds itself on the right after the words land.",
+   "Left 4 beat(s) clean on purpose: no random lines, no map lines, nothing over a face.",
+   "Curves: entrance out-cubic x1, entrance out-quint x1; 1 layer(s) left alone (washes, short layers, or script-set motion)."
+  ],
+  "camera": [
+   "Beat 4: drift (treatment: Cranes upward to capture an overbearing radiant sun and an unstable generic charging plug overloading the temp)."
+  ],
+  "treatment": {
+   "chosen": "Inside-Out Anatomy",
+   "logline": "A hot smartphone journeys from an internal thermal boiling point to an icy equilibrium through simple charging adjustments.",
+   "shots": [
+    {
+     "i": 1,
+     "framing": "close",
+     "camera": "push",
+     "why": "Pushes aggressively onto a battery icon glowing like a red-hot stove coil to deliver an immediate, high-stakes visual hook in under three seconds."
+    },
+    {
+     "i": 2,
+     "framing": "insert",
+     "camera": "track",
+     "why": "Tracks alongside simulated electrical charges clashing into thermal resistance barriers, visualizing invisible physics."
+    },
+    {
+     "i": 3,
+     "framing": "medium",
+     "camera": "pan",
+     "why": "Pans horizontally across stylized thermal hazard glyphs (gamepad and heavy insulating case) to expand the scope to external factors."
+    },
+    {
+     "i": 4,
+     "framing": "full",
+     "camera": "crane",
+     "why": "Cranes upward to capture an overbearing radiant sun and an unstable generic charging plug overloading the temperature gauge."
+    },
+    {
+     "i": 5,
+     "framing": "wide",
+     "camera": "pull",
+     "why": "Pulls backward as cooling cyan waves purge the amber heat, providing visual breathing room and relief as actionable remedies are applied."
+    },
+    {
+     "i": 6,
+     "framing": "close",
+     "camera": "hold",
+     "why": "Holds steady on a tranquil, frost-tinted battery icon at rest, directly mirroring and resolving the turbulent heat from beat 1."
+    }
+   ],
+   "silences": [
+    {
+     "before_beat": 5,
+     "why": "A stark beat of silence right before the turn cuts the tension of escalating heat, pivoting the viewer's focus directly to the solutions."
+    },
+    {
+     "before_beat": 6,
+     "why": "A brief pause before the ending lets the visual cooling reset breathe, allowing the sign-off to echo the opening cleanly."
+    }
+   ]
+  }
+ }
+}

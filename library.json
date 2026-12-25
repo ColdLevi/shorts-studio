@@ -1285,6 +1285,20 @@
       "width": 1080,
       "height": 1920,
       "rev": 1
+    },
+    {
+      "id": "short-135",
+      "title": "Phone Gets Hot When Charging",
+      "hook": "Your phone is not just charging. It's cooking.",
+      "accent": "#5AA9FF",
+      "duration": 26.1,
+      "created": 1798195217427,
+      "url": "https://github.com/ColdLevi/shorts-studio/releases/download/short-135/short-135.mp4",
+      "poster": "https://github.com/ColdLevi/shorts-studio/releases/download/short-135/short-135.jpg",
+      "project": "phone-gets-hot-when-charging-my2uo2lw",
+      "width": 1080,
+      "height": 1920,
+      "rev": 1
     }
   ]
 }
