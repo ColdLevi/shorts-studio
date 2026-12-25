@@ -90,11 +90,21 @@ jobs:
           hyperframes --version || true
           hyperframes doctor || true
 
+      - name: User voice-over
+        if: github.event.client_payload.voice_file_id != ''
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          FILE_ID: ${{ github.event.client_payload.voice_file_id }}
+        run: |
+          pip install -q faster-whisper
+          python3 tools/promptmode/user_voice.py "$RUNNER_TEMP/uservoice"
+
       # The API keys exist only in this step. The model's code is rendered by child
       # processes that run.py starts with a scrubbed environment (no keys, no tokens).
       - name: Write, check and render the video
         env:
           PM_PROMPT: ${{ github.event.inputs.prompt || github.event.client_payload.prompt }}
+          PM_VOICE_DIR: ${{ runner.temp }}/uservoice
           PM_RENDERER: ${{ github.event.inputs.renderer || github.event.client_payload.renderer || '' }}
           PM_LIB: lib/index.json
           PM_BEST_OF: ${{ vars.PM_BEST_OF }}
