@@ -114,7 +114,7 @@ jobs:
         timeout-minutes: 40
         run: |
           echo "t=$(date +%T) stage: pip"
-          pip install -q -U edge-tts gtts pillow gradio_client
+          pip install -q -U edge-tts gtts pillow gradio_client kokoro-onnx soundfile "yt-dlp[default,deno]"
           # Skip slow mirrors: only the main Ubuntu archive, with short timeouts and retries.
           sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/*azure* 2>/dev/null || true
           echo "t=$(date +%T) stage: static-ffmpeg"
