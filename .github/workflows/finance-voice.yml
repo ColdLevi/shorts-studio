@@ -1,0 +1,90 @@
+name: finance-voice
+# Finance video built around YOUR voice-over. Run from Termux with ~/finance-voice.sh (the workflow must be on main).
+on:
+  workflow_dispatch:
+    inputs:
+      audio_path:
+        description: "Voice-over file inside the repo (leave empty if you give a link)"
+        required: false
+        default: ""
+      audio_url:
+        description: "Direct download link of the voice-over (leave empty if you give a path)"
+        required: false
+        default: ""
+      topic:
+        description: "Optional: what the video is about (blank = taken from your words)"
+        required: false
+        default: ""
+      style:
+        description: "auto, retro or mixed"
+        required: false
+        default: "auto"
+      model:
+        description: "Whisper model: tiny, base or small"
+        required: false
+        default: "small"
+
+permissions:
+  contents: read
+
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: |
+          sudo apt-get update -y && sudo apt-get install -y ffmpeg || (sleep 8 && sudo apt-get update -y && sudo apt-get install -y ffmpeg)
+          pip install -q -r tools/finance/requirements.txt faster-whisper numpy
+      - name: Get the voice-over
+        env:
+          AUDIO_PATH: ${{ github.event.inputs.audio_path }}
+          AUDIO_URL: ${{ github.event.inputs.audio_url }}
+        run: |
+          mkdir -p work
+          if [ -n "$AUDIO_URL" ]; then
+            curl -L --fail -o work/voice.in "$AUDIO_URL"
+          elif [ -n "$AUDIO_PATH" ]; then
+            cp "$AUDIO_PATH" work/voice.in
+          else
+            echo "Give audio_path or audio_url"; exit 1
+          fi
+          ls -la work
+      - name: Build the video from your voice
+        env:
+          FIN_AUDIO: work/voice.in
+          FIN_TOPIC: ${{ github.event.inputs.topic }}
+          FIN_STYLE: ${{ github.event.inputs.style }}
+          FIN_WHISPER: ${{ github.event.inputs.model }}
+          PROXY_URL: ${{ secrets.PROXY_URL }}
+          PROXY_KEY: ${{ secrets.PROXY_KEY }}
+        run: python3 tools/finance/run_voice.py
+      - name: Send video to Telegram
+        if: success()
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          CHAT: ${{ secrets.CHAT_ID }}
+        run: |
+          curl -sS --fail-with-body \
+            --form-string chat_id="$CHAT" -F video=@fin-out/final.mp4 \
+            -F supports_streaming=true -F width=1280 -F height=720 \
+            --form-string caption="$(head -c 400 fin-out/caption.txt)" \
+            "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendVideo"
+      - name: Keep the result for download
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          retention-days: 1
+          name: finance-voice
+          if-no-files-found: ignore
+          path: |
+            fin-out/final.mp4
+            fin-out/spec.json
+            fin-out/summary.json
