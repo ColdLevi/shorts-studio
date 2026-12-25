@@ -521,6 +521,13 @@ PAID_NOTES = []
 _FB_ERR = []
 
 
+def _kokoro(text, name, rate, path):
+    from kokoro_tts import speak
+    speed = max(0.5, min(2.0, 1 + float((rate or "+0%").rstrip("%")) / 100))
+    wav = speak(text, out=path + ".wav", voice=name, speed=speed)
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", wav, path], check=True)
+
+
 def voice(text, voice_name, rate, path):
     """Edge TTS voice + punctuated word timings. Returns (words, seconds)."""
     import time
@@ -529,7 +536,8 @@ def voice(text, voice_name, rate, path):
         raise SystemExit("No narration text in the spec, nothing to voice")
     words, last = [], None
     tries = [(voice_name or "en-US-AndrewMultilingualNeural", rate or "+0%")] * 3 + [("en-US-AndrewMultilingualNeural", "+0%"), ("en-US-GuyNeural", "+0%")]
-    for i, (v, r) in enumerate(tries):
+    kok = bool(re.fullmatch(r"[ab][fm]_[a-z]+", voice_name or ""))
+    for i, (v, r) in enumerate([] if kok else tries):
         try:
             words = asyncio.run(_synth(text, v, r, path))
             if words and os.path.getsize(path) > 1000:
@@ -542,10 +550,15 @@ def voice(text, voice_name, rate, path):
             print(f"edge-tts try {i + 1} with {v} {r} failed: {e}")
         time.sleep(3 * (i + 1))
     if not words:
-        print("edge-tts gave nothing, using Google TTS backup with estimated word timings")
+        print("using Kokoro or Google TTS with estimated word timings")
         try:
             from gtts import gTTS
-            gTTS(text, lang="en", tld="com.ng").save(path)
+            try:
+                _kokoro(text, voice_name if kok else "am_michael", rate, path)
+                print("voice made with Kokoro")
+            except Exception as k:
+                print(f"Kokoro failed: {k}")
+                gTTS(text, lang="en", tld="com.ng").save(path)
         except Exception as e:
             raise SystemExit(f"Both voices failed. edge-tts: {last}; Google TTS: {e}")
         toks = text.split()
