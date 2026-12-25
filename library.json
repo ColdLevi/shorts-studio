@@ -1271,6 +1271,20 @@
       "width": 1920,
       "height": 1080,
       "rev": 1
+    },
+    {
+      "id": "short-134",
+      "title": "Why Does Your Phone Get Hot",
+      "hook": "Your phone is not just charging. It's cooking.",
+      "accent": "#5AA9FF",
+      "duration": 27.5,
+      "created": 1798194731748,
+      "url": "https://github.com/ColdLevi/shorts-studio/releases/download/short-134/short-134.mp4",
+      "poster": "https://github.com/ColdLevi/shorts-studio/releases/download/short-134/short-134.jpg",
+      "project": "why-does-your-phone-get-hot-my2ukj9d",
+      "width": 1080,
+      "height": 1920,
+      "rev": 1
     }
   ]
 }
