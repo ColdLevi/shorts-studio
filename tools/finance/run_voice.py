@@ -22,7 +22,10 @@ def prep_audio(src, dst):
 def transcribe(wav, model_name):
     from faster_whisper import WhisperModel
     m = WhisperModel(model_name, device="cpu", compute_type="int8")
-    segs, info = m.transcribe(str(wav), word_timestamps=True)
+    import numpy as np
+    raw = subprocess.check_output(["ffmpeg", "-v", "error", "-i", str(wav), "-f", "f32le", "-ac", "1", "-ar", "16000", "-"])
+    audio = np.frombuffer(raw, dtype=np.float32)
+    segs, info = m.transcribe(audio, word_timestamps=True)
     words = []
     for s in segs:
         for w in (s.words or []):
