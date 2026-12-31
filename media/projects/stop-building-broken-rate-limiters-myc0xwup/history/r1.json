@@ -1,0 +1,847 @@
+{
+ "schema": "shorts-studio/timeline@1",
+ "id": "stop-building-broken-rate-limiters-myc0xwup",
+ "rev": 1,
+ "title": "Stop Building Broken Rate Limiters",
+ "duration": 29.18,
+ "canvas": {
+  "width": 1920,
+  "height": 1080,
+  "fps": 30
+ },
+ "style": {
+  "caption": {
+   "preset": "clean",
+   "font": "Inter",
+   "case": "none",
+   "color": "#FFFFFF",
+   "highlight": "#FF3333",
+   "position": "bottom"
+  },
+  "transition": {
+   "type": "cut",
+   "duration": 0
+  },
+  "motion": "drift",
+  "recipe": "motion-explainer",
+  "transitions": [
+   "cut",
+   "slide-up",
+   "fade"
+  ],
+  "backdrop": "gradient",
+  "vignette": false,
+  "font": "Inter",
+  "gfx": {
+   "grain": 0.05,
+   "vignette": 0.25
+  },
+  "preset": "motion-explainer",
+  "accent": "#FF5A5F",
+  "fx": {
+   "flicker": false,
+   "hold": 1,
+   "jitter": 0,
+   "letterbox": 0,
+   "texture": "none"
+  },
+  "grade": "contrast(1.05) brightness(1.0)",
+  "palette": [
+   "#0D0D0D",
+   "#F4F4F4"
+  ],
+  "progress_bar": false
+ },
+ "tracks": {
+  "visuals": [
+   {
+    "id": "v1",
+    "start": 0.0,
+    "end": 3.808,
+    "narration": "A thousand requests just slammed your server in one second.",
+    "kind": "graphic",
+    "graphic": {
+     "sub": "1000 requests per second",
+     "text": "Server Under Attack",
+     "type": "title"
+    },
+    "gen": {
+     "tool": "graphic"
+    }
+   },
+   {
+    "id": "v2",
+    "start": 3.808,
+    "end": 8.105,
+    "narration": "Most developers track API limits with a basic counter reset every minute,",
+    "kind": "graphic",
+    "graphic": {
+     "items": [
+      {
+       "label": "Minute End",
+       "value": 100
+      },
+      {
+       "label": "Minute Start",
+       "value": 100
+      }
+     ],
+     "prefix": "",
+     "suffix": "req",
+     "title": "Fixed Window Counters",
+     "type": "bars"
+    },
+    "gen": {
+     "tool": "graphic"
+    }
+   },
+   {
+    "id": "v3",
+    "start": 8.105,
+    "end": 11.243,
+    "narration": "so attackers exploit the clock boundary to double your quota",
+    "kind": "graphic",
+    "graphic": {
+     "left": {
+      "label": "Minute End",
+      "value": 100
+     },
+     "prefix": "",
+     "right": {
+      "label": "Minute Start",
+      "value": 100
+     },
+     "suffix": "req",
+     "title": "Clock Boundary Exploit",
+     "type": "versus"
+    },
+    "gen": {
+     "tool": "graphic"
+    }
+   },
+   {
+    "id": "v4",
+    "start": 11.243,
+    "end": 15.252,
+    "narration": "without triggering a single error because fixed windows fail,",
+    "kind": "graphic",
+    "graphic": {
+     "fact": "Fails at clock boundaries",
+     "myth": "Fixed window stops all abuse",
+     "type": "myth"
+    },
+    "gen": {
+     "tool": "graphic"
+    }
+   },
+   {
+    "id": "v5",
+    "start": 15.252,
+    "end": 18.853,
+    "narration": "whereas exceeded thresholds must return a four twenty-nine status",
+    "kind": "graphic",
+    "graphic": {
+     "lines": [
+      {
+       "kind": "err",
+       "text": "HTTP/1.1 429 Too Many Requests"
+      },
+      {
+       "kind": "out",
+       "text": "Client throttled successfully"
+      }
+     ],
+     "title": "Response",
+     "type": "terminal"
+    },
+    "gen": {
+     "tool": "graphic"
+    }
+   },
+   {
+    "id": "v6",
+    "start": 18.853,
+    "end": 23.275,
+    "narration": "so reliable apps use Redis sorted sets to log timestamps with ZADD,",
+    "kind": "graphic",
+    "graphic": {
+     "lines": [
+      {
+       "kind": "cmd",
+       "text": "ZADD rate_limit 1718000000 user_123"
+      },
+      {
+       "kind": "ok",
+       "text": "Timestamp logged in sorted set"
+      }
+     ],
+     "title": "Redis ZADD",
+     "type": "terminal"
+    },
+    "gen": {
+     "tool": "graphic"
+    }
+   },
+   {
+    "id": "v7",
+    "start": 23.275,
+    "end": 28.376,
+    "narration": "maintaining an accurate sliding window that stops burst traffic permanently.",
+    "kind": "graphic",
+    "graphic": {
+     "label": "Accurate Sliding Window",
+     "type": "percent",
+     "value": 100
+    },
+    "gen": {
+     "tool": "graphic"
+    }
+   }
+  ],
+  "captions": {
+   "enabled": true,
+   "words": [
+    {
+     "word": "A",
+     "start": 0.1,
+     "end": 0.188
+    },
+    {
+     "word": "thousand",
+     "start": 0.2,
+     "end": 0.662
+    },
+    {
+     "word": "requests",
+     "start": 0.675,
+     "end": 1.163
+    },
+    {
+     "word": "just",
+     "start": 1.175,
+     "end": 1.438
+    },
+    {
+     "word": "slammed",
+     "start": 1.45,
+     "end": 1.837
+    },
+    {
+     "word": "your",
+     "start": 1.85,
+     "end": 1.975,
+     "em": true
+    },
+    {
+     "word": "server",
+     "start": 1.988,
+     "end": 2.413
+    },
+    {
+     "word": "in",
+     "start": 2.713,
+     "end": 2.813
+    },
+    {
+     "word": "one",
+     "start": 2.826,
+     "end": 3.025
+    },
+    {
+     "word": "second.",
+     "start": 3.038,
+     "end": 3.588
+    },
+    {
+     "word": "Most",
+     "start": 3.868,
+     "end": 4.18
+    },
+    {
+     "word": "developers",
+     "start": 4.192,
+     "end": 4.742
+    },
+    {
+     "word": "track",
+     "start": 4.755,
+     "end": 5.105
+    },
+    {
+     "word": "API",
+     "start": 5.117,
+     "end": 5.48
+    },
+    {
+     "word": "limits",
+     "start": 5.492,
+     "end": 5.88
+    },
+    {
+     "word": "with",
+     "start": 5.893,
+     "end": 6.055
+    },
+    {
+     "word": "a",
+     "start": 6.067,
+     "end": 6.143
+    },
+    {
+     "word": "basic",
+     "start": 6.155,
+     "end": 6.605
+    },
+    {
+     "word": "counter",
+     "start": 6.617,
+     "end": 7.055
+    },
+    {
+     "word": "reset",
+     "start": 7.067,
+     "end": 7.418
+    },
+    {
+     "word": "every",
+     "start": 7.43,
+     "end": 7.655
+    },
+    {
+     "word": "minute,",
+     "start": 7.668,
+     "end": 8.005
+    },
+    {
+     "word": "so",
+     "start": 8.165,
+     "end": 8.366
+    },
+    {
+     "word": "attackers",
+     "start": 8.378,
+     "end": 8.965
+    },
+    {
+     "word": "exploit",
+     "start": 8.978,
+     "end": 9.415
+    },
+    {
+     "word": "the",
+     "start": 9.428,
+     "end": 9.516
+    },
+    {
+     "word": "clock",
+     "start": 9.528,
+     "end": 9.866
+    },
+    {
+     "word": "boundary",
+     "start": 9.878,
+     "end": 10.328
+    },
+    {
+     "word": "to",
+     "start": 10.34,
+     "end": 10.44
+    },
+    {
+     "word": "double",
+     "start": 10.453,
+     "end": 10.753
+    },
+    {
+     "word": "your",
+     "start": 10.766,
+     "end": 10.928
+    },
+    {
+     "word": "quota",
+     "start": 10.94,
+     "end": 11.29
+    },
+    {
+     "word": "without",
+     "start": 11.303,
+     "end": 11.69
+    },
+    {
+     "word": "triggering",
+     "start": 11.703,
+     "end": 12.153
+    },
+    {
+     "word": "a",
+     "start": 12.165,
+     "end": 12.228
+    },
+    {
+     "word": "single",
+     "start": 12.241,
+     "end": 12.69
+    },
+    {
+     "word": "error",
+     "start": 12.703,
+     "end": 12.978
+    },
+    {
+     "word": "because",
+     "start": 13.678,
+     "end": 14.027
+    },
+    {
+     "word": "fixed",
+     "start": 14.04,
+     "end": 14.365
+    },
+    {
+     "word": "windows",
+     "start": 14.377,
+     "end": 14.69
+    },
+    {
+     "word": "fail,",
+     "start": 14.703,
+     "end": 15.152
+    },
+    {
+     "word": "whereas",
+     "start": 15.312,
+     "end": 15.687
+    },
+    {
+     "word": "exceeded",
+     "start": 15.7,
+     "end": 16.1
+    },
+    {
+     "word": "thresholds",
+     "start": 16.113,
+     "end": 16.725
+    },
+    {
+     "word": "must",
+     "start": 16.788,
+     "end": 17.05
+    },
+    {
+     "word": "return",
+     "start": 17.062,
+     "end": 17.437
+    },
+    {
+     "word": "a",
+     "start": 17.45,
+     "end": 17.5
+    },
+    {
+     "word": "four",
+     "start": 17.512,
+     "end": 17.75
+    },
+    {
+     "word": "twenty-nine",
+     "start": 17.762,
+     "end": 18.437
+    },
+    {
+     "word": "status",
+     "start": 18.45,
+     "end": 18.9
+    },
+    {
+     "word": "so",
+     "start": 18.913,
+     "end": 19.1
+    },
+    {
+     "word": "reliable",
+     "start": 19.113,
+     "end": 19.65
+    },
+    {
+     "word": "apps",
+     "start": 19.663,
+     "end": 19.9
+    },
+    {
+     "word": "use",
+     "start": 19.913,
+     "end": 20.175
+    },
+    {
+     "word": "Redis",
+     "start": 20.187,
+     "end": 20.512
+    },
+    {
+     "word": "sorted",
+     "start": 20.525,
+     "end": 20.863
+    },
+    {
+     "word": "sets",
+     "start": 20.875,
+     "end": 21.187
+    },
+    {
+     "word": "to",
+     "start": 21.2,
+     "end": 21.3
+    },
+    {
+     "word": "log",
+     "start": 21.312,
+     "end": 21.6
+    },
+    {
+     "word": "timestamps",
+     "start": 21.613,
+     "end": 22.3
+    },
+    {
+     "word": "with",
+     "start": 22.312,
+     "end": 22.437
+    },
+    {
+     "word": "ZADD,",
+     "start": 22.45,
+     "end": 23.175
+    },
+    {
+     "word": "maintaining",
+     "start": 23.335,
+     "end": 23.935
+    },
+    {
+     "word": "an",
+     "start": 23.947,
+     "end": 24.085
+    },
+    {
+     "word": "accurate",
+     "start": 24.098,
+     "end": 24.535
+    },
+    {
+     "word": "sliding",
+     "start": 24.548,
+     "end": 25.06
+    },
+    {
+     "word": "window",
+     "start": 25.072,
+     "end": 25.423
+    },
+    {
+     "word": "that",
+     "start": 25.447,
+     "end": 25.635
+    },
+    {
+     "word": "stops",
+     "start": 25.647,
+     "end": 26.06
+    },
+    {
+     "word": "burst",
+     "start": 26.072,
+     "end": 26.41
+    },
+    {
+     "word": "traffic",
+     "start": 26.423,
+     "end": 26.86
+    },
+    {
+     "word": "permanently.",
+     "start": 26.872,
+     "end": 27.51,
+     "em": true
+    }
+   ]
+  },
+  "voice": [
+   {
+    "id": "vo",
+    "src": "assets/voice.mp3",
+    "start": 0,
+    "volume": 1,
+    "gen": {
+     "tool": "edge-tts",
+     "voice": "en-US-SteffanNeural",
+     "rate": "+0%",
+     "text": "A thousand requests just slammed your server in one second. Most developers track API limits with a basic counter reset every minute, so attackers exploit the clock boundary to double your quota without triggering a single error because fixed windows fail, whereas exceeded thresholds must return a four twenty-nine status so reliable apps use Redis sorted sets to log timestamps with ZADD, maintaining an accurate sliding window that stops burst traffic permanently."
+    }
+   }
+  ],
+  "music": [
+   {
+    "id": "m1",
+    "src": "library/music/clips/docu-pluck.mp3",
+    "start": 0,
+    "volume": 0.22,
+    "loop": true,
+    "fade_in": 0.5,
+    "fade_out": 1.0,
+    "duck": true,
+    "gen": {
+     "tool": "library",
+     "name": "docu-pluck"
+    }
+   }
+  ],
+  "sfx": [],
+  "overlays": [],
+  "layers": [
+   {
+    "id": "ly1",
+    "kind": "kinetic",
+    "anchor": "v1",
+    "delay": 0.1,
+    "start": 0.1,
+    "end": 3.76,
+    "text": "thousand",
+    "y": 0.14,
+    "keyframes": [
+     {
+      "t": 0,
+      "values": {
+       "opacity": 0,
+       "scale": 0.92
+      },
+      "ease": "out-quint"
+     },
+     {
+      "t": 0.47,
+      "values": {
+       "opacity": 1,
+       "scale": 1
+      },
+      "ease": "linear"
+     },
+     {
+      "t": 3.34,
+      "values": {
+       "opacity": 1,
+       "scale": 1
+      },
+      "ease": "in-cubic"
+     },
+     {
+      "t": 3.66,
+      "values": {
+       "opacity": 0,
+       "scale": 0.97
+      }
+     }
+    ]
+   },
+   {
+    "id": "ly2",
+    "kind": "color-wash",
+    "anchor": "v1",
+    "delay": 0.0,
+    "start": 0.0,
+    "end": 3.76,
+    "opacity": 0.35,
+    "seed": 2.07
+   },
+   {
+    "id": "ly3",
+    "kind": "icon-pop",
+    "anchor": "v4",
+    "delay": 0.2,
+    "start": 11.44,
+    "end": 15.2,
+    "icon": "check",
+    "x": 0.2,
+    "y": 0.14,
+    "keyframes": [
+     {
+      "t": 0,
+      "values": {
+       "opacity": 0,
+       "scale": 0.78
+      },
+      "ease": "out-back-soft"
+     },
+     {
+      "t": 0.38,
+      "values": {
+       "opacity": 1,
+       "scale": 1
+      },
+      "ease": "linear"
+     },
+     {
+      "t": 3.5,
+      "values": {
+       "opacity": 1,
+       "scale": 1
+      },
+      "ease": "in-cubic"
+     },
+     {
+      "t": 3.76,
+      "values": {
+       "opacity": 0,
+       "scale": 0.97
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "meta": {
+  "created": 1798749703156,
+  "updated": 1798749703167,
+  "topic": "\"How to implement a rate limiter\" -- lemo code first",
+  "hook": "A thousand requests just slammed your server in one second.",
+  "image_style": "Vector diagrams and sleek UI wireframes on monochrome backgrounds with vivid crimson glows.",
+  "format": "landscape",
+  "assets_release": "project-stop-building-broken-rate-limiters-myc0xwup",
+  "spec": {
+   "accent": "#FF5A5F",
+   "allow_plain": false,
+   "brand_url": "",
+   "canvas": "16:9",
+   "category": "explainer",
+   "format": "landscape",
+   "fps": 30,
+   "gemini_images": false,
+   "hook": "A thousand requests just slammed your server in one second.",
+   "learned_style": "upload-3",
+   "music": "docu-pluck",
+   "project_id": "stop-building-broken-rate-limiters-myc0xwup",
+   "style": "Vector diagrams and sleek UI wireframes on monochrome backgrounds with vivid crimson glows.",
+   "style_preset": "motion-explainer",
+   "style_tokens": {
+    "accent": "#FF3333",
+    "backdrop": "gradient",
+    "caption": {
+     "case": "none",
+     "color": "#FFFFFF",
+     "font": "Inter",
+     "highlight": "#FF3333",
+     "position": "bottom",
+     "preset": "clean"
+    },
+    "font": "Inter",
+    "fx": {
+     "flicker": false,
+     "hold": 1,
+     "jitter": 0,
+     "letterbox": 0,
+     "texture": "none"
+    },
+    "grade": "contrast(1.05) brightness(1.0)",
+    "motion": "drift",
+    "palette": [
+     "#0D0D0D",
+     "#F4F4F4"
+    ],
+    "progress_bar": false,
+    "transition": {
+     "duration": 0,
+     "type": "cut"
+    },
+    "transitions": [
+     "cut",
+     "slide-up",
+     "fade"
+    ],
+    "vignette": false
+   },
+   "title": "Stop Building Broken Rate Limiters",
+   "topic": "\"How to implement a rate limiter\" -- lemo code first",
+   "voice": "en-US-SteffanNeural",
+   "user_assets": [],
+   "treatment": {
+    "structures": [
+     {
+      "name": "The Crime Scene Investigation",
+      "outline": "Starts at a server crash, dissects the flawed logic step-by-step, and rebuilds the backend with Redis sliding window precision."
+     },
+     {
+      "name": "The Side-by-Side Duel",
+      "outline": "Splits the screen between a naive fixed-window counter and a Redis sliding window set, showing how traffic bursts breach one but get blocked by the other."
+     },
+     {
+      "name": "The Clockwork Heist",
+      "outline": "Frames the attacker's exploit as a timed heist taking advantage of minute boundaries, ending with a sliding window security system locking them out."
+     }
+    ],
+    "chosen": "The Crime Scene Investigation",
+    "why": "It creates immediate narrative tension by starting directly at the point of failure, making the transition to the Redis solution feel earned and high-stakes.",
+    "logline": "A backend architect traces a catastrophic server outage back to a broken fixed-window rate limiter and fixes it with a Redis sliding window.",
+    "shots": [
+     {
+      "i": 1,
+      "framing": "wide",
+      "camera": "push",
+      "why": "Instantly immerse the viewer in a chaotic server topology grid pulsing with vivid crimson overload warnings."
+     },
+     {
+      "i": 2,
+      "framing": "medium",
+      "camera": "pan",
+      "why": "Sweep from the server topology into a sleek code editor displaying a naive counter increment function."
+     },
+     {
+      "i": 3,
+      "framing": "close",
+      "camera": "zoom",
+      "why": "Snap tightly onto a timeline diagram showing request spikes clustering precisely across the minute clock boundary."
+     },
+     {
+      "i": 4,
+      "framing": "insert",
+      "camera": "hold",
+      "why": "Freeze on a glowing green '200 OK' badge that stays deceptively valid despite the traffic overload."
+     },
+     {
+      "i": 5,
+      "framing": "close",
+      "camera": "pull",
+      "why": "Pull back to reveal a sharp vector UI wireframe spawning a bold crimson '429 Too Many Requests' response shield."
+     },
+     {
+      "i": 6,
+      "framing": "full",
+      "camera": "track",
+      "why": "Follow glowing crimson data packets as they are dynamically inserted into a stylized Redis sorted set array via ZADD."
+     },
+     {
+      "i": 7,
+      "framing": "wide",
+      "camera": "crane",
+      "why": "Ascend above the system grid to mirror the opening shot, now showing incoming traffic smoothly trimmed by a perfectly stable sliding window."
+     }
+    ],
+    "silences": [
+     {
+      "before_beat": 5,
+      "why": "A pause right before introducing the 429 status code lets the realization of the system failure sink in before presenting the correct protocol."
+     },
+     {
+      "before_beat": 7,
+      "why": "Silence right before the climax gives emotional weight to the visual resolution of a perfectly functioning sliding window."
+     }
+    ]
+   }
+  },
+  "renders": [],
+  "director": [
+   "Directing style: classic (the standard plan).",
+   "Beat 1 (\"A thousand requests just slammed yo...\"): the hook. No subject cutout, so I put THOUSAND in the top band where it cannot cover the face.",
+   "Beat 4 (\"without triggering a single error b...\"): a \"check\" icon pops in the top corner.",
+   "Left 5 beat(s) clean on purpose: no random lines, no map lines, nothing over a face.",
+   "Curves: entrance out-quint x1, pop out-back-soft x1; 1 layer(s) left alone (washes, short layers, or script-set motion)."
+  ]
+ }
+}

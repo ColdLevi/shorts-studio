@@ -1313,6 +1313,20 @@
       "width": 1920,
       "height": 1080,
       "rev": 1
+    },
+    {
+      "id": "short-139",
+      "title": "Stop Building Broken Rate Limiters",
+      "hook": "A thousand requests just slammed your server in one second.",
+      "accent": "#FF5A5F",
+      "duration": 29.3,
+      "created": 1798749936749,
+      "url": "https://github.com/ColdLevi/shorts-studio/releases/download/short-139/short-139.mp4",
+      "poster": "https://github.com/ColdLevi/shorts-studio/releases/download/short-139/short-139.jpg",
+      "project": "stop-building-broken-rate-limiters-myc0xwup",
+      "width": 1920,
+      "height": 1080,
+      "rev": 1
     }
   ]
 }
