@@ -1,0 +1,1898 @@
+{
+ "schema": "shorts-studio/timeline@1",
+ "id": "i-automated-my-entire-video-pipeline-138",
+ "rev": 1,
+ "title": "I Automated My Entire Video Pipeline (And You Can Too)",
+ "duration": 73.47,
+ "canvas": {
+  "width": 1920,
+  "height": 1080,
+  "fps": 30
+ },
+ "style": {
+  "caption": {
+   "preset": "subtitle"
+  },
+  "transition": {
+   "type": "fade",
+   "duration": 0.35
+  },
+  "motion": "kenburns",
+  "accent": "#FFD43B"
+ },
+ "tracks": {
+  "visuals": [
+   {
+    "id": "v1",
+    "start": 0.0,
+    "end": 4.555,
+    "narration": "Three months ago I spent six hours editing a four minute video.",
+    "kind": "image",
+    "src": "assets/img_01.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "Split screen: left side - exhausted dev at 2 AM surrounded by Premiere timelines, color wheels, caption tracks. Right side - same dev fresh, one terminal window open, coffee steaming. Dark theme, teal accent."
+    },
+    "w": 1360,
+    "h": 768,
+    "hash": "7b6a4e673084",
+    "cam": {
+     "move": "push-in",
+     "amp": 0.88,
+     "dir": -1
+    }
+   },
+   {
+    "id": "v2",
+    "start": 4.555,
+    "end": 7.868,
+    "narration": "Last night I made twelve in the time it takes to brew coffee.",
+    "kind": "image",
+    "src": "assets/img_01.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "Split screen: left side - exhausted dev at 2 AM surrounded by Premiere timelines, color wheels, caption tracks. Right side - same dev fresh, one terminal window open, coffee steaming. Dark theme, teal accent."
+    },
+    "w": 1360,
+    "h": 768,
+    "hash": "7b6a4e673084",
+    "cam": {
+     "move": "pull-out",
+     "amp": 0.77,
+     "dir": 1
+    },
+    "transition": {
+     "type": "push-through",
+     "duration": 0.45
+    }
+   },
+   {
+    "id": "v3",
+    "start": 7.868,
+    "end": 11.998,
+    "narration": "The difference is not talent. It is a pipeline that writes scripts,",
+    "kind": "image",
+    "src": "assets/img_02.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "Architecture diagram: Telegram bot to LLM proxy (script + director) to GitHub Actions (FLUX images, Wan 2.2 motion, edge-tts voice, Remotion render) to Telegram delivery. Clean boxes, arrows, teal on dark."
+    },
+    "w": 1360,
+    "h": 768,
+    "hash": "967d4b657070",
+    "cam": {
+     "move": "drift",
+     "amp": 0.88,
+     "dir": -1
+    },
+    "transition": {
+     "type": "push-through",
+     "duration": 0.45
+    }
+   },
+   {
+    "id": "v4",
+    "start": 11.998,
+    "end": 14.643,
+    "narration": "generates visuals, voices narration,",
+    "kind": "image",
+    "src": "assets/img_02.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "Architecture diagram: Telegram bot to LLM proxy (script + director) to GitHub Actions (FLUX images, Wan 2.2 motion, edge-tts voice, Remotion render) to Telegram delivery. Clean boxes, arrows, teal on dark."
+    },
+    "w": 1360,
+    "h": 768,
+    "hash": "967d4b657070",
+    "cam": {
+     "move": "truck",
+     "amp": 0.68,
+     "dir": 1
+    },
+    "transition": {
+     "type": "settle",
+     "duration": 0.22
+    }
+   },
+   {
+    "id": "v5",
+    "start": 14.643,
+    "end": 18.132,
+    "narration": "edits to music, and renders on GitHub Actions while I sleep.",
+    "kind": "image",
+    "src": "assets/img_02.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "Architecture diagram: Telegram bot to LLM proxy (script + director) to GitHub Actions (FLUX images, Wan 2.2 motion, edge-tts voice, Remotion render) to Telegram delivery. Clean boxes, arrows, teal on dark."
+    },
+    "w": 1360,
+    "h": 768,
+    "hash": "967d4b657070",
+    "cam": {
+     "move": "hold",
+     "amp": 0.79,
+     "dir": -1,
+     "wobble": 0
+    },
+    "transition": {
+     "type": "settle",
+     "duration": 0.22
+    }
+   },
+   {
+    "id": "v6",
+    "start": 18.132,
+    "end": 20.785,
+    "narration": "You message the bot a topic. It researches,",
+    "kind": "image",
+    "src": "assets/img_03.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "Terminal screenshot: > /short debugging memory leaks in Python -> bot replies with script preview, style cards, approve buttons. JetBrains Mono, dark theme."
+    },
+    "w": 1360,
+    "h": 768,
+    "hash": "2a6b54747055",
+    "cam": {
+     "move": "push-in",
+     "amp": 0.68,
+     "dir": 1
+    },
+    "transition": {
+     "type": "settle",
+     "duration": 0.5
+    }
+   },
+   {
+    "id": "v7",
+    "start": 20.785,
+    "end": 25.681,
+    "narration": "writes a retention-optimized script with hooks and beats, picks a visual style,",
+    "kind": "image",
+    "src": "assets/img_03.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "Terminal screenshot: > /short debugging memory leaks in Python -> bot replies with script preview, style cards, approve buttons. JetBrains Mono, dark theme."
+    },
+    "w": 1360,
+    "h": 768,
+    "hash": "2a6b54747055",
+    "cam": {
+     "move": "drift",
+     "amp": 0.88,
+     "dir": -1
+    },
+    "transition": {
+     "type": "settle",
+     "duration": 0.22
+    }
+   },
+   {
+    "id": "v8",
+    "start": 25.681,
+    "end": 28.383,
+    "narration": "and queues the render. You approve. Done.",
+    "kind": "image",
+    "src": "assets/img_03.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "Terminal screenshot: > /short debugging memory leaks in Python -> bot replies with script preview, style cards, approve buttons. JetBrains Mono, dark theme."
+    },
+    "w": 1360,
+    "h": 768,
+    "hash": "2a6b54747055",
+    "cam": {
+     "move": "hold",
+     "amp": 0.69,
+     "dir": 1,
+     "wobble": 0
+    },
+    "transition": {
+     "type": "settle",
+     "duration": 0.22
+    }
+   },
+   {
+    "id": "v9",
+    "start": 28.383,
+    "end": 32.013,
+    "narration": "The director chooses camera moves per beat push-in on the hook,",
+    "kind": "image",
+    "src": "assets/img_04.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "Remotion timeline view: visual track with cam moves labeled (push-in, drift, hold), caption track bottom-safe, music ducking under voice. 16:9 canvas, dark UI."
+    },
+    "w": 1360,
+    "h": 768,
+    "hash": "1d9fd134f579",
+    "cam": {
+     "move": "push-in",
+     "amp": 0.81,
+     "dir": -1
+    },
+    "transition": {
+     "type": "push-through",
+     "duration": 0.45
+    }
+   },
+   {
+    "id": "v10",
+    "start": 32.013,
+    "end": 36.284,
+    "narration": "drift on explanation, hold on code. Transitions are hard cuts.",
+    "kind": "image",
+    "src": "assets/img_04.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "Remotion timeline view: visual track with cam moves labeled (push-in, drift, hold), caption track bottom-safe, music ducking under voice. 16:9 canvas, dark UI."
+    },
+    "w": 1360,
+    "h": 768,
+    "hash": "1d9fd134f579",
+    "cam": {
+     "move": "truck",
+     "amp": 0.88,
+     "dir": 1
+    },
+    "transition": {
+     "type": "settle",
+     "duration": 0.22
+    }
+   },
+   {
+    "id": "v11",
+    "start": 36.284,
+    "end": 39.086,
+    "narration": "Captions sit in the safe zone, never under the handle.",
+    "kind": "image",
+    "src": "assets/img_04.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "Remotion timeline view: visual track with cam moves labeled (push-in, drift, hold), caption track bottom-safe, music ducking under voice. 16:9 canvas, dark UI."
+    },
+    "w": 1360,
+    "h": 768,
+    "hash": "1d9fd134f579",
+    "cam": {
+     "move": "hold",
+     "amp": 0.7,
+     "dir": -1,
+     "wobble": 0
+    },
+    "transition": {
+     "type": "carry-left",
+     "duration": 0.4
+    }
+   },
+   {
+    "id": "v12",
+    "start": 39.086,
+    "end": 43.278,
+    "narration": "Images come from FLUX on Cloudflare. Motion from Wan 2.2",
+    "kind": "image",
+    "src": "assets/img_05.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "Service logos in a clean grid: Cloudflare FLUX, Hugging Face Wan 2.2, Microsoft edge-tts, GitHub Actions, Remotion. Each with free tier badge. Dark background."
+    },
+    "w": 1021,
+    "h": 577,
+    "hash": "73ef7902994c",
+    "cam": {
+     "move": "drift",
+     "amp": 0.88,
+     "dir": 1
+    },
+    "transition": {
+     "type": "push-through",
+     "duration": 0.45
+    }
+   },
+   {
+    "id": "v13",
+    "start": 43.278,
+    "end": 46.847,
+    "narration": "on Hugging Face. Voice from edge-tts with dynamic",
+    "kind": "image",
+    "src": "assets/img_05.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "Service logos in a clean grid: Cloudflare FLUX, Hugging Face Wan 2.2, Microsoft edge-tts, GitHub Actions, Remotion. Each with free tier badge. Dark background."
+    },
+    "w": 1021,
+    "h": 577,
+    "hash": "73ef7902994c",
+    "cam": {
+     "move": "push-in",
+     "amp": 0.8,
+     "dir": -1
+    },
+    "transition": {
+     "type": "settle",
+     "duration": 0.22
+    }
+   },
+   {
+    "id": "v14",
+    "start": 46.847,
+    "end": 50.376,
+    "narration": "pacing 145 WPM for tutorials,",
+    "kind": "image",
+    "src": "assets/img_05.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "Service logos in a clean grid: Cloudflare FLUX, Hugging Face Wan 2.2, Microsoft edge-tts, GitHub Actions, Remotion. Each with free tier badge. Dark background."
+    },
+    "w": 1021,
+    "h": 577,
+    "hash": "73ef7902994c",
+    "cam": {
+     "move": "drift",
+     "amp": 0.8,
+     "dir": 1
+    },
+    "transition": {
+     "type": "settle",
+     "duration": 0.22
+    }
+   },
+   {
+    "id": "v15",
+    "start": 50.376,
+    "end": 54.248,
+    "narration": "135 for postmortems. All free tiers.",
+    "kind": "image",
+    "src": "assets/img_05.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "Service logos in a clean grid: Cloudflare FLUX, Hugging Face Wan 2.2, Microsoft edge-tts, GitHub Actions, Remotion. Each with free tier badge. Dark background."
+    },
+    "w": 1021,
+    "h": 577,
+    "hash": "73ef7902994c",
+    "cam": {
+     "move": "pull-out",
+     "amp": 0.84,
+     "dir": -1
+    },
+    "transition": {
+     "type": "settle",
+     "duration": 0.22
+    }
+   },
+   {
+    "id": "v16",
+    "start": 54.248,
+    "end": 58.19,
+    "narration": "The render runs on GitHub free minutes. You get the MP4",
+    "kind": "image",
+    "src": "assets/img_06.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "Telegram chat: video delivered with inline buttons. Below: reply make scene 3 a terminal close-up -> bot shows JSON patch preview -> Apply -> re-render completes in 2 min."
+    },
+    "w": 1360,
+    "h": 768,
+    "hash": "e287989e78dd",
+    "cam": {
+     "move": "truck",
+     "amp": 0.85,
+     "dir": 1
+    },
+    "transition": {
+     "type": "settle",
+     "duration": 0.5
+    }
+   },
+   {
+    "id": "v17",
+    "start": 58.19,
+    "end": 61.771,
+    "narration": "in Telegram, plus a versioned project you can edit later make scene",
+    "kind": "image",
+    "src": "assets/img_06.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "Telegram chat: video delivered with inline buttons. Below: reply make scene 3 a terminal close-up -> bot shows JSON patch preview -> Apply -> re-render completes in 2 min."
+    },
+    "w": 1360,
+    "h": 768,
+    "hash": "e287989e78dd",
+    "cam": {
+     "move": "hold",
+     "amp": 0.8,
+     "dir": -1,
+     "wobble": 0
+    },
+    "transition": {
+     "type": "settle",
+     "duration": 0.22
+    }
+   },
+   {
+    "id": "v18",
+    "start": 61.771,
+    "end": 65.908,
+    "narration": "3 a terminal close-up and it re-renders only what changed.",
+    "kind": "image",
+    "src": "assets/img_06.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "Telegram chat: video delivered with inline buttons. Below: reply make scene 3 a terminal close-up -> bot shows JSON patch preview -> Apply -> re-render completes in 2 min."
+    },
+    "w": 1360,
+    "h": 768,
+    "hash": "e287989e78dd",
+    "cam": {
+     "move": "push-in",
+     "amp": 0.88,
+     "dir": 1
+    },
+    "transition": {
+     "type": "settle",
+     "duration": 0.22
+    }
+   },
+   {
+    "id": "v19",
+    "start": 65.908,
+    "end": 69.181,
+    "narration": "I have open-sourced the whole thing. Link in description.",
+    "kind": "image",
+    "src": "assets/img_07.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "GitHub repo view: ColdLevi/shorts-studio. README showing architecture. Star count. Clone command highlighted. Teal accent on dark."
+    },
+    "w": 1360,
+    "h": 768,
+    "hash": "d58ee63b3d19",
+    "cam": {
+     "move": "pull-out",
+     "amp": 0.76,
+     "dir": -1
+    },
+    "transition": {
+     "type": "push-through",
+     "duration": 0.45
+    }
+   },
+   {
+    "id": "v20",
+    "start": 69.181,
+    "end": 72.672,
+    "narration": "Your next video does not need an editor. It needs a pipeline.",
+    "kind": "image",
+    "src": "assets/img_07.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "GitHub repo view: ColdLevi/shorts-studio. README showing architecture. Star count. Clone command highlighted. Teal accent on dark."
+    },
+    "w": 1360,
+    "h": 768,
+    "hash": "d58ee63b3d19",
+    "cam": {
+     "move": "hold",
+     "amp": 0.79,
+     "dir": 1,
+     "wobble": 0
+    },
+    "transition": {
+     "type": "settle",
+     "duration": 0.5
+    }
+   }
+  ],
+  "captions": {
+   "enabled": true,
+   "words": [
+    {
+     "word": "Three",
+     "start": 0.15,
+     "end": 0.325
+    },
+    {
+     "word": "months",
+     "start": 0.325,
+     "end": 0.575
+    },
+    {
+     "word": "ago",
+     "start": 0.575,
+     "end": 0.988
+    },
+    {
+     "word": "I",
+     "start": 1.15,
+     "end": 1.225
+    },
+    {
+     "word": "spent",
+     "start": 1.225,
+     "end": 1.55
+    },
+    {
+     "word": "six",
+     "start": 1.55,
+     "end": 1.938
+    },
+    {
+     "word": "hours",
+     "start": 1.95,
+     "end": 2.438
+    },
+    {
+     "word": "editing",
+     "start": 2.45,
+     "end": 2.85
+    },
+    {
+     "word": "a",
+     "start": 3.0,
+     "end": 3.05
+    },
+    {
+     "word": "four",
+     "start": 3.062,
+     "end": 3.55
+    },
+    {
+     "word": "minute",
+     "start": 3.55,
+     "end": 3.75
+    },
+    {
+     "word": "video.",
+     "start": 3.75,
+     "end": 4.275
+    },
+    {
+     "word": "Last",
+     "start": 4.555,
+     "end": 4.83
+    },
+    {
+     "word": "night",
+     "start": 4.83,
+     "end": 5.13
+    },
+    {
+     "word": "I",
+     "start": 5.25,
+     "end": 5.288
+    },
+    {
+     "word": "made",
+     "start": 5.288,
+     "end": 5.563
+    },
+    {
+     "word": "twelve",
+     "start": 5.563,
+     "end": 6.013
+    },
+    {
+     "word": "in",
+     "start": 6.013,
+     "end": 6.063
+    },
+    {
+     "word": "the",
+     "start": 6.075,
+     "end": 6.138
+    },
+    {
+     "word": "time",
+     "start": 6.138,
+     "end": 6.426
+    },
+    {
+     "word": "it",
+     "start": 6.426,
+     "end": 6.5
+    },
+    {
+     "word": "takes",
+     "start": 6.5,
+     "end": 6.726
+    },
+    {
+     "word": "to",
+     "start": 6.726,
+     "end": 6.788
+    },
+    {
+     "word": "brew",
+     "start": 6.788,
+     "end": 7.051
+    },
+    {
+     "word": "coffee.",
+     "start": 7.051,
+     "end": 7.588
+    },
+    {
+     "word": "The",
+     "start": 7.868,
+     "end": 7.944
+    },
+    {
+     "word": "difference",
+     "start": 7.944,
+     "end": 8.419
+    },
+    {
+     "word": "is",
+     "start": 8.556,
+     "end": 8.669
+    },
+    {
+     "word": "not",
+     "start": 8.669,
+     "end": 8.993
+    },
+    {
+     "word": "talent.",
+     "start": 8.993,
+     "end": 9.506
+    },
+    {
+     "word": "It",
+     "start": 9.786,
+     "end": 9.848
+    },
+    {
+     "word": "is",
+     "start": 9.848,
+     "end": 9.936
+    },
+    {
+     "word": "a",
+     "start": 9.936,
+     "end": 9.985
+    },
+    {
+     "word": "pipeline",
+     "start": 9.985,
+     "end": 10.573
+    },
+    {
+     "word": "that",
+     "start": 10.573,
+     "end": 10.735
+    },
+    {
+     "word": "writes",
+     "start": 10.748,
+     "end": 11.023
+    },
+    {
+     "word": "scripts,",
+     "start": 11.036,
+     "end": 11.786
+    },
+    {
+     "word": "generates",
+     "start": 11.998,
+     "end": 12.473
+    },
+    {
+     "word": "visuals,",
+     "start": 12.473,
+     "end": 13.198
+    },
+    {
+     "word": "voices",
+     "start": 13.358,
+     "end": 13.846
+    },
+    {
+     "word": "narration,",
+     "start": 13.858,
+     "end": 14.483
+    },
+    {
+     "word": "edits",
+     "start": 14.643,
+     "end": 14.893
+    },
+    {
+     "word": "to",
+     "start": 14.893,
+     "end": 14.98
+    },
+    {
+     "word": "music,",
+     "start": 14.98,
+     "end": 15.517
+    },
+    {
+     "word": "and",
+     "start": 15.677,
+     "end": 15.814
+    },
+    {
+     "word": "renders",
+     "start": 15.814,
+     "end": 16.201
+    },
+    {
+     "word": "on",
+     "start": 16.201,
+     "end": 16.339
+    },
+    {
+     "word": "GitHub",
+     "start": 16.427,
+     "end": 16.789
+    },
+    {
+     "word": "Actions",
+     "start": 16.789,
+     "end": 17.214
+    },
+    {
+     "word": "while",
+     "start": 17.214,
+     "end": 17.339
+    },
+    {
+     "word": "I",
+     "start": 17.339,
+     "end": 17.401
+    },
+    {
+     "word": "sleep.",
+     "start": 17.401,
+     "end": 17.852
+    },
+    {
+     "word": "You",
+     "start": 18.132,
+     "end": 18.22
+    },
+    {
+     "word": "message",
+     "start": 18.232,
+     "end": 18.657
+    },
+    {
+     "word": "the",
+     "start": 18.657,
+     "end": 18.732
+    },
+    {
+     "word": "bot",
+     "start": 18.732,
+     "end": 18.932
+    },
+    {
+     "word": "a",
+     "start": 18.932,
+     "end": 18.957
+    },
+    {
+     "word": "topic.",
+     "start": 18.957,
+     "end": 19.457
+    },
+    {
+     "word": "It",
+     "start": 19.737,
+     "end": 19.887
+    },
+    {
+     "word": "researches,",
+     "start": 19.887,
+     "end": 20.625
+    },
+    {
+     "word": "writes",
+     "start": 20.785,
+     "end": 21.097
+    },
+    {
+     "word": "a",
+     "start": 21.11,
+     "end": 21.172
+    },
+    {
+     "word": "retention-optimized",
+     "start": 21.172,
+     "end": 22.26
+    },
+    {
+     "word": "script",
+     "start": 22.273,
+     "end": 22.71
+    },
+    {
+     "word": "with",
+     "start": 22.71,
+     "end": 22.86
+    },
+    {
+     "word": "hooks",
+     "start": 22.873,
+     "end": 23.297
+    },
+    {
+     "word": "and",
+     "start": 23.297,
+     "end": 23.41
+    },
+    {
+     "word": "beats,",
+     "start": 23.41,
+     "end": 24.01
+    },
+    {
+     "word": "picks",
+     "start": 24.17,
+     "end": 24.445
+    },
+    {
+     "word": "a",
+     "start": 24.458,
+     "end": 24.521
+    },
+    {
+     "word": "visual",
+     "start": 24.521,
+     "end": 24.983
+    },
+    {
+     "word": "style,",
+     "start": 24.983,
+     "end": 25.521
+    },
+    {
+     "word": "and",
+     "start": 25.681,
+     "end": 25.756
+    },
+    {
+     "word": "queues",
+     "start": 25.769,
+     "end": 26.106
+    },
+    {
+     "word": "the",
+     "start": 26.106,
+     "end": 26.181
+    },
+    {
+     "word": "render.",
+     "start": 26.181,
+     "end": 26.631
+    },
+    {
+     "word": "You",
+     "start": 26.911,
+     "end": 27.061
+    },
+    {
+     "word": "approve.",
+     "start": 27.061,
+     "end": 27.536
+    },
+    {
+     "word": "Done.",
+     "start": 27.816,
+     "end": 28.103
+    },
+    {
+     "word": "The",
+     "start": 28.383,
+     "end": 28.47
+    },
+    {
+     "word": "director",
+     "start": 28.47,
+     "end": 28.995
+    },
+    {
+     "word": "chooses",
+     "start": 28.995,
+     "end": 29.395
+    },
+    {
+     "word": "camera",
+     "start": 29.408,
+     "end": 29.782
+    },
+    {
+     "word": "moves",
+     "start": 29.782,
+     "end": 30.207
+    },
+    {
+     "word": "per",
+     "start": 30.282,
+     "end": 30.52
+    },
+    {
+     "word": "beat",
+     "start": 30.532,
+     "end": 30.92
+    },
+    {
+     "word": "push-in",
+     "start": 31.04,
+     "end": 31.39
+    },
+    {
+     "word": "on",
+     "start": 31.39,
+     "end": 31.466
+    },
+    {
+     "word": "the",
+     "start": 31.466,
+     "end": 31.515
+    },
+    {
+     "word": "hook,",
+     "start": 31.515,
+     "end": 31.853
+    },
+    {
+     "word": "drift",
+     "start": 32.013,
+     "end": 32.326
+    },
+    {
+     "word": "on",
+     "start": 32.326,
+     "end": 32.451
+    },
+    {
+     "word": "explanation,",
+     "start": 32.464,
+     "end": 33.151
+    },
+    {
+     "word": "hold",
+     "start": 33.311,
+     "end": 33.461
+    },
+    {
+     "word": "on",
+     "start": 33.461,
+     "end": 33.611
+    },
+    {
+     "word": "code.",
+     "start": 33.611,
+     "end": 33.999
+    },
+    {
+     "word": "Transitions",
+     "start": 34.279,
+     "end": 34.916
+    },
+    {
+     "word": "are",
+     "start": 34.916,
+     "end": 35.092
+    },
+    {
+     "word": "hard",
+     "start": 35.104,
+     "end": 35.454
+    },
+    {
+     "word": "cuts.",
+     "start": 35.467,
+     "end": 36.004
+    },
+    {
+     "word": "Captions",
+     "start": 36.284,
+     "end": 36.684
+    },
+    {
+     "word": "sit",
+     "start": 36.684,
+     "end": 36.834
+    },
+    {
+     "word": "in",
+     "start": 36.834,
+     "end": 36.909
+    },
+    {
+     "word": "the",
+     "start": 36.909,
+     "end": 36.984
+    },
+    {
+     "word": "safe",
+     "start": 36.984,
+     "end": 37.296
+    },
+    {
+     "word": "zone,",
+     "start": 37.296,
+     "end": 37.709
+    },
+    {
+     "word": "never",
+     "start": 37.869,
+     "end": 38.144
+    },
+    {
+     "word": "under",
+     "start": 38.144,
+     "end": 38.281
+    },
+    {
+     "word": "the",
+     "start": 38.281,
+     "end": 38.331
+    },
+    {
+     "word": "handle.",
+     "start": 38.344,
+     "end": 38.806
+    },
+    {
+     "word": "Images",
+     "start": 39.086,
+     "end": 39.448
+    },
+    {
+     "word": "come",
+     "start": 39.448,
+     "end": 39.698
+    },
+    {
+     "word": "from",
+     "start": 39.698,
+     "end": 39.861
+    },
+    {
+     "word": "FLUX",
+     "start": 39.861,
+     "end": 40.323
+    },
+    {
+     "word": "on",
+     "start": 40.486,
+     "end": 40.599
+    },
+    {
+     "word": "Cloudflare.",
+     "start": 40.599,
+     "end": 41.311
+    },
+    {
+     "word": "Motion",
+     "start": 41.591,
+     "end": 41.904
+    },
+    {
+     "word": "from",
+     "start": 41.904,
+     "end": 42.028
+    },
+    {
+     "word": "Wan",
+     "start": 42.028,
+     "end": 42.203
+    },
+    {
+     "word": "2.2",
+     "start": 42.203,
+     "end": 43.141
+    },
+    {
+     "word": "on",
+     "start": 43.278,
+     "end": 43.441
+    },
+    {
+     "word": "Hugging",
+     "start": 43.453,
+     "end": 43.791
+    },
+    {
+     "word": "Face.",
+     "start": 43.803,
+     "end": 44.416
+    },
+    {
+     "word": "Voice",
+     "start": 44.696,
+     "end": 45.022
+    },
+    {
+     "word": "from",
+     "start": 45.022,
+     "end": 45.209
+    },
+    {
+     "word": "edge-tts",
+     "start": 45.222,
+     "end": 46.171
+    },
+    {
+     "word": "with",
+     "start": 46.184,
+     "end": 46.359
+    },
+    {
+     "word": "dynamic",
+     "start": 46.372,
+     "end": 46.847
+    },
+    {
+     "word": "pacing",
+     "start": 46.847,
+     "end": 47.309
+    },
+    {
+     "word": "145",
+     "start": 47.429,
+     "end": 48.442
+    },
+    {
+     "word": "WPM",
+     "start": 48.442,
+     "end": 49.129
+    },
+    {
+     "word": "for",
+     "start": 49.304,
+     "end": 49.429
+    },
+    {
+     "word": "tutorials,",
+     "start": 49.429,
+     "end": 50.216
+    },
+    {
+     "word": "135",
+     "start": 50.376,
+     "end": 51.601
+    },
+    {
+     "word": "for",
+     "start": 51.701,
+     "end": 51.826
+    },
+    {
+     "word": "postmortems.",
+     "start": 51.839,
+     "end": 52.663
+    },
+    {
+     "word": "All",
+     "start": 52.943,
+     "end": 53.093
+    },
+    {
+     "word": "free",
+     "start": 53.093,
+     "end": 53.38
+    },
+    {
+     "word": "tiers.",
+     "start": 53.393,
+     "end": 53.968
+    },
+    {
+     "word": "The",
+     "start": 54.248,
+     "end": 54.298
+    },
+    {
+     "word": "render",
+     "start": 54.298,
+     "end": 54.586
+    },
+    {
+     "word": "runs",
+     "start": 54.586,
+     "end": 54.961
+    },
+    {
+     "word": "on",
+     "start": 55.061,
+     "end": 55.26
+    },
+    {
+     "word": "GitHub",
+     "start": 55.36,
+     "end": 55.873
+    },
+    {
+     "word": "free",
+     "start": 55.973,
+     "end": 56.248
+    },
+    {
+     "word": "minutes.",
+     "start": 56.248,
+     "end": 56.785
+    },
+    {
+     "word": "You",
+     "start": 57.065,
+     "end": 57.127
+    },
+    {
+     "word": "get",
+     "start": 57.139,
+     "end": 57.277
+    },
+    {
+     "word": "the",
+     "start": 57.277,
+     "end": 57.377
+    },
+    {
+     "word": "MP4",
+     "start": 57.389,
+     "end": 58.177
+    },
+    {
+     "word": "in",
+     "start": 58.19,
+     "end": 58.277
+    },
+    {
+     "word": "Telegram,",
+     "start": 58.289,
+     "end": 58.865
+    },
+    {
+     "word": "plus",
+     "start": 59.025,
+     "end": 59.288
+    },
+    {
+     "word": "a",
+     "start": 59.3,
+     "end": 59.351
+    },
+    {
+     "word": "versioned",
+     "start": 59.351,
+     "end": 59.775
+    },
+    {
+     "word": "project",
+     "start": 59.775,
+     "end": 60.226
+    },
+    {
+     "word": "you",
+     "start": 60.238,
+     "end": 60.351
+    },
+    {
+     "word": "can",
+     "start": 60.363,
+     "end": 60.488
+    },
+    {
+     "word": "edit",
+     "start": 60.5,
+     "end": 60.726
+    },
+    {
+     "word": "later",
+     "start": 60.738,
+     "end": 61.063
+    },
+    {
+     "word": "make",
+     "start": 61.183,
+     "end": 61.383
+    },
+    {
+     "word": "scene",
+     "start": 61.383,
+     "end": 61.771
+    },
+    {
+     "word": "3",
+     "start": 61.771,
+     "end": 62.221
+    },
+    {
+     "word": "a",
+     "start": 62.371,
+     "end": 62.421
+    },
+    {
+     "word": "terminal",
+     "start": 62.421,
+     "end": 62.796
+    },
+    {
+     "word": "close-up",
+     "start": 62.796,
+     "end": 63.358
+    },
+    {
+     "word": "and",
+     "start": 63.478,
+     "end": 63.566
+    },
+    {
+     "word": "it",
+     "start": 63.566,
+     "end": 63.728
+    },
+    {
+     "word": "re-renders",
+     "start": 63.728,
+     "end": 64.465
+    },
+    {
+     "word": "only",
+     "start": 64.566,
+     "end": 64.84
+    },
+    {
+     "word": "what",
+     "start": 64.84,
+     "end": 65.016
+    },
+    {
+     "word": "changed.",
+     "start": 65.016,
+     "end": 65.628
+    },
+    {
+     "word": "I",
+     "start": 65.908,
+     "end": 65.958
+    },
+    {
+     "word": "have",
+     "start": 65.971,
+     "end": 66.134
+    },
+    {
+     "word": "open-sourced",
+     "start": 66.259,
+     "end": 66.958
+    },
+    {
+     "word": "the",
+     "start": 66.958,
+     "end": 66.996
+    },
+    {
+     "word": "whole",
+     "start": 67.009,
+     "end": 67.234
+    },
+    {
+     "word": "thing.",
+     "start": 67.246,
+     "end": 67.708
+    },
+    {
+     "word": "Link",
+     "start": 67.988,
+     "end": 68.225
+    },
+    {
+     "word": "in",
+     "start": 68.238,
+     "end": 68.3
+    },
+    {
+     "word": "description.",
+     "start": 68.3,
+     "end": 68.901
+    },
+    {
+     "word": "Your",
+     "start": 69.181,
+     "end": 69.244
+    },
+    {
+     "word": "next",
+     "start": 69.244,
+     "end": 69.469
+    },
+    {
+     "word": "video",
+     "start": 69.469,
+     "end": 69.844
+    },
+    {
+     "word": "does",
+     "start": 69.856,
+     "end": 70.019
+    },
+    {
+     "word": "not",
+     "start": 70.019,
+     "end": 70.394
+    },
+    {
+     "word": "need",
+     "start": 70.394,
+     "end": 70.619
+    },
+    {
+     "word": "an",
+     "start": 70.619,
+     "end": 70.694
+    },
+    {
+     "word": "editor.",
+     "start": 70.707,
+     "end": 71.131
+    },
+    {
+     "word": "It",
+     "start": 71.411,
+     "end": 71.473
+    },
+    {
+     "word": "needs",
+     "start": 71.473,
+     "end": 71.623
+    },
+    {
+     "word": "a",
+     "start": 71.623,
+     "end": 71.673
+    },
+    {
+     "word": "pipeline.",
+     "start": 71.673,
+     "end": 72.248
+    }
+   ]
+  },
+  "voice": [
+   {
+    "id": "vo",
+    "src": "assets/voice.mp3",
+    "start": 0,
+    "volume": 1,
+    "gen": {
+     "tool": "edge-tts",
+     "voice": "en-US-AndrewMultilingualNeural",
+     "rate": "+0%",
+     "text": "Three months ago I spent six hours editing a four minute video. Last night I made twelve in the time it takes to brew coffee. The difference is not talent. It is a pipeline that writes scripts, generates visuals, voices narration, edits to music, and renders on GitHub Actions while I sleep. You message the bot a topic. It researches, writes a retention-optimized script with hooks and beats, picks a visual style, and queues the render. You approve. Done. The director chooses camera moves per beat push-in on the hook, drift on explanation, hold on code. Transitions are hard cuts. Captions sit in the safe zone, never under the handle. Images come from FLUX on Cloudflare. Motion from Wan 2.2 on Hugging Face. Voice from edge-tts with dynamic pacing 145 WPM for tutorials, 135 for postmortems. All free tiers. The render runs on GitHub free minutes. You get the MP4 in Telegram, plus a versioned project you can edit later make scene 3 a terminal close-up and it re-renders only what changed. I have open-sourced the whole thing. Link in description. Your next video does not need an editor. It needs a pipeline."
+    }
+   }
+  ],
+  "music": [
+   {
+    "id": "m1",
+    "src": "library/music/clips/docu-pluck.mp3",
+    "start": 0,
+    "volume": 0.22,
+    "loop": true,
+    "fade_in": 0.5,
+    "fade_out": 1.0,
+    "duck": true,
+    "gen": {
+     "tool": "library",
+     "name": ""
+    }
+   }
+  ],
+  "sfx": [],
+  "overlays": [],
+  "layers": [
+   {
+    "id": "ly1",
+    "kind": "kinetic",
+    "anchor": "v1",
+    "delay": 0.1,
+    "start": 0.1,
+    "end": 4.5,
+    "text": "editing",
+    "y": 0.14,
+    "keyframes": [
+     {
+      "t": 0,
+      "values": {
+       "opacity": 0,
+       "scale": 0.92
+      },
+      "ease": "out-quint"
+     },
+     {
+      "t": 0.51,
+      "values": {
+       "opacity": 1,
+       "scale": 1
+      },
+      "ease": "linear"
+     },
+     {
+      "t": 4.07,
+      "values": {
+       "opacity": 1,
+       "scale": 1
+      },
+      "ease": "in-cubic"
+     },
+     {
+      "t": 4.4,
+      "values": {
+       "opacity": 0,
+       "scale": 0.97
+      }
+     }
+    ]
+   },
+   {
+    "id": "ly2",
+    "kind": "color-wash",
+    "anchor": "v1",
+    "delay": 0.0,
+    "start": 0.0,
+    "end": 4.5,
+    "opacity": 0.2,
+    "seed": 3.2
+   }
+  ]
+ },
+ "meta": {
+  "created": 1798747735722,
+  "updated": 1798747735735,
+  "topic": "How to build a faceless video automation pipeline with AI",
+  "hook": "",
+  "image_style": "lemo dev educator",
+  "format": "landscape",
+  "assets_release": "project-i-automated-my-entire-video-pipeline-138",
+  "spec": {
+   "title": "I Automated My Entire Video Pipeline (And You Can Too)",
+   "style": "lemo dev educator",
+   "topic": "How to build a faceless video automation pipeline with AI",
+   "canvas": "16:9",
+   "voice": "en-US-AndrewMultilingualNeural",
+   "user_assets": [],
+   "treatment": {
+    "structures": [
+     {
+      "name": "The Pain-to-Process Journey",
+      "outline": "Starts with late-night editing burnout, transitions into building a headless automation pipeline, and concludes with a scalable open-source setup."
+     },
+     {
+      "name": "The Architecture Teardown",
+      "outline": "Opens with a finished automated video playing seamlessly, deconstructs the stack engine by engine (FLUX, edge-tts, GitHub Actions), and reassembles it into a turn-key workflow."
+     },
+     {
+      "name": "The Manual vs. Automated Race",
+      "outline": "Split focus comparing a traditional timeline editor vs. a single Telegram prompt command, highlighting speed and cost efficiency till the pipeline wins."
+     }
+    ],
+    "chosen": "The Pain-to-Process Journey",
+    "why": "It grounds technical dev concepts in relatable editing fatigue, making the shift to automated cloud renders feel like a dramatic liberation.",
+    "logline": "A burnt-out developer builds a headless AI video pipeline to transform hours of tedious manual timeline editing into automated background builds.",
+    "shots": [
+     {
+      "i": 1,
+      "framing": "close",
+      "camera": "push",
+      "why": "Focus on extreme fatigue, glowing screen light reflecting off tired eyes."
+     },
+     {
+      "i": 2,
+      "framing": "medium",
+      "camera": "pull",
+      "why": "Pull back to reveal clean morning light with coffee brewing next to a finished video grid."
+     },
+     {
+      "i": 3,
+      "framing": "wide",
+      "camera": "pan",
+      "why": "Pan across macro architecture diagram showing input prompts flowing to render output."
+     },
+     {
+      "i": 4,
+      "framing": "insert",
+      "camera": "track",
+      "why": "Kinetic side-tracking across generated assets floating past in modern UI overlays."
+     },
+     {
+      "i": 5,
+      "framing": "full",
+      "camera": "hold",
+      "why": "Static shot of dark desk while green CI/CD build badges pulse automatically."
+     },
+     {
+      "i": 6,
+      "framing": "close",
+      "camera": "push",
+      "why": "Push into chat UI typing effect as topic message sends to Telegram bot."
+     },
+     {
+      "i": 7,
+      "framing": "insert",
+      "camera": "zoom",
+      "why": "Rapid zoom into structured JSON code block containing visual beats and hook timing."
+     },
+     {
+      "i": 8,
+      "framing": "medium",
+      "camera": "hold",
+      "why": "Clean overview of user clicking green approve button on mobile phone interface."
+     },
+     {
+      "i": 9,
+      "framing": "close",
+      "camera": "push",
+      "why": "Dynamic push following virtual camera node animating forward on preview timeline."
+     },
+     {
+      "i": 10,
+      "framing": "insert",
+      "camera": "track",
+      "why": "Smooth lateral track over side-by-side cut styles showing hard cut transition rules."
+     },
+     {
+      "i": 11,
+      "framing": "full",
+      "camera": "hold",
+      "why": "Display mobile UI overlay guides verifying caption text clears account handles."
+     },
+     {
+      "i": 12,
+      "framing": "medium",
+      "camera": "crane",
+      "why": "Crane down from Cloudflare FLUX API dash to HuggingFace Wan 2.2 model interface."
+     },
+     {
+      "i": 13,
+      "framing": "insert",
+      "camera": "zoom",
+      "why": "Macro zoom into edge-tts audio waveform rendering alongside terminal output."
+     },
+     {
+      "i": 14,
+      "framing": "close",
+      "camera": "push",
+      "why": "Tight push into speed metric gauge highlighting 145 WPM pacing readout."
+     },
+     {
+      "i": 15,
+      "framing": "wide",
+      "camera": "pull",
+      "why": "Pull wide to display zero dollar API usage bill across all cloud dashboards."
+     },
+     {
+      "i": 16,
+      "framing": "medium",
+      "camera": "track",
+      "why": "Track along GitHub Actions matrix runner executing build steps in parallel."
+     },
+     {
+      "i": 17,
+      "framing": "close",
+      "camera": "hold",
+      "why": "Focus on incoming Telegram MP4 preview notification arriving automatically."
+     },
+     {
+      "i": 18,
+      "framing": "insert",
+      "camera": "push",
+      "why": "Push into git commit terminal prompt updating scene 3 while cache skips rebuilds."
+     },
+     {
+      "i": 19,
+      "framing": "full",
+      "camera": "pull",
+      "why": "Pull back to frame open-source repository overview screen with glowing star counter."
+     },
+     {
+      "i": 20,
+      "framing": "wide",
+      "camera": "hold",
+      "why": "Echo Beat 1 desk framing, now neat and dark with autonomous pipeline running silently."
+     }
+    ],
+    "silences": [
+     {
+      "before_beat": 6,
+      "why": "Create a dramatic pause before detailing the frictionless bot interaction flow."
+     },
+     {
+      "before_beat": 20,
+      "why": "Let the technical breakdown settle before delivering the final punchy thesis line."
+     }
+    ]
+   }
+  },
+  "renders": [],
+  "director": [
+   "Directing style: restrained (few layers, lots of air).",
+   "Beat 1 (\"Three months ago I spent six hours ...\"): the hook. No subject cutout, so I put EDITING in the top band where it cannot cover the face.",
+   "Left 19 beat(s) clean on purpose: no random lines, no map lines, nothing over a face.",
+   "Curves: entrance out-quint x1; 1 layer(s) left alone (washes, short layers, or script-set motion)."
+  ],
+  "camera": [
+   "Beat 1: push-in (treatment: Focus on extreme fatigue, glowing screen light reflecting off tired eyes.).",
+   "Beat 2: pull-out (treatment: Pull back to reveal clean morning light with coffee brewing next to a finished video grid.).",
+   "Beat 3: drift (treatment: Pan across macro architecture diagram showing input prompts flowing to render output.).",
+   "Beat 4: truck (treatment: Kinetic side-tracking across generated assets floating past in modern UI overlays.).",
+   "Beat 5: hold (treatment: Static shot of dark desk while green CI/CD build badges pulse automatically.).",
+   "Beat 6: push-in (treatment: Push into chat UI typing effect as topic message sends to Telegram bot.).",
+   "Beat 7: drift (treatment: Rapid zoom into structured JSON code block containing visual beats and hook timing. (not the same move twice)).",
+   "Beat 8: hold (treatment: Clean overview of user clicking green approve button on mobile phone interface.).",
+   "Beat 9: push-in (treatment: Dynamic push following virtual camera node animating forward on preview timeline.).",
+   "Beat 10: truck (treatment: Smooth lateral track over side-by-side cut styles showing hard cut transition rules.).",
+   "Beat 11: hold (treatment: Display mobile UI overlay guides verifying caption text clears account handles.).",
+   "Beat 12: drift (treatment: Crane down from Cloudflare FLUX API dash to HuggingFace Wan 2.2 model interface.).",
+   "Beat 13: push-in (treatment: Macro zoom into edge-tts audio waveform rendering alongside terminal output.).",
+   "Beat 14: drift (treatment: Tight push into speed metric gauge highlighting 145 WPM pacing readout. (not the same move twice)).",
+   "Beat 15: pull-out (treatment: Pull wide to display zero dollar API usage bill across all cloud dashboards.).",
+   "Beat 16: truck (treatment: Track along GitHub Actions matrix runner executing build steps in parallel.).",
+   "Beat 17: hold (treatment: Focus on incoming Telegram MP4 preview notification arriving automatically.).",
+   "Beat 18: push-in (treatment: Push into git commit terminal prompt updating scene 3 while cache skips rebuilds.).",
+   "Beat 19: pull-out (treatment: Pull back to frame open-source repository overview screen with glowing star counter.).",
+   "Beat 20: hold (treatment: Echo Beat 1 desk framing, now neat and dark with autonomous pipeline running silently.)."
+  ],
+  "treatment": {
+   "chosen": "The Pain-to-Process Journey",
+   "logline": "A burnt-out developer builds a headless AI video pipeline to transform hours of tedious manual timeline editing into automated background builds.",
+   "shots": [
+    {
+     "i": 1,
+     "framing": "close",
+     "camera": "push",
+     "why": "Focus on extreme fatigue, glowing screen light reflecting off tired eyes."
+    },
+    {
+     "i": 2,
+     "framing": "medium",
+     "camera": "pull",
+     "why": "Pull back to reveal clean morning light with coffee brewing next to a finished video grid."
+    },
+    {
+     "i": 3,
+     "framing": "wide",
+     "camera": "pan",
+     "why": "Pan across macro architecture diagram showing input prompts flowing to render output."
+    },
+    {
+     "i": 4,
+     "framing": "insert",
+     "camera": "track",
+     "why": "Kinetic side-tracking across generated assets floating past in modern UI overlays."
+    },
+    {
+     "i": 5,
+     "framing": "full",
+     "camera": "hold",
+     "why": "Static shot of dark desk while green CI/CD build badges pulse automatically."
+    },
+    {
+     "i": 6,
+     "framing": "close",
+     "camera": "push",
+     "why": "Push into chat UI typing effect as topic message sends to Telegram bot."
+    },
+    {
+     "i": 7,
+     "framing": "insert",
+     "camera": "zoom",
+     "why": "Rapid zoom into structured JSON code block containing visual beats and hook timing."
+    },
+    {
+     "i": 8,
+     "framing": "medium",
+     "camera": "hold",
+     "why": "Clean overview of user clicking green approve button on mobile phone interface."
+    },
+    {
+     "i": 9,
+     "framing": "close",
+     "camera": "push",
+     "why": "Dynamic push following virtual camera node animating forward on preview timeline."
+    },
+    {
+     "i": 10,
+     "framing": "insert",
+     "camera": "track",
+     "why": "Smooth lateral track over side-by-side cut styles showing hard cut transition rules."
+    },
+    {
+     "i": 11,
+     "framing": "full",
+     "camera": "hold",
+     "why": "Display mobile UI overlay guides verifying caption text clears account handles."
+    },
+    {
+     "i": 12,
+     "framing": "medium",
+     "camera": "crane",
+     "why": "Crane down from Cloudflare FLUX API dash to HuggingFace Wan 2.2 model interface."
+    },
+    {
+     "i": 13,
+     "framing": "insert",
+     "camera": "zoom",
+     "why": "Macro zoom into edge-tts audio waveform rendering alongside terminal output."
+    },
+    {
+     "i": 14,
+     "framing": "close",
+     "camera": "push",
+     "why": "Tight push into speed metric gauge highlighting 145 WPM pacing readout."
+    },
+    {
+     "i": 15,
+     "framing": "wide",
+     "camera": "pull",
+     "why": "Pull wide to display zero dollar API usage bill across all cloud dashboards."
+    },
+    {
+     "i": 16,
+     "framing": "medium",
+     "camera": "track",
+     "why": "Track along GitHub Actions matrix runner executing build steps in parallel."
+    },
+    {
+     "i": 17,
+     "framing": "close",
+     "camera": "hold",
+     "why": "Focus on incoming Telegram MP4 preview notification arriving automatically."
+    },
+    {
+     "i": 18,
+     "framing": "insert",
+     "camera": "push",
+     "why": "Push into git commit terminal prompt updating scene 3 while cache skips rebuilds."
+    },
+    {
+     "i": 19,
+     "framing": "full",
+     "camera": "pull",
+     "why": "Pull back to frame open-source repository overview screen with glowing star counter."
+    },
+    {
+     "i": 20,
+     "framing": "wide",
+     "camera": "hold",
+     "why": "Echo Beat 1 desk framing, now neat and dark with autonomous pipeline running silently."
+    }
+   ],
+   "silences": [
+    {
+     "before_beat": 6,
+     "why": "Create a dramatic pause before detailing the frictionless bot interaction flow."
+    },
+    {
+     "before_beat": 20,
+     "why": "Let the technical breakdown settle before delivering the final punchy thesis line."
+    }
+   ]
+  }
+ }
+}
