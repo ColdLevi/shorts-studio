@@ -1341,6 +1341,20 @@
       "width": 1920,
       "height": 1080,
       "rev": 1
+    },
+    {
+      "id": "short-141",
+      "title": "Test Delivery",
+      "hook": "Test video delivery to Telegram",
+      "accent": "#FFD43B",
+      "duration": 3.6,
+      "created": 1798755030436,
+      "url": "https://github.com/ColdLevi/shorts-studio/releases/download/short-141/short-141.mp4",
+      "poster": "https://github.com/ColdLevi/shorts-studio/releases/download/short-141/short-141.jpg",
+      "project": "test-delivery-141",
+      "width": 1920,
+      "height": 1080,
+      "rev": 1
     }
   ]
 }

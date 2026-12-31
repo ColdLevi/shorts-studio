@@ -1,0 +1,290 @@
+{
+ "schema": "shorts-studio/timeline@1",
+ "id": "test-delivery-141",
+ "rev": 1,
+ "title": "Test Delivery",
+ "duration": 3.54,
+ "canvas": {
+  "width": 1920,
+  "height": 1080,
+  "fps": 30
+ },
+ "style": {
+  "caption": {
+   "preset": "subtitle"
+  },
+  "transition": {
+   "type": "fade",
+   "duration": 0.35
+  },
+  "motion": "kenburns",
+  "accent": "#FFD43B"
+ },
+ "tracks": {
+  "visuals": [
+   {
+    "id": "v1",
+    "start": 0.0,
+    "end": 2.736,
+    "narration": "Test video delivery to Telegram",
+    "kind": "image",
+    "src": "assets/img_01.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": ""
+    },
+    "w": 1920,
+    "h": 1080,
+    "hash": "b78f58f01cb5",
+    "dirty": true,
+    "cam": {
+     "move": "push-in",
+     "amp": 0.57,
+     "dir": -1
+    }
+   }
+  ],
+  "captions": {
+   "enabled": true,
+   "words": [
+    {
+     "word": "Test",
+     "start": 0.1,
+     "end": 0.388
+    },
+    {
+     "word": "video",
+     "start": 0.4,
+     "end": 0.75
+    },
+    {
+     "word": "delivery",
+     "start": 0.762,
+     "end": 1.413
+    },
+    {
+     "word": "to",
+     "start": 1.575,
+     "end": 1.675
+    },
+    {
+     "word": "Telegram",
+     "start": 1.688,
+     "end": 2.325
+    }
+   ]
+  },
+  "voice": [
+   {
+    "id": "vo",
+    "src": "assets/voice.mp3",
+    "start": 0,
+    "volume": 1,
+    "gen": {
+     "tool": "edge-tts",
+     "voice": "en-US-AndrewMultilingualNeural",
+     "rate": "+0%",
+     "text": "Test video delivery to Telegram"
+    }
+   }
+  ],
+  "music": [
+   {
+    "id": "m1",
+    "src": "library/music/clips/docu-pluck.mp3",
+    "start": 0,
+    "volume": 0.22,
+    "loop": true,
+    "fade_in": 0.5,
+    "fade_out": 1.0,
+    "duck": true,
+    "gen": {
+     "tool": "library",
+     "name": ""
+    }
+   }
+  ],
+  "sfx": [
+   {
+    "id": "gs1",
+    "src": "library/sfx/clips/ui-click-soft.mp3",
+    "at": 0.1,
+    "volume": 0.252,
+    "anchor": "v1",
+    "offset": 0.1
+   }
+  ],
+  "overlays": [],
+  "layers": [
+   {
+    "id": "ly1",
+    "kind": "kinetic",
+    "anchor": "v1",
+    "delay": 0.1,
+    "start": 0.1,
+    "end": 2.69,
+    "text": "delivery",
+    "y": 0.14,
+    "keyframes": [
+     {
+      "t": 0,
+      "values": {
+       "opacity": 0,
+       "scale": 0.92
+      },
+      "ease": "out-quint"
+     },
+     {
+      "t": 0.59,
+      "values": {
+       "opacity": 1,
+       "scale": 1
+      },
+      "ease": "linear"
+     },
+     {
+      "t": 2.31,
+      "values": {
+       "opacity": 1,
+       "scale": 1
+      },
+      "ease": "in-cubic"
+     },
+     {
+      "t": 2.59,
+      "values": {
+       "opacity": 0,
+       "scale": 0.97
+      }
+     }
+    ]
+   },
+   {
+    "id": "ly2",
+    "kind": "color-wash",
+    "anchor": "v1",
+    "delay": 0.0,
+    "start": 0.0,
+    "end": 2.69,
+    "opacity": 0.3,
+    "seed": 5.77
+   }
+  ]
+ },
+ "meta": {
+  "created": 1798754936702,
+  "updated": 1798754936711,
+  "topic": "Test video delivery",
+  "hook": "",
+  "image_style": "lemo code first",
+  "format": "landscape",
+  "assets_release": "project-test-delivery-141",
+  "spec": {
+   "title": "Test Delivery",
+   "style": "lemo code first",
+   "topic": "Test video delivery",
+   "canvas": "16:9",
+   "user_assets": [],
+   "treatment": {
+    "structures": [
+     {
+      "name": "The Signal's Journey",
+      "outline": "Follow a digital payload from a terminal execution prompt, through server nodes, ending directly inside a Telegram chat."
+     },
+     {
+      "name": "Manual vs Code Automation",
+      "outline": "Contrast the chaotic process of manual video uploading with the instant precision of a code-driven trigger."
+     },
+     {
+      "name": "The Handshake Checklist",
+      "outline": "Count down three critical network handshakes in code until the video pops up as delivered."
+     }
+    ],
+    "chosen": "The Signal's Journey",
+    "why": "It highlights the 'lemo code first' aesthetic best by visualizing abstract API processing as an active, high-speed physical journey.",
+    "logline": "A line of code launches a digital payload through network corridors directly into a Telegram message bubble.",
+    "shots": [
+     {
+      "i": 1,
+      "framing": "close",
+      "camera": "push",
+      "why": "Hooks the viewer immediately on the terminal prompt as the code executes."
+     },
+     {
+      "i": 2,
+      "framing": "wide",
+      "camera": "track",
+      "why": "Captures the scale of data moving across network server corridors during the turn."
+     },
+     {
+      "i": 3,
+      "framing": "insert",
+      "camera": "pull",
+      "why": "Pulls back from the phone screen to reveal the received video notification, echoing the initial screen setup."
+     }
+    ],
+    "silences": [
+     {
+      "before_beat": 2,
+      "why": "A sudden drop in sound heightens tension right before the data hits the external Telegram API turn."
+     },
+     {
+      "before_beat": 3,
+      "why": "Silence right before the notification drop emphasizes the clean landing of the delivered video."
+     }
+    ]
+   }
+  },
+  "renders": [],
+  "director": [
+   "Directing style: data-forward (numbers first).",
+   "Beat 1 (\"Test video delivery to Telegram\"): the hook. No subject cutout, so I put DELIVERY in the top band where it cannot cover the face.",
+   "Left 0 beat(s) clean on purpose: no random lines, no map lines, nothing over a face.",
+   "Curves: entrance out-quint x1; 1 layer(s) left alone (washes, short layers, or script-set motion)."
+  ],
+  "camera": [
+   "Beat 1: push-in (hook: slow push-in)."
+  ],
+  "treatment": {
+   "chosen": "The Signal's Journey",
+   "logline": "A line of code launches a digital payload through network corridors directly into a Telegram message bubble.",
+   "shots": [
+    {
+     "i": 1,
+     "framing": "close",
+     "camera": "push",
+     "why": "Hooks the viewer immediately on the terminal prompt as the code executes."
+    },
+    {
+     "i": 2,
+     "framing": "wide",
+     "camera": "track",
+     "why": "Captures the scale of data moving across network server corridors during the turn."
+    },
+    {
+     "i": 3,
+     "framing": "insert",
+     "camera": "pull",
+     "why": "Pulls back from the phone screen to reveal the received video notification, echoing the initial screen setup."
+    }
+   ],
+   "silences": [
+    {
+     "before_beat": 2,
+     "why": "A sudden drop in sound heightens tension right before the data hits the external Telegram API turn."
+    },
+    {
+     "before_beat": 3,
+     "why": "Silence right before the notification drop emphasizes the clean landing of the delivered video."
+    }
+   ]
+  },
+  "identify": {
+   "clips": {},
+   "retried": [],
+   "summary": "0 of 0 pictures clean"
+  },
+  "qa": [],
+  "sound": "1 effects: tick"
+ }
+}
