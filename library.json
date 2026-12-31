@@ -1327,6 +1327,20 @@
       "width": 1920,
       "height": 1080,
       "rev": 1
+    },
+    {
+      "id": "short-140",
+      "title": "Build a Rate Limiter in Code",
+      "hook": "One hundred requests hit your API at the exact same millisecond.",
+      "accent": "#FFD43B",
+      "duration": 32.7,
+      "created": 1798752040748,
+      "url": "https://github.com/ColdLevi/shorts-studio/releases/download/short-140/short-140.mp4",
+      "poster": "https://github.com/ColdLevi/shorts-studio/releases/download/short-140/short-140.jpg",
+      "project": "build-a-rate-limiter-in-code-myc24xld",
+      "width": 1920,
+      "height": 1080,
+      "rev": 1
     }
   ]
 }

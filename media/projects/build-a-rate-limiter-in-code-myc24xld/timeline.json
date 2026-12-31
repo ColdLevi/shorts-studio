@@ -1,0 +1,1055 @@
+{
+ "schema": "shorts-studio/timeline@1",
+ "id": "build-a-rate-limiter-in-code-myc24xld",
+ "rev": 1,
+ "title": "Build a Rate Limiter in Code",
+ "duration": 32.65,
+ "canvas": {
+  "width": 1920,
+  "height": 1080,
+  "fps": 30
+ },
+ "style": {
+  "caption": {
+   "preset": "none",
+   "font": "Montserrat"
+  },
+  "transition": {
+   "type": "slide-left",
+   "duration": 0.4
+  },
+  "motion": "static",
+  "recipe": "motion-explainer",
+  "transitions": [
+   "slide-left",
+   "zoom-in",
+   "page-turn",
+   "wipe",
+   "zoom-out",
+   "slide-right"
+  ],
+  "backdrop": "grid",
+  "vignette": false,
+  "font": "Montserrat",
+  "gfx": {
+   "grain": 0.05,
+   "vignette": 0.25
+  },
+  "preset": "motion-explainer",
+  "accent": "#FFD43B"
+ },
+ "tracks": {
+  "visuals": [
+   {
+    "id": "v1",
+    "start": 0.0,
+    "end": 4.082,
+    "narration": "One hundred requests hit your API at the exact same millisecond.",
+    "kind": "graphic",
+    "graphic": {
+     "sub": "One hundred requests",
+     "text": "API Traffic Surge",
+     "type": "title"
+    },
+    "gen": {
+     "tool": "graphic"
+    }
+   },
+   {
+    "id": "v2",
+    "start": 4.082,
+    "end": 8.842,
+    "narration": "Fixed-window counter rate limiters let users fire those requests right at minute-end,",
+    "kind": "graphic",
+    "graphic": {
+     "items": [
+      {
+       "label": "Minute End",
+       "value": 100
+      },
+      {
+       "label": "Minute Start",
+       "value": 100
+      }
+     ],
+     "prefix": "",
+     "suffix": "%",
+     "title": "Fixed Window Spikes",
+     "type": "bars"
+    },
+    "gen": {
+     "tool": "graphic"
+    }
+   },
+   {
+    "id": "v3",
+    "start": 8.842,
+    "end": 11.984,
+    "narration": "and another one hundred requests right at minute-start.",
+    "kind": "graphic",
+    "graphic": {
+     "items": [
+      {
+       "label": "Burst A",
+       "value": 100
+      },
+      {
+       "label": "Burst B",
+       "value": 100
+      }
+     ],
+     "prefix": "",
+     "suffix": "%",
+     "title": "Double Burst",
+     "type": "bars"
+    },
+    "gen": {
+     "tool": "graphic"
+    }
+   },
+   {
+    "id": "v4",
+    "start": 11.984,
+    "end": 15.421,
+    "narration": "A rate limiter sits right between the API client and the server",
+    "kind": "graphic",
+    "graphic": {
+     "steps": [
+      "Client",
+      "Rate Limiter",
+      "Server"
+     ],
+     "title": "Middleware Gateway",
+     "type": "flow"
+    },
+    "gen": {
+     "tool": "graphic"
+    }
+   },
+   {
+    "id": "v5",
+    "start": 15.421,
+    "end": 18.002,
+    "narration": "sitting right before the application is hit.",
+    "kind": "graphic",
+    "graphic": {
+     "center": "Rate Limiter",
+     "mode": "hub",
+     "nodes": [
+      "Client",
+      "Database",
+      "API"
+     ],
+     "title": "Gatekeeper Position",
+     "type": "network"
+    },
+    "gen": {
+     "tool": "graphic"
+    }
+   },
+   {
+    "id": "v6",
+    "start": 18.002,
+    "end": 20.928,
+    "narration": "You can build a custom in-memory rate limiter in Spring Boot",
+    "kind": "graphic",
+    "graphic": {
+     "lines": [
+      {
+       "kind": "cmd",
+       "text": "mvn spring-boot:run"
+      },
+      {
+       "kind": "ok",
+       "text": "RateLimiter initialized"
+      }
+     ],
+     "title": "Spring Boot",
+     "type": "terminal"
+    },
+    "gen": {
+     "tool": "graphic"
+    }
+   },
+   {
+    "id": "v7",
+    "start": 20.928,
+    "end": 25.133,
+    "narration": "using an AtomicInteger for thread safety in the application context.",
+    "kind": "graphic",
+    "graphic": {
+     "lines": [
+      {
+       "kind": "cmd",
+       "text": "AtomicInteger counter"
+      },
+      {
+       "kind": "ok",
+       "text": "Thread safe increment"
+      }
+     ],
+     "title": "Thread Safety",
+     "type": "terminal"
+    },
+    "gen": {
+     "tool": "graphic"
+    }
+   },
+   {
+    "id": "v8",
+    "start": 25.133,
+    "end": 29.308,
+    "narration": "Tracking requests by IP address or user ID prevents a single client",
+    "kind": "graphic",
+    "graphic": {
+     "items": [
+      "IP Address",
+      "User ID"
+     ],
+     "title": "Tracking Keys",
+     "type": "list"
+    },
+    "gen": {
+     "tool": "graphic"
+    }
+   },
+   {
+    "id": "v9",
+    "start": 29.308,
+    "end": 31.848,
+    "narration": "from overwhelming the database.",
+    "kind": "image",
+    "src": "assets/img_09.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "dark documentary photo of a database server handling heavy query loads under blue lighting"
+    },
+    "w": 1360,
+    "h": 768,
+    "hash": "2c0f0c9d258f",
+    "cutout": "assets/img_09_cut.png",
+    "cam": {
+     "move": "pull-out",
+     "amp": 0.73,
+     "dir": -1
+    }
+   }
+  ],
+  "captions": {
+   "enabled": true,
+   "words": [
+    {
+     "word": "One",
+     "start": 0.1,
+     "end": 0.312
+    },
+    {
+     "word": "hundred",
+     "start": 0.325,
+     "end": 0.637
+    },
+    {
+     "word": "requests",
+     "start": 0.65,
+     "end": 1.125
+    },
+    {
+     "word": "hit",
+     "start": 1.137,
+     "end": 1.288
+    },
+    {
+     "word": "your",
+     "start": 1.3,
+     "end": 1.488
+    },
+    {
+     "word": "API",
+     "start": 1.5,
+     "end": 2.0
+    },
+    {
+     "word": "at",
+     "start": 2.013,
+     "end": 2.175
+    },
+    {
+     "word": "the",
+     "start": 2.188,
+     "end": 2.263
+    },
+    {
+     "word": "exact",
+     "start": 2.275,
+     "end": 2.75
+    },
+    {
+     "word": "same",
+     "start": 2.763,
+     "end": 3.087
+    },
+    {
+     "word": "millisecond.",
+     "start": 3.1,
+     "end": 3.862
+    },
+    {
+     "word": "Fixed-window",
+     "start": 4.142,
+     "end": 4.717
+    },
+    {
+     "word": "counter",
+     "start": 4.73,
+     "end": 5.167
+    },
+    {
+     "word": "rate",
+     "start": 5.18,
+     "end": 5.417
+    },
+    {
+     "word": "limiters",
+     "start": 5.43,
+     "end": 5.867
+    },
+    {
+     "word": "let",
+     "start": 5.88,
+     "end": 6.055
+    },
+    {
+     "word": "users",
+     "start": 6.067,
+     "end": 6.442
+    },
+    {
+     "word": "fire",
+     "start": 6.454,
+     "end": 6.88
+    },
+    {
+     "word": "those",
+     "start": 6.892,
+     "end": 7.154
+    },
+    {
+     "word": "requests",
+     "start": 7.167,
+     "end": 7.742
+    },
+    {
+     "word": "right",
+     "start": 7.754,
+     "end": 8.029
+    },
+    {
+     "word": "at",
+     "start": 8.042,
+     "end": 8.154
+    },
+    {
+     "word": "minute-end,",
+     "start": 8.167,
+     "end": 8.742
+    },
+    {
+     "word": "and",
+     "start": 8.902,
+     "end": 9.04
+    },
+    {
+     "word": "another",
+     "start": 9.052,
+     "end": 9.402
+    },
+    {
+     "word": "one",
+     "start": 9.415,
+     "end": 9.665
+    },
+    {
+     "word": "hundred",
+     "start": 9.677,
+     "end": 10.002
+    },
+    {
+     "word": "requests",
+     "start": 10.014,
+     "end": 10.577
+    },
+    {
+     "word": "right",
+     "start": 10.589,
+     "end": 10.877
+    },
+    {
+     "word": "at",
+     "start": 10.889,
+     "end": 11.027
+    },
+    {
+     "word": "minute-start.",
+     "start": 11.04,
+     "end": 11.764
+    },
+    {
+     "word": "A",
+     "start": 12.044,
+     "end": 12.157
+    },
+    {
+     "word": "rate",
+     "start": 12.169,
+     "end": 12.469
+    },
+    {
+     "word": "limiter",
+     "start": 12.481,
+     "end": 12.831
+    },
+    {
+     "word": "sits",
+     "start": 12.844,
+     "end": 13.169
+    },
+    {
+     "word": "right",
+     "start": 13.182,
+     "end": 13.432
+    },
+    {
+     "word": "between",
+     "start": 13.444,
+     "end": 13.794
+    },
+    {
+     "word": "the",
+     "start": 13.807,
+     "end": 13.894
+    },
+    {
+     "word": "API",
+     "start": 13.907,
+     "end": 14.419
+    },
+    {
+     "word": "client",
+     "start": 14.432,
+     "end": 14.894
+    },
+    {
+     "word": "and",
+     "start": 14.919,
+     "end": 15.006
+    },
+    {
+     "word": "the",
+     "start": 15.019,
+     "end": 15.094
+    },
+    {
+     "word": "server",
+     "start": 15.106,
+     "end": 15.469
+    },
+    {
+     "word": "sitting",
+     "start": 15.481,
+     "end": 15.832
+    },
+    {
+     "word": "right",
+     "start": 15.844,
+     "end": 16.056
+    },
+    {
+     "word": "before",
+     "start": 16.069,
+     "end": 16.431
+    },
+    {
+     "word": "the",
+     "start": 16.444,
+     "end": 16.532
+    },
+    {
+     "word": "application",
+     "start": 16.544,
+     "end": 17.269
+    },
+    {
+     "word": "is",
+     "start": 17.282,
+     "end": 17.407
+    },
+    {
+     "word": "hit.",
+     "start": 17.419,
+     "end": 17.782
+    },
+    {
+     "word": "You",
+     "start": 18.062,
+     "end": 18.213
+    },
+    {
+     "word": "can",
+     "start": 18.225,
+     "end": 18.375
+    },
+    {
+     "word": "build",
+     "start": 18.387,
+     "end": 18.65
+    },
+    {
+     "word": "a",
+     "start": 18.663,
+     "end": 18.725
+    },
+    {
+     "word": "custom",
+     "start": 18.738,
+     "end": 19.163
+    },
+    {
+     "word": "in-memory",
+     "start": 19.175,
+     "end": 19.625
+    },
+    {
+     "word": "rate",
+     "start": 19.637,
+     "end": 19.925
+    },
+    {
+     "word": "limiter",
+     "start": 19.937,
+     "end": 20.3
+    },
+    {
+     "word": "in",
+     "start": 20.312,
+     "end": 20.4
+    },
+    {
+     "word": "Spring",
+     "start": 20.413,
+     "end": 20.762
+    },
+    {
+     "word": "Boot",
+     "start": 20.775,
+     "end": 20.975
+    },
+    {
+     "word": "using",
+     "start": 20.988,
+     "end": 21.325
+    },
+    {
+     "word": "an",
+     "start": 21.338,
+     "end": 21.425
+    },
+    {
+     "word": "AtomicInteger",
+     "start": 21.437,
+     "end": 22.262,
+     "em": true
+    },
+    {
+     "word": "for",
+     "start": 22.275,
+     "end": 22.425
+    },
+    {
+     "word": "thread",
+     "start": 22.437,
+     "end": 22.75
+    },
+    {
+     "word": "safety",
+     "start": 22.762,
+     "end": 23.312
+    },
+    {
+     "word": "in",
+     "start": 23.325,
+     "end": 23.387
+    },
+    {
+     "word": "the",
+     "start": 23.4,
+     "end": 23.488
+    },
+    {
+     "word": "application",
+     "start": 23.5,
+     "end": 24.163
+    },
+    {
+     "word": "context.",
+     "start": 24.175,
+     "end": 24.913
+    },
+    {
+     "word": "Tracking",
+     "start": 25.193,
+     "end": 25.643
+    },
+    {
+     "word": "requests",
+     "start": 25.655,
+     "end": 26.131
+    },
+    {
+     "word": "by",
+     "start": 26.143,
+     "end": 26.318
+    },
+    {
+     "word": "IP",
+     "start": 26.331,
+     "end": 26.706
+    },
+    {
+     "word": "address",
+     "start": 26.718,
+     "end": 27.268
+    },
+    {
+     "word": "or",
+     "start": 27.293,
+     "end": 27.443
+    },
+    {
+     "word": "user",
+     "start": 27.456,
+     "end": 27.793
+    },
+    {
+     "word": "ID",
+     "start": 27.806,
+     "end": 28.081
+    },
+    {
+     "word": "prevents",
+     "start": 28.093,
+     "end": 28.506
+    },
+    {
+     "word": "a",
+     "start": 28.518,
+     "end": 28.581
+    },
+    {
+     "word": "single",
+     "start": 28.593,
+     "end": 28.968
+    },
+    {
+     "word": "client",
+     "start": 28.98,
+     "end": 29.355
+    },
+    {
+     "word": "from",
+     "start": 29.368,
+     "end": 29.53
+    },
+    {
+     "word": "overwhelming",
+     "start": 29.543,
+     "end": 30.068
+    },
+    {
+     "word": "the",
+     "start": 30.081,
+     "end": 30.193
+    },
+    {
+     "word": "database.",
+     "start": 30.206,
+     "end": 30.905
+    }
+   ]
+  },
+  "voice": [
+   {
+    "id": "vo",
+    "src": "assets/voice.mp3",
+    "start": 0,
+    "volume": 1,
+    "gen": {
+     "tool": "edge-tts",
+     "voice": "en-US-SteffanNeural",
+     "rate": "+0%",
+     "text": "One hundred requests hit your API at the exact same millisecond. Fixed-window counter rate limiters let users fire those requests right at minute-end, and another one hundred requests right at minute-start. A rate limiter sits right between the API client and the server sitting right before the application is hit. You can build a custom in-memory rate limiter in Spring Boot using an AtomicInteger for thread safety in the application context. Tracking requests by IP address or user ID prevents a single client from overwhelming the database."
+    }
+   }
+  ],
+  "music": [
+   {
+    "id": "m1",
+    "src": "library/music/clips/tech-pulse.mp3",
+    "start": 0,
+    "volume": 0.22,
+    "loop": true,
+    "fade_in": 0.5,
+    "fade_out": 1.0,
+    "duck": true,
+    "gen": {
+     "tool": "library",
+     "name": "tech-pulse"
+    },
+    "dips": [
+     [
+      16.8,
+      18.05
+     ],
+     [
+      28.11,
+      29.36
+     ]
+    ]
+   }
+  ],
+  "sfx": [
+   {
+    "id": "gs1",
+    "src": "library/sfx/gen/tick.wav",
+    "at": 0.1,
+    "volume": 0.28,
+    "anchor": "v1",
+    "offset": 0.1
+   },
+   {
+    "id": "gs2",
+    "src": "library/sfx/clips/hit-low-discord-leave.mp3",
+    "at": 18.002,
+    "volume": 0.323,
+    "anchor": "v6",
+    "offset": 0.0
+   },
+   {
+    "id": "gs3",
+    "src": "library/sfx/gen/pop.wav",
+    "at": 21.25,
+    "volume": 0.3,
+    "anchor": "v7",
+    "offset": 0.32
+   },
+   {
+    "id": "gs4",
+    "src": "library/sfx/clips/hit-low-discord-leave.mp3",
+    "at": 29.308,
+    "volume": 0.323,
+    "anchor": "v9",
+    "offset": 0.0
+   }
+  ],
+  "overlays": [],
+  "layers": [
+   {
+    "id": "ly1",
+    "kind": "kinetic",
+    "anchor": "v1",
+    "delay": 0.1,
+    "start": 0.1,
+    "end": 4.03,
+    "text": "millisecond",
+    "y": 0.14,
+    "keyframes": [
+     {
+      "t": 0,
+      "values": {
+       "opacity": 0,
+       "scale": 0.92
+      },
+      "ease": "out-quint"
+     },
+     {
+      "t": 0.49,
+      "values": {
+       "opacity": 1,
+       "scale": 1
+      },
+      "ease": "linear"
+     },
+     {
+      "t": 3.64,
+      "values": {
+       "opacity": 1,
+       "scale": 1
+      },
+      "ease": "in-cubic"
+     },
+     {
+      "t": 3.93,
+      "values": {
+       "opacity": 0,
+       "scale": 0.97
+      }
+     }
+    ]
+   },
+   {
+    "id": "ly2",
+    "kind": "color-wash",
+    "anchor": "v1",
+    "delay": 0.0,
+    "start": 0.0,
+    "end": 4.03,
+    "opacity": 0.25,
+    "seed": 2.66
+   },
+   {
+    "id": "ly3",
+    "kind": "icon-pop",
+    "anchor": "v7",
+    "delay": 0.2,
+    "start": 21.13,
+    "end": 25.08,
+    "icon": "shield",
+    "x": 0.2,
+    "y": 0.14,
+    "keyframes": [
+     {
+      "t": 0,
+      "values": {
+       "opacity": 0,
+       "scale": 0.78
+      },
+      "ease": "out-back-soft"
+     },
+     {
+      "t": 0.36,
+      "values": {
+       "opacity": 1,
+       "scale": 1
+      },
+      "ease": "linear"
+     },
+     {
+      "t": 3.65,
+      "values": {
+       "opacity": 1,
+       "scale": 1
+      },
+      "ease": "in-cubic"
+     },
+     {
+      "t": 3.95,
+      "values": {
+       "opacity": 0,
+       "scale": 0.97
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "meta": {
+  "created": 1798751763730,
+  "updated": 1798751763742,
+  "topic": "\"How to implement a rate limiter\" -- lemo code first",
+  "hook": "One hundred requests hit your API at the exact same millisecond.",
+  "image_style": "dark documentary photo, high contrast terminal code snippets, dark blue and gold color grading",
+  "format": "landscape",
+  "assets_release": "project-build-a-rate-limiter-in-code-myc24xld",
+  "spec": {
+   "accent": "#FFD43B",
+   "allow_plain": false,
+   "brand_url": "",
+   "canvas": "16:9",
+   "category": "explainer",
+   "format": "landscape",
+   "fps": 30,
+   "gemini_images": false,
+   "hook": "One hundred requests hit your API at the exact same millisecond.",
+   "music": "tech-pulse",
+   "project_id": "build-a-rate-limiter-in-code-myc24xld",
+   "style": "dark documentary photo, high contrast terminal code snippets, dark blue and gold color grading",
+   "style_preset": "motion-explainer",
+   "title": "Build a Rate Limiter in Code",
+   "topic": "\"How to implement a rate limiter\" -- lemo code first",
+   "voice": "en-US-SteffanNeural",
+   "user_assets": [],
+   "treatment": {
+    "structures": [
+     {
+      "name": "The Anomaly Investigation",
+      "outline": "Starts with a catastrophic traffic spike diagram, breaks down why naive fixed-window counting fails under load, and investigates line-by-line how thread-safe code fixes the breach."
+     },
+     {
+      "name": "Inside the Pipeline",
+      "outline": "Moves spatially from network entry to application core. Shows packet floods hitting the edge, zooms into the middle layer architecture, and locks into the code implementation that stabilizes traffic."
+     },
+     {
+      "name": "The Vulnerability Anatomy",
+      "outline": "Opens on the flaw of double-dip minute bursts, demonstrates how a naive counter breaks, then builds up the defensive code pattern step by step to secure the database."
+     }
+    ],
+    "chosen": "Inside the Pipeline",
+    "why": "It creates a clear spatial visual metaphor—tracing raw incoming traffic down into the granular execution of thread-safe Java code, fitting the dark documentary look.",
+    "logline": "A backend engineer must protect a vulnerable server architecture from devastating traffic spikes by building an in-memory, thread-safe rate limiter in Spring Boot.",
+    "shots": [
+     {
+      "i": 1,
+      "framing": "close",
+      "camera": "push",
+      "why": "Immediately shock the viewer with a dense cluster of glowing gold request nodes slamming into a dark blue terminal matrix."
+     },
+     {
+      "i": 2,
+      "framing": "medium",
+      "camera": "pan",
+      "why": "Sweep horizontally across a timeline graphic demonstrating request spikes aggregating at minute boundary 59s."
+     },
+     {
+      "i": 3,
+      "framing": "insert",
+      "camera": "zoom",
+      "why": "Rapid snap zoom on a digital clock hitting 00:00 to highlight the dangerous burst repetition across window edges."
+     },
+     {
+      "i": 4,
+      "framing": "wide",
+      "camera": "track",
+      "why": "Track sideways along a clean architecture diagram, establishing the defensive barrier placement between client and server."
+     },
+     {
+      "i": 5,
+      "framing": "full",
+      "camera": "pull",
+      "why": "Pull back to show the gateway component glowing gold, insulating the inner application framework from raw incoming web traffic."
+     },
+     {
+      "i": 6,
+      "framing": "close",
+      "camera": "push",
+      "why": "Push into a high-contrast dark terminal screen displaying the Spring Boot `@Component` rate limiter class."
+     },
+     {
+      "i": 7,
+      "framing": "insert",
+      "camera": "hold",
+      "why": "Hold completely still on the illuminated `AtomicInteger` declaration, emphasizing bulletproof thread safety amidst surrounding dark code."
+     },
+     {
+      "i": 8,
+      "framing": "medium",
+      "camera": "pan",
+      "why": "Pan across clean log outputs mapping client IP addresses to concurrent request buckets in gold text."
+     },
+     {
+      "i": 9,
+      "framing": "wide",
+      "camera": "pull",
+      "why": "Pull back slowly to reveal a calm, smooth database metrics screen, directly echoing the intense chaos of Shot 1."
+     }
+    ],
+    "silences": [
+     {
+      "before_beat": 6,
+      "why": "Create a dramatic pause right before pivoting from system architecture theory to practical code implementation."
+     },
+     {
+      "before_beat": 9,
+      "why": "Let the technical solution breathe before revealing the final stabilized database outcome."
+     }
+    ]
+   }
+  },
+  "renders": [],
+  "director": [
+   "Directing style: editorial (corner type and clean top lines).",
+   "Beat 1 (\"One hundred requests hit your API a...\"): the hook. No subject cutout, so I put MILLISECOND in the top band where it cannot cover the face.",
+   "Beat 7 (\"using an AtomicInteger for thread s...\"): a \"shield\" icon pops in the top corner.",
+   "Left 7 beat(s) clean on purpose: no random lines, no map lines, nothing over a face.",
+   "Curves: entrance out-quint x1, pop out-back-soft x1; 1 layer(s) left alone (washes, short layers, or script-set motion)."
+  ],
+  "camera": [
+   "Beat 9: pull-out (treatment: Pull back slowly to reveal a calm, smooth database metrics screen, directly echoing the intense chaos of Shot )."
+  ],
+  "treatment": {
+   "chosen": "Inside the Pipeline",
+   "logline": "A backend engineer must protect a vulnerable server architecture from devastating traffic spikes by building an in-memory, thread-safe rate limiter in Spring Boot.",
+   "shots": [
+    {
+     "i": 1,
+     "framing": "close",
+     "camera": "push",
+     "why": "Immediately shock the viewer with a dense cluster of glowing gold request nodes slamming into a dark blue terminal matrix."
+    },
+    {
+     "i": 2,
+     "framing": "medium",
+     "camera": "pan",
+     "why": "Sweep horizontally across a timeline graphic demonstrating request spikes aggregating at minute boundary 59s."
+    },
+    {
+     "i": 3,
+     "framing": "insert",
+     "camera": "zoom",
+     "why": "Rapid snap zoom on a digital clock hitting 00:00 to highlight the dangerous burst repetition across window edges."
+    },
+    {
+     "i": 4,
+     "framing": "wide",
+     "camera": "track",
+     "why": "Track sideways along a clean architecture diagram, establishing the defensive barrier placement between client and server."
+    },
+    {
+     "i": 5,
+     "framing": "full",
+     "camera": "pull",
+     "why": "Pull back to show the gateway component glowing gold, insulating the inner application framework from raw incoming web traffic."
+    },
+    {
+     "i": 6,
+     "framing": "close",
+     "camera": "push",
+     "why": "Push into a high-contrast dark terminal screen displaying the Spring Boot `@Component` rate limiter class."
+    },
+    {
+     "i": 7,
+     "framing": "insert",
+     "camera": "hold",
+     "why": "Hold completely still on the illuminated `AtomicInteger` declaration, emphasizing bulletproof thread safety amidst surrounding dark code."
+    },
+    {
+     "i": 8,
+     "framing": "medium",
+     "camera": "pan",
+     "why": "Pan across clean log outputs mapping client IP addresses to concurrent request buckets in gold text."
+    },
+    {
+     "i": 9,
+     "framing": "wide",
+     "camera": "pull",
+     "why": "Pull back slowly to reveal a calm, smooth database metrics screen, directly echoing the intense chaos of Shot 1."
+    }
+   ],
+   "silences": [
+    {
+     "before_beat": 6,
+     "why": "Create a dramatic pause right before pivoting from system architecture theory to practical code implementation."
+    },
+    {
+     "before_beat": 9,
+     "why": "Let the technical solution breathe before revealing the final stabilized database outcome."
+    }
+   ]
+  },
+  "identify": {
+   "clips": {},
+   "retried": [],
+   "summary": "0 of 0 pictures clean"
+  },
+  "qa": [],
+  "sound": "4 effects: hit_low, pop, tick"
+ }
+}
