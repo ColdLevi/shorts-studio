@@ -106,7 +106,40 @@ jobs:
           echo "output-glb=sculla/output.glb" >> $GITHUB_OUTPUT
           echo "output-png=sculla/output.png" >> $GITHUB_OUTPUT
           echo "model-info=$META" >> $GITHUB_OUTPUT
-          echo "three-js-code=$(grep 'three-js-code=' <<< "$(cat /tmp/sculpta-output.txt | tail -1 | sed 's/three-js-code=//')" | head -1 || echo "")" >> $GITHUB_OUTPUT
+          # Generate Three.js embed code for GLB model
+          GLB_REL_PATH="model.glb"
+          THREE_JS_CODE="// Auto-generated Three.js GLB embed component for Remotion
+import React from 'react'
+import { useFrame } from '@react-three/fiber'
+import { useThree } from '@react-three/fiber'
+import { extend } from '@react-three/fiber'
+import * as THREE from 'three'
+extend({ GLTFLoader })
+const DefaultGLB = () => {
+  const { scene } = useThree()
+  const [model, setModel] = React.useState(null)
+  React.useEffect(() => {
+    const loader = new THREE.GLTFLoader()
+    loader.load('$GLB_REL_PATH', (gltf) => {
+      setModel(gltf.scene)
+      scene.add(gltf.scene)
+    })
+    return () => {
+      if (model) scene.remove(model)
+    }
+  }, [scene])
+  if (!model) return null
+  return <primitive object={model} scale={0.01} />
+}
+// End auto-generated code"
+           
+          echo "output-glb=sculla/output.glb" >> $GITHUB_OUTPUT
+          echo "output-png=sculla/output.png" >> $GITHUB_OUTPUT
+          echo "model-info=$META" >> $GITHUB_OUTPUT
+          # Write Three.js code to file for next step
+          mkdir -p sculla
+          echo "$THREE_JS_CODE" > sculla/threejs-glb-embed.tsx
+          echo "three-js-code=$THREE_JS_CODE" >> $GITHUB_OUTPUT
 
       # Step 2: Upload generated assets
       - name: Upload Sculla assets
