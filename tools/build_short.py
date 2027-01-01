@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Spec (from the Telegram bot) -> voice + word timings + one visual per beat -> a saved project timeline.
 Usage: python tools/build_short.py spec.json   (run from the repo root)
+   or: python tools/build_short.py spec.md     (Markdown spec supported)
 Writes media/projects/<id>/timeline.json (rendered by the "Studio" composition), its assets in
 media/projects/<id>/assets/, a legacy props.json (StoryShort) and job/project_id.txt.
 <id> = spec.project_id, or a slug of the title plus the run number.
@@ -8,6 +9,74 @@ Canvas = spec.canvas ("9:16", "16:9", "1:1", "4:5", "1280x720" or {width,height,
 Env: CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_API_TOKEN (images), TELEGRAM_TOKEN + CHAT_ID (progress, optional)."""
 import asyncio, base64, json, os, re, subprocess, sys, textwrap, time, urllib.request, urllib.error
 from concurrent.futures import ThreadPoolExecutor
+
+
+def _parse_md_spec(md_path: str) -> dict:
+    """Parse a Markdown spec file and extract the video specification.
+    
+    Expected Markdown format:
+    # Title
+    
+    **Topic:** <topic>
+    
+    **Style:** <style_preset>
+    
+    **Music:** <music_style>
+    
+    **Beats:**
+    1. Narration text for beat 1
+    2. Narration text for beat 2
+    3. ...
+    """
+    with open(md_path, 'r', encoding='utf-8') as f:
+        content = f.read()
+    
+    # Extract title
+    title_match = re.search(r'^#\s+(.+)$', content, re.MULTILINE)
+    title = title_match.group(1).strip() if title_match else "Untitled"
+    
+    # Extract topic
+    topic_match = re.search(r'\*\*Topic:\*\*\s+(.+)$', content, re.MULTILINE)
+    topic = topic_match.group(1).strip() if topic_match else ""
+    
+    # Extract style
+    style_match = re.search(r'\*\*Style:\*\*\s+(.+)$', content, re.MULTILINE)
+    style = style_match.group(1).strip() if style_match else "lemo-code-first"
+    
+    # Extract music
+    music_match = re.search(r'\*\*Music:\*\*\s+(.+)$', content, re.MULTILINE)
+    music = music_match.group(1).strip() if music_match else "ambient-pad"
+    
+    # Extract beats
+    beats = []
+    beat_pattern = re.compile(r'^\d+\.\s+(.+)$', re.MULTILINE)
+    beat_texts = beat_pattern.findall(content)
+    
+    # If we found numbered beats, use them
+    if beat_texts:
+        for i, text in enumerate(beat_texts[:4], 1):  # Max 4 beats
+            beats.append({"narration": text.strip(), "image_prompt": ""})
+    else:
+        # Try to find beats in other formats
+        # Look for lines that could be beat narrations
+        lines = [l.strip() for l in content.split('\n') if l.strip()]
+        # Skip metadata lines
+        skip_keys = {'#', '**Topic:', '**Style:', '**Music:', '**Beats:'}
+        beat_lines = [l for l in lines if l not in skip_keys and len(l) > 10]
+        for i, line in enumerate(beat_lines[:4]):
+            beats.append({"narration": line, "image_prompt": ""})
+    
+    # If still no beats, return empty
+    if not beats:
+        beats = [{"narration": title, "image_prompt": ""}]
+    
+    return {
+        "title": title,
+        "topic": topic,
+        "style": style,
+        "music": music,
+        "beats": beats
+    }
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -1094,7 +1163,11 @@ def cap_long_collages(beats, times, spec, max_sec=None):
 
 
 def main():
-    spec = json.load(open(sys.argv[1]))
+    spec_path = sys.argv[1]
+    if spec_path.endswith('.md'):
+        spec = _parse_md_spec(spec_path)
+    else:
+        spec = json.load(open(spec_path))
     cv = TL.canvas(spec.get("canvas") or spec.get("format") or "vertical", int(spec.get("fps") or 30))
     pid = project_id(spec)
     set_project(pid, cv)

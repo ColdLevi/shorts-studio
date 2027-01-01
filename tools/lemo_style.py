@@ -139,6 +139,92 @@ def prepare(spec):
                         print("collage skipped:", e)
                 b["graphic"] = g
                 b["kind"] = "graphic"
+                # Add grounded panels to the spec based on type and narration
+                g = b["graphic"]
+                # Compute facts from the beat's narration
+                from collage import extract_numbers, _clauses, _trim as _ctrim, keywords
+                narration = b.get("narration") or ""
+                topic = spec.get("topic", "")
+                nums = extract_numbers(narration, topic)
+                clauses = _clauses(narration)
+                kw = keywords((topic + " " + narration).strip(), 10) if topic or narration else []
+                if "panels" not in g:
+                    t = g.get("type", "")
+                    if t == "counter" and nums:
+                        top = max(nums, key=lambda n: abs(n["value"]))
+                        g.setdefault("panels", []).append({
+                            "kind": "counter",
+                            "value": top["value"],
+                            "label": _ctrim(top["label"], 42),
+                            "prefix": top.get("prefix", ""),
+                            "suffix": top.get("suffix", ""),
+                            "decimals": top.get("decimals", 0)
+                        })
+                    elif t == "bars" and nums:
+                        by_family = {}
+                        for n in nums:
+                            by_family.setdefault(n["family"], []).append(n)
+                        fams = [f for f in by_family.values() if len(f) >= 2]
+                        if fams:
+                            fam = max(fams, key=len)[:4]
+                            items = [{"label": _ctrim(n["label"], 30), "value": abs(n["value"])} for n in fam]
+                            if len(items) >= 2:
+                                g.setdefault("panels", []).append({
+                                    "kind": "bars",
+                                    "items": items,
+                                    "title": _ctrim(topic, 32) or "Comparison"
+                                })
+                    elif t == "stats" and len(nums) >= 2:
+                        items = [{"value": n["value"], "label": n["label"], "prefix": n.get("prefix", ""), "suffix": n.get("suffix", "")}
+                                 for n in sorted(nums, key=lambda n: -abs(n["value"]))[:3]]
+                        g.setdefault("panels", []).append({
+                            "kind": "stats",
+                            "items": items,
+                            "title": _ctrim(topic, 32) or "By the numbers"
+                        })
+                    elif t == "quote" and clauses:
+                        best = max(clauses[:4], key=lambda p: min(len(p), 70))
+                        g.setdefault("panels", []).append({
+                            "kind": "quote",
+                            "text": _ctrim(best, 120),
+                            "by": _ctrim(topic, 40) or "From the script"
+                        })
+                    elif t == "list" and len(clauses) >= 2:
+                        items = [_ctrim(c, 40) for c in clauses[:4]]
+                        g.setdefault("panels", []).append({
+                            "kind": "list",
+                            "items": items,
+                            "title": _ctrim(topic, 32) or "Key points"
+                        })
+                    elif t == "flow" and len(clauses) >= 2:
+                        g.setdefault("panels", []).append({
+                            "kind": "flow",
+                            "steps": clauses[:5],
+                            "title": _ctrim(topic, 32) or "The process"
+                        })
+                    elif t in ("icon", "icons") and kw:
+                        for k in kw:
+                            if len(k) >= 3:
+                                g.setdefault("panels", []).append({
+                                    "kind": "icon",
+                                    "icon": k[:1].lower(),
+                                    "label": _ctrim(k, 30)
+                                })
+                                break
+                    elif t == "title" and topic:
+                        g.setdefault("panels", []).append({
+                            "kind": "title",
+                            "text": _ctrim(topic, 42),
+                            "sub": _ctrim(" ".join(clauses[:1]) or "", 48) if clauses else ""
+                        })
+                    # Ensure panels list isn't empty
+                    if not g.get("panels"):
+                        g.setdefault("panels", []).append({
+                            "kind": "icon",
+                            "icon": "sparkles",
+                            "label": _ctrim(topic or "idea", 30)
+                        })
+                b["graphic"] = g
             # Disable AI image tools
             b["tool"] = "graphic"
         else:
@@ -318,18 +404,27 @@ def _build_graphic_spec(gtype: str, narration: str, beat_index: int, pattern: di
     if gtype == "counter" and grounded_nums:
         top = max(grounded_nums, key=lambda n: abs(n["value"]))
         return {"type": "counter", "value": top["value"], "prefix": top.get("prefix", ""),
-                "suffix": top.get("suffix", ""), "decimals": top.get("decimals", 0), "label": top["label"]}
+                "suffix": top.get("suffix", ""), "decimals": top.get("decimals", 0), "label": top["label"],
+                "panels": [{"kind": "counter", "value": top["value"], "label": _trim(top["label"], 42),
+                            "prefix": top.get("prefix", ""), "suffix": top.get("suffix", ""),
+                            "decimals": top.get("decimals", 0)}]}
     if gtype == "list" and len(clauses) >= 2:
-        return {"type": "list", "title": _trim(topic, 32) or "Key points", "items": clauses[:4]}
+        return {"type": "list", "title": _trim(topic, 32) or "Key points", "items": clauses[:4],
+                "panels": [{"kind": "list", "items": clauses[:4], "title": _trim(topic, 32) or "Key points"}]}
     if gtype == "quote" and clauses:
         best = max(clauses[:4], key=lambda p: min(len(p), 70))
-        return {"type": "quote", "text": _trim(best, 120), "by": _trim(topic, 40) or "From the script"}
+        return {"type": "quote", "text": _trim(best, 120), "by": _trim(topic, 40) or "From the script",
+                "panels": [{"kind": "quote", "text": _trim(best, 120), "by": _trim(topic, 40) or "From the script"}]}
     if gtype == "stats" and len(grounded_nums) >= 2:
+        items = [{"value": n["value"], "label": n["label"], "prefix": n.get("prefix", ""), "suffix": n.get("suffix", "")}
+                 for n in sorted(grounded_nums, key=lambda n: -abs(n["value"]))[:3]]
         return {"type": "stats", "title": _trim(topic, 32) or "By the numbers",
-                "items": [{"value": n["value"], "label": n["label"], "prefix": n.get("prefix", ""), "suffix": n.get("suffix", "")}
-                          for n in sorted(grounded_nums, key=lambda n: -abs(n["value"]))[:3]]}
+                "items": items,
+                "panels": [{"kind": "stats", "items": items,
+                            "title": _trim(topic, 32) or "By the numbers"}]}
     if gtype == "title" and topic:
-        return {"type": "title", "text": _trim(topic, 42), "sub": _trim(" ".join(clauses[:1]) or "", 48)}
+        return {"type": "title", "text": _trim(topic, 42), "sub": _trim(" ".join(clauses[:1]) or "", 48),
+                "panels": [{"kind": "title", "text": _trim(topic, 42), "sub": _trim(" ".join(clauses[:1]) or "", 48)}]}
     
     specs = {
         "terminal": _generate_terminal_from_narration(narration),
