@@ -19,31 +19,44 @@ import lemo_style as LS  # noqa: E402
 # SCRIPT GENERATION & REFINEMENT (multi-pass, like /prompt workflow)
 # =============================================================================
 
-SCRIPT_GEN_SYSTEM = """You are a senior video scriptwriter for technical educational shorts.
-Your job: take rough beats and turn them into a cohesive, flowing script with perfect narrative continuity.
+SCRIPT_GEN_SYSTEM = """You are a senior short-form video scriptwriter.
+Take rough beats and rewrite them into one cohesive, personal script that flows like a story.
 
 INPUT: JSON with {title, topic, beats: [{narration, image_prompt}]}
-OUTPUT: Refined beats with {narration, image_prompt, visual_type} - same count, same order.
+OUTPUT: JSON {beats: [{narration, image_prompt}]} - same count, same order, nothing else.
 
 RULES:
-1. NARRATIVE FLOW: Each beat must connect logically to the next. Use transitions like "But...", "Here's why...", "The fix...", "Here's how...", "The result?". No textbook tone.
-2. HOOK FIRST: Beat 1 must open with a visceral problem/hook. "Your app crashes at 3 AM" not "Let's discuss connection pools."
-3. VISUAL-NARRATION LOCK: Every narration line must have a specific, concrete visual_type that SHOWS the concept, not illustrates it generically.
-   - "token bucket refills at 10/sec" → gauge (animated bucket)
-   - "consume method decrements atomically" → terminal (live code)
-   - "fixed window fails at boundary" → versus (fixed vs sliding)
-   - "sliding window uses sorted set" → timeline + terminal
-   - "redis ZADD ZREMRANGEBYSCORE" → terminal (live Redis commands)
-   - "consume method checks tokens" → terminal (live code)
-3. VISUAL TYPES: terminal, gauge, versus, timeline, line, counter, scene, title, list, flow, stats, map, bars, percent
-4. HOOK FIRST: Beat 1 must open with a visceral problem. "Your API crashes at 3 AM" not "Let's discuss rate limiting."
-4. COHESION: Each beat must reference the previous. "But...", "Here's why...", "The fix...", "Here's how...", "The result?"
-5. NO TEXTBOOK TONE: Conversational, urgent, personal. "You're losing users" not "Users may experience issues."
-6. SPECIFICITY: Every visual must be specific to the narration. "Token bucket gauge at 10/sec" not "chart showing rate limiting."
-6. SAME COUNT: Return exactly the same number of beats in the same order.
+1. HOOK FIRST: Beat 1 opens with concrete stakes, a sharp question, or a surprising fact, aimed at
+   the viewer ("Your cache is why your app crashed." not "Let's discuss caching.").
+2. FLOW: Every beat must grow out of the previous one. Use natural connectors ("But...", "Here's why...",
+   "So...", "That's the trap...", "The fix is..."). Never sound like a textbook.
+3. PAYOFF: The last beat lands the insight or takeaway the hook promised. No bait-and-switch.
+4. TRUTHFUL: Use ONLY the facts, numbers and names already in the input. Never invent statistics,
+   studies, quotes or examples. Keep the exact numbers as written.
+5. VOICE: Warm, direct, conversational; second person ("you", "your") where natural. No cliches
+   ("In conclusion", "Let's dive in", "It is important to note"), no emojis, no hashtags.
+6. LENGTH: Keep each narration close to the original spoken length (roughly +/- 20% words) so the
+   existing beat timing still fits. Keep the same topic; do not drift.
+7. IMAGE_PROMPT: A concise visual description of the beat if useful, else keep the existing one.
 
-OUTPUT FORMAT: JSON with {beats: [{narration, image_prompt, visual_type}]} - nothing else.
+Return only JSON.
 """
+
+
+def _parse_llm_json(reply: str) -> dict:
+    """Parse a JSON reply, tolerating code fences or leading prose."""
+    text = str(reply or "").strip()
+    text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text, flags=re.I | re.S).strip()
+    try:
+        out = json.loads(text)
+    except Exception:
+        m = re.search(r"\{.*\}", text, re.S)
+        if not m:
+            raise ValueError("no JSON object in reply")
+        out = json.loads(m.group(0))
+    if not isinstance(out, dict):
+        raise ValueError("reply JSON is not an object")
+    return out
 
 def refine_script(spec: dict, max_rounds: int = 3) -> dict:
     """Multi-pass script refinement using LLM (like /prompt workflow)."""
@@ -59,21 +72,24 @@ def refine_script(spec: dict, max_rounds: int = 3) -> dict:
     if not beats:
         return spec
     
-    # Prepare input for LLM
-    input_data = {
-        "title": spec.get("title", ""),
-        "topic": spec.get("topic", ""),
-        "beats": [{"narration": b.get("narration", ""), "image_prompt": b.get("image_prompt", "")} for b in beats]
-    }
-    
     system_prompt = SCRIPT_GEN_SYSTEM
-    user_prompt = json.dumps(input_data, ensure_ascii=False)
-    
     best_beats = None
-    
+    best_score = -1.0
+    current = [dict(b) for b in beats]
+
     for round_num in range(1, max_rounds + 1):
         print(f"🔄 Script refinement round {round_num}/{max_rounds}...")
-        
+        # Each round builds on the previous one (not re-sending the same draft every time)
+        input_data = {
+            "title": spec.get("title", ""),
+            "topic": spec.get("topic", ""),
+            "beats": [{"narration": b.get("narration", ""), "image_prompt": b.get("image_prompt", "")} for b in current],
+        }
+        user_prompt = json.dumps(input_data, ensure_ascii=False)
+        if round_num > 1:
+            user_prompt = ("REVISION: tighten the script below; keep every fact and number, keep the same beat count.\n"
+                           + user_prompt)
+
         try:
             if "GEMINI_API_KEY" in os.environ:
                 # Use Gemini
@@ -90,93 +106,117 @@ def refine_script(spec: dict, max_rounds: int = 3) -> dict:
             
             # Parse response
             try:
-                result = json.loads(reply.strip())
+                result = _parse_llm_json(reply)
                 refined_beats = result.get("beats", [])
-                
+
                 # Validate
-                if len(refined_beats) != len(beats):
-                    print(f"⚠️ Round {round_num}: Beat count mismatch ({len(refined_beats)} vs {len(beats)}), retrying...")
+                if not isinstance(refined_beats, list) or len(refined_beats) != len(beats):
+                    n = len(refined_beats) if isinstance(refined_beats, list) else "non-list"
+                    print(f"⚠️ Round {round_num}: Beat count mismatch ({n} vs {len(beats)}), retrying...")
                     continue
-                
-                # Check for quality improvements
-                quality_score = _score_script_quality(refined_beats)
+                if not all(isinstance(b, dict) and str(b.get("narration") or "").strip() for b in refined_beats):
+                    print(f"⚠️ Round {round_num}: missing narration in refined beats, retrying...")
+                    continue
+
+                # Keep every field the incoming beat already carries; only replace narration/image_prompt
+                merged = []
+                for orig, nb in zip(current, refined_beats):
+                    b = dict(orig)
+                    for k in ("narration", "image_prompt"):
+                        v = str(nb.get(k) or "").strip()
+                        if v:
+                            b[k] = v
+                    merged.append(b)
+
+                # Reject rewrites that drop the numbers/commands the original stated (truthfulness guard)
+                orig_nums = set(re.findall(r"\d+(?:\.\d+)?", " ".join(str(b.get("narration", "")) for b in beats)))
+                new_nums = set(re.findall(r"\d+(?:\.\d+)?", " ".join(str(b.get("narration", "")) for b in merged)))
+                if orig_nums and new_nums != orig_nums:
+                    print(f"⚠️ Round {round_num}: numbers changed ({sorted(orig_nums)} -> {sorted(new_nums)}), retrying...")
+                    continue
+
+                quality_score = _score_script_quality(merged)
                 print(f"   Round {round_num} quality score: {quality_score:.1f}/10")
-                
+
+                if quality_score > best_score:
+                    best_score = quality_score
+                    best_beats = merged
+                current = merged  # Use refined for next round
+
                 if quality_score >= 8.5:
                     print(f"✅ Quality threshold met ({quality_score:.1f}/10)")
-                    best_beats = refined_beats
                     break
-                
-                best_beats = refined_beats
-                beats = refined_beats  # Use refined for next round
-                
-            except json.JSONDecodeError as e:
-                print(f"⚠️ Round {round_num}: Invalid JSON response: {e}")
-                continue
+
             except Exception as e:
-                print(f"⚠️ Round {round_num}: Error: {e}")
+                print(f"⚠️ Round {round_num}: Invalid JSON response: {e}")
                 continue
         except Exception as e:
             print(f"⚠️ Round {round_num}: LLM call failed: {e}")
             continue
-    
+
     if best_beats:
         spec["beats"] = best_beats
         print("✅ Script refinement complete")
     else:
         print("⚠️ Script refinement failed, using original beats")
-    
+
     return spec
 
 def _score_script_quality(beats: list) -> float:
-    """Score script quality 0-10 based on cohesion, specificity, visual-narration alignment."""
-    score = 5.0  # Base score
-    
-    # Check for transitions/connectors
-    transition_words = ["but", "however", "here's why", "the fix", "here's how", "the result", "here's why", "so", "because", "therefore"]
-    transition_count = sum(1 for b in beats for w in ["but", "however", "here's why", "the fix", "here's how", "the result", "so", "because", "therefore"] if w in b.get("narration", "").lower())
-    score += min(transition_count * 0.3, 1.5)
-    
-    # Check for specific visual types (not generic)
-    specific_visuals = {"gauge", "versus", "timeline", "terminal", "line", "scene", "map", "flow", "stats", "counter"}
-    generic_visuals = {"title", "list", "counter"}
-    specific_count = sum(1 for b in beats if b.get("visual_type") in specific_visuals)
-    generic_count = sum(1 for b in beats if b.get("visual_type") in generic_visuals)
-    score += (specific_count - generic_count) * 0.5
-    
-    # Check for hook in first beat
-    first = beats[0].get("narration", "").lower()
-    hook_words = ["crash", "fail", "crash", "kill", "down", "dead", "broken", "wrong", "problem", "issue", "error", "alert", "warning"]
-    if any(w in first for w in hook_words):
+    """Score a script 0-10 on hook, flow, payoff, personal voice and truthful specificity (topic-agnostic)."""
+    texts = [str(b.get("narration") or "").strip() for b in beats if isinstance(b, dict)]
+    texts = [t for t in texts if t]
+    if not texts:
+        return 0.0
+    joined = " ".join(texts).lower()
+    first, last = texts[0].lower(), texts[-1].lower()
+    score = 5.0
+
+    # Hook: stakes, question or direct address in beat 1
+    if re.search(r"\b(why|how|stop|never|you|your|secret|truth|mistake|wrong|problem|crash|fail|lose|cost|before|until|what if)\b", first):
         score += 1.0
-    
-    # Check for visual-narration specificity
-    specific_terms = ["token bucket", "sliding window", "fixed window", "redis", "zadd", "zremrangebyscore", "zcard", "atomic", "consume", "pipeline", "lua", "eval", "token bucket", "rate limiter"]
-    specificity = sum(1 for b in beats for term in specific_terms if term in b.get("narration", "").lower())
-    score += min(specificity * 0.4, 2.0)
-    
-    # Check for transitions between beats
-    for i in range(1, len(beats)):
-        prev = beats[i-1].get("narration", "").lower()
-        curr = beats[i].get("narration", "").lower()
-        if any(w in curr for w in ["but", "however", "here's why", "the fix", "here's how", "so", "therefore", "because"]):
-            score += 0.4
-    
-    return min(max(score, 0), 10)
+    if "?" in texts[0]:
+        score += 0.3
+
+    # Flow: natural connectors between beats
+    connectors = ("but ", "however", "so ", "because", "that's why", "here's ", "which means", "instead",
+                  "until ", "then ", "when ", "the result", "the fix", "the trick", "turns out")
+    hits = sum(1 for t in texts[1:] if any(c in t.lower() for c in connectors))
+    score += min(1.5, hits * 0.4)
+
+    # Payoff: last beat lands a takeaway
+    if any(c in last for c in ("that's why", "the trick", "the rule", "next time", "so ", "therefore",
+                               "means", "now you", "remember", "the fix", "here's how")):
+        score += 0.8
+
+    # Personal voice
+    personal = sum(1 for t in texts if re.search(r"\b(you|your|we|our|i|my)\b", t.lower()))
+    score += min(1.0, personal * 0.25)
+
+    # Specificity: concrete numbers or quoted commands (without demanding any fixed topic)
+    if any(re.search(r"\d", t) for t in texts):
+        score += 0.4
+
+    # Penalties: textbook cliches, repetition, stub lines
+    textbook = ("in conclusion", "let's dive", "dive into", "it is important to note", "firstly",
+                "in summary", "as we all know", "in today's video", "without further ado")
+    score -= min(2.0, sum(1.0 for p in textbook if p in joined))
+    if len({t.lower() for t in texts}) < len(texts):
+        score -= 1.0
+    if any(len(t.split()) < 4 for t in texts):
+        score -= 0.4
+
+    return round(min(max(score, 0.0), 10.0), 2)
 
 def _call_gemini(system_prompt: str, user_prompt: str, api_key: str) -> str:
-    import urllib.request, json
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key={api_key}"
-    body = {
-        "systemInstruction": {"parts": [{"text": system_prompt}]},
-        "contents": [{"parts": [{"text": user_prompt}]}],
-        "generationConfig": {"temperature": 0.3, "maxOutputTokens": 8192, "responseMimeType": "application/json"}
-    }
-    data = json.dumps(body).encode()
-    req = urllib.request.Request(url, data=data, headers={"Content-Type": "application/json", "x-goog-api-key": api_key})
-    with urllib.request.urlopen(req, timeout=120) as resp:
-        result = json.loads(resp.read().decode())
-    return result["candidates"][0]["content"]["parts"][0]["text"]
+    """Call Gemini with automatic model selection/fallback (gemini_models picks a live model)."""
+    from gemini_models import generate
+    prompt = system_prompt.strip() + "\n\nINPUT:\n" + user_prompt
+    text, err = generate(api_key, [{"text": prompt}],
+                         {"temperature": 0.3, "maxOutputTokens": 8192, "responseMimeType": "application/json"})
+    if err or not text:
+        raise RuntimeError(err or "empty Gemini reply")
+    return text
 
 def _call_openrouter(system_prompt: str, user_prompt: str, api_key: str) -> str:
     import urllib.request, json
