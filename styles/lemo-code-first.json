@@ -2,7 +2,7 @@
   "id": "lemo-code-first",
   "name": "Lemo Code First",
   "base": "lemo-code-first",
-  "summary": "Pure code-generated visuals: Pip character, terminals, architecture diagrams, data viz, algorithm animations. Zero AI images. Deterministic, editable, crisp at any resolution.",
+  "summary": "Pure code-generated motion graphics: terminals, architecture/flow diagrams, counters, bar races, line charts, data cards and occasional multi-panel collages, all drawn from the beat's own narration. Zero AI images. Deterministic, editable, crisp at any resolution.",
   "learned_at": 1704067200,
   "triggers": [
     "lemo-code-first",
@@ -14,9 +14,9 @@
     "whatif style",
     "pip style"
   ],
-  "source": "Built on Shorts Studio's whatif pack (Pip character, rooms, props) and story graphics (terminals, counters, charts, diagrams). Zero external dependencies.",
-  "image_style": "Code-generated only: Pip character in isometric rooms, terminal sessions, architecture diagrams with animated boxes/arrows, live counters, bar races, line charts, algorithm visualizations, syntax-highlighted code diffs, data flow diagrams. Dark theme (#0d1117), teal/amber accents, JetBrains Mono.",
-  "image_finish": "Every frame is code. Crisp at any resolution. No AI artifacts, no hallucinations, fully editable. Pip character with procedural animation, rooms with dynamic lighting, props with physics, diagrams that animate their own construction.",
+  "source": "Built on Shorts Studio's story graphics and collage system (tools/graphic_plan.py, tools/collage.py + remotion/src/story/*). Zero external dependencies.",
+  "image_style": "Code-generated only: dark GitHub-style data cards (#0d1117), terminal sessions, flow and timeline diagrams, counters, bar races, line charts, percentage rings, myth-vs-fact cards, icon grids and multi-panel collages. Clean sans + mono type, blue/amber/green accents. Every card is built from the numbers, commands and clauses the voiceover actually says.",
+  "image_finish": "Every frame is code. Crisp at any resolution. No AI artifacts, no hallucinations, fully editable. Cards pop in with spring physics and a gentle push-in camera; every value is read from the script.",
   "style_tokens": {
     "font": "JetBrains Mono",
     "title": {

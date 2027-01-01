@@ -86,24 +86,36 @@ def prepare(spec):
     is_code_first = c.get("id") == "lemo-code-first" or c.get("director_style") == "code-first"
     
     redrawn = 0
-    collage_budget = 2  # at most two collage beats per video; each is drawn from that beat's narration
+    # at most two collage beats per video, and only in a share of videos (occasional collage sets)
+    collage_budget = 0
+    try:
+        from collage import collage_video_gate
+        if collage_video_gate():
+            collage_budget = 2
+    except Exception as e:
+        print("collage gate skipped:", e)
     for i, b in enumerate(spec.get("beats") or []):
         # code-drawn cards, stock footage and AI video would break the look: every beat becomes a picture
         if b.pop("graphic", None) is not None or b.pop("scene", None) is not None:
             redrawn += 1
         
         if is_code_first:
-            # Force code-generated graphics: pick graphic or scene based on content
+            # Every beat is a code-drawn graphic grounded in its own narration: counters, charts,
+            # terminals, diagrams and occasional multi-panel collages, all in one visual language.
+            # (The old word-substring scene heuristic sent ordinary lines like "holds" to a generic
+            # Pip room; set CODE_FIRST_SCENES=1 to bring that back if a story beat really needs it.)
             narration = (b.get("narration") or "").lower()
-            # Default to graphic (motion graphics: counters, charts, terminals, diagrams)
-            # Use scene (whatif pack: Pip character, rooms) for narrative beats
-            if any(kw in narration for kw in ["character", "story", "walkthrough", "demo", "scene", "pip", "room", "walks", "types", "holds"]):
+            want_scene = os.environ.get("CODE_FIRST_SCENES") == "1" and any(
+                kw in narration for kw in ["character", "walkthrough", "demo scene", "pip style"])
+            if want_scene:
                 b["scene"] = b.get("scene") or {"pack": "whatif", "scene": "stage", "shot": "medium", "room": "study", "pose": "stand"}
                 b["kind"] = "scene"
             else:
-                g = b.get("graphic") or _pick_graphic_type(narration, i, spec)
+                g = _pick_graphic_type(narration, i, spec)
+                if g.get("type") == "collage":
+                    collage_budget = max(0, collage_budget - 1)
                 # Occasionally swap a beat for a multi-panel collage built from its own narration.
-                if g.get("type") != "collage" and collage_budget > 0:
+                elif collage_budget > 0:
                     try:
                         from collage import maybe_collage
                         cg = maybe_collage(b.get("narration") or "", spec.get("topic") or "", i)

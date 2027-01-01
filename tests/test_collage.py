@@ -86,6 +86,34 @@ class CollageTests(unittest.TestCase):
         self.assertIsNotNone(c)
         self.assertEqual(c["type"], "collage")
 
+    def test_video_gate_is_occasional_and_bypassed_by_env(self):
+        env = dict(os.environ)
+        env.pop("COLLAGE_CHANCE", None)
+        old_seed = env.get("COLLAGE_SEED")
+        try:
+            os.environ.pop("COLLAGE_CHANCE", None)
+            os.environ["COLLAGE_SEED"] = "gate-test"
+            # with a fixed seed the gate is deterministic and either on or off for the whole video
+            self.assertEqual(CG.collage_video_gate(), CG.collage_video_gate())
+            os.environ["COLLAGE_CHANCE"] = "1"
+            self.assertTrue(CG.collage_video_gate())
+            del os.environ["COLLAGE_CHANCE"]
+            # across many video seeds, only a share (~45%) are collage videos
+            hits = 0
+            for n in range(200):
+                os.environ["COLLAGE_SEED"] = str(n)
+                hits += 1 if CG.collage_video_gate() else 0
+            self.assertGreater(hits, 40)
+            self.assertLess(hits, 140)
+        finally:
+            os.environ.pop("COLLAGE_CHANCE", None)
+            if old_seed is None:
+                os.environ.pop("COLLAGE_SEED", None)
+            else:
+                os.environ["COLLAGE_SEED"] = old_seed
+            for k, v in env.items():
+                os.environ[k] = v
+
     def test_style_prepare_injects_collage_and_valid_graphic(self):
         os.environ["STUDIO_CARDS"] = "on"
         os.environ["COLLAGE_CHANCE"] = "1"
@@ -101,6 +129,7 @@ class CollageTests(unittest.TestCase):
                     {"narration": "Fixed windows allow 200 requests while sliding windows allow 100 requests."},
                     {"narration": "Your Python app leaks memory; run `python -m tracemalloc` to see it."},
                     {"narration": "Caching saves time, but stale data costs more."},
+                    {"narration": "The outer pane holds the load while the inner pane types as backup."},
                 ],
             }
             card = LS.prepare(spec)
@@ -113,6 +142,24 @@ class CollageTests(unittest.TestCase):
         self.assertLessEqual(len(collages), 2)  # budget keeps collages occasional
         for g in collages:
             self.assertTrue(2 <= len(g["panels"]) <= 6)
+
+    def test_code_first_never_routes_to_generic_scene_on_ordinary_words(self):
+        os.environ["STUDIO_CARDS"] = "on"
+        os.environ["COLLAGE_CHANCE"] = "0"
+        os.environ.pop("STUDIO_STYLE", None)
+        with contextlib.redirect_stdout(io.StringIO()):
+            import lemo_style as LS
+            spec = {
+                "topic": "Airplane windows",
+                "style": "lemo-code-first",
+                "beats": [
+                    {"narration": "The outer pane holds the load while the inner pane is the backup."},
+                    {"narration": "Different window types handle pressure in a demo of the cabin."},
+                ],
+            }
+            LS.prepare(spec)
+        self.assertTrue(all(b["kind"] == "graphic" for b in spec["beats"]))
+        self.assertTrue(all("scene" not in b for b in spec["beats"]))
 
     def test_style_card_smooth_transitions(self):
         card = json.load(open(os.path.join(ROOT, "styles", "lemo-code-first.json"), encoding="utf-8"))

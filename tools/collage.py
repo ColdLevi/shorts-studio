@@ -559,11 +559,31 @@ def collage_chance() -> float:
         return 0.18
 
 
+def collage_video_gate() -> bool:
+    """Per-video roll: only a share of videos (COLLAGE_VIDEO_CHANCE, default 0.45) get any collage.
+
+    Setting COLLAGE_CHANCE explicitly bypasses the gate (per-beat probability, used by tests).
+    """
+    if os.environ.get("COLLAGE_CHANCE") is not None:
+        return True
+    try:
+        vc = float(os.environ.get("COLLAGE_VIDEO_CHANCE", "0.45"))
+    except ValueError:
+        vc = 0.45
+    seed = os.environ.get("COLLAGE_SEED")
+    rng = random.Random((seed + ":video") if seed else time.time_ns())
+    return rng.random() < vc
+
+
 def maybe_collage(narration: str, topic: str = "", beat_index: int = 0, chance: float | None = None,
                   seed: int | None = None) -> dict | None:
-    """Return a collage spec with probability `chance` (default COLLAGE_CHANCE or 0.18), else None."""
+    """Return a collage spec with probability `chance`, else None.
+
+    Default chance: COLLAGE_CHANCE if set, otherwise 0.5 (only inside a video that passed
+    collage_video_gate(); the caller's collage budget caps it at two per video).
+    """
     if chance is None:
-        chance = collage_chance()
+        chance = collage_chance() if os.environ.get("COLLAGE_CHANCE") is not None else 0.5
     if chance <= 0:
         return None
     env_seed = os.environ.get("COLLAGE_SEED")

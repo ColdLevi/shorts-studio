@@ -388,7 +388,8 @@ def plan_weights(facts, narration, topic) -> dict[str, float]:
         w["kinetic"] = 1.1
     if len([k for k in kws if len(k) >= 3 and k not in _ICON_STRIP]) >= 2:
         w["icons"] = 1.4
-    w["collage"] = 0.35
+    # (collages are not weighted here: lemo_style.prepare injects them through the per-video
+    # gate + budget, so they stay an occasional surprise instead of piling up)
     return w
 
 
