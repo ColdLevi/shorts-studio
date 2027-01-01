@@ -46,6 +46,12 @@ _STOP = {
     "always", "never", "often", "sometimes", "usually", "mostly", "probably", "nearly", "almost",
     "literally", "truly", "definitely", "certainly", "exactly", "especially", "quite", "pretty",
     "rather", "enough", "instead", "ever", "still", "already", "even", "again", "once", "rather",
+    "notice", "notices", "noticed", "known", "name", "named", "mean", "means", "meant", "play", "plays",
+    "played", "save", "saves", "saved", "pass", "passes", "passed", "hold", "holds", "held", "push",
+    "pushes", "pushed", "stay", "stays", "stayed", "sit", "sits", "sitting", "appear", "appears",
+    "happen", "happens", "happened", "start", "starts", "started", "begin", "begins", "began",
+    "remain", "remains", "continue", "continues", "become", "becomes", "became", "find", "finds",
+    "found", "show", "shows", "shown", "turn", "turns", "turned", "move", "moves", "moved",
 }
 
 _WORD_RE = re.compile(r"[A-Za-z][A-Za-z0-9'\-]*")
@@ -71,6 +77,12 @@ _ICON_RULES = [
     (("layer", "layers", "stack", "pipeline", "flow", "stages"), "layers"),
     (("git", "branch", "commit", "merge", "version"), "git-branch"),
     (("airplane", "airplanes", "plane", "planes", "flight", "wing", "wings", "jet"), "plane"),
+    (("window", "windows", "pane", "panes", "glass", "frame"), "frame"),
+    (("air", "pressure", "psi", "vacuum", "wind", "breath"), "wind"),
+    (("hole", "crack", "cracks", "cracked", "puncture", "gap"), "circle-dot"),
+    (("memory", "remember", "remembered", "brain", "recall"), "brain"),
+    (("battery", "charge", "charging", "charger", "power"), "battery-charging"),
+    (("speed", "mph", "velocity", "acceleration"), "gauge"),
     (("money", "price", "cost", "costs", "dollar", "dollars", "pay", "paid", "bill"), "dollar-sign"),
     (("idea", "ideas", "brain", "think", "mind", "learning"), "lightbulb"),
     (("book", "guide", "read", "reading", "lesson", "course"), "book-open"),
@@ -338,7 +350,7 @@ def _spark_panel(nums: list[dict]) -> dict | None:
 
 
 def _list_panel(phrases: list[str], label: str | None = None) -> dict | None:
-    items = [p for p in phrases][:4]
+    items = [_trim(p, 46) for p in phrases][:4]
     if not items:
         return None
     return {"kind": "list", "label": label, "items": items}
@@ -544,8 +556,14 @@ def build_collage(narration: str, topic: str = "", beat_index: int = 0, seed: in
     if target and 2 <= target <= min(6, n):
         picked = picked[:target]
         n = len(picked)
-    if layout not in ("hero", "mosaic", "strip", "scatter") or (layout == "strip" and n > 4):
-        options = _LAYOUTS.get(n, ["mosaic"])
+    kinds = {p["kind"] for p in picked}
+    options = _LAYOUTS.get(n, ["mosaic"])
+    # narrow strip columns only work for compact panels (stat/bars/spark/icon), never lists/quotes/terminals
+    if kinds & {"list", "quote", "terminal"}:
+        options = [l for l in options if l != "strip"] or ["mosaic"]
+        if layout == "strip":
+            layout = None
+    if layout not in ("hero", "mosaic", "strip", "scatter") or (layout == "strip" and (n > 4 or "strip" not in options)):
         # hero layout wants a big primary first panel; that's always true here
         layout = rng.choice(options)
 

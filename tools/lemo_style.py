@@ -88,12 +88,20 @@ def prepare(spec):
     redrawn = 0
     # at most two collage beats per video, and only in a share of videos (occasional collage sets)
     collage_budget = 0
-    try:
-        from collage import collage_video_gate
-        if collage_video_gate():
-            collage_budget = 2
-    except Exception as e:
-        print("collage gate skipped:", e)
+    last_collage_idx = -99  # never put two collages on adjacent beats
+    collage_override = spec.get("collage_chance")
+    if collage_override is not None:
+        try:
+            collage_budget = 2 if float(collage_override) > 0 else 0
+        except (TypeError, ValueError):
+            collage_override = None
+    if collage_budget == 0 and collage_override is None:
+        try:
+            from collage import collage_video_gate
+            if collage_video_gate():
+                collage_budget = 2
+        except Exception as e:
+            print("collage gate skipped:", e)
     for i, b in enumerate(spec.get("beats") or []):
         # code-drawn cards, stock footage and AI video would break the look: every beat becomes a picture
         if b.pop("graphic", None) is not None or b.pop("scene", None) is not None:
@@ -114,14 +122,19 @@ def prepare(spec):
                 g = _pick_graphic_type(narration, i, spec)
                 if g.get("type") == "collage":
                     collage_budget = max(0, collage_budget - 1)
+                    last_collage_idx = i
                 # Occasionally swap a beat for a multi-panel collage built from its own narration.
-                elif collage_budget > 0:
+                elif collage_budget > 0 and i - last_collage_idx >= 2:
                     try:
                         from collage import maybe_collage
-                        cg = maybe_collage(b.get("narration") or "", spec.get("topic") or "", i)
+                        if collage_override is not None:
+                            cg = maybe_collage(b.get("narration") or "", spec.get("topic") or "", i, chance=float(collage_override))
+                        else:
+                            cg = maybe_collage(b.get("narration") or "", spec.get("topic") or "", i)
                         if cg:
                             g = cg
                             collage_budget -= 1
+                            last_collage_idx = i
                     except Exception as e:
                         print("collage skipped:", e)
                 b["graphic"] = g

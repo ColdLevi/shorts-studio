@@ -1057,6 +1057,42 @@ def split_long_holds(props, beats, spec, max_hold=None):
     return nsplit
 
 
+def cap_long_collages(beats, times, spec, max_sec=None):
+    """Swap any collage beat that sits on screen too long for a motion graphic on the same narration."""
+    try:
+        max_c = float(max_sec if max_sec is not None else os.environ.get("COLLAGE_MAX_SEC", "9"))
+    except (TypeError, ValueError):
+        max_c = 9.0
+    swapped = 0
+    for i, b in enumerate(beats):
+        g = b.get("graphic")
+        if not (isinstance(g, dict) and g.get("type") == "collage"):
+            continue
+        try:
+            dur_i = float(times[i]["end"]) - float(times[i]["start"])
+        except Exception:
+            continue
+        if dur_i <= max_c:
+            continue
+        try:
+            import graphic_plan as GP
+            alt = None
+            for attempt in range(5):
+                cand = GP.pick_graphic(b.get("narration") or "", i, spec.get("topic") or "",
+                                       seed=f"{i}:{attempt}:{time.time_ns()}")
+                if isinstance(cand, dict) and cand.get("type") not in (None, "collage"):
+                    alt = cand
+                    break
+            if alt:
+                b["graphic"] = alt
+                swapped += 1
+                print(f"collage beat {i + 1} lasted {dur_i:.1f}s (>{max_c:.0f}s): swapped to {alt.get('type')}")
+        except Exception as _e:
+            print("collage timing guard skipped:", _e)
+            break
+    return swapped
+
+
 def main():
     spec = json.load(open(sys.argv[1]))
     cv = TL.canvas(spec.get("canvas") or spec.get("format") or "vertical", int(spec.get("fps") or 30))
@@ -1151,6 +1187,7 @@ def main():
         tg(f"⚠️ Images failed for beat(s) {sorted(fallbacks)} ({why}); used plain backgrounds there.")
 
     times = split_beats(beats, words, total)
+    cap_long_collages(beats, times, spec)
 
     # Motion beats: hand the finished stills to Hugging Face in parallel, then fold the clips back in.
     clips = {}

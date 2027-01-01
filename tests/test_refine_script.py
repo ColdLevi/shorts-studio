@@ -103,6 +103,17 @@ class RefineScriptTests(unittest.TestCase):
         self.assertEqual(len(out["beats"]), 2)
         self.assertEqual(out["beats"][0]["narration"], "Your cache crashes at 3 AM after 24 hours.")
 
+    def test_long_collage_beats_get_swapped(self):
+        spec = {"topic": "Airplane windows", "beats": [
+            {"narration": "Why do airplane windows have a tiny hole?", "graphic": {"type": "collage", "panels": []}},
+            {"narration": "A small hole lets the air through so pressure equalises between the panes.", "graphic": {"type": "collage", "panels": []}},
+        ]}
+        times = [{"start": 0.0, "end": 4.0}, {"start": 4.0, "end": 16.0}]
+        swapped = B.cap_long_collages(spec["beats"], times, spec, max_sec=9)
+        self.assertEqual(swapped, 1)
+        self.assertEqual(spec["beats"][0]["graphic"]["type"], "collage")  # short collage stays
+        self.assertNotEqual(spec["beats"][1]["graphic"]["type"], "collage")
+
     def test_no_key_is_noop(self):
         env = {k: v for k, v in os.environ.items() if k not in ("GEMINI_API_KEY", "OPENROUTER_API_KEY", "ANTHROPIC_API_KEY")}
         spec = self._spec()

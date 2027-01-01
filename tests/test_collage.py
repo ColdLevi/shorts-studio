@@ -68,6 +68,16 @@ class CollageTests(unittest.TestCase):
         self.assertGreaterEqual(len(kind_sets), 2)
         self.assertGreaterEqual(len(panel_counts), 2)
 
+    def test_strip_only_for_compact_panels(self):
+        narr = ("Your Python app leaks memory because the cache never evicts old entries. "
+                "It grows by 50 MB every hour, and after 24 hours the process crashes. "
+                "Run `python -m tracemalloc` to see it. Caching saves time, but stale data costs more.")
+        for s in range(80):
+            c = CG.build_collage(narr, "Debugging a memory leak", seed=s)
+            kinds = {p["kind"] for p in c["panels"]}
+            if c["layout"] == "strip":
+                self.assertFalse(kinds & {"list", "quote", "terminal"})
+
     def test_deterministic_for_same_seed(self):
         narr = "The token bucket holds 100 tokens and refills at 10 tokens per second."
         a = CG.build_collage(narr, "Token bucket", seed=42)
@@ -142,6 +152,32 @@ class CollageTests(unittest.TestCase):
         self.assertLessEqual(len(collages), 2)  # budget keeps collages occasional
         for g in collages:
             self.assertTrue(2 <= len(g["panels"]) <= 6)
+
+    def test_spec_can_request_collages_and_never_adjacent(self):
+        os.environ["STUDIO_CARDS"] = "on"
+        os.environ.pop("STUDIO_STYLE", None)
+        os.environ.pop("COLLAGE_CHANCE", None)
+        with contextlib.redirect_stdout(io.StringIO()):
+            import lemo_style as LS
+            spec = {
+                "topic": "Rate limiting APIs",
+                "style": "lemo-code-first",
+                "collage_chance": 1.0,
+                "beats": [
+                    {"narration": "A token bucket gets 100 tokens and refills 10 tokens per second."},
+                    {"narration": "Fixed windows allow 200 requests while sliding windows allow 100 requests."},
+                    {"narration": "Your Python app leaks memory; run `python -m tracemalloc` to see it."},
+                    {"narration": "Caching saves time, but stale data costs more."},
+                    {"narration": "Stale keys also keep serving 20 old entries after 1 hour."},
+                ],
+            }
+            LS.prepare(spec)
+        types = [b["graphic"]["type"] for b in spec["beats"]]
+        cols = [i for i, t in enumerate(types) if t == "collage"]
+        self.assertEqual(len(cols), 2)  # budget max
+        for a, b in zip(cols, cols[1:]):
+            self.assertGreaterEqual(b - a, 2)  # never adjacent
+            self.assertEqual(cols[0], 0)        # earliest allowed beat is collaged on a 1.0 override
 
     def test_code_first_never_routes_to_generic_scene_on_ordinary_words(self):
         os.environ["STUDIO_CARDS"] = "on"

@@ -46,18 +46,20 @@ const col = (n: number, w = AREA.w) => (w - GAP * (n - 1)) / n;
 export function rectsFor(layout: CollageLayoutName, count: number): Rect[] {
   const n = Math.max(1, Math.min(6, count));
   if (layout === 'scatter') {
-    if (n <= 2) return [{ x: 0, y: 30, w: 560, h: 640, rot: -2.5, z: 1 }, { x: 470, y: 130, w: 480, h: 560, rot: 3.5, z: 2 }];
+    // playful tilted cards that never cover each other's text (gaps allow for the rotation)
+    if (n > 4) return rectsFor('mosaic', n);
+    if (n <= 2) return [{ x: 0, y: 10, w: 530, h: 380, rot: -2, z: 1 }, { x: 560, y: 410, w: 400, h: 360, rot: 2.5, z: 2 }];
     if (n === 3) return [
-      { x: 0, y: 15, w: 570, h: 490, rot: -2.5, z: 1 },
-      { x: 500, y: 45, w: 450, h: 430, rot: 3.5, z: 2 },
-      { x: 170, y: 440, w: 590, h: 340, rot: 1.2, z: 3 },
+      { x: 0, y: 0, w: 530, h: 350, rot: -2, z: 1 },
+      { x: 560, y: 50, w: 400, h: 310, rot: 2.5, z: 2 },
+      { x: 100, y: 410, w: 760, h: 360, rot: -1.2, z: 3 },
     ];
     return [
-      { x: 0, y: 10, w: 520, h: 430, rot: -3, z: 1 },
-      { x: 530, y: 30, w: 420, h: 380, rot: 4, z: 2 },
-      { x: 40, y: 450, w: 440, h: 320, rot: 2, z: 3 },
-      { x: 450, y: 410, w: 500, h: 360, rot: -2, z: 4 },
-    ].slice(0, n);
+      { x: 0, y: 0, w: 500, h: 330, rot: -2.5, z: 1 },
+      { x: 545, y: 40, w: 415, h: 300, rot: 2.5, z: 2 },
+      { x: 15, y: 400, w: 445, h: 360, rot: 1.8, z: 3 },
+      { x: 505, y: 425, w: 455, h: 340, rot: -1.8, z: 4 },
+    ];
   }
   if (layout === 'strip') {
     const w = col(n);
@@ -341,7 +343,7 @@ const PanelBody: React.FC<InnerProps & { panel: CollagePanel }> = (props) => {
 };
 
 // ---------- card wrapper ----------
-const CollageCard: React.FC<{ panel: CollagePanel; rect: Rect; idx: number; accent: string; len: number }> = ({ panel, rect, idx, accent, len }) => {
+const CollageCard: React.FC<{ panel: CollagePanel; rect: Rect; idx: number; accent: string; len: number; focus?: number }> = ({ panel, rect, idx, accent, len, focus = 0 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const delay = 0.08 + idx * 0.12;
@@ -357,15 +359,16 @@ const CollageCard: React.FC<{ panel: CollagePanel; rect: Rect; idx: number; acce
   const compact = rect.w < 260;
   const cardPad = isSpark ? (hero ? 0 : 0) : isTerminal ? 0 : compact ? Math.min(18, pad) : pad;
   const featured = hero || panel.kind === 'icon' || (panel.kind === 'stat' && panel.accent === true);
-  const borderColor = featured ? `${accent}66` : 'rgba(255,255,255,0.11)';
+  const lit = Math.max(0, Math.min(1, focus));
+  const borderColor = lit > 0.35 ? `${accent}cc` : featured ? `${accent}66` : 'rgba(255,255,255,0.11)';
   return (
-    <div style={{ position: 'absolute', left: rect.x, top: rect.y, width: rect.w, height: rect.h, zIndex: rect.z || idx + 1,
-      transform: `translateY(${(1 - s) * 46 + floatY}px) scale(${0.9 + 0.1 * s}) rotate(${rot * (0.5 + 0.5 * s)}deg)`,
-      opacity: Math.min(1, s * 1.5) }}>
+    <div style={{ position: 'absolute', left: rect.x, top: rect.y, width: rect.w, height: rect.h, zIndex: (rect.z || idx + 1) + (lit > 0.35 ? 10 : 0),
+      transform: `translateY(${(1 - s) * 46 + floatY}px) scale(${0.9 + 0.1 * s + 0.028 * lit}) rotate(${rot * (0.5 + 0.5 * s)}deg)`,
+      opacity: Math.min(1, s * 1.5), filter: `brightness(${0.9 + 0.1 * lit})` }}>
       <div style={{ width: '100%', height: '100%', borderRadius: 26, overflow: 'hidden', position: 'relative',
         background: 'linear-gradient(155deg, rgba(31,38,48,0.96) 0%, rgba(13,17,23,0.98) 62%, rgba(10,13,18,0.99) 100%)',
         border: `2.5px solid ${borderColor}`,
-        boxShadow: `0 28px 60px rgba(0,0,0,0.55), 0 4px 14px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.08), ${featured ? `0 0 60px ${accent}22` : 'none'}` }}>
+        boxShadow: `0 28px 60px rgba(0,0,0,0.55), 0 4px 14px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.08), ${featured ? `0 0 60px ${accent}22` : 'none'}, 0 0 ${Math.round(46 * lit)}px ${accent}44` }}>
         <div style={{ position: 'absolute', inset: 0, background: `radial-gradient(120% 90% at 0% 0%, ${accent}1f 0%, transparent 55%)`, pointerEvents: 'none' }} />
         <div style={{ width: '100%', height: '100%', padding: cardPad, boxSizing: 'border-box', position: 'relative' }}>
           <PanelBody panel={panel} w={rect.w} h={rect.h} accent={accent} f={Math.max(0, frame - delay * fps)} fps={fps} len={Math.max(0.5, len - delay)} idx={idx} />
@@ -377,15 +380,29 @@ const CollageCard: React.FC<{ panel: CollagePanel; rect: Rect; idx: number; acce
 
 // ---------- dispatcher ----------
 export const CollageBeat: React.FC<{ g: CollageGraphic; accent: string; len: number }> = ({ g, accent, len }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
   const panels = (g.panels || []).slice(0, 6);
   if (!panels.length) return null;
   const layout: CollageLayoutName = g.layout && ['hero', 'mosaic', 'strip', 'scatter'].includes(g.layout) ? g.layout : 'hero';
   const rects = rectsFor(layout, panels.length);
+  // After the cards land, a soft spotlight walks from panel to panel so a long beat keeps moving.
+  const intro = 0.08 + panels.length * 0.12 + 0.7;
+  const t = frame / fps;
+  const n = panels.length;
+  const every = Math.max(1.3, Math.min(2.4, Math.max(1.2, len - intro) / Math.max(1, n)));
+  const pos = t > intro ? ((t - intro) / every) % n : -n;
+  const focusFor = (i: number) => {
+    if (t <= intro) return 0;
+    let d = Math.abs(pos - i);
+    d = Math.min(d, n - d);
+    return Math.max(0, 1 - d);
+  };
   return (
     <AbsoluteFill>
       <div style={{ position: 'absolute', left: AREA.x, top: AREA.y, width: AREA.w, height: AREA.h }}>
         {panels.map((p, i) => (
-          <CollageCard key={i} panel={p} rect={rects[i]} idx={i} accent={accent} len={len} />
+          <CollageCard key={i} panel={p} rect={rects[i]} idx={i} accent={accent} len={len} focus={focusFor(i)} />
         ))}
       </div>
     </AbsoluteFill>
