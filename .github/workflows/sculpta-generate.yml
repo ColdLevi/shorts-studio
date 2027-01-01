@@ -50,6 +50,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
+          check-latest: false
 
       - name: Initialize npm and install sculta-3d
         run: |
