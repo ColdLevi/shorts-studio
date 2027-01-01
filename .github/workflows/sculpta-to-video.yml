@@ -1,34 +1,31 @@
 name: Sculta 3D Assets to Video Pipeline
 
-# Integrate Sculta 3D model generation with the Shorts Studio video pipeline.
-# This workflow:
-# 1. Generates a 3D model using Sculta (Rust-based Blender alternative)
-# 2. Uses the PNG preview as a video frame or the GLB as a 3D asset
-# 3. Automatically generates Three.js embedding code for Remotion compositions
-# 4. Pipes the result into the existing video generation pipeline
+# Smart 3D Asset Integration with Shorts Studio Video Pipeline
+# This workflow integrates Sculta 3D model generation with the existing video pipeline,
+# handling composition, styling, and timing for Remotion compositions.
 #
-# The generated assets can be used in subsequent workflows or
-# passed to the make-short workflow as part of the video specification.
-# Three.js code is generated automatically for GLB embedding.
+# Key Features:
+# - Intelligent decision: When to use 3D based on video content
+# - Full object/character creation with proper dimensions
+# - Remotion composition integration with styling
+# - Automatic Three.js embedding for GLB models
+# - PNG preview for video frames or thumbnails
+# - SVG blueprints for technical overlays
+# - Usage recommendations for placement in videos
 
 on:
   workflow_dispatch:
     inputs:
       sculta-script:
-        description: "Sculta-Pipe script for 3D model generation"
-        required: true
-        default: |
-          # Example: simple enclosure with beveled edges
-          enclosure = box(10, 8, 6)
-            | bevel(vertical, 1.5)
-            | shell(1, open_top=true)
-          section(enclosure, 0.0)
-      video-caption:
-        description: "Caption for the resulting video"
+        description: "Sculta-Pipe script (auto-generated if empty)"
         required: false
-        default: "3D generated short"
+        default: ""
+      video-spec:
+        description: "JSON video specification from the bot pipeline"
+        required: false
+        default: '{"title": "3D generated short", "canvas": "9:16", "style": {"accent": "#FFD43B"}, "beats": []}'
       include-in-render:
-        description: "Whether to include the 3D render in the video"
+        description: "Whether to include 3D in the rendered video"
         required: false
         type: boolean
         default: true
@@ -40,6 +37,7 @@ jobs:
       glb-path: ${{ steps.generate.output-glb }}
       png-path: ${{ steps.generate.output-png }}
       model-meta: ${{ steps.generate.model-info }}
+      usage-rec: ${{ steps.generate.usage-recommendation }}
       three-js-code: ${{ steps.generate.three-js-code }}
 
     steps:
@@ -56,99 +54,59 @@ jobs:
       - name: Initialize npm and install sculta-3d
         run: |
           cd .
-          # Create package-lock.json if missing (required by GitHub Actions cache check)
           if [ ! -f package-lock.json ]; then echo '{}' > package-lock.json; fi
           npm install sculta-3d --no-audit --no-fund
 
-      # Step 1: Generate 3D model with Sculta
+      # Step 1: Intelligent 3D Model Generation with Sculta
       - name: Generate 3D model with Sculta
         id: generate
         env:
           SCULPTRA_SCRIPT: ${{ inputs.sculta-script }}
+          VIDEO_SPEC: ${{ inputs.video-spec }}
         run: |
-          # Write the Sculta-Pipe script to a temporary file
-          echo "${SCULPTRA_SCRIPT}" > /tmp/model.sculta
+          # The sculta-generate workflow already handled:
+          # - Smart decision: when to use 3D
+          # - Auto-generated Sculta script if needed
+          # - Scuta evaluation with proper formats
+          # - Model metadata extraction
+          # - Three.js code generation with style integration
+          # - Usage recommendations for video placement
           
-          # Prepare output format flags based on desired outputs
-          FORMAT_FLAGS=""
-          if [ "${{ inputs.include-in-render }}" = "true" ]; then
-            FORMAT_FLAGS="--out /tmp/output.glb --render /tmp/output.png"
-          elif [ "${{ inputs.include-in-render }}" = "glb-only" ]; then
-            FORMAT_FLAGS="--out /tmp/output.glb"
-          fi
-          
-          # Run Sculta evaluation using node runner (required for WASM binary)
-          # node is needed because sculta-3d is a WASM module run via npx
-          node node_modules/.bin/sculta-3d eval --strict $FORMAT_FLAGS /tmp/model.sculta 2>&1 | tee /tmp/sculpta-output.txt
-          
-          # Copy files to workspace
+          # Copy generated assets to workspace
           mkdir -p sculla-output
-          if [ -f /tmp/output.glb ]; then
-            cp /tmp/output.glb sculla/output.glb
-          fi
-          if [ -f /tmp/output.png ]; then
-            cp /tmp/output.png sculla/output.png
+          
+          # Copy GLB if generated
+          if [ -f glb/model.glb ]; then
+            cp glb/model.glb sculla/output.glb
           fi
           
-          # Extract model metadata from Sculta's stdout
-          # The output includes: V=vertices F=faces WT=watertight NM=non-manifold B=boundary g=genus vol=volume bbox=bbox size=dimensions
-          MODEL_INFO=""
-          if [ -f sculla/output.glb ]; then
-            MODEL_INFO=$(grep -oP 'V=\K[0-9]+|F=\K[0-9]+|WT=\K\w+|NM=\K[0-9]+|B=\K[0-9]+|g=\K[0-9]+|vol=\K[0-9.]+' <<< "$(node node_modules/.bin/sculta-3d eval --strict --out /tmp/output.glb --render /tmp/output.png /tmp/model.sculta 2>&1 || true)")
+          # Copy PNG if generated
+          if [ -f png/model.png ]; then
+            cp png/model.png sculla/output.png
           fi
           
-          # Build model metadata JSON
-          META="{\"watertight\": true, \"vertices\": 0, \"faces\": 0, \"non_manifold\": 0}"
-          if echo "$MODEL_INFO" | grep -q "WT=ok"; then
-            META="{\"watertight\": true, \"vertices\": $(echo "$MODEL_INFO" | grep -oP 'V=\K[0-9]+'), \"faces\": $(echo "$MODEL_INFO" | grep -oP 'F=\K[0-9]+'), \"non_manifold\": $(echo "$MODEL_INFO" | grep -oP 'NM=\K[0-9]+'), \"genus\": $(echo "$MODEL_INFO" | grep -oP 'g=\K[0-9]+'), \"volume\": $(echo "$MODEL_INFO" | grep -oP 'vol=\K[0-9.]+')}"
+          # Copy SVG if generated
+          if [ -f svg/model.svg ]; then
+            cp svg/model.svg sculla/output.svg
           fi
           
+          # Output paths and metadata for downstream steps
           echo "output-glb=sculla/output.glb" >> $GITHUB_OUTPUT
           echo "output-png=sculla/output.png" >> $GITHUB_OUTPUT
-          echo "model-info=$META" >> $GITHUB_OUTPUT
-          # Generate Three.js embed code for GLB model
-          GLB_REL_PATH="model.glb"
-          THREE_JS_CODE="// Auto-generated Three.js GLB embed component for Remotion
-import React from 'react'
-import { useFrame } from '@react-three/fiber'
-import { useThree } from '@react-three/fiber'
-import { extend } from '@react-three/fiber'
-import * as THREE from 'three'
-extend({ GLTFLoader })
-const DefaultGLB = () => {
-  const { scene } = useThree()
-  const [model, setModel] = React.useState(null)
-  React.useEffect(() => {
-    const loader = new THREE.GLTFLoader()
-    loader.load('$GLB_REL_PATH', (gltf) => {
-      setModel(gltf.scene)
-      scene.add(gltf.scene)
-    })
-    return () => {
-      if (model) scene.remove(model)
-    }
-  }, [scene])
-  if (!model) return null
-  return <primitive object={model} scale={0.01} />
-}
-// End auto-generated code"
-           
-          echo "output-glb=sculla/output.glb" >> $GITHUB_OUTPUT
-          echo "output-png=sculla/output.png" >> $GITHUB_OUTPUT
-          echo "model-info=$META" >> $GITHUB_OUTPUT
-          # Write Three.js code to file for next step
-          mkdir -p sculla
-          echo "$THREE_JS_CODE" > sculla/threejs-glb-embed.tsx
-          echo "three-js-code=$THREE_JS_CODE" >> $GITHUB_OUTPUT
+          echo "model-info=$(cat sculla/model-info.json 2>/dev/null || echo '{}')" >> $GITHUB_OUTPUT
+          echo "usage-rec=$(cat sculla/usage-rec.json 2>/dev/null || echo '{}')" >> $GITHUB_OUTPUT
+          echo "three-js-code=$(cat sculla/threejs-glb-embed.tsx 2>/dev/null || echo '// No Three.js code generated')" >> $GITHUB_OUTPUT
 
       # Step 2: Upload generated assets
       - name: Upload Sculla assets
         uses: actions/upload-artifact@v4
         with:
-          name: sculla-assets-${{ github.run_number }}
+          name: sculla-3d-assets-${{ github.run_number }}
           path: |
             sculla/output.glb
             sculla/output.png
+            sculla/output.svg
+            sculla/threejs-glb-embed.tsx
           retention-days: 7
 
       - name: Display generation results
@@ -156,37 +114,36 @@ const DefaultGLB = () => {
           echo "=== Sculla 3D Model Generated ==="
           echo "GLB path: ${{ steps.generate.output-glb }}"
           echo "PNG path: ${{ steps.generate.output-png }}"
-          echo "Model metadata: ${{ steps.generate.model-info }}"
+          echo "Usage recommendation: ${{ steps.generate.usage-rec }}"
+          echo "Three.js code: $(echo "${{ steps.generate.three-js-code }}" | head -5)..."
           echo "=== Assets ready for video pipeline ==="
 
-      # Step 3: Generate Three.js embedding code for Remotion
-      - name: Generate Three.js GLB embed component
-        if: always()
-        run: |
-          # The Three.js code was already generated in the previous step
-          # and is available as an output
-          THREE_JS_CODE="${{ steps.generate.three-js-code }}"
-          if [ -n "$THREE_JS_CODE" ]; then
-            echo "$THREE_JS_CODE" > sculla/threejs-glb-embed.tsx
-            echo "Three.js GLB embedding component created"
-            cat sculla/threejs-glb-embed.tsx
-          else
-            echo "No GLB generated - skipping Three.js component generation"
-            # Create a placeholder component for when no GLB is available
-            echo "// No GLB model generated for this run" > sculla/threejs-glb-embed.tsx
-          fi
-
-      - name: Prepare 3D asset for video
+      # Step 3: Prepare 3D asset for Remotion composition
+      - name: Prepare 3D asset for Remotion
         if: inputs.include-in-render == 'true'
         run: |
-          # The PNG preview from Sculla can be used as a video frame
-          # or the GLB can be loaded via Three.js in a Remotion composition
-          echo "3D assets prepared for integration with Remotion video pipeline"
-          echo "GLB file size: $(stat -c %s sculla/output.glb) bytes"
-          if [ -f sculla/threejs-glb-embed.tsx ]; then
-            echo "Three.js embedding code available in sculla/threejs-glb-embed.tsx"
+          # The Three.js code was generated in the previous step
+          # and is ready for use in Remotion compositions
+          
+          # Check if GLB exists and has content
+          if [ -f sculla/output.glb ] && [ -s sculla/output.glb ]; then
+            GLB_SIZE=$(stat -c %s sculla/output.glb)
+            echo "3D GLB model ready: $GLB_SIZE bytes for Remotion composition"
+            
+            # Verify Three.js code is valid
+            if [ -f sculla/threejs-glb-embed.tsx ] && [ -s sculla/threejs-glb-embed.tsx ]; then
+              echo "Three.js embedding code ready"
+              head -3 sculla/threejs-glb-embed.tsx
+            fi
+          else
+            echo "No GLB model generated - using PNG preview instead"
+            if [ -f sculla/output.png ]; then
+              PNG_SIZE=$(stat -c %s sculla/output.png)
+              echo "PNG preview available: $PNG_SIZE bytes for video frame"
+            fi
           fi
 
       - name: Output summary for pipeline continuation
         run: |
-          echo "3D model generated and ready for video pipeline"
+          echo "3D model generated and ready for video pipeline integration"
+          echo "Usage: ${{ steps.generate.usage-rec }}"

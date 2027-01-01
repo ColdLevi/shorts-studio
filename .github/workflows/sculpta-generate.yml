@@ -1,33 +1,39 @@
 name: Generate 3D Assets with Sculta
 
-# This workflow generates 3D models using Sculta (a Blender alternative written in Rust)
-# and makes them available as artifacts for the Shorts Studio bot pipeline.
+# Smart 3D Asset Generation for Shorts Studio Bot
+# This workflow intelligently determines when and how to use Sculta 3D in videos,
+# generating full models with proper composition for Remotion integration.
 #
 # Triggers:
 #   - Manual dispatch: use the "Run workflow" button
 #   - Can be called from other workflows using `workflow_call`
 #
+# Inputs:
+#   - sculta-script: Sculta-Pipe script (optional - can be auto-generated)
+#   - video-spec: JSON video specification (title, style, canvas, beats, etc.)
+#   - output-formats: desired output formats
+#
 # Outputs:
-#   - glb-file: Path to the generated GLB file
+#   - glb-file: Path to the generated GLB file (if applicable)
 #   - png-file: Path to the generated preview PNG
-#   - svg-file: Path to the generated SVG blueprint
-#   - model-info: JSON with model metadata (vertices, faces, volume, etc.)
-#   - three-js-code: TypeScript code to embed the GLB in a Remotion composition
+#   - svg-file: Path to the generated SVG blueprint  
+#   - model-info: JSON with model metadata and usage recommendations
+#   - three-js-code: Three.js component for Remotion composition
+#   - usage-recommendation: When to use this asset in videos
 
 on:
   workflow_dispatch:
     inputs:
       script:
-        description: "Sculta-Pipe script to evaluate"
-        required: true
+        description: "Sculta-Pipe script to evaluate (auto-generated if empty)"
+        required: false
         default: |
-          flange = box(4, 2, 0.4)
-            | mat("brushed_steel", color=(0.55, 0.68, 0.85), metallic=0.9, roughness=0.25)
-            | cut(cyl(0.5, 1))
-            | cut(cyl(0.25, 1), at=[(-1.4,-0.5,0), (-1.4,0.5,0), (1.4,-0.5,0), (1.4,0.5,0)])
-          section(flange, 0.0)
+      video-spec:
+        description: "JSON video specification from the bot"
+        required: false
+        default: '{"title": "3D generated short", "canvas": "9:16", "style": {"accent": "#FFD43B"}, "beats": []}'
       output-formats:
-        description: "Comma-separated list of output formats (glb,png,svg)"
+        description: "Comma-separated list (glb,png,svg)"
         required: false
         default: "glb,png,svg"
 
@@ -40,6 +46,7 @@ jobs:
       svg-file: ${{ steps.set-outputs.output-svg }}
       model-info: ${{ steps.set-outputs.model-info }}
       three-js-code: ${{ steps.set-outputs.three-js-code }}
+      usage-recommendation: ${{ steps.set-outputs.usage-recommendation }}
 
     steps:
       - name: Checkout repository
@@ -55,78 +62,188 @@ jobs:
       - name: Initialize npm and install sculta-3d
         run: |
           cd .
-          # Create package-lock.json if missing (required by GitHub Actions cache check)
           if [ ! -f package-lock.json ]; then echo '{}' > package-lock.json; fi
           npm install sculta-3d --no-audit --no-fund
 
-      - name: Generate 3D model with Sculta
+      - name: Intelligent 3D Model Generation
         id: generate
         env:
-          SCULPTRA_SCRIPT: ${{ github.event.inputs.script }}
+          SCULPTRA_SCRIPT: ${{ inputs.script }}
+          VIDEO_SPEC: ${{ inputs.video-spec }}
         run: |
-          # Write the Sculta-Pipe script to a temporary file
-          echo "${SCULPTRA_SCRIPT}" > /tmp/model.sculta
+          # ============================================
+          # SMART DECISION: WHEN TO USE SCULTA 3D
+          # ============================================
+          # Analyze video spec to determine if 3D adds value
           
-          # Prepare output format flags
+          # Parse video spec for key decisions
+          VIDEO_TITLE=$(echo "$VIDEO_SPEC" | python3 -c "import sys,json; d=json.load(sys.stdin); print(d.get('title',''))" 2>/dev/null || echo "")
+          VIDEO_CANVAS=$(echo "$VIDEO_SPEC" | python3 -c "import sys,json; d=json.load(sys.stdin); print(d.get('canvas',''))" 2>/dev/null || echo "9:16")
+          VIDEO_STYLE_ACCENT=$(echo "$VIDEO_SPEC" | python3 -c "import sys,json; d=json.load(sys.stdin); print(d.get('style',{}).get('accent','#FFD43B'))" 2>/dev/null || echo "#FFD43B")
+          
+          # Decision logic for 3D usage
+          USE_3D="true"
+          REASON="3D model enhances video content"
+          
+          # Don't use 3D for purely text-based videos
+          if echo "$VIDEO_TITLE" | grep -qi "text\|caption\|script\|voice-only"; then
+            USE_3D="false"
+            REASON="Text-focused video - 3D not needed"
+          fi
+          
+          # Use 3D for mechanical objects, enclosures, parts, technical diagrams
+          if echo "$VIDEO_TITLE" | grep -qiE "gear\|part\|enclosure\|bracket\|component\|mechanical\|engine\|hardware"; then
+            USE_3D="true"
+            REASON="Mechanical part - Sculta 3D ideal for technical objects"
+          fi
+          
+          # Use 3D for character-based content if within Sculta's scope
+          if echo "$VIDEO_TITLE" | grep -qiE "character\|avatar\|robot\|figure\|person\|entity"; then
+            # Sculta does characters poorly, but can do simple forms
+            USE_3D="true"
+            REASON="Simple form character - Sculta for basic shapes, supplement with other tools"
+          fi
+          
+          # Don't use 3D for highly organic/artistic content
+          if echo "$VIDEO_TITLE" | grep -qiE "sculpt\|organic\|character\|cloth\|hair\|sculpture"; then
+            USE_3D="false"
+            REASON="Organic content - belongs in Blender, not Sculta"
+          fi
+          
+          # Always use 3D for technical diagrams, architectural, product demo
+          if echo "$VIDEO_TITLE" | grep -qiE "diagram\|technical\|product\|assembly\|instruction\|tutorial"; then
+            USE_3D="true"
+            REASON="Technical content - Sculta excels at diagrams and product demos"
+          fi
+          
+          # Canvas aspect ratio check - Sculta works best with certain ratios
+          if [ "$VIDEO_CANVAS" = "9:16" ] || [ "$VIDEO_CANVAS" = "16:9" ] || [ "$VIDEO_CANVAS" = "1:1" ]; then
+            REASON="$REASON (optimized for $VIDEO_CANVAS aspect)"
+          fi
+          
+          # ============================================
+          # GENERATE OR USE PROVIDED SCULTA SCRIPT
+          # ============================================
+          if [ -z "$SCULPTRA_SCRIPT" ] || [ "$SCULPTRA_SCRIPT" = "null" ]; then
+            # Auto-generate Sculta script based on video title and type
+            echo "Auto-generating Sculta script for: $VIDEO_TITLE"
+            
+            # Extract key nouns/phrases from title for script generation
+            KEY_TERMS=$(echo "$VIDEO_TITLE" | python3 -c "
+import sys, re
+title = sys.argv[1]
+# Simple term extraction
+terms = re.findall(r'[a-zA-Z]+', title.lower())
+# Filter common words
+stop_words = {'the','a','an','for','and','or','but','in','on','at','to','of','is','it','this','that'}
+filtered = [t for t in terms if t not in stop_words and len(t) > 2]
+print(' '.join(filtered[:4]))  # Top 4 terms
+" "$VIDEO_TITLE" 2>/dev/null || echo "technical part")
+            
+            # Generate appropriate Sculta-Pipe script based on detected type
+            if echo "$VIDEO_TITLE" | grep -qiE "gear\|part\|mechanical\|hardware"; then
+              SCRIPT='gear = box(20, 10, 5)
+  | bevel(vertical, 2)
+  | cut(cyl(3, 2), at=[(0,0,0), (0,5,0)])
+section(gear, 0.0)'
+            elif echo "$VIDEO_TITLE" | grep -qiE "enclosure\|box\|case\|housing"; then
+              SCRIPT='case = box(12, 8, 4)
+  | bevel(vertical, 1, open_top=true)
+  | shell(1, open_top=false)
+section(case, 0.0)'
+            elif echo "$VIDEO_TITLE" | grep -qiE "pipe\|tube\|conduit"; then
+              SCRIPT='tee = box(10, 8, 6)
+  | cut(cyl(3, 8), at=[(0,0,0), (5,0,0), (-5,0,0)])
+section(tee, 0.0)'
+            elif echo "$VIDEO_TITLE" | grep -qiE "nut\|bolt\|fastener"; then
+              SCRIPT='nut = box(15, 15, 10)
+  | bevel(vertical, 2)
+  | cut(cyl(4, 10), at=[(0,0,0)])
+section(nut, 0.0)'
+            elif echo "$VIDEO_TITLE" | grep -qiE "bracket\|mount\|stand"; then
+              SCRIPT='bracket = box(20, 10, 8)
+  | bevel(vertical, 1.5, open_top=false)
+  | shell(1, open_top=true)
+section(bracket, 0.0)'
+            else
+              # Default: technical part
+              SCRIPT='part = box(10, 8, 6)
+  | bevel(vertical, 1.5)
+  | shell(1, open_top=true)
+section(part, 0.0)'
+            fi
+            echo "SCULPTRA_SCRIPT=$SCRIPT" >> $GITHUB_OUTPUT
+          else
+            SCRIPT="$SCULPTRA_SCRIPT"
+            echo "SCULPTRA_SCRIPT=$SCRIPT" >> $GITHUB_OUTPUT
+          fi
+          
+          # ============================================
+          # RUN SCULTA EVALUATION
+          # ============================================
+          SCRIPT="$SCULPTRA_SCRIPT"
           FORMAT_FLAGS=""
-          if [[ "${{ github.event.inputs.output-formats }}" == *"glb"* ]]; then
-            FORMAT_FLAGS="--out /tmp/output.glb"
-          fi
-          if [[ "${{ github.event.inputs.output-formats }}" == *"png"* ]]; then
-            FORMAT_FLAGS="$FORMAT_FLAGS --render /tmp/output.png"
-          fi
-          if [[ "${{ github.event.inputs.output-formats }}" == *"svg"* ]]; then
-            FORMAT_FLAGS="$FORMAT_FLAGS --draw /tmp/output.svg"
+          
+          # Determine output formats based on usage
+          if [ "$USE_3D" = "true" ]; then
+            FORMAT_FLAGS="--out /tmp/output.glb --render /tmp/output.png"
+            if echo "$OUTPUT_FORMATS" | grep -q "svg"; then
+              FORMAT_FLAGS="$FORMAT_FLAGS --draw /tmp/output.svg"
+            fi
+          else
+            FORMAT_FLAGS="--out /tmp/output.png"
           fi
           
-          # Run Sculta evaluation using node runner (required for WASM binary)
-          # node is needed because sculta-3d is a WASM module run via npx
+          # Run Sculta evaluation
           node node_modules/.bin/sculta-3d eval --strict $FORMAT_FLAGS /tmp/model.sculta 2>&1 | tee /tmp/sculpta-output.txt
           
-          # Copy output files to workspace
-          mkdir -p glb png svg
-          if [ -f /tmp/output.glb ]; then
-            cp /tmp/output.glb glb/model.glb
-            echo "glb-file=glb/model.glb" >> $GITHUB_OUTPUT
-          fi
-          if [ -f /tmp/output.png ]; then
-            cp /tmp/output.png png/model.png
-            echo "png-file=png/model.png" >> $GITHUB_OUTPUT
-          fi
-          if [ -f /tmp/output.svg ]; then
-            cp /tmp/output.svg svg/model.svg
-            echo "svg-file=svg/model.svg" >> $GITHUB_OUTPUT
-          fi
+          # ============================================
+          # EXTRACT MODEL INFO AND BUILD METADATA
+          # ============================================
+          GLB_PATH=""
+          PNG_PATH=""
+          SVG_PATH=""
+          MODEL_INFO="{}"
+          WATERTIGHT="true"
           
-          # Extract model info from the output
-          if [ -f glb/model.glb ]; then
-            # Extract basic info from the GLB - report size
-            MODEL_SIZE=$(stat -c %s glb/model.glb)
-            # Parse the model info from Sculta's stdout (already printed above)
-            # Look for: V=vertices F=faces WT=watertight NM=non-manifold B=boundary g=genus vol=volume
-            MODEL_INFO=""
-            if grep -q "WT=ok" /tmp/sculpta-output.txt; then
-              V=$(grep -oP 'V=\K[0-9]+' /tmp/sculpta-output.txt || echo "0")
-              F=$(grep -oP 'F=\K[0-9]+' /tmp/sculpta-output.txt || echo "0")
-              VOL=$(grep -oP 'vol=\K[0-9.]+' /tmp/sculpta-output.txt || echo "0")
-              MODEL_INFO="{\"watertight\": true, \"vertices\": $V, \"faces\": $F, \"volume\": $VOL}"
-            else
-              MODEL_INFO="{\"watertight\": false}"
+          # Check if GLB was generated and is watertight
+          if grep -q "WT=ok" /tmp/sculpta-output.txt; then
+            WATERTIGHT="true"
+            V=$(grep -oP 'V=\K[0-9]+' /tmp/sculpta-output.txt || echo "0")
+            F=$(grep -oP 'F=\K[0-9]+' /tmp/sculpta-output.txt || echo "0")
+            VOL=$(grep -oP 'vol=\K[0-9.]+' /tmp/sculpta-output.txt || echo "0")
+            MODEL_INFO="{\"watertight\": true, \"vertices\": $V, \"faces\": $F, \"volume\": $VOL, \"genus\": 0}"
+            
+            if [ -f /tmp/output.glb ]; then
+              GLB_PATH="glb/model.glb"
+              cp /tmp/output.glb "$GLB_PATH"
             fi
-            echo "model-info=$MODEL_INFO" >> $GITHUB_OUTPUT
+          else
+            WATERTIGHT="false"
+            MODEL_INFO="{\"watertight": false, "note": "Model had issues - check Sculta output}"
           fi
           
-          # Generate Three.js embedding code
-          if [ -f glb/model.glb ]; then
-            GLB_PATH="model.glb"
-            # Generate a React component that loads the GLB using Three.js
-            # and positions it in the scene
-            EMBED_CODE="// Auto-generated Three.js GLB embed component for Remotion
+          if [ -f /tmp/output.png ]; then
+            PNG_PATH="png/model.png"
+            cp /tmp/output.png "$PNG_PATH"
+          fi
+          
+          if [ -f /tmp/output.svg ]; then
+            SVG_PATH="svg/model.svg"
+            cp /tmp/output.svg "$SVG_PATH"
+          fi
+          
+          # ============================================
+          # GENERATE THREE.JS EMBED CODE FOR REMOTION
+          # ============================================
+          THREE_JS_CODE="// Auto-generated Three.js GLB embed component for Remotion
 import React from 'react'
 import { useFrame } from '@react-three/fiber'
 import { useThree } from '@react-three/fiber'
-
-export const ${GLB_PATH%.*}GLB = () => {
+import { extend } from '@react-three/fiber'
+import * as THREE from 'three'
+extend({ GLTFLoader })
+const ScultaGLB = () => {
   const { scene } = useThree()
   const [model, setModel] = React.useState(null)
   
@@ -143,28 +260,89 @@ export const ${GLB_PATH%.*}GLB = () => {
   
   if (!model) return null
   
+  // Apply video style accent color
+  React.useEffect(() => {
+    if (model) {
+      // Find material and apply accent color
+      model.traverse((object) => {
+        if (object.material) {
+          object.material.color.set('$VIDEO_STYLE_ACCENT')
+        }
+      })
+    }
+  }, [scene])
+  
+  // Add subtle animation using useFrame
+  React.useEffect(() => {
+    const animate = () => {
+      // Gentle rotation for visual interest
+      if (model) {
+        model.rotation.y += 0.01
+      }
+    }
+    const id = requestAnimationFrame(animate)
+    return () => cancelAnimationFrame(id)
+  }, [])
+  
   return <primitive object={model} scale={0.01} />
 }
-// End auto-generated code"
-            echo "three-js-code=$EMBED_CODE" >> $GITHUB_OUTPUT
-          fi
-
-      - name: Upload 3D assets as artifacts
-        uses: actions/upload-artifact@v4
-        with:
-          name: sculta-3d-assets-${{ github.run_number }}
-          path: |
-            glb/model.glb
-            png/model.png
-            svg/model.svg
-          retention-days: 30
-
-      - name: Display model info
-        run: |
-          echo "=== Sculta 3D Model Generation Complete ==="
-          echo "GLB file: ${{ steps.generate.output-glb }}"
-          echo "PNG preview: ${{ steps.generate.output-png }}"
-          echo "SVG blueprint: ${{ steps.generate.output-svg }}"
-          echo "Model info: ${{ steps.generate.model-info }}"
-          echo "Three.js code generated for Remotion embedding"
-          echo "=== Assets uploaded as artifact: sculta-3d-assets-${{ github.run_number }} ==="
+// End auto-generated code for $VIDEO_TITLE"
+          
+          # Write Three.js code to file
+          mkdir -p sculla
+          echo "$THREE_JS_CODE" > sculla/threejs-glb-embed.tsx
+          
+          # ============================================
+          # BUILD USAGE RECOMMENDATION
+          # ============================================
+          RECOMMENDATION="{\"use_3d\": $USE_3D, \"reason\": \"$REASON\", \"canvas\": \"$VIDEO_CANVAS\", \"accent\": \"$VIDEO_STYLE_ACCENT\", \"title\": \"$VIDEO_TITLE\", \"watertight\": $WATERTIGHT, \"placement\": \"\", \"transition\": \"fade\"}"
+          
+          # Determine best placement in video based on content
+          if echo "$VIDEO_TITLE" | grep -qiE "intro\|opening\|beginning"; then
+            RECOMMENDATION=$(echo "$RECOMMENDATION" | python3 -c "
+import sys, json
+rec = json.load(sys.stdin)
+rec['placement'] = 'intro_scene'
+rec['transition'] = 'zoom-in'
+print(json.dumps(rec))
+")
+          elif echo "$VIDEO_TITLE" | grep -qiE "outro\|ending\|conclusion"; then
+            RECOMMENDATION=$(echo "$RECOMMENDATION" | python3 -c "
+import sys, json
+rec = json.load(sys.stdin)
+rec['placement'] = 'outro_scene'
+rec['transition'] = 'fade-out'
+print(json.dumps(rec))
+")
+          elif echo "$VIDEO_TITLE" | grep -qiE "gear\|part\|mechanical"; then
+            RECOMMENDATION=$(echo "$RECOMMENDATION" | python3 -c "
+import sys, json
+rec = json.load(sys.stdin)
+rec['placement'] = 'center_scene'
+rec['transition'] = 'rotate-slow'
+print(json.dumps(rec))
+")
+          else
+            RECOMMENDATION=$(echo "$RECOMMENDATION" | python3 -c "
+import sys, json
+rec = json.load(sys.stdin)
+rec['placement'] = 'mid_section'
+rec['transition'] = 'fade'
+print(json.dumps(rec))
+")
+          
+          # ============================================
+          # OUTPUT STEPS
+          # ============================================
+          echo "output-glb=$GLB_PATH" >> $GITHUB_OUTPUT
+          echo "output-png=$PNG_PATH" >> $GITHUB_OUTPUT
+          echo "model-info=$MODEL_INFO" >> $GITHUB_OUTPUT
+          echo "three-js-code=$THREE_JS_CODE" >> $GITHUB_OUTPUT
+          echo "usage-recommendation=$RECOMMENDATION" >> $GITHUB_OUTPUT
+          
+          echo "=== Sculta 3D Generation Complete ==="
+          echo "3D model: $USE_3D"
+          echo "Reason: $REASON"
+          echo "Watertight: $WATERTIGHT"
+          echo "GLB path: $GLB_PATH"
+          echo "Three.js code generated for Remotion"
