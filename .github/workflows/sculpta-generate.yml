@@ -41,12 +41,12 @@ jobs:
   generate-3d:
     runs-on: ubuntu-latest
     outputs:
-      glb-file: ${{ steps.set-outputs.output-glb }}
-      png-file: ${{ steps.set-outputs.output-png }}
-      svg-file: ${{ steps.set-outputs.output-svg }}
-      model-info: ${{ steps.set-outputs.model-info }}
-      three-js-code: ${{ steps.set-outputs.three-js-code }}
-      usage-recommendation: ${{ steps.set-outputs.usage-recommendation }}
+      glb-file: ${{ steps.generate.outputs.output-glb }}
+      png-file: ${{ steps.generate.outputs.output-png }}
+      svg-file: ${{ steps.generate.outputs.output-svg }}
+      model-info: ${{ steps.generate.outputs.model-info }}
+      three-js-code: ${{ steps.generate.outputs.three-js-code }}
+      usage-recommendation: ${{ steps.generate.outputs.usage-recommendation }}
 
     steps:
       - name: Checkout repository
@@ -86,32 +86,32 @@ jobs:
           REASON="3D model enhances video content"
           
           # Don't use 3D for purely text-based videos
-          if echo "$VIDEO_TITLE" | grep -qi "text\|caption\|script\|voice-only"; then
+          if echo "$VIDEO_TITLE" | grep -qiE "text|caption|script|voice-only"; then
             USE_3D="false"
             REASON="Text-focused video - 3D not needed"
           fi
           
           # Use 3D for mechanical objects, enclosures, parts, technical diagrams
-          if echo "$VIDEO_TITLE" | grep -qiE "gear\|part\|enclosure\|bracket\|component\|mechanical\|engine\|hardware"; then
+          if echo "$VIDEO_TITLE" | grep -qiE "gear|part|enclosure|bracket|component|mechanical|engine|hardware"; then
             USE_3D="true"
             REASON="Mechanical part - Sculta 3D ideal for technical objects"
           fi
           
           # Use 3D for character-based content if within Sculta's scope
-          if echo "$VIDEO_TITLE" | grep -qiE "character\|avatar\|robot\|figure\|person\|entity"; then
+          if echo "$VIDEO_TITLE" | grep -qiE "character|avatar|robot|figure|person|entity"; then
             # Sculta does characters poorly, but can do simple forms
             USE_3D="true"
             REASON="Simple form character - Sculta for basic shapes, supplement with other tools"
           fi
           
           # Don't use 3D for highly organic/artistic content
-          if echo "$VIDEO_TITLE" | grep -qiE "sculpt\|organic\|character\|cloth\|hair\|sculpture"; then
+          if echo "$VIDEO_TITLE" | grep -qiE "sculpt|organic|character|cloth|hair|sculpture"; then
             USE_3D="false"
             REASON="Organic content - belongs in Blender, not Sculta"
           fi
           
           # Always use 3D for technical diagrams, architectural, product demo
-          if echo "$VIDEO_TITLE" | grep -qiE "diagram\|technical\|product\|assembly\|instruction\|tutorial"; then
+          if echo "$VIDEO_TITLE" | grep -qiE "diagram|technical|product|assembly|instruction|tutorial"; then
             USE_3D="true"
             REASON="Technical content - Sculta excels at diagrams and product demos"
           fi
@@ -129,59 +129,32 @@ jobs:
             echo "Auto-generating Sculta script for: $VIDEO_TITLE"
             
             # Extract key nouns/phrases from title for script generation
-            KEY_TERMS=$(echo "$VIDEO_TITLE" | python3 -c "
-import sys, re
-title = sys.argv[1]
-# Simple term extraction
-terms = re.findall(r'[a-zA-Z]+', title.lower())
-# Filter common words
-stop_words = {'the','a','an','for','and','or','but','in','on','at','to','of','is','it','this','that'}
-filtered = [t for t in terms if t not in stop_words and len(t) > 2]
-print(' '.join(filtered[:4]))  # Top 4 terms
-" "$VIDEO_TITLE" 2>/dev/null || echo "technical part")
+            KEY_TERMS=$(python3 -c "import sys,re;title=sys.argv[1];terms=re.findall(r'[a-zA-Z]+',title.lower());stop={'the','a','an','for','and','or','but','in','on','at','to','of','is','it','this','that'};print(' '.join([t for t in terms if t not in stop and len(t)>2][:4]))" "$VIDEO_TITLE" 2>/dev/null || echo "technical part")
             
             # Generate appropriate Sculta-Pipe script based on detected type
-            if echo "$VIDEO_TITLE" | grep -qiE "gear\|part\|mechanical\|hardware"; then
-              SCRIPT='gear = box(20, 10, 5)
-  | bevel(vertical, 2)
-  | cut(cyl(3, 2), at=[(0,0,0), (0,5,0)])
-section(gear, 0.0)'
-            elif echo "$VIDEO_TITLE" | grep -qiE "enclosure\|box\|case\|housing"; then
-              SCRIPT='case = box(12, 8, 4)
-  | bevel(vertical, 1, open_top=true)
-  | shell(1, open_top=false)
-section(case, 0.0)'
-            elif echo "$VIDEO_TITLE" | grep -qiE "pipe\|tube\|conduit"; then
-              SCRIPT='tee = box(10, 8, 6)
-  | cut(cyl(3, 8), at=[(0,0,0), (5,0,0), (-5,0,0)])
-section(tee, 0.0)'
-            elif echo "$VIDEO_TITLE" | grep -qiE "nut\|bolt\|fastener"; then
-              SCRIPT='nut = box(15, 15, 10)
-  | bevel(vertical, 2)
-  | cut(cyl(4, 10), at=[(0,0,0)])
-section(nut, 0.0)'
-            elif echo "$VIDEO_TITLE" | grep -qiE "bracket\|mount\|stand"; then
-              SCRIPT='bracket = box(20, 10, 8)
-  | bevel(vertical, 1.5, open_top=false)
-  | shell(1, open_top=true)
-section(bracket, 0.0)'
+            if echo "$VIDEO_TITLE" | grep -qiE "gear|part|mechanical|hardware"; then
+              SCRIPT=$'gear = box(20, 10, 5)\n  | bevel(vertical, 2)\n  | cut(cyl(3, 2), at=[(0,0,0), (0,5,0)])\nsection(gear, 0.0)'
+            elif echo "$VIDEO_TITLE" | grep -qiE "enclosure|box|case|housing"; then
+              SCRIPT=$'case = box(12, 8, 4)\n  | bevel(vertical, 1, open_top=true)\n  | shell(1, open_top=false)\nsection(case, 0.0)'
+            elif echo "$VIDEO_TITLE" | grep -qiE "pipe|tube|conduit"; then
+              SCRIPT=$'tee = box(10, 8, 6)\n  | cut(cyl(3, 8), at=[(0,0,0), (5,0,0), (-5,0,0)])\nsection(tee, 0.0)'
+            elif echo "$VIDEO_TITLE" | grep -qiE "nut|bolt|fastener"; then
+              SCRIPT=$'nut = box(15, 15, 10)\n  | bevel(vertical, 2)\n  | cut(cyl(4, 10), at=[(0,0,0)])\nsection(nut, 0.0)'
+            elif echo "$VIDEO_TITLE" | grep -qiE "bracket|mount|stand"; then
+              SCRIPT=$'bracket = box(20, 10, 8)\n  | bevel(vertical, 1.5, open_top=false)\n  | shell(1, open_top=true)\nsection(bracket, 0.0)'
             else
               # Default: technical part
-              SCRIPT='part = box(10, 8, 6)
-  | bevel(vertical, 1.5)
-  | shell(1, open_top=true)
-section(part, 0.0)'
+              SCRIPT=$'part = box(10, 8, 6)\n  | bevel(vertical, 1.5)\n  | shell(1, open_top=true)\nsection(part, 0.0)'
             fi
-            echo "SCULPTRA_SCRIPT=$SCRIPT" >> $GITHUB_OUTPUT
           else
             SCRIPT="$SCULPTRA_SCRIPT"
-            echo "SCULPTRA_SCRIPT=$SCRIPT" >> $GITHUB_OUTPUT
           fi
           
           # ============================================
           # RUN SCULTA EVALUATION
           # ============================================
-          SCRIPT="$SCULPTRA_SCRIPT"
+          # Write the resolved script to disk for sculta-3d
+          echo "$SCRIPT" > /tmp/model.sculta
           FORMAT_FLAGS=""
           
           # Determine output formats based on usage
@@ -203,6 +176,7 @@ section(part, 0.0)'
           GLB_PATH=""
           PNG_PATH=""
           SVG_PATH=""
+          mkdir -p glb png svg sculla
           MODEL_INFO="{}"
           WATERTIGHT="true"
           
@@ -220,7 +194,7 @@ section(part, 0.0)'
             fi
           else
             WATERTIGHT="false"
-            MODEL_INFO="{\"watertight": false, "note": "Model had issues - check Sculta output}"
+            MODEL_INFO="{\"watertight\": false, \"note\": \"Model had issues - check Sculta output\"}"
           fi
           
           if [ -f /tmp/output.png ]; then
@@ -236,57 +210,59 @@ section(part, 0.0)'
           # ============================================
           # GENERATE THREE.JS EMBED CODE FOR REMOTION
           # ============================================
-          THREE_JS_CODE="// Auto-generated Three.js GLB embed component for Remotion
-import React from 'react'
-import { useFrame } from '@react-three/fiber'
-import { useThree } from '@react-three/fiber'
-import { extend } from '@react-three/fiber'
-import * as THREE from 'three'
-extend({ GLTFLoader })
-const ScultaGLB = () => {
-  const { scene } = useThree()
-  const [model, setModel] = React.useState(null)
-  
-  React.useEffect(() => {
-    const loader = new THREE.GLTFLoader()
-    loader.load('$GLB_PATH', (gltf) => {
-      setModel(gltf.scene)
-      scene.add(gltf.scene)
-    })
-    return () => {
-      if (model) scene.remove(model)
-    }
-  }, [scene])
-  
-  if (!model) return null
-  
-  // Apply video style accent color
-  React.useEffect(() => {
-    if (model) {
-      // Find material and apply accent color
-      model.traverse((object) => {
-        if (object.material) {
-          object.material.color.set('$VIDEO_STYLE_ACCENT')
-        }
-      })
-    }
-  }, [scene])
-  
-  // Add subtle animation using useFrame
-  React.useEffect(() => {
-    const animate = () => {
-      // Gentle rotation for visual interest
-      if (model) {
-        model.rotation.y += 0.01
-      }
-    }
-    const id = requestAnimationFrame(animate)
-    return () => cancelAnimationFrame(id)
-  }, [])
-  
-  return <primitive object={model} scale={0.01} />
-}
-// End auto-generated code for $VIDEO_TITLE"
+          THREE_JS_CODE=$(cat <<EOF
+          // Auto-generated Three.js GLB embed component for Remotion
+          import React from 'react'
+          import { useFrame } from '@react-three/fiber'
+          import { useThree } from '@react-three/fiber'
+          import { extend } from '@react-three/fiber'
+          import * as THREE from 'three'
+          extend({ GLTFLoader })
+          const ScultaGLB = () => {
+            const { scene } = useThree()
+            const [model, setModel] = React.useState(null)
+            
+            React.useEffect(() => {
+              const loader = new THREE.GLTFLoader()
+              loader.load('$GLB_PATH', (gltf) => {
+                setModel(gltf.scene)
+                scene.add(gltf.scene)
+              })
+              return () => {
+                if (model) scene.remove(model)
+              }
+            }, [scene])
+            
+            if (!model) return null
+            
+            // Apply video style accent color
+            React.useEffect(() => {
+              if (model) {
+                // Find material and apply accent color
+                model.traverse((object) => {
+                  if (object.material) {
+                    object.material.color.set('$VIDEO_STYLE_ACCENT')
+                  }
+                })
+              }
+            }, [scene])
+            
+            // Add subtle animation for visual interest
+            React.useEffect(() => {
+              const animate = () => {
+                if (model) {
+                  model.rotation.y += 0.01
+                }
+              }
+              const id = requestAnimationFrame(animate)
+              return () => cancelAnimationFrame(id)
+            }, [])
+            
+            return <primitive object={model} scale={0.01} />
+          }
+          // End auto-generated code for $VIDEO_TITLE
+          EOF
+          )
           
           # Write Three.js code to file
           mkdir -p sculla
@@ -298,46 +274,28 @@ const ScultaGLB = () => {
           RECOMMENDATION="{\"use_3d\": $USE_3D, \"reason\": \"$REASON\", \"canvas\": \"$VIDEO_CANVAS\", \"accent\": \"$VIDEO_STYLE_ACCENT\", \"title\": \"$VIDEO_TITLE\", \"watertight\": $WATERTIGHT, \"placement\": \"\", \"transition\": \"fade\"}"
           
           # Determine best placement in video based on content
-          if echo "$VIDEO_TITLE" | grep -qiE "intro\|opening\|beginning"; then
-            RECOMMENDATION=$(echo "$RECOMMENDATION" | python3 -c "
-import sys, json
-rec = json.load(sys.stdin)
-rec['placement'] = 'intro_scene'
-rec['transition'] = 'zoom-in'
-print(json.dumps(rec))
-")
-          elif echo "$VIDEO_TITLE" | grep -qiE "outro\|ending\|conclusion"; then
-            RECOMMENDATION=$(echo "$RECOMMENDATION" | python3 -c "
-import sys, json
-rec = json.load(sys.stdin)
-rec['placement'] = 'outro_scene'
-rec['transition'] = 'fade-out'
-print(json.dumps(rec))
-")
-          elif echo "$VIDEO_TITLE" | grep -qiE "gear\|part\|mechanical"; then
-            RECOMMENDATION=$(echo "$RECOMMENDATION" | python3 -c "
-import sys, json
-rec = json.load(sys.stdin)
-rec['placement'] = 'center_scene'
-rec['transition'] = 'rotate-slow'
-print(json.dumps(rec))
-")
+          if echo "$VIDEO_TITLE" | grep -qiE "intro|opening|beginning"; then
+            RECOMMENDATION=$(echo "$RECOMMENDATION" | python3 -c "import sys,json;rec=json.load(sys.stdin);rec['placement']='intro_scene';rec['transition']='zoom-in';print(json.dumps(rec))")
+          elif echo "$VIDEO_TITLE" | grep -qiE "outro|ending|conclusion"; then
+            RECOMMENDATION=$(echo "$RECOMMENDATION" | python3 -c "import sys,json;rec=json.load(sys.stdin);rec['placement']='outro_scene';rec['transition']='fade-out';print(json.dumps(rec))")
+          elif echo "$VIDEO_TITLE" | grep -qiE "gear|part|mechanical"; then
+            RECOMMENDATION=$(echo "$RECOMMENDATION" | python3 -c "import sys,json;rec=json.load(sys.stdin);rec['placement']='center_scene';rec['transition']='rotate-slow';print(json.dumps(rec))")
           else
-            RECOMMENDATION=$(echo "$RECOMMENDATION" | python3 -c "
-import sys, json
-rec = json.load(sys.stdin)
-rec['placement'] = 'mid_section'
-rec['transition'] = 'fade'
-print(json.dumps(rec))
-")
+            RECOMMENDATION=$(echo "$RECOMMENDATION" | python3 -c "import sys,json;rec=json.load(sys.stdin);rec['placement']='mid_section';rec['transition']='fade';print(json.dumps(rec))")
+          fi
           
           # ============================================
           # OUTPUT STEPS
           # ============================================
           echo "output-glb=$GLB_PATH" >> $GITHUB_OUTPUT
           echo "output-png=$PNG_PATH" >> $GITHUB_OUTPUT
+          echo "output-svg=$SVG_PATH" >> $GITHUB_OUTPUT
           echo "model-info=$MODEL_INFO" >> $GITHUB_OUTPUT
-          echo "three-js-code=$THREE_JS_CODE" >> $GITHUB_OUTPUT
+          {
+            echo 'three-js-code<<EOF'
+            echo "$THREE_JS_CODE"
+            echo 'EOF'
+          } >> "$GITHUB_OUTPUT"
           echo "usage-recommendation=$RECOMMENDATION" >> $GITHUB_OUTPUT
           
           echo "=== Sculta 3D Generation Complete ==="

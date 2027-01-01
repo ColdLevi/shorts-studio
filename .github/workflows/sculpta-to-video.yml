@@ -65,7 +65,7 @@ jobs:
           fi
           
           # Mechanical/technical content - ideal for Sculta
-          if [ "$USE_3D" = "false" ] && echo "$VIDEO_TITLE" | grep -qiE "gear\|part\|mechanical\|hardware\|engine\|component\|bracket\|mount"; then
+          if [ "$USE_3D" = "false" ] && echo "$VIDEO_TITLE" | grep -qiE "gear|part|mechanical|hardware|engine|component|bracket|mount"; then
             USE_3D="true"
             REASON="Mechanical part - Sculta 3D ideal for technical objects"
             PLACEMENT="center_scene"
@@ -73,7 +73,7 @@ jobs:
           fi
           
           # Technical diagrams and product demos
-          if [ "$USE_3D" = "false" ] && echo "$VIDEO_TITLE" | grep -qiE "diagram\|technical\|product\|assembly\|instruction\|tutorial\|how-to"; then
+          if [ "$USE_3D" = "false" ] && echo "$VIDEO_TITLE" | grep -qiE "diagram|technical|product|assembly|instruction|tutorial|how-to"; then
             USE_3D="true"
             REASON="Technical content - Sculta excels at diagrams and product demos"
             PLACEMENT="mid_section"
@@ -81,15 +81,15 @@ jobs:
           fi
           
           # Enclosures and cases
-          if [ "$USE_3D" = "false" ] && echo "$VIDEO_TITLE" | grep -qiE "enclosure\|box\|case\|housing\|cover\|shell"; then
+          if [ "$USE_3D" = "false" ] && echo "$VIDEO_TITLE" | grep -qiE "enclosure|box|case|housing|cover|shell"; then
             USE_3D="true"
             REASON="3D enclosure - Sculta generates precise technical shapes"
             PLACEMENT="center_scene"
-            TRANSISION="fade"
+            TRANSITION="fade"
           fi
           
           # Product showcases
-          if [ "$USE_3D" = "false" ] && echo "$VIDEO_TITLE" | grep -qiE "product\|showcase\|demo\|review\|unboxing"; then
+          if [ "$USE_3D" = "false" ] && echo "$VIDEO_TITLE" | grep -qiE "product|showcase|demo|review|unboxing"; then
             USE_3D="true"
             REASON="Product showcase - 3D GLB enhances visual appeal"
             PLACEMENT="center_scene"
@@ -97,7 +97,7 @@ jobs:
           fi
           
           # Organic content - NOT suitable for Sculta
-          if echo "$VIDEO_TITLE" | grep -qiE "sculpt\|organic\|character\|cloth\|hair\|animation\|figure\|person"; then
+          if echo "$VIDEO_TITLE" | grep -qiE "sculpt|organic|character|cloth|hair|animation|figure|person"; then
             USE_3D="false"
             REASON="Organic/character content - belongs in Blender/animation pipeline"
             PLACEMENT="n/a"
@@ -105,7 +105,7 @@ jobs:
           fi
           
           # Canvas aspect ratio optimization
-          CASE "$VIDEO_CANVAS" in
+          case "$VIDEO_CANVAS" in
             9:16) REASON="$REASON (optimized for vertical 9:16 format)" ;;
             16:9) REASON="$REASON (optimized for horizontal 16:9 format)" ;;
             1:1) REASON="$REASON (optimized for square format)" ;;
@@ -116,6 +116,8 @@ jobs:
           echo "reason=$REASON" >> $GITHUB_OUTPUT
           echo "placement=$PLACEMENT" >> $GITHUB_OUTPUT
           echo "transition=$TRANSITION" >> $GITHUB_OUTPUT
+          echo "accent=${VIDEO_ACCENT:-#FFD43B}" >> $GITHUB_OUTPUT
+          echo "canvas=${VIDEO_CANVAS:-9:16}" >> $GITHUB_OUTPUT
           
           echo "=== 3D Decision Complete ==="
           echo "Use 3D: $USE_3D"
@@ -142,45 +144,28 @@ jobs:
           TITLE="${{ steps.decision.outputs.title || 'technical part' }}"
           
           # Generate appropriate Sculta script based on detected type
-          SCRIPT=""
-          
-          if echo "$TITLE" | grep -qiE "gear\|part\|mechanical\|hardware"; then
-            SCRIPT='gear = box(20, 10, 5)
-  | bevel(vertical, 2)
-  | cut(cyl(3, 2), at=[(0,0,0), (0,5,0)])
-section(gear, 0.0)'
-          elif echo "$TITLE" | grep -qiE "enclosure\|box\|case\|housing\|cover"; then
-            SCRIPT='case = box(12, 8, 4)
-  | bevel(vertical, 1, open_top=true)
-  | shell(1, open_top=false)
-section(case, 0.0)'
-          elif echo "$TITLE" | grep -qiE "pipe\|tube\|conduit"; then
-            SCRIPT='tee = box(10, 8, 6)
-  | cut(cyl(3, 8), at=[(0,0,0), (5,0,0), (-5,0,0)])
-section(tee, 0.0)'
-          elif echo "$TITLE" | grep -qiE "nut\|bolt\|fastener"; then
-            SCRIPT='nut = box(15, 15, 10)
-  | bevel(vertical, 2)
-  | cut(cyl(4, 10), at=[(0,0,0])'
-          elif echo "$TITLE" | grep -qiE "bracket\|mount\|stand"; then
-            SCRIPT='bracket = box(20, 10, 8)
-  | bevel(vertical, 1.5, open_top=false)
-  | shell(1, open_top=true)
-section(bracket, 0.0)'
-          elif echo "$TITLE" | grep -qiE "product\|showcase"; then
-            SCRIPT='product = box(15, 10, 6)
-  | bevel(vertical, 1)
-  | shell(0.5, open_top=true)
-section(product, 0.0)'
+          if echo "$TITLE" | grep -qiE "gear|part|mechanical|hardware"; then
+            SCRIPT=$'gear = box(20, 10, 5)\n  | bevel(vertical, 2)\n  | cut(cyl(3, 2), at=[(0,0,0), (0,5,0)])\nsection(gear, 0.0)'
+          elif echo "$TITLE" | grep -qiE "enclosure|box|case|housing|cover"; then
+            SCRIPT=$'case = box(12, 8, 4)\n  | bevel(vertical, 1, open_top=true)\n  | shell(1, open_top=false)\nsection(case, 0.0)'
+          elif echo "$TITLE" | grep -qiE "pipe|tube|conduit"; then
+            SCRIPT=$'tee = box(10, 8, 6)\n  | cut(cyl(3, 8), at=[(0,0,0), (5,0,0), (-5,0,0)])\nsection(tee, 0.0)'
+          elif echo "$TITLE" | grep -qiE "nut|bolt|fastener"; then
+            SCRIPT=$'nut = box(15, 15, 10)\n  | bevel(vertical, 2)\n  | cut(cyl(4, 10), at=[(0,0,0)])\nsection(nut, 0.0)'
+          elif echo "$TITLE" | grep -qiE "bracket|mount|stand"; then
+            SCRIPT=$'bracket = box(20, 10, 8)\n  | bevel(vertical, 1.5, open_top=false)\n  | shell(1, open_top=true)\nsection(bracket, 0.0)'
+          elif echo "$TITLE" | grep -qiE "product|showcase"; then
+            SCRIPT=$'product = box(15, 10, 6)\n  | bevel(vertical, 1)\n  | shell(0.5, open_top=true)\nsection(product, 0.0)'
           else
             # Default: technical part
-            SCRIPT='part = box(10, 8, 6)
-  | bevel(vertical, 1.5)
-  | shell(1, open_top=true)
-section(part, 0.0)'
+            SCRIPT=$'part = box(10, 8, 6)\n  | bevel(vertical, 1.5)\n  | shell(1, open_top=true)\nsection(part, 0.0)'
           fi
           
-          echo "generated-script=$SCRIPT" >> $GITHUB_OUTPUT
+          {
+            echo 'generated-script<<EOF'
+            echo "$SCRIPT"
+            echo 'EOF'
+          } >> "$GITHUB_OUTPUT"
           
           # ============================================
           # RUN SCLUTA EVALUATION
@@ -233,7 +218,7 @@ section(part, 0.0)'
           # ============================================
           # COPY ASSETS TO WORKSPACE
           # ============================================
-          mkdir -p sculla-output
+          mkdir -p sculla
           
           if [ "${{ steps.decision.outputs.use-3d }}" = "true" ] && [ -f /tmp/output.glb ]; then
             cp /tmp/output.glb sculla/output.glb
@@ -254,56 +239,59 @@ section(part, 0.0)'
           ACCENT="${{ steps.decision.outputs.accent || '#FFD43B' }}"
           
           # Generate Three.js GLB embed component
-          THREE_JS_CODE="// Auto-generated Three.js GLB embed component for Remotion
-import React from 'react'
-import { useFrame } from '@react-three/fiber'
-import { useThree } from '@react-three/fiber'
-import { extend } from '@react-three/fiber'
-import * as THREE from 'three'
-extend({ GLTFLoader })
-const ScultaGLB = () => {
-  const { scene } = useThree()
-  const [model, setModel] = React.useState(null)
-  
-  React.useEffect(() => {
-    const loader = new THREE.GLTFLoader()
-    loader.load('sculla/output.glb', (gltf) => {
-      setModel(gltf.scene)
-      scene.add(gltf.scene)
-    })
-    return () => {
-      if (model) scene.remove(model)
-    }
-  }, [scene])
-  
-  if (!model) return null
-  
-  // Apply video accent color to materials
-  React.useEffect(() => {
-    if (model) {
-      model.traverse((object) => {
-        if (object.material) {
-          object.material.color.set('$ACCENT')
-        }
-      })
-    }
-  }, [scene])
-  
-  // Gentle rotation animation
-  React.useEffect(() => {
-    const animate = () => {
-      if (model) {
-        model.rotation.y += 0.01
-      }
-    }
-    const id = requestAnimationFrame(animate)
-    return () => cancelAnimationFrame(id)
-  }, [])
-  
-  return <primitive object={model} scale={0.01} />
-}
-// End auto-generated code for placement: ${{{ steps.decision.outputs.placement }}}"
-          
+          THREE_JS_CODE=$(cat <<EOF
+          // Auto-generated Three.js GLB embed component for Remotion
+          import React from 'react'
+          import { useFrame } from '@react-three/fiber'
+          import { useThree } from '@react-three/fiber'
+          import { extend } from '@react-three/fiber'
+          import * as THREE from 'three'
+          extend({ GLTFLoader })
+          const ScultaGLB = () => {
+            const { scene } = useThree()
+            const [model, setModel] = React.useState(null)
+            
+            React.useEffect(() => {
+              const loader = new THREE.GLTFLoader()
+              loader.load('sculla/output.glb', (gltf) => {
+                setModel(gltf.scene)
+                scene.add(gltf.scene)
+              })
+              return () => {
+                if (model) scene.remove(model)
+              }
+            }, [scene])
+            
+            if (!model) return null
+            
+            // Apply video accent color to materials
+            React.useEffect(() => {
+              if (model) {
+                model.traverse((object) => {
+                  if (object.material) {
+                    object.material.color.set('$ACCENT')
+                  }
+                })
+              }
+            }, [scene])
+            
+            // Gentle rotation animation
+            React.useEffect(() => {
+              const animate = () => {
+                if (model) {
+                  model.rotation.y += 0.01
+                }
+              }
+              const id = requestAnimationFrame(animate)
+              return () => cancelAnimationFrame(id)
+            }, [])
+            
+            return <primitive object={model} scale={0.01} />
+          }
+          // End auto-generated code for placement: ${{ steps.decision.outputs.placement }}
+          EOF
+          )
+                    
           echo "$THREE_JS_CODE" > sculla/threejs-glb-embed.tsx
           
           # ============================================
@@ -333,7 +321,7 @@ const ScultaGLB = () => {
           esac
           
           # Build comprehensive usage recommendation
-          USAGE_REC="{\"use_3d\": ${{ steps.decision.outputs.use-3d }}, \"reason\": \"${{ steps.decision.outputs.reason }}\", \"placement\": \"$FINAL_PLACEMENT\", \"transition\": \"$FINAL_TRANSITION\", \"canvas\": \"${{ steps.decision.outputs.canvas }}\", \"accent\": \"$ACCENT\", \"vertices\": $VERTICES, \"faces\": $FACES, \"volume\": $VOLUME, \"watertight\": ${WATERTIGHT:-false}}"
+          USAGE_REC="{\"use_3d\": ${{ steps.decision.outputs.use-3d }}, \"reason\": \"${{ steps.decision.outputs.reason }}\", \"placement\": \"$FINAL_PLACEMENT\", \"transition\": \"$FINAL_TRANSITION\", \"canvas\": \"${{ steps.decision.outputs.canvas }}\", \"accent\": \"$ACCENT\", \"vertices\": $VERTICES, \"faces\": $FACES, \"volume\": $VOLUME, \"watertight\": \"$WATERTIGHT\"}"
           
           echo "usage-rec=$USAGE_REC" >> $GITHUB_OUTPUT
           
@@ -344,7 +332,11 @@ const ScultaGLB = () => {
           echo "png-path=sculla/output.png" >> $GITHUB_OUTPUT
           echo "svg-path=sculla/output.svg" >> $GITHUB_OUTPUT
           echo "model-meta=$MODEL_INFO" >> $GITHUB_OUTPUT
-          echo "three-js-code=$THREE_JS_CODE" >> $GITHUB_OUTPUT
+          {
+            echo 'three-js-code<<EOF'
+            echo "$THREE_JS_CODE"
+            echo 'EOF'
+          } >> "$GITHUB_OUTPUT"
           echo "placement-rec=$FINAL_PLACEMENT -> $FINAL_TRANSITION" >> $GITHUB_OUTPUT
       
       # ============================================
@@ -390,7 +382,7 @@ const ScultaGLB = () => {
         run: |
           echo "=== Sculta 3D Pipeline Complete ==="
           echo "3D model ready for video integration"
-          echo "Placement: ${{ steps.generation.outputs.placement-transition }}"
+          echo "Placement: ${{ steps.generation.outputs.placement-rec }}"
           echo "GLB: ${{ steps.generation.outputs.glb-path }}"
           echo "Ready for Remotion composition with Three.js"
           echo "=========================================="
