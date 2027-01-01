@@ -1,0 +1,912 @@
+{
+ "schema": "shorts-studio/timeline@1",
+ "id": "why-simple-counters-break-rate-limit-myclq5xm",
+ "rev": 1,
+ "title": "Why Simple Counters Break Rate Limiters",
+ "duration": 37.59,
+ "canvas": {
+  "width": 1920,
+  "height": 1080,
+  "fps": 30
+ },
+ "style": {
+  "caption": {
+   "preset": "none",
+   "font": "Montserrat"
+  },
+  "transition": {
+   "type": "slide-left",
+   "duration": 0.4
+  },
+  "motion": "static",
+  "recipe": "motion-explainer",
+  "transitions": [
+   "slide-left",
+   "zoom-in",
+   "page-turn",
+   "wipe",
+   "zoom-out",
+   "slide-right"
+  ],
+  "backdrop": "grid",
+  "vignette": false,
+  "font": "Montserrat",
+  "gfx": {
+   "grain": 0.05,
+   "vignette": 0.25
+  },
+  "preset": "motion-explainer",
+  "accent": "#2EE6C5"
+ },
+ "tracks": {
+  "visuals": [
+   {
+    "id": "v1",
+    "start": 0.0,
+    "end": 4.433,
+    "narration": "A fixed window counter rate limiter tracks incoming requests per minute.",
+    "kind": "graphic",
+    "graphic": {
+     "sub": "Rate limiter mechanics",
+     "text": "Fixed Window Counters",
+     "type": "title"
+    },
+    "gen": {
+     "tool": "graphic"
+    }
+   },
+   {
+    "id": "v2",
+    "start": 4.433,
+    "end": 9.026,
+    "narration": "Junior devs trust this simple counter to stop API abuse easily.",
+    "kind": "graphic",
+    "graphic": {
+     "sub": "",
+     "text": "Junior devs trust this simple counter",
+     "type": "title"
+    },
+    "gen": {
+     "tool": "graphic"
+    }
+   },
+   {
+    "id": "v3",
+    "start": 9.026,
+    "end": 13.581,
+    "narration": "Bursty traffic at window boundaries breaks this system completely.",
+    "kind": "graphic",
+    "graphic": {
+     "sub": "",
+     "text": "Bursty traffic at window boundaries brea",
+     "type": "title"
+    },
+    "gen": {
+     "tool": "graphic"
+    }
+   },
+   {
+    "id": "v4",
+    "start": 13.581,
+    "end": 18.257,
+    "narration": "Users flood your API at minute end without triggering any block.",
+    "kind": "graphic",
+    "graphic": {
+     "sub": "",
+     "text": "Users flood your API at minute",
+     "type": "title"
+    },
+    "gen": {
+     "tool": "graphic"
+    }
+   },
+   {
+    "id": "v5",
+    "start": 18.257,
+    "end": 22.737,
+    "narration": "Tracking requests per clock minute creates dangerous boundary spikes.",
+    "kind": "image",
+    "src": "assets/img_05.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "Macro shot of a quartz clock gear turning inside an illuminated dark mechanical watch face, no text, no letters, no numbers, no writing, no logos"
+    },
+    "w": 1360,
+    "h": 768,
+    "hash": "f56d098a2780",
+    "cam": {
+     "move": "hold",
+     "amp": 0.68,
+     "dir": -1,
+     "wobble": 0
+    }
+   },
+   {
+    "id": "v6",
+    "start": 22.737,
+    "end": 27.649,
+    "narration": "A token bucket uses a fixed capacity where tokens refill steadily.",
+    "kind": "image",
+    "src": "assets/img_06.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "Dark documentary photo of a steel storage bucket holding glowing digital tokens on a concrete floor, no text, no letters, no numbers, no writing, no logos"
+    },
+    "w": 1360,
+    "h": 768,
+    "hash": "e58aa2077324",
+    "cam": {
+     "move": "pull-out",
+     "amp": 0.68,
+     "dir": 1
+    },
+    "transition": {
+     "type": "settle",
+     "duration": 0.5
+    }
+   },
+   {
+    "id": "v7",
+    "start": 27.649,
+    "end": 31.416,
+    "narration": "Incoming requests spend tokens from the bucket on every call.",
+    "kind": "graphic",
+    "graphic": {
+     "sub": "",
+     "text": "Incoming requests spend tokens from the",
+     "type": "title"
+    },
+    "gen": {
+     "tool": "graphic"
+    }
+   },
+   {
+    "id": "v8",
+    "start": 31.416,
+    "end": 36.792,
+    "narration": "Any excess traffic triggers an immediate 429 error response.",
+    "kind": "image",
+    "src": "assets/img_08.jpg",
+    "gen": {
+     "tool": "stock",
+     "prompt": "Cinematic shot of a bright red error notification banner displayed across a dark monitor screen"
+    },
+    "w": 1360,
+    "h": 768,
+    "hash": "bb3dfd9e7930",
+    "cam": {
+     "move": "drift",
+     "amp": 0.68,
+     "dir": -1
+    }
+   }
+  ],
+  "captions": {
+   "enabled": true,
+   "words": [
+    {
+     "word": "A",
+     "start": 0.1,
+     "end": 0.15
+    },
+    {
+     "word": "fixed",
+     "start": 0.15,
+     "end": 0.525
+    },
+    {
+     "word": "window",
+     "start": 0.537,
+     "end": 0.875
+    },
+    {
+     "word": "counter",
+     "start": 0.875,
+     "end": 1.262
+    },
+    {
+     "word": "rate",
+     "start": 1.275,
+     "end": 1.538
+    },
+    {
+     "word": "limiter",
+     "start": 1.538,
+     "end": 1.962
+    },
+    {
+     "word": "tracks",
+     "start": 1.975,
+     "end": 2.525
+    },
+    {
+     "word": "incoming",
+     "start": 2.65,
+     "end": 3.15
+    },
+    {
+     "word": "requests",
+     "start": 3.163,
+     "end": 3.65
+    },
+    {
+     "word": "per",
+     "start": 3.65,
+     "end": 3.812
+    },
+    {
+     "word": "minute.",
+     "start": 3.825,
+     "end": 4.213
+    },
+    {
+     "word": "Junior",
+     "start": 4.493,
+     "end": 4.831
+    },
+    {
+     "word": "devs",
+     "start": 4.831,
+     "end": 5.131
+    },
+    {
+     "word": "trust",
+     "start": 5.131,
+     "end": 5.594
+    },
+    {
+     "word": "this",
+     "start": 5.606,
+     "end": 5.781
+    },
+    {
+     "word": "simple",
+     "start": 5.793,
+     "end": 6.256
+    },
+    {
+     "word": "counter",
+     "start": 6.256,
+     "end": 6.631
+    },
+    {
+     "word": "to",
+     "start": 6.644,
+     "end": 6.706
+    },
+    {
+     "word": "stop",
+     "start": 6.719,
+     "end": 7.069
+    },
+    {
+     "word": "API",
+     "start": 7.243,
+     "end": 7.856
+    },
+    {
+     "word": "abuse",
+     "start": 7.868,
+     "end": 8.319
+    },
+    {
+     "word": "easily.",
+     "start": 8.319,
+     "end": 8.806,
+     "em": true
+    },
+    {
+     "word": "Bursty",
+     "start": 9.086,
+     "end": 9.361
+    },
+    {
+     "word": "traffic",
+     "start": 9.373,
+     "end": 9.849
+    },
+    {
+     "word": "at",
+     "start": 9.849,
+     "end": 9.961
+    },
+    {
+     "word": "window",
+     "start": 9.961,
+     "end": 10.311
+    },
+    {
+     "word": "boundaries",
+     "start": 10.311,
+     "end": 10.911
+    },
+    {
+     "word": "breaks",
+     "start": 10.974,
+     "end": 11.449
+    },
+    {
+     "word": "this",
+     "start": 11.574,
+     "end": 11.786
+    },
+    {
+     "word": "system",
+     "start": 11.786,
+     "end": 12.498
+    },
+    {
+     "word": "completely.",
+     "start": 12.611,
+     "end": 13.361
+    },
+    {
+     "word": "Users",
+     "start": 13.641,
+     "end": 14.003
+    },
+    {
+     "word": "flood",
+     "start": 14.016,
+     "end": 14.278
+    },
+    {
+     "word": "your",
+     "start": 14.278,
+     "end": 14.454
+    },
+    {
+     "word": "API",
+     "start": 14.528,
+     "end": 15.204
+    },
+    {
+     "word": "at",
+     "start": 15.216,
+     "end": 15.341
+    },
+    {
+     "word": "minute",
+     "start": 15.341,
+     "end": 15.766
+    },
+    {
+     "word": "end",
+     "start": 15.854,
+     "end": 16.191
+    },
+    {
+     "word": "without",
+     "start": 16.311,
+     "end": 16.712
+    },
+    {
+     "word": "triggering",
+     "start": 16.712,
+     "end": 17.249
+    },
+    {
+     "word": "any",
+     "start": 17.374,
+     "end": 17.537
+    },
+    {
+     "word": "block.",
+     "start": 17.537,
+     "end": 18.037
+    },
+    {
+     "word": "Tracking",
+     "start": 18.317,
+     "end": 18.705
+    },
+    {
+     "word": "requests",
+     "start": 18.705,
+     "end": 19.317
+    },
+    {
+     "word": "per",
+     "start": 19.33,
+     "end": 19.53
+    },
+    {
+     "word": "clock",
+     "start": 19.543,
+     "end": 19.892
+    },
+    {
+     "word": "minute",
+     "start": 19.892,
+     "end": 20.192
+    },
+    {
+     "word": "creates",
+     "start": 20.192,
+     "end": 20.817
+    },
+    {
+     "word": "dangerous",
+     "start": 20.968,
+     "end": 21.455
+    },
+    {
+     "word": "boundary",
+     "start": 21.468,
+     "end": 21.88
+    },
+    {
+     "word": "spikes.",
+     "start": 21.88,
+     "end": 22.517
+    },
+    {
+     "word": "A",
+     "start": 22.797,
+     "end": 22.847
+    },
+    {
+     "word": "token",
+     "start": 22.859,
+     "end": 23.21
+    },
+    {
+     "word": "bucket",
+     "start": 23.222,
+     "end": 23.634
+    },
+    {
+     "word": "uses",
+     "start": 23.634,
+     "end": 23.972
+    },
+    {
+     "word": "a",
+     "start": 23.985,
+     "end": 24.035
+    },
+    {
+     "word": "fixed",
+     "start": 24.035,
+     "end": 24.397
+    },
+    {
+     "word": "capacity",
+     "start": 24.41,
+     "end": 25.147
+    },
+    {
+     "word": "where",
+     "start": 25.267,
+     "end": 25.392
+    },
+    {
+     "word": "tokens",
+     "start": 25.392,
+     "end": 25.979
+    },
+    {
+     "word": "refill",
+     "start": 25.992,
+     "end": 26.717
+    },
+    {
+     "word": "steadily.",
+     "start": 26.804,
+     "end": 27.429
+    },
+    {
+     "word": "Incoming",
+     "start": 27.709,
+     "end": 28.146
+    },
+    {
+     "word": "requests",
+     "start": 28.159,
+     "end": 28.696
+    },
+    {
+     "word": "spend",
+     "start": 28.709,
+     "end": 29.009
+    },
+    {
+     "word": "tokens",
+     "start": 29.009,
+     "end": 29.433
+    },
+    {
+     "word": "from",
+     "start": 29.433,
+     "end": 29.546
+    },
+    {
+     "word": "the",
+     "start": 29.546,
+     "end": 29.621
+    },
+    {
+     "word": "bucket",
+     "start": 29.634,
+     "end": 30.046
+    },
+    {
+     "word": "on",
+     "start": 30.159,
+     "end": 30.421
+    },
+    {
+     "word": "every",
+     "start": 30.571,
+     "end": 30.796
+    },
+    {
+     "word": "call.",
+     "start": 30.808,
+     "end": 31.196
+    },
+    {
+     "word": "Any",
+     "start": 31.476,
+     "end": 31.714
+    },
+    {
+     "word": "excess",
+     "start": 31.714,
+     "end": 32.214
+    },
+    {
+     "word": "traffic",
+     "start": 32.226,
+     "end": 32.639
+    },
+    {
+     "word": "triggers",
+     "start": 32.639,
+     "end": 33.252
+    },
+    {
+     "word": "an",
+     "start": 33.402,
+     "end": 33.489
+    },
+    {
+     "word": "immediate",
+     "start": 33.489,
+     "end": 34.076
+    },
+    {
+     "word": "429",
+     "start": 34.076,
+     "end": 35.314,
+     "em": true
+    },
+    {
+     "word": "error",
+     "start": 35.476,
+     "end": 35.652
+    },
+    {
+     "word": "response.",
+     "start": 35.664,
+     "end": 36.377
+    }
+   ]
+  },
+  "voice": [
+   {
+    "id": "vo",
+    "src": "assets/voice.mp3",
+    "start": 0,
+    "volume": 1,
+    "gen": {
+     "tool": "edge-tts",
+     "voice": "en-US-AndrewMultilingualNeural",
+     "rate": "+0%",
+     "text": "A fixed window counter rate limiter tracks incoming requests per minute. Junior devs trust this simple counter to stop API abuse easily. Bursty traffic at window boundaries breaks this system completely. Users flood your API at minute end without triggering any block. Tracking requests per clock minute creates dangerous boundary spikes. A token bucket uses a fixed capacity where tokens refill steadily. Incoming requests spend tokens from the bucket on every call. Any excess traffic triggers an immediate 429 error response."
+    }
+   }
+  ],
+  "music": [
+   {
+    "id": "m1",
+    "src": "library/music/clips/lofi-warm.mp3",
+    "start": 0,
+    "volume": 0.22,
+    "loop": true,
+    "fade_in": 0.5,
+    "fade_out": 1.0,
+    "duck": true,
+    "gen": {
+     "tool": "library",
+     "name": "lofi-warm"
+    }
+   }
+  ],
+  "sfx": [],
+  "overlays": [],
+  "layers": [
+   {
+    "id": "ly1",
+    "kind": "kinetic",
+    "anchor": "v1",
+    "delay": 0.1,
+    "start": 0.1,
+    "end": 4.38,
+    "text": "incoming",
+    "y": 0.14,
+    "keyframes": [
+     {
+      "t": 0,
+      "values": {
+       "opacity": 0,
+       "scale": 0.92
+      },
+      "ease": "out-quint"
+     },
+     {
+      "t": 0.44,
+      "values": {
+       "opacity": 1,
+       "scale": 1
+      },
+      "ease": "linear"
+     },
+     {
+      "t": 4.01,
+      "values": {
+       "opacity": 1,
+       "scale": 1
+      },
+      "ease": "in-cubic"
+     },
+     {
+      "t": 4.28,
+      "values": {
+       "opacity": 0,
+       "scale": 0.97
+      }
+     }
+    ]
+   },
+   {
+    "id": "ly2",
+    "kind": "color-wash",
+    "anchor": "v1",
+    "delay": 0.0,
+    "start": 0.0,
+    "end": 4.38,
+    "opacity": 0.3,
+    "seed": 1.08
+   },
+   {
+    "id": "ly3",
+    "kind": "icon-pop",
+    "anchor": "v5",
+    "delay": 0.2,
+    "start": 18.46,
+    "end": 22.69,
+    "icon": "warn",
+    "x": 0.2,
+    "y": 0.14,
+    "keyframes": [
+     {
+      "t": 0,
+      "values": {
+       "opacity": 0,
+       "scale": 0.78
+      },
+      "ease": "out-back-soft"
+     },
+     {
+      "t": 0.5,
+      "values": {
+       "opacity": 1,
+       "scale": 1
+      },
+      "ease": "linear"
+     },
+     {
+      "t": 3.94,
+      "values": {
+       "opacity": 1,
+       "scale": 1
+      },
+      "ease": "in-cubic"
+     },
+     {
+      "t": 4.23,
+      "values": {
+       "opacity": 0,
+       "scale": 0.97
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "meta": {
+  "created": 1798785109916,
+  "updated": 1798785109928,
+  "topic": "\"How to implement a rate limiter\" -- lemo code first",
+  "hook": "One simple counter lets users flood your API at minute end.",
+  "image_style": "dark documentary photo, film grain",
+  "format": "landscape",
+  "assets_release": "project-why-simple-counters-break-rate-limit-myclq5xm",
+  "spec": {
+   "accent": "#2EE6C5",
+   "allow_plain": false,
+   "brand_url": "",
+   "canvas": "16:9",
+   "category": "explainer",
+   "format": "landscape",
+   "fps": 30,
+   "gemini_images": false,
+   "hook": "One simple counter lets users flood your API at minute end.",
+   "music": "lofi-warm",
+   "project_id": "why-simple-counters-break-rate-limit-myclq5xm",
+   "style": "dark documentary photo, film grain",
+   "style_preset": "motion-explainer",
+   "title": "Why Simple Counters Break Rate Limiters",
+   "topic": "\"How to implement a rate limiter\" -- lemo code first",
+   "voice": "en-US-AndrewMultilingualNeural",
+   "user_assets": [],
+   "treatment": {
+    "structures": [
+     {
+      "name": "The Timeline Collapse",
+      "outline": "Follows a single minute as it fractures under the weight of boundary traffic, moving from naive confidence to total server collapse."
+     },
+     {
+      "name": "The Anatomy of a Leak",
+      "outline": "A before-and-after structural comparison contrasting the rigid failure of a counter against the fluid defense of a token bucket."
+     },
+     {
+      "name": "The Midnight Crash",
+      "outline": "A countdown structure starting from a calm server room and accelerating rapidly toward an overwhelming flood of requests."
+     }
+    ],
+    "chosen": "The Timeline Collapse",
+    "why": "It builds immediate dramatic tension by focusing on the exact moment of failure, making the abstract concept of a boundary spike viscerally real.",
+    "logline": "A dark documentary exposing how a simple rate-limiting counter shatters under burst traffic, and how a token bucket saves the system from collapse.",
+    "shots": [
+     {
+      "i": 1,
+      "framing": "wide",
+      "camera": "track",
+      "why": "Establishes the cold server environment with a moody, clinical tracking shot."
+     },
+     {
+      "i": 2,
+      "framing": "medium",
+      "camera": "push",
+      "why": "Moves closer to humanize the naive assumption of the junior developer."
+     },
+     {
+      "i": 3,
+      "framing": "close",
+      "camera": "zoom",
+      "why": "Focuses intensely on the sudden visual spike of the graph breaking."
+     },
+     {
+      "i": 4,
+      "framing": "full",
+      "camera": "pan",
+      "why": "Follows the relentless flood of requests overwhelming the system."
+     },
+     {
+      "i": 5,
+      "framing": "insert",
+      "camera": "hold",
+      "why": "Isolates the terrifying exact moment of the clock minute boundary."
+     },
+     {
+      "i": 6,
+      "framing": "medium",
+      "camera": "pull",
+      "why": "Pulls back to reveal the sleek, protective architecture of the token bucket."
+     },
+     {
+      "i": 7,
+      "framing": "close",
+      "camera": "track",
+      "why": "Tracks the steady, controlled depletion of tokens per incoming call."
+     },
+     {
+      "i": 8,
+      "framing": "wide",
+      "camera": "crane",
+      "why": "Provides a sweeping final perspective as the system successfully holds the line with a 429 error."
+     }
+    ],
+    "silences": [
+     {
+      "before_beat": 3,
+      "why": "Creates a tense pause right before the system breaks at the boundary."
+     },
+     {
+      "before_beat": 8,
+      "why": "Builds a moment of absolute suspense before the final 429 error drops."
+     }
+    ]
+   }
+  },
+  "renders": [],
+  "director": [
+   "Directing style: data-forward (numbers first).",
+   "Beat 1 (\"A fixed window counter rate limiter...\"): the hook. No subject cutout, so I put INCOMING in the top band where it cannot cover the face.",
+   "Beat 5 (\"Tracking requests per clock minute ...\"): a \"warn\" icon pops in the top corner.",
+   "Left 6 beat(s) clean on purpose: no random lines, no map lines, nothing over a face.",
+   "Curves: entrance out-quint x1, pop out-back-soft x1; 1 layer(s) left alone (washes, short layers, or script-set motion)."
+  ],
+  "camera": [
+   "Beat 5: hold (evidence on screen: the camera stops).",
+   "Beat 6: pull-out (treatment: Pulls back to reveal the sleek, protective architecture of the token bucket.).",
+   "Beat 8: drift (treatment: Provides a sweeping final perspective as the system successfully holds the line with a 429 error.)."
+  ],
+  "treatment": {
+   "chosen": "The Timeline Collapse",
+   "logline": "A dark documentary exposing how a simple rate-limiting counter shatters under burst traffic, and how a token bucket saves the system from collapse.",
+   "shots": [
+    {
+     "i": 1,
+     "framing": "wide",
+     "camera": "track",
+     "why": "Establishes the cold server environment with a moody, clinical tracking shot."
+    },
+    {
+     "i": 2,
+     "framing": "medium",
+     "camera": "push",
+     "why": "Moves closer to humanize the naive assumption of the junior developer."
+    },
+    {
+     "i": 3,
+     "framing": "close",
+     "camera": "zoom",
+     "why": "Focuses intensely on the sudden visual spike of the graph breaking."
+    },
+    {
+     "i": 4,
+     "framing": "full",
+     "camera": "pan",
+     "why": "Follows the relentless flood of requests overwhelming the system."
+    },
+    {
+     "i": 5,
+     "framing": "insert",
+     "camera": "hold",
+     "why": "Isolates the terrifying exact moment of the clock minute boundary."
+    },
+    {
+     "i": 6,
+     "framing": "medium",
+     "camera": "pull",
+     "why": "Pulls back to reveal the sleek, protective architecture of the token bucket."
+    },
+    {
+     "i": 7,
+     "framing": "close",
+     "camera": "track",
+     "why": "Tracks the steady, controlled depletion of tokens per incoming call."
+    },
+    {
+     "i": 8,
+     "framing": "wide",
+     "camera": "crane",
+     "why": "Provides a sweeping final perspective as the system successfully holds the line with a 429 error."
+    }
+   ],
+   "silences": [
+    {
+     "before_beat": 3,
+     "why": "Creates a tense pause right before the system breaks at the boundary."
+    },
+    {
+     "before_beat": 8,
+     "why": "Builds a moment of absolute suspense before the final 429 error drops."
+    }
+   ]
+  }
+ }
+}
