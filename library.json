@@ -1397,6 +1397,20 @@
       "width": 1080,
       "height": 1920,
       "rev": 1
+    },
+    {
+      "id": "short-149",
+      "title": "Rate Limiting: Token Bucket vs Sliding Window",
+      "hook": "One hundred requests hit your API at the exact same millisecond. Your database crashes. This is what happens without rate limiting.",
+      "accent": "#FFD43B",
+      "duration": 72.6,
+      "created": 1798828539951,
+      "url": "https://github.com/ColdLevi/shorts-studio/releases/download/short-149/short-149.mp4",
+      "poster": "https://github.com/ColdLevi/shorts-studio/releases/download/short-149/short-149.jpg",
+      "project": "rate-limiting-token-bucket-vs-slidin-149",
+      "width": 1920,
+      "height": 1080,
+      "rev": 1
     }
   ]
 }
