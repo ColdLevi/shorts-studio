@@ -1,0 +1,165 @@
+name: Generate 3D Assets with Sculta
+
+# This workflow generates 3D models using Sculta (a Blender alternative written in Rust)
+# and makes them available as artifacts for the Shorts Studio bot pipeline.
+#
+# Triggers:
+#   - Manual dispatch: use the "Run workflow" button
+#   - Can be called from other workflows using `workflow_call`
+#
+# Outputs:
+#   - glb-file: Path to the generated GLB file
+#   - png-file: Path to the generated preview PNG
+#   - svg-file: Path to the generated SVG blueprint
+#   - model-info: JSON with model metadata (vertices, faces, volume, etc.)
+#   - three-js-code: TypeScript code to embed the GLB in a Remotion composition
+
+on:
+  workflow_dispatch:
+    inputs:
+      script:
+        description: "Sculta-Pipe script to evaluate"
+        required: true
+        default: |
+          flange = box(4, 2, 0.4)
+            | mat("brushed_steel", color=(0.55, 0.68, 0.85), metallic=0.9, roughness=0.25)
+            | cut(cyl(0.5, 1))
+            | cut(cyl(0.25, 1), at=[(-1.4,-0.5,0), (-1.4,0.5,0), (1.4,-0.5,0), (1.4,0.5,0)])
+          section(flange, 0.0)
+      output-formats:
+        description: "Comma-separated list of output formats (glb,png,svg)"
+        required: false
+        default: "glb,png,svg"
+
+jobs:
+  generate-3d:
+    runs-on: ubuntu-latest
+    outputs:
+      glb-file: ${{ steps.set-outputs.output-glb }}
+      png-file: ${{ steps.set-outputs.output-png }}
+      svg-file: ${{ steps.set-outputs.output-svg }}
+      model-info: ${{ steps.set-outputs.model-info }}
+      three-js-code: ${{ steps.set-outputs.three-js-code }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install sculta-3d
+        run: npm install sculta-3d --no-audit --no-fund
+
+      - name: Generate 3D model with Sculta
+        id: generate
+        env:
+          SCULPTRA_SCRIPT: ${{ github.event.inputs.script }}
+        run: |
+          # Write the Sculta-Pipe script to a temporary file
+          echo "${SCULPTRA_SCRIPT}" > /tmp/model.sculta
+          
+          # Prepare output format flags
+          FORMAT_FLAGS=""
+          if [[ "${{ github.event.inputs.output-formats }}" == *"glb"* ]]; then
+            FORMAT_FLAGS="--out /tmp/output.glb"
+          fi
+          if [[ "${{ github.event.inputs.output-formats }}" == *"png"* ]]; then
+            FORMAT_FLAGS="$FORMAT_FLAGS --render /tmp/output.png"
+          fi
+          if [[ "${{ github.event.inputs.output-formats }}" == *"svg"* ]]; then
+            FORMAT_FLAGS="$FORMAT_FLAGS --draw /tmp/output.svg"
+          fi
+          
+          # Run Sculta evaluation using node runner (required for WASM binary)
+          # node is needed because sculta-3d is a WASM module run via npx
+          node node_modules/.bin/sculta-3d eval --strict $FORMAT_FLAGS /tmp/model.sculta 2>&1 | tee /tmp/sculpta-output.txt
+          
+          # Copy output files to workspace
+          mkdir -p glb png svg
+          if [ -f /tmp/output.glb ]; then
+            cp /tmp/output.glb glb/model.glb
+            echo "glb-file=glb/model.glb" >> $GITHUB_OUTPUT
+          fi
+          if [ -f /tmp/output.png ]; then
+            cp /tmp/output.png png/model.png
+            echo "png-file=png/model.png" >> $GITHUB_OUTPUT
+          fi
+          if [ -f /tmp/output.svg ]; then
+            cp /tmp/output.svg svg/model.svg
+            echo "svg-file=svg/model.svg" >> $GITHUB_OUTPUT
+          fi
+          
+          # Extract model info from the output
+          if [ -f glb/model.glb ]; then
+            # Extract basic info from the GLB - report size
+            MODEL_SIZE=$(stat -c %s glb/model.glb)
+            # Parse the model info from Sculta's stdout (already printed above)
+            # Look for: V=vertices F=faces WT=watertight NM=non-manifold B=boundary g=genus vol=volume
+            MODEL_INFO=""
+            if grep -q "WT=ok" /tmp/sculpta-output.txt; then
+              V=$(grep -oP 'V=\K[0-9]+' /tmp/sculpta-output.txt || echo "0")
+              F=$(grep -oP 'F=\K[0-9]+' /tmp/sculpta-output.txt || echo "0")
+              VOL=$(grep -oP 'vol=\K[0-9.]+' /tmp/sculpta-output.txt || echo "0")
+              MODEL_INFO="{\"watertight\": true, \"vertices\": $V, \"faces\": $F, \"volume\": $VOL}"
+            else
+              MODEL_INFO="{\"watertight\": false}"
+            fi
+            echo "model-info=$MODEL_INFO" >> $GITHUB_OUTPUT
+          fi
+          
+          # Generate Three.js embedding code
+          if [ -f glb/model.glb ]; then
+            GLB_PATH="model.glb"
+            # Generate a React component that loads the GLB using Three.js
+            # and positions it in the scene
+            EMBED_CODE="// Auto-generated Three.js GLB embed component for Remotion
+import React from 'react'
+import { useFrame } from '@react-three/fiber'
+import { useThree } from '@react-three/fiber'
+
+export const ${GLB_PATH%.*}GLB = () => {
+  const { scene } = useThree()
+  const [model, setModel] = React.useState(null)
+  
+  React.useEffect(() => {
+    const loader = new THREE.GLTFLoader()
+    loader.load('$GLB_PATH', (gltf) => {
+      setModel(gltf.scene)
+      scene.add(gltf.scene)
+    })
+    return () => {
+      if (model) scene.remove(model)
+    }
+  }, [scene])
+  
+  if (!model) return null
+  
+  return <primitive object={model} scale={0.01} />
+}
+// End auto-generated code"
+            echo "three-js-code=$EMBED_CODE" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Upload 3D assets as artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: sculta-3d-assets-${{ github.run_number }}
+          path: |
+            glb/model.glb
+            png/model.png
+            svg/model.svg
+          retention-days: 30
+
+      - name: Display model info
+        run: |
+          echo "=== Sculta 3D Model Generation Complete ==="
+          echo "GLB file: ${{ steps.generate.output-glb }}"
+          echo "PNG preview: ${{ steps.generate.output-png }}"
+          echo "SVG blueprint: ${{ steps.generate.output-svg }}"
+          echo "Model info: ${{ steps.generate.model-info }}"
+          echo "Three.js code generated for Remotion embedding"
+          echo "=== Assets uploaded as artifact: sculta-3d-assets-${{ github.run_number }} ==="
