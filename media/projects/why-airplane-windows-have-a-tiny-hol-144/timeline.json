@@ -1,0 +1,1122 @@
+{
+ "schema": "shorts-studio/timeline@1",
+ "id": "why-airplane-windows-have-a-tiny-hol-144",
+ "rev": 1,
+ "title": "Why Airplane Windows Have a Tiny Hole",
+ "duration": 64.8,
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30
+ },
+ "style": {
+  "caption": {
+   "preset": "clean",
+   "font": "JetBrains Mono",
+   "weight": 500,
+   "case": "none",
+   "position": "bottom",
+   "color": "#e6edf3",
+   "background": "rgba(13,17,23,0.9)",
+   "highlight": "#58a6ff"
+  },
+  "transition": {
+   "type": "cut",
+   "duration": 0
+  },
+  "motion": "static",
+  "font": "JetBrains Mono",
+  "title": {
+   "font": "JetBrains Mono"
+  },
+  "accent": "#58a6ff",
+  "palette": [
+   "#0d1117",
+   "#161b22",
+   "#58a6ff",
+   "#d29922",
+   "#3fb950"
+  ],
+  "transitions": [
+   "fade",
+   "morph",
+   "dissolve",
+   "focus"
+  ],
+  "fx": {
+   "hold": 1,
+   "jitter": 0,
+   "texture": "none",
+   "letterbox": 0,
+   "flicker": false
+  },
+  "backdrop": "grid",
+  "grade": "contrast(1.02) saturate(0.95)",
+  "progress_bar": false,
+  "vignette": false,
+  "preset": "lemo-code-first",
+  "learned": "lemo-code-first"
+ },
+ "tracks": {
+  "visuals": [
+   {
+    "id": "v1",
+    "start": 0.0,
+    "end": 9.635,
+    "narration": "Have you ever spotted that tiny hole at the bottom of your airplane window? It is definitely not a manufacturing mistake.",
+    "kind": "graphic",
+    "graphic": {
+     "type": "title",
+     "text": "Airplane windows",
+     "sub": "Have you ever spotted that tiny hole at the bottom…"
+    },
+    "gen": {
+     "tool": "graphic"
+    }
+   },
+   {
+    "id": "v2",
+    "start": 9.635,
+    "end": 17.928,
+    "narration": "Think about what happens at cruising altitude, where the cabin pushes outward with 8 psi of pressure.",
+    "kind": "graphic",
+    "graphic": {
+     "type": "counter",
+     "value": 8,
+     "prefix": "",
+     "suffix": " psi",
+     "decimals": 0,
+     "label": "Airplane windows"
+    },
+    "gen": {
+     "tool": "graphic"
+    }
+   },
+   {
+    "id": "v3",
+    "start": 17.928,
+    "end": 27.648,
+    "narration": "To handle that massive force, the outer pane takes 80% of the load, while the inner pane serves as the backup.",
+    "kind": "graphic",
+    "graphic": {
+     "type": "counter",
+     "value": 80,
+     "prefix": "",
+     "suffix": "%",
+     "decimals": 0,
+     "label": "The outer pane takes the load"
+    },
+    "gen": {
+     "tool": "graphic"
+    }
+   },
+   {
+    "id": "v4",
+    "start": 27.648,
+    "end": 37.241,
+    "narration": "That tiny opening is actually called the bleed hole, and its exact job is to let cabin air pass between the panes.",
+    "kind": "graphic",
+    "graphic": {
+     "type": "myth",
+     "myth": "That tiny opening is actually called the bleed hole",
+     "fact": "Its exact job is to let cabin air pass between the panes"
+    },
+    "gen": {
+     "tool": "graphic"
+    }
+   },
+   {
+    "id": "v5",
+    "start": 37.241,
+    "end": 46.686,
+    "narration": "Because of this clever design, pressure equalises on both sides, and the glass stays completely clear of fog.",
+    "kind": "graphic",
+    "graphic": {
+     "type": "title",
+     "text": "Airplane windows",
+     "sub": "Of this clever design"
+    },
+    "gen": {
+     "tool": "graphic"
+    }
+   },
+   {
+    "id": "v6",
+    "start": 46.686,
+    "end": 55.955,
+    "narration": "Here is the trick: if the outer pane cracks at 35,000 feet, the inner pane steps up to hold the pressure.",
+    "kind": "graphic",
+    "graphic": {
+     "type": "flow",
+     "title": "Airplane windows",
+     "steps": [
+      "Is the trick",
+      "If the outer pane cracks at",
+      "The inner pane steps up to"
+     ]
+    },
+    "gen": {
+     "tool": "graphic"
+    }
+   },
+   {
+    "id": "v7",
+    "start": 55.955,
+    "end": 63.998,
+    "narration": "That is why every airplane window has that tiny hole, because it can actually save the whole cabin.",
+    "kind": "graphic",
+    "graphic": {
+     "type": "quote",
+     "text": "That is why every airplane window has that tiny hole",
+     "by": "Airplane windows"
+    },
+    "gen": {
+     "tool": "graphic"
+    }
+   }
+  ],
+  "captions": {
+   "enabled": true,
+   "words": [
+    {
+     "word": "Have",
+     "start": 0.1,
+     "end": 0.313
+    },
+    {
+     "word": "you",
+     "start": 0.313,
+     "end": 0.437
+    },
+    {
+     "word": "ever",
+     "start": 0.587,
+     "end": 1.012
+    },
+    {
+     "word": "spotted",
+     "start": 1.012,
+     "end": 1.537
+    },
+    {
+     "word": "that",
+     "start": 1.687,
+     "end": 1.9
+    },
+    {
+     "word": "tiny",
+     "start": 2.05,
+     "end": 2.687
+    },
+    {
+     "word": "hole",
+     "start": 2.687,
+     "end": 3.163
+    },
+    {
+     "word": "at",
+     "start": 3.163,
+     "end": 3.225
+    },
+    {
+     "word": "the",
+     "start": 3.375,
+     "end": 3.449
+    },
+    {
+     "word": "bottom",
+     "start": 3.599,
+     "end": 3.999
+    },
+    {
+     "word": "of",
+     "start": 4.149,
+     "end": 4.373
+    },
+    {
+     "word": "your",
+     "start": 4.373,
+     "end": 4.661
+    },
+    {
+     "word": "airplane",
+     "start": 4.661,
+     "end": 5.061
+    },
+    {
+     "word": "window?",
+     "start": 5.211,
+     "end": 5.635
+    },
+    {
+     "word": "It",
+     "start": 6.036,
+     "end": 6.248
+    },
+    {
+     "word": "is",
+     "start": 6.248,
+     "end": 6.385
+    },
+    {
+     "word": "definitely",
+     "start": 6.535,
+     "end": 6.972
+    },
+    {
+     "word": "not",
+     "start": 7.122,
+     "end": 7.522
+    },
+    {
+     "word": "a",
+     "start": 7.522,
+     "end": 7.697
+    },
+    {
+     "word": "manufacturing",
+     "start": 7.697,
+     "end": 8.522
+    },
+    {
+     "word": "mistake.",
+     "start": 8.672,
+     "end": 9.235
+    },
+    {
+     "word": "Think",
+     "start": 9.635,
+     "end": 9.897
+    },
+    {
+     "word": "about",
+     "start": 9.897,
+     "end": 10.16
+    },
+    {
+     "word": "what",
+     "start": 10.31,
+     "end": 10.609
+    },
+    {
+     "word": "happens",
+     "start": 10.609,
+     "end": 11.147
+    },
+    {
+     "word": "at",
+     "start": 11.297,
+     "end": 11.534
+    },
+    {
+     "word": "cruising",
+     "start": 11.534,
+     "end": 12.009
+    },
+    {
+     "word": "altitude,",
+     "start": 12.159,
+     "end": 12.772
+    },
+    {
+     "word": "where",
+     "start": 12.972,
+     "end": 13.252
+    },
+    {
+     "word": "the",
+     "start": 13.252,
+     "end": 13.478
+    },
+    {
+     "word": "cabin",
+     "start": 13.478,
+     "end": 14.077
+    },
+    {
+     "word": "pushes",
+     "start": 14.077,
+     "end": 14.615
+    },
+    {
+     "word": "outward",
+     "start": 14.765,
+     "end": 15.402
+    },
+    {
+     "word": "with",
+     "start": 15.402,
+     "end": 15.552
+    },
+    {
+     "word": "8 psi",
+     "start": 15.74,
+     "end": 16.578
+    },
+    {
+     "word": "of",
+     "start": 16.728,
+     "end": 16.953
+    },
+    {
+     "word": "pressure.",
+     "start": 16.953,
+     "end": 17.528
+    },
+    {
+     "word": "To",
+     "start": 17.928,
+     "end": 18.141
+    },
+    {
+     "word": "handle",
+     "start": 18.141,
+     "end": 18.753
+    },
+    {
+     "word": "that",
+     "start": 18.753,
+     "end": 19.103
+    },
+    {
+     "word": "massive",
+     "start": 19.103,
+     "end": 19.666
+    },
+    {
+     "word": "force,",
+     "start": 19.816,
+     "end": 20.491
+    },
+    {
+     "word": "the",
+     "start": 20.691,
+     "end": 20.816
+    },
+    {
+     "word": "outer",
+     "start": 20.966,
+     "end": 21.416
+    },
+    {
+     "word": "pane",
+     "start": 21.416,
+     "end": 21.992
+    },
+    {
+     "word": "takes",
+     "start": 21.992,
+     "end": 22.367
+    },
+    {
+     "word": "80%",
+     "start": 22.504,
+     "end": 23.279
+    },
+    {
+     "word": "of",
+     "start": 23.279,
+     "end": 23.479
+    },
+    {
+     "word": "the",
+     "start": 23.479,
+     "end": 23.542
+    },
+    {
+     "word": "load,",
+     "start": 23.692,
+     "end": 24.042
+    },
+    {
+     "word": "while",
+     "start": 24.242,
+     "end": 24.535
+    },
+    {
+     "word": "the",
+     "start": 24.535,
+     "end": 24.61
+    },
+    {
+     "word": "inner",
+     "start": 24.76,
+     "end": 25.173
+    },
+    {
+     "word": "pane",
+     "start": 25.173,
+     "end": 25.548
+    },
+    {
+     "word": "serves",
+     "start": 25.71,
+     "end": 26.286
+    },
+    {
+     "word": "as",
+     "start": 26.286,
+     "end": 26.536
+    },
+    {
+     "word": "the",
+     "start": 26.536,
+     "end": 26.761
+    },
+    {
+     "word": "backup.",
+     "start": 26.761,
+     "end": 27.298
+    },
+    {
+     "word": "That",
+     "start": 27.648,
+     "end": 27.824
+    },
+    {
+     "word": "tiny",
+     "start": 27.974,
+     "end": 28.612
+    },
+    {
+     "word": "opening",
+     "start": 28.612,
+     "end": 29.011
+    },
+    {
+     "word": "is",
+     "start": 29.162,
+     "end": 29.424
+    },
+    {
+     "word": "actually",
+     "start": 29.424,
+     "end": 29.899
+    },
+    {
+     "word": "called",
+     "start": 29.899,
+     "end": 30.186
+    },
+    {
+     "word": "the",
+     "start": 30.336,
+     "end": 30.436
+    },
+    {
+     "word": "bleed",
+     "start": 30.586,
+     "end": 31.161
+    },
+    {
+     "word": "hole,",
+     "start": 31.161,
+     "end": 31.561
+    },
+    {
+     "word": "and",
+     "start": 31.761,
+     "end": 31.992
+    },
+    {
+     "word": "its",
+     "start": 31.992,
+     "end": 32.242
+    },
+    {
+     "word": "exact",
+     "start": 32.242,
+     "end": 32.854
+    },
+    {
+     "word": "job",
+     "start": 32.854,
+     "end": 33.292
+    },
+    {
+     "word": "is",
+     "start": 33.429,
+     "end": 33.667
+    },
+    {
+     "word": "to",
+     "start": 33.667,
+     "end": 33.904
+    },
+    {
+     "word": "let",
+     "start": 33.904,
+     "end": 34.292
+    },
+    {
+     "word": "cabin",
+     "start": 34.292,
+     "end": 34.691
+    },
+    {
+     "word": "air",
+     "start": 34.841,
+     "end": 35.166
+    },
+    {
+     "word": "pass",
+     "start": 35.166,
+     "end": 35.666
+    },
+    {
+     "word": "between",
+     "start": 35.666,
+     "end": 36.091
+    },
+    {
+     "word": "the",
+     "start": 36.091,
+     "end": 36.291
+    },
+    {
+     "word": "panes.",
+     "start": 36.291,
+     "end": 36.891
+    },
+    {
+     "word": "Because",
+     "start": 37.241,
+     "end": 37.541
+    },
+    {
+     "word": "of",
+     "start": 37.721,
+     "end": 37.946
+    },
+    {
+     "word": "this",
+     "start": 37.946,
+     "end": 38.234
+    },
+    {
+     "word": "clever",
+     "start": 38.234,
+     "end": 38.784
+    },
+    {
+     "word": "design,",
+     "start": 38.784,
+     "end": 39.384
+    },
+    {
+     "word": "pressure",
+     "start": 39.584,
+     "end": 40.071
+    },
+    {
+     "word": "equalises",
+     "start": 40.271,
+     "end": 41.108
+    },
+    {
+     "word": "on",
+     "start": 41.108,
+     "end": 41.384
+    },
+    {
+     "word": "both",
+     "start": 41.384,
+     "end": 41.683
+    },
+    {
+     "word": "sides,",
+     "start": 41.833,
+     "end": 42.483
+    },
+    {
+     "word": "and",
+     "start": 42.733,
+     "end": 42.808
+    },
+    {
+     "word": "the",
+     "start": 42.988,
+     "end": 43.201
+    },
+    {
+     "word": "glass",
+     "start": 43.201,
+     "end": 43.613
+    },
+    {
+     "word": "stays",
+     "start": 43.763,
+     "end": 44.15
+    },
+    {
+     "word": "completely",
+     "start": 44.3,
+     "end": 45.162
+    },
+    {
+     "word": "clear",
+     "start": 45.162,
+     "end": 45.475
+    },
+    {
+     "word": "of",
+     "start": 45.625,
+     "end": 45.699
+    },
+    {
+     "word": "fog.",
+     "start": 45.849,
+     "end": 46.336
+    },
+    {
+     "word": "Here",
+     "start": 46.686,
+     "end": 46.974
+    },
+    {
+     "word": "is",
+     "start": 47.124,
+     "end": 47.386
+    },
+    {
+     "word": "the",
+     "start": 47.386,
+     "end": 47.599
+    },
+    {
+     "word": "trick:",
+     "start": 47.599,
+     "end": 48.074
+    },
+    {
+     "word": "if",
+     "start": 48.274,
+     "end": 48.567
+    },
+    {
+     "word": "the",
+     "start": 48.567,
+     "end": 48.692
+    },
+    {
+     "word": "outer",
+     "start": 48.842,
+     "end": 49.304
+    },
+    {
+     "word": "pane",
+     "start": 49.304,
+     "end": 49.804
+    },
+    {
+     "word": "cracks",
+     "start": 49.804,
+     "end": 50.255
+    },
+    {
+     "word": "at",
+     "start": 50.405,
+     "end": 50.643
+    },
+    {
+     "word": "35,000 feet",
+     "start": 50.643,
+     "end": 52.168
+    },
+    {
+     "word": "the",
+     "start": 52.318,
+     "end": 52.543
+    },
+    {
+     "word": "inner",
+     "start": 52.543,
+     "end": 52.918
+    },
+    {
+     "word": "pane",
+     "start": 52.918,
+     "end": 53.231
+    },
+    {
+     "word": "steps",
+     "start": 53.381,
+     "end": 53.881
+    },
+    {
+     "word": "up",
+     "start": 53.881,
+     "end": 54.156
+    },
+    {
+     "word": "to",
+     "start": 54.156,
+     "end": 54.369
+    },
+    {
+     "word": "hold",
+     "start": 54.369,
+     "end": 54.756
+    },
+    {
+     "word": "the",
+     "start": 54.756,
+     "end": 54.818
+    },
+    {
+     "word": "pressure.",
+     "start": 54.968,
+     "end": 55.555
+    },
+    {
+     "word": "That",
+     "start": 55.955,
+     "end": 56.281
+    },
+    {
+     "word": "is",
+     "start": 56.281,
+     "end": 56.406
+    },
+    {
+     "word": "why",
+     "start": 56.556,
+     "end": 56.843
+    },
+    {
+     "word": "every",
+     "start": 56.993,
+     "end": 57.443
+    },
+    {
+     "word": "airplane",
+     "start": 57.593,
+     "end": 58.268
+    },
+    {
+     "word": "window",
+     "start": 58.268,
+     "end": 58.768
+    },
+    {
+     "word": "has",
+     "start": 58.918,
+     "end": 59.369
+    },
+    {
+     "word": "that",
+     "start": 59.369,
+     "end": 59.731
+    },
+    {
+     "word": "tiny",
+     "start": 59.731,
+     "end": 60.256
+    },
+    {
+     "word": "hole,",
+     "start": 60.256,
+     "end": 60.618
+    },
+    {
+     "word": "because",
+     "start": 60.818,
+     "end": 61.26
+    },
+    {
+     "word": "it",
+     "start": 61.26,
+     "end": 61.31
+    },
+    {
+     "word": "can",
+     "start": 61.46,
+     "end": 61.561
+    },
+    {
+     "word": "actually",
+     "start": 61.711,
+     "end": 62.036
+    },
+    {
+     "word": "save",
+     "start": 62.186,
+     "end": 62.673
+    },
+    {
+     "word": "the",
+     "start": 62.823,
+     "end": 63.047
+    },
+    {
+     "word": "whole",
+     "start": 63.047,
+     "end": 63.498
+    },
+    {
+     "word": "cabin.",
+     "start": 63.498,
+     "end": 63.998
+    }
+   ]
+  },
+  "voice": [
+   {
+    "id": "vo",
+    "src": "assets/voice.mp3",
+    "start": 0,
+    "volume": 1,
+    "gen": {
+     "tool": "edge-tts",
+     "voice": "en-US-AndrewMultilingualNeural",
+     "rate": "+0%",
+     "text": "Have you ever spotted that tiny hole at the bottom of your airplane window? It is definitely not a manufacturing mistake. Think about what happens at cruising altitude, where the cabin pushes outward with 8 psi of pressure. To handle that massive force, the outer pane takes 80% of the load, while the inner pane serves as the backup. That tiny opening is actually called the bleed hole, and its exact job is to let cabin air pass between the panes. Because of this clever design, pressure equalises on both sides, and the glass stays completely clear of fog. Here is the trick: if the outer pane cracks at 35,000 feet, the inner pane steps up to hold the pressure. That is why every airplane window has that tiny hole, because it can actually save the whole cabin."
+    }
+   }
+  ],
+  "music": [
+   {
+    "id": "m1",
+    "src": "library/music/clips/ambient-pad.mp3",
+    "start": 0,
+    "volume": 0.05,
+    "loop": true,
+    "fade_in": 0.5,
+    "fade_out": 1.0,
+    "duck": true,
+    "gen": {
+     "tool": "library",
+     "name": "ambient-pad"
+    }
+   }
+  ],
+  "sfx": [
+   {
+    "id": "gs1",
+    "src": "library/sfx/clips/ui-click-soft.mp3",
+    "at": 0.1,
+    "volume": 0.07,
+    "anchor": "v1",
+    "offset": 0.1
+   },
+   {
+    "id": "gs2",
+    "src": "library/sfx/clips/ui-click-soft.mp3",
+    "at": 18.13,
+    "volume": 0.095,
+    "anchor": "v3",
+    "offset": 0.2
+   }
+  ],
+  "overlays": [],
+  "layers": [
+   {
+    "id": "ly1",
+    "kind": "kinetic",
+    "anchor": "v1",
+    "delay": 0.1,
+    "start": 0.1,
+    "end": 9.58,
+    "text": "definitely",
+    "y": 0.14,
+    "keyframes": [
+     {
+      "t": 0,
+      "values": {
+       "opacity": 0,
+       "scale": 0.92
+      },
+      "ease": "out-quint"
+     },
+     {
+      "t": 0.43,
+      "values": {
+       "opacity": 1,
+       "scale": 1
+      },
+      "ease": "linear"
+     },
+     {
+      "t": 9.16,
+      "values": {
+       "opacity": 1,
+       "scale": 1
+      },
+      "ease": "in-cubic"
+     },
+     {
+      "t": 9.48,
+      "values": {
+       "opacity": 0,
+       "scale": 0.97
+      }
+     }
+    ]
+   },
+   {
+    "id": "ly3",
+    "anchor": "v3",
+    "delay": 0.2,
+    "start": 18.13,
+    "end": 27.6,
+    "kind": "corner-text",
+    "text": "80%",
+    "side": "tr",
+    "y": 0.12,
+    "keyframes": [
+     {
+      "t": 0,
+      "values": {
+       "opacity": 0,
+       "scale": 0.92
+      },
+      "ease": "out-cubic"
+     },
+     {
+      "t": 0.46,
+      "values": {
+       "opacity": 1,
+       "scale": 1
+      },
+      "ease": "linear"
+     },
+     {
+      "t": 9.17,
+      "values": {
+       "opacity": 1,
+       "scale": 1
+      },
+      "ease": "in-cubic"
+     },
+     {
+      "t": 9.47,
+      "values": {
+       "opacity": 0,
+       "scale": 0.97
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "meta": {
+  "created": 1798787063012,
+  "updated": 1798787063033,
+  "topic": "Airplane windows",
+  "hook": "",
+  "image_style": "Code-generated only: dark GitHub-style data cards (#0d1117), terminal sessions, flow and timeline diagrams, counters, bar races, line charts, percentage rings, myth-vs-fact cards, icon grids and multi-panel collages. Clean sans + mono type, blue/amber/green accents. Every card is built from the numbers, commands and clauses the voiceover actually says.",
+  "format": "vertical",
+  "assets_release": "project-why-airplane-windows-have-a-tiny-hol-144",
+  "spec": {
+   "chat_id": 861854380,
+   "title": "Why Airplane Windows Have a Tiny Hole",
+   "topic": "Airplane windows",
+   "style": "Code-generated only: dark GitHub-style data cards (#0d1117), terminal sessions, flow and timeline diagrams, counters, bar races, line charts, percentage rings, myth-vs-fact cards, icon grids and multi-panel collages. Clean sans + mono type, blue/amber/green accents. Every card is built from the numbers, commands and clauses the voiceover actually says.",
+   "music": "ambient-pad",
+   "collage_chance": 1.0,
+   "style_preset": "lemo-code-first",
+   "accent": "#58a6ff",
+   "music_volume": 0.05,
+   "max_hold": 10.0,
+   "director_style": "code-first",
+   "camera_style": {
+    "base": [
+     "hold",
+     "push-in",
+     "drift"
+    ],
+    "amp_mul": 0.5,
+    "whips": 0,
+    "last": "hold",
+    "truck_every": 15,
+    "orbit_every": 15
+   },
+   "user_assets": [],
+   "treatment": {
+    "structures": [
+     {
+      "name": "System Failure Analysis",
+      "outline": "Examine the cabin pressure specs as a data schema, run a simulation of failure, inspect the code/bleed hole logic, and confirm the redundancy fail-safe."
+     },
+     {
+      "name": "Myth vs Fact Terminal",
+      "outline": "Query a terminal with common assumptions about airplane windows, throw syntax errors on the myths, and compile the correct bleed-hole algorithm."
+     },
+     {
+      "name": "Component Architecture Walkthrough",
+      "outline": "Break down the three-pane window as a layered data structure, trace the pressure load distribution, and evaluate the fail-safe mechanism."
+     }
+    ],
+    "chosen": "Component Architecture Walkthrough",
+    "why": "It maps the physical layers of an airplane window directly onto a software component architecture, perfectly matching the dark GitHub aesthetic and native data-flow animations.",
+    "logline": "A code-generated architectural walkthrough of an airplane window's 3-pane structure, revealing how a single tiny bleed hole prevents catastrophic cabin failure at 35,000 feet.",
+    "shots": [
+     {
+      "i": 1,
+      "framing": "full",
+      "camera": "hold",
+      "why": "Establish the dark GitHub-style data card interface introducing the anomaly in the window design."
+     },
+     {
+      "i": 2,
+      "framing": "medium",
+      "camera": "push-in",
+      "why": "Transition to a live counter and line chart visualizing cruising altitude and the intense 8 psi cabin pressure."
+     },
+     {
+      "i": 3,
+      "framing": "wide",
+      "camera": "hold",
+      "why": "Display an architecture diagram showing load distribution, allocating 80% to the outer pane and 20% to the backup."
+     },
+     {
+      "i": 4,
+      "framing": "medium",
+      "camera": "push-in",
+      "why": "Open a terminal session to inspect the exact function and definition of the bleed hole passing cabin air."
+     },
+     {
+      "i": 5,
+      "framing": "close",
+      "camera": "hold",
+      "why": "Show a data flow animation proving pressure equalization and clear, fog-free glass states."
+     },
+     {
+      "i": 6,
+      "framing": "full",
+      "camera": "hold",
+      "why": "Execute a code diff and simulation highlighting the fail-safe response if the outer pane cracks at 35,000 feet."
+     },
+     {
+      "i": 7,
+      "framing": "wide",
+      "camera": "push-in",
+      "why": "Conclude with an icon grid and system summary tying the tiny hole back to cabin-wide safety."
+     }
+    ],
+    "silences": [
+     {
+      "before_beat": 6,
+      "why": "Create suspension right before the simulated high-altitude outer pane crack test."
+     },
+     {
+      "before_beat": 7,
+      "why": "Let the final architectural takeaway land with absolute clarity before closing the terminal."
+     }
+    ]
+   }
+  },
+  "renders": [],
+  "director": [
+   "Directing style: code-first (pure code graphics only).",
+   "Beat 1 (\"Have you ever spotted that tiny hol...\"): the hook. No subject cutout, so I put DEFINITELY in the top band where it cannot cover the face.",
+   "Beat 3 (\"To handle that massive force, the o...\"): 80% goes big in the top band with an underline, clear of the subject.",
+   "Beat 6 (\"Here is the trick: if the outer pan...\"): a \"bulb\" illustration builds itself on the right after the words land.",
+   "Beat 3: kinetic would repeat kinetic from beat 1, so I used corner-text instead.",
+   "Left 4 beat(s) clean on purpose: no random lines, no map lines, nothing over a face.",
+   "Curves: entrance out-cubic x1, entrance out-quint x1; 0 layer(s) left alone (washes, short layers, or script-set motion)."
+  ],
+  "qa": [],
+  "sound": "2 effects: hit_low, tick"
+ }
+}

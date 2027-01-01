@@ -1383,6 +1383,20 @@
       "width": 1080,
       "height": 1920,
       "rev": 1
+    },
+    {
+      "id": "short-144",
+      "title": "Why Airplane Windows Have a Tiny Hole",
+      "hook": "Why do airplane windows have a tiny hole in the bottom? It is not a mistake.",
+      "accent": "#FFD43B",
+      "duration": 64.9,
+      "created": 1798787317810,
+      "url": "https://github.com/ColdLevi/shorts-studio/releases/download/short-144/short-144.mp4",
+      "poster": "https://github.com/ColdLevi/shorts-studio/releases/download/short-144/short-144.jpg",
+      "project": "why-airplane-windows-have-a-tiny-hol-144",
+      "width": 1080,
+      "height": 1920,
+      "rev": 1
     }
   ]
 }
