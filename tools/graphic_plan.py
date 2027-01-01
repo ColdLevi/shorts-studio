@@ -124,10 +124,14 @@ def _b_counter(f, narration, topic, beat_index, rng):
     if not nums:
         return None
     top = max(nums, key=lambda n: abs(n["value"]))
+    label = _title_case(top["label"])
+    if len(label) > 30:
+        # long clause labels wrap badly under the huge number: use the topic or a tight clip
+        label = _clip(_title_case(topic), 28) if topic else _clip(label, 28)
     return {
         "type": "counter", "value": top["value"],
         "prefix": top.get("prefix", ""), "suffix": top.get("suffix", ""),
-        "decimals": top.get("decimals", 0), "label": _title_case(top["label"]),
+        "decimals": top.get("decimals", 0), "label": label,
     }
 
 
@@ -138,7 +142,7 @@ def _b_stats(f, narration, topic, beat_index, rng):
         return None
     return {
         "type": "stats", "title": _trim(topic, 32) or "By the numbers",
-        "items": [{"value": n["value"], "label": _title_case(n["label"]),
+        "items": [{"value": n["value"], "label": _clip(_title_case(n["label"]), 24),
                    "prefix": n.get("prefix", ""), "suffix": n.get("suffix", "")} for n in picks],
     }
 
@@ -149,7 +153,7 @@ def _bars_fact(f):
     for fam in _families(f["nums"]):
         if len(fam) < 2:
             continue
-        items = [{"label": _title_case(n["label"]), "value": abs(n["value"])} for n in _unique_by_label(fam)[:4]]
+        items = [{"label": _clip(_title_case(n["label"]), 24), "value": abs(n["value"])} for n in _unique_by_label(fam)[:4]]
         if len(items) >= 2:
             suffix = next((n.get("suffix", "") for n in fam if n.get("suffix")), "")
             return items, suffix
@@ -217,8 +221,8 @@ def _versus_fact(f, lower):
         uniq = _unique_by_label(fam)
         if len(uniq) >= 2:
             a, b = uniq[0], uniq[1]
-            return ({"label": _title_case(a["label"]), "value": abs(a["value"])},
-                    {"label": _title_case(b["label"]), "value": abs(b["value"])})
+            return ({"label": _clip(_title_case(a["label"]), 20), "value": abs(a["value"])},
+                    {"label": _clip(_title_case(b["label"]), 20), "value": abs(b["value"])})
     if _compare_cues(lower) and len(f["clauses"]) >= 2:
         a = _short(f["clauses"][0], 26)
         b = _short(f["clauses"][1], 26)
@@ -238,7 +242,7 @@ def _b_versus(f, narration, topic, beat_index, rng):
 def _timeline_fact(f, lower):
     if len(f["clauses"]) < 2 or not _time_cues(lower):
         return None
-    return [{"date": "%02d" % (i + 1), "label": _short(c, 44)} for i, c in enumerate(f["clauses"][:4])]
+    return [{"date": "%02d" % (i + 1), "label": _clip(c, 40)} for i, c in enumerate(f["clauses"][:4])]
 
 
 def _b_timeline(f, narration, topic, beat_index, rng):
@@ -253,7 +257,7 @@ def _flow_fact(f):
         return None
     steps = []
     for c in f["clauses"][:4]:
-        s = _clip(c, 30)
+        s = _clip(c, 28)
         if s and s.lower() not in {x.lower() for x in steps}:
             steps.append(s)
     return steps if len(steps) >= 2 else None
@@ -271,7 +275,7 @@ def _b_list(f, narration, topic, beat_index, rng):
         return None
     items = []
     for c in f["clauses"][:4]:
-        s = _short(c, 38)
+        s = _clip(c, 36)
         if s and s.lower() not in {x.lower() for x in items}:
             items.append(s)
     if len(items) < 2:
@@ -284,7 +288,7 @@ def _b_quote(f, narration, topic, beat_index, rng):
     if not clauses:
         return None
     best = max(clauses[:5], key=lambda p: min(len(p), 88))
-    return {"type": "quote", "text": _trim(best, 120), "by": _title_case(topic) or "The key idea"}
+    return {"type": "quote", "text": _trim(best, 120), "by": _clip(_title_case(topic), 26) or "The key idea"}
 
 
 def _b_title(f, narration, topic, beat_index, rng):
@@ -311,7 +315,7 @@ def _b_icons(f, narration, topic, beat_index, rng):
         if k in seen:
             continue
         seen.add(k)
-        items.append({"icon": _icon_for(k), "label": _title_case(k)})
+        items.append({"icon": _icon_for(k), "label": _clip(_title_case(k), 16)})
     if len(items) < 2:
         return None
     return {"type": "icons", "title": _trim(topic, 32) or "Key pieces", "items": items[:4]}

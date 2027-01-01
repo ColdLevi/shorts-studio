@@ -187,10 +187,21 @@ def _clauses(text: str) -> list[str]:
 _NUM_RE = re.compile(
     r"(?<![\w.])(?P<pre>[$€£])?\s?(?P<num>\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)"
     r"(?:[-\s]*(?P<unit>%|percent\b|x\b|ms\b|milliseconds?\b|s\b|sec(?:onds?)?\b|min(?:utes?)?\b|hours?\b|days?\b|"
-    r"rps\b|req/s\b|requests?\b|tokens?\b|users?\b|KB\b|MB\b|GB\b|TB\b|K\b|M\b|B\b|thousand\b|million\b|billion\b))?",
+    r"rps\b|req/s\b|requests?\b|tokens?\b|users?\b|KB\b|MB\b|GB\b|TB\b|K\b|M\b|B\b|thousand\b|million\b|billion\b|"
+    r"psi\b|feet\b|foot\b|ft\b|inch(?:es)?\b|miles?\b|mi\b|km\b|kilometers?\b|kilograms?\b|kg\b|pounds?\b|lbs?\b|"
+    r"watts?\b|volts?\b|hz\b|khz\b|mhz\b|ghz\b|fps\b|bits?\b|bytes?\b|degrees?\b|celsius\b|fahrenheit\b))?",
     re.I,
 )
 _MULT = {"thousand": 1e3, "k": 1e3, "million": 1e6, "m": 1e6, "billion": 1e9, "b": 1e9}
+# units outside the common families: display suffix and their own family so they never share a chart
+_EXTRA_UNITS = {
+    "psi": " psi", "feet": " ft", "foot": " ft", "ft": " ft", "inch": " in", "inches": " in",
+    "mile": " mi", "miles": " mi", "mi": " mi", "km": " km", "kilometer": " km", "kilometers": " km",
+    "kg": " kg", "kilogram": " kg", "kilograms": " kg", "pound": " lb", "pounds": " lb", "lb": " lb", "lbs": " lb",
+    "watt": " W", "watts": " W", "volt": " V", "volts": " V", "hz": " Hz", "khz": " kHz", "mhz": " MHz",
+    "ghz": " GHz", "fps": " fps", "bit": " bit", "bits": " bit", "byte": " B", "bytes": " B",
+    "degree": "°", "degrees": "°", "celsius": "°C", "fahrenheit": "°F",
+}
 _UNIT_FAMILY = {
     "": "count", "%": "percent", "percent": "percent", "x": "fold", "ms": "time", "millisecond": "time",
     "milliseconds": "time", "s": "time", "sec": "time", "second": "time", "seconds": "time", "min": "time",
@@ -248,6 +259,8 @@ def extract_numbers(text: str, topic: str = "") -> list[dict]:
                 suffix, family = " users", "count"
             elif unit_l in ("kb", "mb", "gb", "tb"):
                 suffix, family = " " + unit_l.upper(), "bytes"
+            elif unit_l in _EXTRA_UNITS:
+                suffix, family = _EXTRA_UNITS[unit_l], "unit:" + _EXTRA_UNITS[unit_l].strip().lower()
             else:
                 suffix, family = "", "count"
             decimals = 0 if float(value).is_integer() else 1
