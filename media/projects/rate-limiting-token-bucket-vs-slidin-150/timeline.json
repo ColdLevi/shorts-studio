@@ -1,0 +1,1115 @@
+{
+ "schema": "shorts-studio/timeline@1",
+ "id": "rate-limiting-token-bucket-vs-slidin-150",
+ "rev": 1,
+ "title": "Rate Limiting: Token Bucket vs Sliding Window",
+ "duration": 71.69,
+ "canvas": {
+  "width": 1920,
+  "height": 1080,
+  "fps": 30
+ },
+ "style": {
+  "caption": {
+   "preset": "clean",
+   "font": "JetBrains Mono",
+   "weight": 500,
+   "case": "none",
+   "position": "bottom",
+   "color": "#e6edf3",
+   "background": "rgba(13,17,23,0.9)",
+   "highlight": "#58a6ff"
+  },
+  "transition": {
+   "type": "cut",
+   "duration": 0
+  },
+  "motion": "static",
+  "font": "JetBrains Mono",
+  "title": {
+   "font": "JetBrains Mono"
+  },
+  "accent": "#58a6ff",
+  "palette": [
+   "#0d1117",
+   "#161b22",
+   "#58a6ff",
+   "#d29922",
+   "#3fb950"
+  ],
+  "transitions": [
+   "fade",
+   "morph",
+   "dissolve",
+   "focus"
+  ],
+  "fx": {
+   "hold": 1,
+   "jitter": 0,
+   "texture": "none",
+   "letterbox": 0,
+   "flicker": false
+  },
+  "backdrop": "grid",
+  "grade": "contrast(1.02) saturate(0.95)",
+  "progress_bar": false,
+  "vignette": false,
+  "preset": "lemo-code-first",
+  "learned": "lemo-code-first"
+ },
+ "tracks": {
+  "visuals": [
+   {
+    "id": "v1",
+    "start": 0.0,
+    "end": 11.032,
+    "narration": "One hundred requests hit your API in the exact same millisecond, and your database crashes. That is what happens without rate limiting.",
+    "kind": "graphic",
+    "graphic": {
+     "type": "quote",
+     "text": "One hundred requests hit your api in the exact same millisecond",
+     "by": "Rate limiting algorithms",
+     "panels": [
+      {
+       "kind": "quote",
+       "text": "One hundred requests hit your API in the exact same millisecond",
+       "by": "Rate limiting algorithms with live…"
+      }
+     ]
+    },
+    "gen": {
+     "tool": "graphic"
+    }
+   },
+   {
+    "id": "v2",
+    "start": 11.032,
+    "end": 25.573,
+    "narration": "The classic fix is a token bucket holding 100 tokens, refilling at 10 per second. Every request consumes one token; run empty, and you get a 429.",
+    "kind": "graphic",
+    "graphic": {
+     "type": "flow",
+     "title": "Rate limiting algorithms with…",
+     "steps": [
+      "The classic fix is a token",
+      "Refilling at 10 per second",
+      "Every request consumes one",
+      "Run empty"
+     ],
+     "panels": [
+      {
+       "kind": "flow",
+       "steps": [
+        "The classic fix is a token bucket holding 100 tokens",
+        "Refilling at 10 per second",
+        "Every request consumes one token",
+        "Run empty",
+        "You get a 429"
+       ],
+       "title": "Rate limiting algorithms with…"
+      }
+     ]
+    },
+    "gen": {
+     "tool": "graphic"
+    }
+   },
+   {
+    "id": "v3",
+    "start": 25.573,
+    "end": 34.601,
+    "narration": "Under the hood, your consume method atomically checks and decrements that token count using an atomic integer.",
+    "kind": "graphic",
+    "graphic": {
+     "type": "icons",
+     "title": "Rate limiting algorithms with…",
+     "items": [
+      {
+       "icon": "shield",
+       "label": "Rate"
+      },
+      {
+       "icon": "sparkles",
+       "label": "Limiting"
+      },
+      {
+       "icon": "sparkles",
+       "label": "Algorithms"
+      },
+      {
+       "icon": "sparkles",
+       "label": "Live"
+      }
+     ],
+     "panels": [
+      {
+       "kind": "icon",
+       "icon": "r",
+       "label": "rate"
+      }
+     ]
+    },
+    "gen": {
+     "tool": "graphic"
+    }
+   },
+   {
+    "id": "v4",
+    "start": 34.601,
+    "end": 47.094,
+    "narration": "But beware the trap: fixed window counters reset at the minute boundary, letting attackers exploit the edge to fire 200 requests in one second.",
+    "kind": "graphic",
+    "graphic": {
+     "type": "flow",
+     "title": "Rate limiting algorithms with…",
+     "steps": [
+      "Beware the trap",
+      "Fixed window counters reset",
+      "Letting attackers exploit"
+     ],
+     "panels": [
+      {
+       "kind": "flow",
+       "steps": [
+        "Beware the trap",
+        "Fixed window counters reset at the minute boundary",
+        "Letting attackers exploit the edge to fire 200 requests in one…"
+       ],
+       "title": "Rate limiting algorithms with…"
+      }
+     ]
+    },
+    "gen": {
+     "tool": "graphic"
+    }
+   },
+   {
+    "id": "v5",
+    "start": 47.094,
+    "end": 60.237,
+    "narration": "The real solution is a sliding window with Redis sorted sets: ZADD logs timestamps, ZREMRANGEBYSCORE drops old entries, and ZCARD counts current requests.",
+    "kind": "graphic",
+    "graphic": {
+     "type": "list",
+     "title": "Rate limiting algorithms with…",
+     "items": [
+      "The real solution is a sliding",
+      "Zadd logs timestamps",
+      "Zremrangebyscore drops old entries",
+      "Zcard counts current requests"
+     ],
+     "panels": [
+      {
+       "kind": "list",
+       "items": [
+        "The real solution is a sliding window…",
+        "ZADD logs timestamps",
+        "ZREMRANGEBYSCORE drops old entries",
+        "ZCARD counts current requests"
+       ],
+       "title": "Rate limiting algorithms with…"
+      }
+     ]
+    },
+    "gen": {
+     "tool": "graphic"
+    }
+   },
+   {
+    "id": "v6",
+    "start": 60.237,
+    "end": 70.886,
+    "narration": "By tracking exact timestamps in a sorted set, you eliminate clock boundaries entirely. That is how you get precise rate limiting.",
+    "kind": "graphic",
+    "graphic": {
+     "type": "quote",
+     "text": "By tracking exact timestamps in a sorted set",
+     "by": "Rate limiting algorithms",
+     "panels": [
+      {
+       "kind": "quote",
+       "text": "By tracking exact timestamps in a sorted set",
+       "by": "Rate limiting algorithms with live…"
+      }
+     ]
+    },
+    "gen": {
+     "tool": "graphic"
+    }
+   }
+  ],
+  "captions": {
+   "enabled": true,
+   "words": [
+    {
+     "word": "One",
+     "start": 0.1,
+     "end": 0.45
+    },
+    {
+     "word": "hundred",
+     "start": 0.45,
+     "end": 0.725
+    },
+    {
+     "word": "requests",
+     "start": 0.875,
+     "end": 1.362
+    },
+    {
+     "word": "hit",
+     "start": 1.512,
+     "end": 1.825
+    },
+    {
+     "word": "your",
+     "start": 1.825,
+     "end": 2.025
+    },
+    {
+     "word": "API",
+     "start": 2.162,
+     "end": 2.912
+    },
+    {
+     "word": "in",
+     "start": 3.05,
+     "end": 3.3
+    },
+    {
+     "word": "the",
+     "start": 3.3,
+     "end": 3.5
+    },
+    {
+     "word": "exact",
+     "start": 3.5,
+     "end": 4.038
+    },
+    {
+     "word": "same",
+     "start": 4.188,
+     "end": 4.788
+    },
+    {
+     "word": "millisecond,",
+     "start": 4.788,
+     "end": 5.463
+    },
+    {
+     "word": "and",
+     "start": 5.663,
+     "end": 5.725
+    },
+    {
+     "word": "your",
+     "start": 5.905,
+     "end": 6.117
+    },
+    {
+     "word": "database",
+     "start": 6.117,
+     "end": 6.755
+    },
+    {
+     "word": "crashes.",
+     "start": 6.755,
+     "end": 7.467
+    },
+    {
+     "word": "That",
+     "start": 7.817,
+     "end": 7.93
+    },
+    {
+     "word": "is",
+     "start": 8.08,
+     "end": 8.355
+    },
+    {
+     "word": "what",
+     "start": 8.355,
+     "end": 8.555
+    },
+    {
+     "word": "happens",
+     "start": 8.705,
+     "end": 9.355
+    },
+    {
+     "word": "without",
+     "start": 9.355,
+     "end": 9.955
+    },
+    {
+     "word": "rate",
+     "start": 9.955,
+     "end": 10.317
+    },
+    {
+     "word": "limiting.",
+     "start": 10.317,
+     "end": 10.742
+    },
+    {
+     "word": "The",
+     "start": 11.092,
+     "end": 11.154
+    },
+    {
+     "word": "classic",
+     "start": 11.304,
+     "end": 11.729
+    },
+    {
+     "word": "fix",
+     "start": 11.879,
+     "end": 12.391
+    },
+    {
+     "word": "is",
+     "start": 12.541,
+     "end": 12.779
+    },
+    {
+     "word": "a",
+     "start": 12.779,
+     "end": 12.979
+    },
+    {
+     "word": "token",
+     "start": 12.979,
+     "end": 13.504
+    },
+    {
+     "word": "bucket",
+     "start": 13.504,
+     "end": 13.854
+    },
+    {
+     "word": "holding",
+     "start": 14.004,
+     "end": 14.416
+    },
+    {
+     "word": "100",
+     "start": 14.566,
+     "end": 15.09
+    },
+    {
+     "word": "tokens,",
+     "start": 15.24,
+     "end": 15.828
+    },
+    {
+     "word": "refilling",
+     "start": 16.028,
+     "end": 16.778
+    },
+    {
+     "word": "at",
+     "start": 16.778,
+     "end": 17.016
+    },
+    {
+     "word": "10",
+     "start": 17.016,
+     "end": 17.428
+    },
+    {
+     "word": "per",
+     "start": 17.428,
+     "end": 17.728
+    },
+    {
+     "word": "second.",
+     "start": 17.728,
+     "end": 18.216
+    },
+    {
+     "word": "Every",
+     "start": 18.603,
+     "end": 19.028
+    },
+    {
+     "word": "request",
+     "start": 19.028,
+     "end": 19.753
+    },
+    {
+     "word": "consumes",
+     "start": 19.753,
+     "end": 20.566
+    },
+    {
+     "word": "one",
+     "start": 20.716,
+     "end": 21.153
+    },
+    {
+     "word": "token;",
+     "start": 21.303,
+     "end": 21.778
+    },
+    {
+     "word": "run",
+     "start": 21.978,
+     "end": 22.216
+    },
+    {
+     "word": "empty,",
+     "start": 22.366,
+     "end": 22.791
+    },
+    {
+     "word": "and",
+     "start": 22.991,
+     "end": 23.296
+    },
+    {
+     "word": "you",
+     "start": 23.296,
+     "end": 23.545
+    },
+    {
+     "word": "get",
+     "start": 23.545,
+     "end": 23.82
+    },
+    {
+     "word": "a",
+     "start": 23.82,
+     "end": 23.871
+    },
+    {
+     "word": "429.",
+     "start": 24.021,
+     "end": 25.246
+    },
+    {
+     "word": "Under",
+     "start": 25.633,
+     "end": 25.946
+    },
+    {
+     "word": "the",
+     "start": 25.946,
+     "end": 26.171
+    },
+    {
+     "word": "hood,",
+     "start": 26.171,
+     "end": 26.583
+    },
+    {
+     "word": "your",
+     "start": 26.783,
+     "end": 27.046
+    },
+    {
+     "word": "consume",
+     "start": 27.046,
+     "end": 27.734
+    },
+    {
+     "word": "method",
+     "start": 27.734,
+     "end": 28.196
+    },
+    {
+     "word": "atomically",
+     "start": 28.333,
+     "end": 29.121
+    },
+    {
+     "word": "checks",
+     "start": 29.121,
+     "end": 29.733
+    },
+    {
+     "word": "and",
+     "start": 29.883,
+     "end": 30.083
+    },
+    {
+     "word": "decrements",
+     "start": 30.263,
+     "end": 31.012
+    },
+    {
+     "word": "that",
+     "start": 31.012,
+     "end": 31.187
+    },
+    {
+     "word": "token",
+     "start": 31.337,
+     "end": 31.937
+    },
+    {
+     "word": "count",
+     "start": 31.937,
+     "end": 32.312
+    },
+    {
+     "word": "using",
+     "start": 32.462,
+     "end": 33.011
+    },
+    {
+     "word": "an",
+     "start": 33.011,
+     "end": 33.061
+    },
+    {
+     "word": "atomic",
+     "start": 33.211,
+     "end": 33.824
+    },
+    {
+     "word": "integer.",
+     "start": 33.824,
+     "end": 34.311
+    },
+    {
+     "word": "But",
+     "start": 34.661,
+     "end": 35.066
+    },
+    {
+     "word": "beware",
+     "start": 35.066,
+     "end": 35.729
+    },
+    {
+     "word": "the",
+     "start": 35.729,
+     "end": 35.929
+    },
+    {
+     "word": "trap:",
+     "start": 35.929,
+     "end": 36.366
+    },
+    {
+     "word": "fixed",
+     "start": 36.566,
+     "end": 37.041
+    },
+    {
+     "word": "window",
+     "start": 37.041,
+     "end": 37.379
+    },
+    {
+     "word": "counters",
+     "start": 37.529,
+     "end": 38.105
+    },
+    {
+     "word": "reset",
+     "start": 38.105,
+     "end": 38.679
+    },
+    {
+     "word": "at",
+     "start": 38.829,
+     "end": 39.066
+    },
+    {
+     "word": "the",
+     "start": 39.066,
+     "end": 39.279
+    },
+    {
+     "word": "minute",
+     "start": 39.279,
+     "end": 39.703
+    },
+    {
+     "word": "boundary,",
+     "start": 39.853,
+     "end": 40.391
+    },
+    {
+     "word": "letting",
+     "start": 40.591,
+     "end": 40.941
+    },
+    {
+     "word": "attackers",
+     "start": 40.941,
+     "end": 41.479
+    },
+    {
+     "word": "exploit",
+     "start": 41.629,
+     "end": 42.404
+    },
+    {
+     "word": "the",
+     "start": 42.404,
+     "end": 42.542
+    },
+    {
+     "word": "edge",
+     "start": 42.692,
+     "end": 43.192
+    },
+    {
+     "word": "to",
+     "start": 43.342,
+     "end": 43.592
+    },
+    {
+     "word": "fire",
+     "start": 43.592,
+     "end": 43.979
+    },
+    {
+     "word": "200",
+     "start": 44.129,
+     "end": 44.866
+    },
+    {
+     "word": "requests",
+     "start": 44.866,
+     "end": 45.504
+    },
+    {
+     "word": "in",
+     "start": 45.654,
+     "end": 45.942
+    },
+    {
+     "word": "one",
+     "start": 45.942,
+     "end": 46.317
+    },
+    {
+     "word": "second.",
+     "start": 46.317,
+     "end": 46.804
+    },
+    {
+     "word": "The",
+     "start": 47.154,
+     "end": 47.379
+    },
+    {
+     "word": "real",
+     "start": 47.379,
+     "end": 47.742
+    },
+    {
+     "word": "solution",
+     "start": 47.742,
+     "end": 48.266
+    },
+    {
+     "word": "is",
+     "start": 48.416,
+     "end": 48.691
+    },
+    {
+     "word": "a",
+     "start": 48.691,
+     "end": 48.891
+    },
+    {
+     "word": "sliding",
+     "start": 48.891,
+     "end": 49.603
+    },
+    {
+     "word": "window",
+     "start": 49.603,
+     "end": 50.054
+    },
+    {
+     "word": "with",
+     "start": 50.204,
+     "end": 50.416
+    },
+    {
+     "word": "Redis",
+     "start": 50.566,
+     "end": 50.854
+    },
+    {
+     "word": "sorted",
+     "start": 51.004,
+     "end": 51.454
+    },
+    {
+     "word": "sets:",
+     "start": 51.454,
+     "end": 52.004
+    },
+    {
+     "word": "ZADD",
+     "start": 52.204,
+     "end": 52.905
+    },
+    {
+     "word": "logs",
+     "start": 52.905,
+     "end": 53.367
+    },
+    {
+     "word": "timestamps,",
+     "start": 53.367,
+     "end": 54.217
+    },
+    {
+     "word": "ZREMRANGEBYSCORE",
+     "start": 54.417,
+     "end": 55.48
+    },
+    {
+     "word": "drops",
+     "start": 55.63,
+     "end": 56.105
+    },
+    {
+     "word": "old",
+     "start": 56.255,
+     "end": 56.505
+    },
+    {
+     "word": "entries,",
+     "start": 56.655,
+     "end": 57.267
+    },
+    {
+     "word": "and",
+     "start": 57.467,
+     "end": 57.58
+    },
+    {
+     "word": "ZCARD",
+     "start": 57.76,
+     "end": 58.335
+    },
+    {
+     "word": "counts",
+     "start": 58.335,
+     "end": 58.823
+    },
+    {
+     "word": "current",
+     "start": 58.823,
+     "end": 59.06
+    },
+    {
+     "word": "requests.",
+     "start": 59.21,
+     "end": 59.897
+    },
+    {
+     "word": "By",
+     "start": 60.297,
+     "end": 60.522
+    },
+    {
+     "word": "tracking",
+     "start": 60.522,
+     "end": 61.197
+    },
+    {
+     "word": "exact",
+     "start": 61.197,
+     "end": 61.859
+    },
+    {
+     "word": "timestamps",
+     "start": 61.859,
+     "end": 62.785
+    },
+    {
+     "word": "in",
+     "start": 62.785,
+     "end": 63.022
+    },
+    {
+     "word": "a",
+     "start": 63.022,
+     "end": 63.06
+    },
+    {
+     "word": "sorted",
+     "start": 63.21,
+     "end": 63.723
+    },
+    {
+     "word": "set,",
+     "start": 63.723,
+     "end": 64.16
+    },
+    {
+     "word": "you",
+     "start": 64.36,
+     "end": 64.66
+    },
+    {
+     "word": "eliminate",
+     "start": 64.66,
+     "end": 65.26
+    },
+    {
+     "word": "clock",
+     "start": 65.41,
+     "end": 65.823
+    },
+    {
+     "word": "boundaries",
+     "start": 65.973,
+     "end": 66.473
+    },
+    {
+     "word": "entirely.",
+     "start": 66.623,
+     "end": 67.386
+    },
+    {
+     "word": "That",
+     "start": 67.786,
+     "end": 68.023
+    },
+    {
+     "word": "is",
+     "start": 68.023,
+     "end": 68.111
+    },
+    {
+     "word": "how",
+     "start": 68.261,
+     "end": 68.474
+    },
+    {
+     "word": "you",
+     "start": 68.624,
+     "end": 68.786
+    },
+    {
+     "word": "get",
+     "start": 68.936,
+     "end": 69.287
+    },
+    {
+     "word": "precise",
+     "start": 69.287,
+     "end": 69.912
+    },
+    {
+     "word": "rate",
+     "start": 70.062,
+     "end": 70.287
+    },
+    {
+     "word": "limiting.",
+     "start": 70.437,
+     "end": 70.886
+    }
+   ]
+  },
+  "voice": [
+   {
+    "id": "vo",
+    "src": "assets/voice.mp3",
+    "start": 0,
+    "volume": 1,
+    "gen": {
+     "tool": "edge-tts",
+     "voice": "en-US-AndrewMultilingualNeural",
+     "rate": "+0%",
+     "text": "One hundred requests hit your API in the exact same millisecond, and your database crashes. That is what happens without rate limiting. The classic fix is a token bucket holding 100 tokens, refilling at 10 per second. Every request consumes one token; run empty, and you get a 429. Under the hood, your consume method atomically checks and decrements that token count using an atomic integer. But beware the trap: fixed window counters reset at the minute boundary, letting attackers exploit the edge to fire 200 requests in one second. The real solution is a sliding window with Redis sorted sets: ZADD logs timestamps, ZREMRANGEBYSCORE drops old entries, and ZCARD counts current requests. By tracking exact timestamps in a sorted set, you eliminate clock boundaries entirely. That is how you get precise rate limiting."
+    }
+   }
+  ],
+  "music": [
+   {
+    "id": "m1",
+    "src": "library/music/clips/ambient-pad.mp3",
+    "start": 0,
+    "volume": 0.05,
+    "loop": true,
+    "fade_in": 0.5,
+    "fade_out": 1.0,
+    "duck": true,
+    "gen": {
+     "tool": "library",
+     "name": "ambient-pad"
+    }
+   }
+  ],
+  "sfx": [
+   {
+    "id": "gs1",
+    "src": "library/sfx/clips/ui-click-soft.mp3",
+    "at": 0.1,
+    "volume": 0.07,
+    "anchor": "v1",
+    "offset": 0.1
+   }
+  ],
+  "overlays": [],
+  "layers": [
+   {
+    "id": "ly1",
+    "kind": "kinetic",
+    "anchor": "v1",
+    "delay": 0.1,
+    "start": 0.1,
+    "end": 10.98,
+    "text": "millisecond",
+    "y": 0.14,
+    "keyframes": [
+     {
+      "t": 0,
+      "values": {
+       "opacity": 0,
+       "scale": 0.92
+      },
+      "ease": "out-quint"
+     },
+     {
+      "t": 0.41,
+      "values": {
+       "opacity": 1,
+       "scale": 1
+      },
+      "ease": "linear"
+     },
+     {
+      "t": 10.58,
+      "values": {
+       "opacity": 1,
+       "scale": 1
+      },
+      "ease": "in-cubic"
+     },
+     {
+      "t": 10.88,
+      "values": {
+       "opacity": 0,
+       "scale": 0.97
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "meta": {
+  "created": 1798830627821,
+  "updated": 1798830627841,
+  "topic": "Rate limiting algorithms with live terminal demos",
+  "hook": "",
+  "image_style": "Code-generated only: dark GitHub-style data cards (#0d1117), terminal sessions, flow and timeline diagrams, counters, bar races, line charts, percentage rings, myth-vs-fact cards, icon grids and multi-panel collages. Clean sans + mono type, blue/amber/green accents. Every card is built from the numbers, commands and clauses the voiceover actually says.",
+  "format": "landscape",
+  "assets_release": "project-rate-limiting-token-bucket-vs-slidin-150",
+  "spec": {
+   "canvas": "16:9",
+   "style": "Code-generated only: dark GitHub-style data cards (#0d1117), terminal sessions, flow and timeline diagrams, counters, bar races, line charts, percentage rings, myth-vs-fact cards, icon grids and multi-panel collages. Clean sans + mono type, blue/amber/green accents. Every card is built from the numbers, commands and clauses the voiceover actually says.",
+   "title": "Rate Limiting: Token Bucket vs Sliding Window",
+   "topic": "Rate limiting algorithms with live terminal demos",
+   "voice": "en-US-AndrewMultilingualNeural",
+   "style_preset": "lemo-code-first",
+   "accent": "#58a6ff",
+   "music": "ambient-pad",
+   "music_volume": 0.05,
+   "max_hold": 10.0,
+   "director_style": "code-first",
+   "camera_style": {
+    "base": [
+     "hold",
+     "push-in",
+     "drift"
+    ],
+    "amp_mul": 0.5,
+    "whips": 0,
+    "last": "hold",
+    "truck_every": 15,
+    "orbit_every": 15
+   },
+   "user_assets": [],
+   "treatment": {
+    "structures": [
+     {
+      "name": "Stress Test to Architecture (Debugging / Evolution)",
+      "outline": "Start with a catastrophic load spike knocking out Postgres -> Implement standard Token Bucket in code -> Inspect concurrency lock flaws -> Discover edge-boundary vulnerability in fixed window -> Transition to Redis Sliding Window sorted set implementation."
+     },
+     {
+      "name": "Attacker vs Defender Game",
+      "outline": "An attacker probes API limits -> Defender deploys naive fixed counter -> Attacker exploits minute-boundary burst -> Defender refactors to sliding window token verification."
+     },
+     {
+      "name": "Algorithm Anatomy / Benchmark Comparison",
+      "outline": "Side-by-side terminal comparison running load benchmarks across Token Bucket, Fixed Window, and Sliding Log -> Deep dive into memory footprint and temporal precision."
+     }
+    ],
+    "chosen": "Stress Test to Architecture (Debugging / Evolution)",
+    "why": "It creates immediate visceral engineering tension in beat 1 with a database crash metric, moves cleanly through mechanistic code explanations, presents a real-world counter boundary failure, and lands on production-grade Redis operations.",
+    "logline": "From an instantaneous 100-request database crash to microsecond-precise Redis sliding logs, discover why fixed window counters fail under burst traffic and how to engineer true rate protection.",
+    "shots": [
+     {
+      "i": 1,
+      "framing": "wide",
+      "camera": "cut",
+      "why": "Hook the viewer with an immediate system crash. Display a dark GitHub-style dashboard (#0d1117) with a 'Data flow' animation pulsing 100 concurrent HTTP requests into an API gateway, turning Postgres connection pools red with 500 errors."
+     },
+     {
+      "i": 2,
+      "framing": "medium",
+      "camera": "push-in",
+      "why": "Introduce the fix. Transition to an 'Algorithm animation' showing a token bucket container with an animated 'Live counter' decrementing from 100 to 0 alongside a +10/sec refill pulse, flashing HTTP 429 Too Many Requests when drained."
+     },
+     {
+      "i": 3,
+      "framing": "insert",
+      "camera": "hold",
+      "why": "Let the viewer inspect implementation code. Full-screen 'Terminal session' with syntax highlighting showing the Java/Go atomic compare-and-swap decrement logic (`tokenCount.decrementAndGet()`) executing atomically."
+     },
+     {
+      "i": 4,
+      "framing": "close",
+      "camera": "push-in",
+      "why": "The Turn: reveal the edge-boundary flaw. A timeline diagram draws a 60-second boundary. A 'Live counter' shows 100 requests at 00:59 and 100 requests at 01:00, creating an asymmetric burst of 200 req/sec that crushes backend services."
+     },
+     {
+      "i": 5,
+      "framing": "full",
+      "camera": "isometric",
+      "why": "The peak native move: isometric Pip character types at a terminal console executing Redis CLI commands (`ZADD`, `ZREMRANGEBYSCORE`, `ZCARD`) against a live sorted set timeline visualization, purging expired epochs in real time."
+     },
+     {
+      "i": 6,
+      "framing": "medium",
+      "camera": "pull",
+      "why": "Closing echo: return to the initial API gateway from beat 1, now smoothly absorbing and filtering timestamped request spikes. Smooth pull-back reveals a clean, stable zero-error telemetry card."
+     }
+    ],
+    "silences": [
+     {
+      "before_beat": 4,
+      "why": "Complete silence right before revealing the critical minute-boundary flaw, forcing total attention onto the timing anomaly."
+     },
+     {
+      "before_beat": 6,
+      "why": "Near-silence pause to let the terminal Redis pipeline commands digest before the concluding architectural verdict."
+     }
+    ]
+   }
+  },
+  "renders": [],
+  "director": [
+   "Directing style: code-first (pure code graphics only).",
+   "Beat 1 (\"One hundred requests hit your API i...\"): the hook. No subject cutout, so I put MILLISECOND in the top band where it cannot cover the face.",
+   "Beat 4 (\"But beware the trap: fixed window c...\"): a \"check\" icon pops in the top corner.",
+   "Left 4 beat(s) clean on purpose: no random lines, no map lines, nothing over a face.",
+   "Curves: entrance out-quint x1; 0 layer(s) left alone (washes, short layers, or script-set motion)."
+  ],
+  "qa": [],
+  "sound": "1 effects: tick"
+ }
+}
