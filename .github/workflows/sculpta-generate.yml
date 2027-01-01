@@ -54,7 +54,8 @@ jobs:
       - name: Initialize npm and install sculta-3d
         run: |
           cd .
-          npm init -y 2>/dev/null || true
+          # Create package-lock.json if missing (required by GitHub Actions cache check)
+          if [ ! -f package-lock.json ]; then echo '{}' > package-lock.json; fi
           npm install sculta-3d --no-audit --no-fund
 
       - name: Generate 3D model with Sculta
