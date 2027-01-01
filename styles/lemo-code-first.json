@@ -1,0 +1,204 @@
+{
+  "id": "lemo-code-first",
+  "name": "Lemo Code First",
+  "base": "lemo-code-first",
+  "summary": "Pure code-generated visuals: Pip character, terminals, architecture diagrams, data viz, algorithm animations. Zero AI images. Deterministic, editable, crisp at any resolution.",
+  "learned_at": 1704067200,
+  "triggers": [
+    "lemo-code-first",
+    "lemo code first",
+    "code first",
+    "code-first",
+    "pure code",
+    "procedural graphics",
+    "whatif style",
+    "pip style"
+  ],
+  "source": "Built on Shorts Studio's whatif pack (Pip character, rooms, props) and story graphics (terminals, counters, charts, diagrams). Zero external dependencies.",
+  "image_style": "Code-generated only: Pip character in isometric rooms, terminal sessions, architecture diagrams with animated boxes/arrows, live counters, bar races, line charts, algorithm visualizations, syntax-highlighted code diffs, data flow diagrams. Dark theme (#0d1117), teal/amber accents, JetBrains Mono.",
+  "image_finish": "Every frame is code. Crisp at any resolution. No AI artifacts, no hallucinations, fully editable. Pip character with procedural animation, rooms with dynamic lighting, props with physics, diagrams that animate their own construction.",
+  "style_tokens": {
+    "font": "JetBrains Mono",
+    "title": {
+      "font": "JetBrains Mono"
+    },
+    "accent": "#58a6ff",
+    "palette": [
+      "#0d1117",
+      "#161b22",
+      "#58a6ff",
+      "#d29922",
+      "#3fb950"
+    ],
+    "caption": {
+      "preset": "clean",
+      "font": "JetBrains Mono",
+      "weight": 500,
+      "case": "none",
+      "position": "bottom",
+      "color": "#e6edf3",
+      "background": "rgba(13,17,23,0.9)",
+      "highlight": "#58a6ff"
+    },
+    "motion": "static",
+    "transition": {
+      "type": "cut",
+      "duration": 0
+    },
+    "transitions": [
+      "fade",
+      "morph",
+      "dissolve",
+      "focus"
+    ],
+    "fx": {
+      "hold": 1,
+      "jitter": 0,
+      "texture": "none",
+      "letterbox": 0,
+      "flicker": false
+    },
+    "backdrop": "grid",
+    "grade": "contrast(1.02) saturate(0.95)",
+    "progress_bar": false,
+    "vignette": false
+  },
+  "music": "ambient-pad",
+  "music_volume": 0.05,
+  "max_hold": 10.0,
+  "director_style": "code-first",
+  "layers_off": [
+    "color-wash",
+    "icon-pop",
+    "depth-text",
+    "illustration",
+    "draw-line",
+    "chart",
+    "panel"
+  ],
+  "camera_style": {
+    "base": [
+      "hold",
+      "push-in",
+      "drift"
+    ],
+    "amp_mul": 0.5,
+    "whips": 0,
+    "last": "hold",
+    "truck_every": 15,
+    "orbit_every": 15
+  },
+  "transitions": {
+    "sentence": [
+      [
+        "fade",
+        0.5
+      ],
+      [
+        "focus",
+        0.45
+      ],
+      [
+        "morph",
+        0.4
+      ],
+      [
+        "dissolve",
+        0.5
+      ]
+    ],
+    "mid": [
+      "morph",
+      0.3
+    ]
+  },
+  "sounds": {
+    "every": 12.0,
+    "on_transition": {
+      "cut": "tick",
+      "fade": "whoosh_soft",
+      "dissolve": "whoosh_soft",
+      "focus": "whoosh_soft",
+      "morph": "whoosh_soft"
+    },
+    "roles": {
+      "tick": [
+        [
+          "keys-typing-soft.mp3",
+          0.3
+        ],
+        [
+          "ui-click-soft.mp3",
+          0.25
+        ]
+      ],
+      "whoosh_soft": [
+        [
+          "page-flip.mp3",
+          0.4
+        ]
+      ],
+      "pop": [
+        [
+          "chime-reward.mp3",
+          0.35
+        ]
+      ],
+      "code": [
+        [
+          "keys-typing-soft.mp3",
+          0.4
+        ]
+      ],
+      "hit_low": [
+        [
+          "impact-deep-soft.mp3",
+          0.3
+        ],
+        [
+          "ui-click-soft.mp3",
+          0.25
+        ]
+      ]
+    }
+  },
+  "director": {
+    "essence": "Pure code-generated visuals. Every frame is deterministic code: Pip character, terminals, diagrams, data viz. No AI images, no stock footage, no hallucinations. The code IS the visual.",
+    "never": "AI images (FLUX, Midjourney, DALL-E), stock photos, stock footage, 3D renders from external tools, particle effects from libraries, any non-deterministic visual",
+    "camera": "Locked isometric view for Pip scenes. Terminal fills frame for code beats. Slow push-in on diagrams. Zero camera drama. The code IS the visual.",
+    "camera_words": "hold, push-in, cut, isometric",
+    "sound": "Minimal. Keyboard typing on every cut. Soft UI clicks. Silence is default. Music barely audible.",
+    "pace": "Deliberate 130-145 WPM. Long pauses for code reading. Let the logic breathe.",
+    "moves": [
+      "Pip character: walks, types, points, holds props, reacts in isometric room",
+      "Terminal session: real-time typing with cursor, command output, syntax highlighting",
+      "Architecture diagram: boxes and arrows animate construction, data flow pulses",
+      "Algorithm animation: step-by-step visualization (sorting, tree traversal, graph search)",
+      "Data flow: packets moving through services, queues, caches, databases",
+      "Code diff: before/after with animated highlights, inline comments",
+      "Live counter: numbers counting up with easing, milestone pops",
+      "Bar race: horizontal bars animate to values with sound",
+      "Line chart: draws itself point by point, live end labels",
+      "Terminal output: types commands, prints colored output line by line"
+    ],
+    "structures": [
+      "Problem → Code solution → Walkthrough → Trade-offs",
+      "Algorithm: naive → optimized → complexity analysis",
+      "System design: requirements → components → data flow → failure modes",
+      "Debugging: symptom → trace → root cause → fix → prevention",
+      "Refactoring: before → after → why it's better"
+    ],
+    "openings": [
+      "Direct problem: 'Here's the bug that took me 3 hours...'",
+      "Algorithm claim: 'Everyone implements this wrong. Here's the right way.'",
+      "System design: 'How would you build X at scale? Let me show you.'",
+      "Code walkthrough: 'This function does three things. It should do one.'"
+    ],
+    "endings": [
+      "Principle: 'The rule: prefer X over Y. Here's the code.'",
+      "Actionable: 'Copy this pattern into your next PR.'",
+      "Reference: 'Remember the off-by-one in the loop? That's why we...'",
+      "Open loop: 'Next: how to make this distributed.'"
+    ]
+  }
+}

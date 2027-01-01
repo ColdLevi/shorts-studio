@@ -12,6 +12,206 @@ from concurrent.futures import ThreadPoolExecutor
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import timeline as TL  # noqa: E402
+import pacing  # noqa: E402
+import lemo_style as LS  # noqa: E402
+
+# =============================================================================
+# SCRIPT GENERATION & REFINEMENT (multi-pass, like /prompt workflow)
+# =============================================================================
+
+SCRIPT_GEN_SYSTEM = """You are a senior video scriptwriter for technical educational shorts.
+Your job: take rough beats and turn them into a cohesive, flowing script with perfect narrative continuity.
+
+INPUT: JSON with {title, topic, beats: [{narration, image_prompt}]}
+OUTPUT: Refined beats with {narration, image_prompt, visual_type} - same count, same order.
+
+RULES:
+1. NARRATIVE FLOW: Each beat must connect logically to the next. Use transitions like "But...", "Here's why...", "The fix...", "Here's how...", "The result?". No textbook tone.
+2. HOOK FIRST: Beat 1 must open with a visceral problem/hook. "Your app crashes at 3 AM" not "Let's discuss connection pools."
+3. VISUAL-NARRATION LOCK: Every narration line must have a specific, concrete visual_type that SHOWS the concept, not illustrates it generically.
+   - "token bucket refills at 10/sec" → gauge (animated bucket)
+   - "consume method decrements atomically" → terminal (live code)
+   - "fixed window fails at boundary" → versus (fixed vs sliding)
+   - "sliding window uses sorted set" → timeline + terminal
+   - "redis ZADD ZREMRANGEBYSCORE" → terminal (live Redis commands)
+   - "consume method checks tokens" → terminal (live code)
+3. VISUAL TYPES: terminal, gauge, versus, timeline, line, counter, scene, title, list, flow, stats, map, bars, percent
+4. HOOK FIRST: Beat 1 must open with a visceral problem. "Your API crashes at 3 AM" not "Let's discuss rate limiting."
+4. COHESION: Each beat must reference the previous. "But...", "Here's why...", "The fix...", "Here's how...", "The result?"
+5. NO TEXTBOOK TONE: Conversational, urgent, personal. "You're losing users" not "Users may experience issues."
+6. SPECIFICITY: Every visual must be specific to the narration. "Token bucket gauge at 10/sec" not "chart showing rate limiting."
+6. SAME COUNT: Return exactly the same number of beats in the same order.
+
+OUTPUT FORMAT: JSON with {beats: [{narration, image_prompt, visual_type}]} - nothing else.
+"""
+
+def refine_script(spec: dict, max_rounds: int = 3) -> dict:
+    """Multi-pass script refinement using LLM (like /prompt workflow)."""
+    import urllib.request, json, os
+    
+    # Check if we have an LLM provider
+    api_key = os.getenv("GEMINI_API_KEY") or os.getenv("OPENROUTER_API_KEY") or os.getenv("ANTHROPIC_API_KEY")
+    if not api_key:
+        print("⚠️ No LLM API key found, skipping script refinement")
+        return spec
+    
+    beats = spec.get("beats", [])
+    if not beats:
+        return spec
+    
+    # Prepare input for LLM
+    input_data = {
+        "title": spec.get("title", ""),
+        "topic": spec.get("topic", ""),
+        "beats": [{"narration": b.get("narration", ""), "image_prompt": b.get("image_prompt", "")} for b in beats]
+    }
+    
+    system_prompt = SCRIPT_GEN_SYSTEM
+    user_prompt = json.dumps(input_data, ensure_ascii=False)
+    
+    best_beats = None
+    
+    for round_num in range(1, max_rounds + 1):
+        print(f"🔄 Script refinement round {round_num}/{max_rounds}...")
+        
+        try:
+            if "GEMINI_API_KEY" in os.environ:
+                # Use Gemini
+                reply = _call_gemini(system_prompt=SCRIPT_GEN_SYSTEM, user_prompt=user_prompt, api_key=os.environ["GEMINI_API_KEY"])
+            elif "OPENROUTER_API_KEY" in os.environ:
+                # Use OpenRouter
+                reply = _call_openrouter(system_prompt=SCRIPT_GEN_SYSTEM, user_prompt=user_prompt, api_key=os.environ["OPENROUTER_API_KEY"])
+            elif "ANTHROPIC_API_KEY" in os.environ:
+                # Use Anthropic
+                reply = _call_anthropic(system_prompt=SCRIPT_GEN_SYSTEM, user_prompt=user_prompt, api_key=os.environ["ANTHROPIC_API_KEY"])
+            else:
+                print("⚠️ No LLM API key available")
+                break
+            
+            # Parse response
+            try:
+                result = json.loads(reply.strip())
+                refined_beats = result.get("beats", [])
+                
+                # Validate
+                if len(refined_beats) != len(beats):
+                    print(f"⚠️ Round {round_num}: Beat count mismatch ({len(refined_beats)} vs {len(beats)}), retrying...")
+                    continue
+                
+                # Check for quality improvements
+                quality_score = _score_script_quality(refined_beats)
+                print(f"   Round {round_num} quality score: {quality_score:.1f}/10")
+                
+                if quality_score >= 8.5:
+                    print(f"✅ Quality threshold met ({quality_score:.1f}/10)")
+                    best_beats = refined_beats
+                    break
+                
+                best_beats = refined_beats
+                beats = refined_beats  # Use refined for next round
+                
+            except json.JSONDecodeError as e:
+                print(f"⚠️ Round {round_num}: Invalid JSON response: {e}")
+                continue
+            except Exception as e:
+                print(f"⚠️ Round {round_num}: Error: {e}")
+                continue
+        except Exception as e:
+            print(f"⚠️ Round {round_num}: LLM call failed: {e}")
+            continue
+    
+    if best_beats:
+        spec["beats"] = best_beats
+        print("✅ Script refinement complete")
+    else:
+        print("⚠️ Script refinement failed, using original beats")
+    
+    return spec
+
+def _score_script_quality(beats: list) -> float:
+    """Score script quality 0-10 based on cohesion, specificity, visual-narration alignment."""
+    score = 5.0  # Base score
+    
+    # Check for transitions/connectors
+    transition_words = ["but", "however", "here's why", "the fix", "here's how", "the result", "here's why", "so", "because", "therefore"]
+    transition_count = sum(1 for b in beats for w in ["but", "however", "here's why", "the fix", "here's how", "the result", "so", "because", "therefore"] if w in b.get("narration", "").lower())
+    score += min(transition_count * 0.3, 1.5)
+    
+    # Check for specific visual types (not generic)
+    specific_visuals = {"gauge", "versus", "timeline", "terminal", "line", "scene", "map", "flow", "stats", "counter"}
+    generic_visuals = {"title", "list", "counter"}
+    specific_count = sum(1 for b in beats if b.get("visual_type") in specific_visuals)
+    generic_count = sum(1 for b in beats if b.get("visual_type") in generic_visuals)
+    score += (specific_count - generic_count) * 0.5
+    
+    # Check for hook in first beat
+    first = beats[0].get("narration", "").lower()
+    hook_words = ["crash", "fail", "crash", "kill", "down", "dead", "broken", "wrong", "problem", "issue", "error", "alert", "warning"]
+    if any(w in first for w in hook_words):
+        score += 1.0
+    
+    # Check for visual-narration specificity
+    specific_terms = ["token bucket", "sliding window", "fixed window", "redis", "zadd", "zremrangebyscore", "zcard", "atomic", "consume", "pipeline", "lua", "eval", "token bucket", "rate limiter"]
+    specificity = sum(1 for b in beats for term in specific_terms if term in b.get("narration", "").lower())
+    score += min(specificity * 0.4, 2.0)
+    
+    # Check for transitions between beats
+    for i in range(1, len(beats)):
+        prev = beats[i-1].get("narration", "").lower()
+        curr = beats[i].get("narration", "").lower()
+        if any(w in curr for w in ["but", "however", "here's why", "the fix", "here's how", "so", "therefore", "because"]):
+            score += 0.4
+    
+    return min(max(score, 0), 10)
+
+def _call_gemini(system_prompt: str, user_prompt: str, api_key: str) -> str:
+    import urllib.request, json
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key={api_key}"
+    body = {
+        "systemInstruction": {"parts": [{"text": system_prompt}]},
+        "contents": [{"parts": [{"text": user_prompt}]}],
+        "generationConfig": {"temperature": 0.3, "maxOutputTokens": 8192, "responseMimeType": "application/json"}
+    }
+    data = json.dumps(body).encode()
+    req = urllib.request.Request(url, data=data, headers={"Content-Type": "application/json", "x-goog-api-key": api_key})
+    with urllib.request.urlopen(req, timeout=120) as resp:
+        result = json.loads(resp.read().decode())
+    return result["candidates"][0]["content"]["parts"][0]["text"]
+
+def _call_openrouter(system_prompt: str, user_prompt: str, api_key: str) -> str:
+    import urllib.request, json
+    url = "https://openrouter.ai/api/v1/chat/completions"
+    body = {
+        "model": "anthropic/claude-3.5-sonnet",
+        "messages": [
+            {"role": "system", "content": system_prompt},
+            {"role": "user", "content": user_prompt}
+        ],
+        "temperature": 0.3,
+        "max_tokens": 8192,
+        "response_format": {"type": "json_object"}
+    }
+    data = json.dumps(body).encode()
+    req = urllib.request.Request(url, data=data, headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=120) as resp:
+        result = json.loads(resp.read().decode())
+    return result["choices"][0]["message"]["content"]
+
+def _call_anthropic(system_prompt: str, user_prompt: str, api_key: str) -> str:
+    import urllib.request, json
+    url = "https://api.anthropic.com/v1/messages"
+    body = {
+        "model": "claude-3-5-sonnet-20241022",
+        "max_tokens": 8192,
+        "temperature": 0.3,
+        "system": system_prompt,
+        "messages": [{"role": "user", "content": user_prompt}]
+    }
+    data = json.dumps(body).encode()
+    req = urllib.request.Request(url, data=data, headers={"x-api-key": api_key, "Content-Type": "application/json", "anthropic-version": "2023-06-01"})
+    with urllib.request.urlopen(req, timeout=120) as resp:
+        result = json.loads(resp.read().decode())
+    return result["content"][0]["text"]
 
 PID = "job"
 JOB = "projects/job/assets"           # public path prefix of this project's assets (under media/)
@@ -825,13 +1025,10 @@ def main():
     os.makedirs(os.path.join(ROOT, "job"), exist_ok=True)
     open(os.path.join(ROOT, "job", "project_id.txt"), "w").write(pid)
     print(f"project {pid}: {cv['width']}x{cv['height']} @{cv['fps']}fps, images {W}x{H}")
-    try:   # step-cards-build
-        import lemo_style as LS
-        _card = LS.prepare(spec)
-        if _card:
-            tg("🎨 Style: " + _card["name"])
-    except Exception as _e:
-        print("style card skipped:", _e)
+    
+    # Multi-pass script refinement (like /prompt workflow)
+    spec = refine_script(spec, max_rounds=3)
+    
     beats = spec["beats"]
     style = spec.get("style", "").strip()
     # learned styles (style-fix): put the learned look's art direction in front of the image prompts
@@ -847,6 +1044,12 @@ def main():
             print(f"learned style '{_lid}' applied")
     except Exception as _e:
         print("learned style lookup skipped:", _e)
+    try:   # step-cards-build
+        _card = LS.prepare(spec)
+        if _card:
+            tg("🎨 Style: " + _card["name"])
+    except Exception as _e:
+        print("style card skipped:", _e)
     try:   # step-assets
         import user_assets as UA
         UA_ITEMS = UA.fetch_all(spec)
@@ -864,7 +1067,8 @@ def main():
         words, total = UVO
     else:
         words, total = voice(text, spec.get("voice"), spec.get("rate", "+0%"), voice_path)
-        words, total = tighten_voice(words, total, voice_path, beats, spec)
+        # Dynamic content-aware pacing (replaces tighten_voice)
+        words, total = pacing.apply_dynamic_pacing(words, beats, spec)
         total = polish_voice(voice_path, total)
     print(f"voice {total:.1f}s, {len(words)} words")
 
@@ -981,6 +1185,10 @@ def main():
     if UA:   # step-assets
         mpath = UA.music_path(spec, UA_ITEMS, OUT, JOB, mpath)
     wide = TL.format_name(cv) == "landscape"
+    # DEBUG: Check beats have graphic field
+    print(f"DEBUG: beats has {len(beats)} items, first beat graphic={beats[0].get('graphic') is not None if beats else 'no beats'}")
+    for i, b in enumerate(beats):
+        print(f"  Beat {i+1}: graphic={b.get('graphic') is not None}, scene={b.get('scene') is not None}")
     props = {
         "title": spec.get("title", ""),
         "audio": f"{JOB}/voice.mp3",
@@ -1015,6 +1223,19 @@ def main():
     errs = TL.validate(t)
     if errs:
         print("timeline warnings:", errs[:5])
+    
+    # Hook validation (step-hook-check)
+    try:
+        import hook_validator as HV
+        score, max_score, details, preview = HV.analyze_hook(t)
+        pct = score / max_score * 100
+        if pct < 75:
+            tg(f"⚠️ Hook score {pct:.0f}% - consider: " + "; ".join(d.split(": ")[-1] for d in details if "❌" in d or "⚠️" in d)[:200])
+        else:
+            tg(f"✅ Hook score {pct:.0f}% - strong opening")
+    except Exception as e:
+        print("hook validation skipped:", e)
+    
     tg(f"🎬 Editing the video ({total:.0f}s)...")
     print(f"timeline r{rev} written: media/projects/{pid}/timeline.json")
 

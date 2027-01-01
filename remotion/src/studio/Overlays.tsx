@@ -4,6 +4,7 @@ import { AbsoluteFill, Img, interpolate, spring, useCurrentFrame, useVideoConfig
 import { url } from './assets';
 import { font } from './fonts';
 import { Layout } from './layout';
+import { hookSafe, ctaSafe, subjectSafe } from './SafeZones';
 import type { TextOverlay } from './types';
 
 const CLAMP = { extrapolateLeft: 'clamp' as const, extrapolateRight: 'clamp' as const };
@@ -62,21 +63,41 @@ const OverlayBase: React.FC<{ o: TextOverlay; L: Layout; accent: string; pid: st
   const out = interpolate(frame, [(len - 0.5) * fps, len * fps], [1, 0], CLAMP);
   const f = font(o.font || displayFont || 'Montserrat');
   const u = L.u;
+  // Use safe zones for positioning
+  const hookZone = hookSafe({ w: L.w, h: L.h });
+  const ctaZone = ctaSafe({ w: L.w, h: L.h });
+  const subjectZone = subjectSafe({ w: L.w, h: L.h });
   const top = typeof o.position === 'object' ? o.position.y * L.h
-    : o.position === 'middle' ? L.h * 0.42 : o.position === 'bottom' ? L.h * 0.8 : L.titleY;
+    : o.position === 'middle' ? L.h * 0.42
+    : o.position === 'bottom' ? L.h * 0.8
+    : o.position === 'hook' ? hookZone.y + hookZone.h * 0.15  // NEW: hook-safe position
+    : o.position === 'cta' ? ctaZone.y + ctaZone.h * 0.5      // NEW: CTA-safe position
+    : o.position === 'subject' ? subjectZone.y + subjectZone.h * 0.1  // NEW: subject-safe
+    : L.titleY;
 
   if (o.kind === 'image' && o.src) {
     const pos = typeof o.position === 'object' ? o.position : { x: 0.82, y: 0.06, w: 0.12 };
+    // Clamp to subject-safe if position would overlap UI
+    let left = pos.x * L.w;
+    let topImg = pos.y * L.h;
+    const imgW = (pos.w ?? 0.12) * L.w;
+    const imgH = imgW; // assume square
+    if (left + imgW > subjectZone.x + subjectZone.w) left = subjectZone.x + subjectZone.w - imgW;
+    if (left < subjectZone.x) left = subjectZone.x;
+    if (topImg + imgH > subjectZone.y + subjectZone.h) topImg = subjectZone.y + subjectZone.h - imgH;
+    if (topImg < subjectZone.y) topImg = subjectZone.y;
     return (
       <AbsoluteFill style={{ opacity: Math.min(inP, out) }}>
-        <Img src={url(o.src, pid)} style={{ position: 'absolute', left: pos.x * L.w, top: pos.y * L.h, width: (pos.w ?? 0.12) * L.w }} />
+        <Img src={url(o.src, pid)} style={{ position: 'absolute', left, top: topImg, width: imgW }} />
       </AbsoluteFill>
     );
   }
   if (o.kind === 'lower-third') {
+    const captionZone = L.safe.caption;
+    const lowerThirdY = typeof o.position === 'object' ? top : captionZone.y + captionZone.h * 0.1;
     return (
       <AbsoluteFill style={{ opacity: out }}>
-        <div style={{ position: 'absolute', left: L.pad, top: typeof o.position === 'object' ? top : L.h * (L.shape === 'wide' ? 0.62 : 0.8),
+        <div style={{ position: 'absolute', left: L.pad, top: lowerThirdY,
           transform: `translateX(${(1 - inP) * -60 * u}px)`, opacity: inP }}>
           <div style={{ background: o.background || accent, color: '#111', fontFamily: f.family, fontWeight: f.weight(900), fontSize: 46 * u,
             padding: `${10 * u}px ${22 * u}px`, borderRadius: 10 * u, display: 'inline-block' }}>{o.text}</div>

@@ -1,0 +1,180 @@
+{
+  "id": "lemo-dev-educator",
+  "name": "Lemo Developer Educator",
+  "base": "lemo-dev-educator",
+  "summary": "Senior dev sharing hard-won lessons: clean code-first aesthetic, measured pacing, terminal/screenshots, architecture diagrams. Authority without flash.",
+  "learned_at": 1704067200,
+  "triggers": [
+    "lemo-dev-educator",
+    "lemo dev educator",
+    "dev educator",
+    "developer educator",
+    "unpopular dev style",
+    "beyond root cause style"
+  ],
+  "source": "Learned from Unpopular Dev (indie hacker/dev career) and Beyond Root Cause (SRE/incident post-mortems). Condensed for Shorts Studio.",
+  "image_style": "Clean technical aesthetic: VS Code / terminal screenshots, architecture diagrams with boxes and arrows, code snippets with syntax highlighting, clean UI mockups. Monospace fonts, dark theme, teal/amber accents. No stock photos, no 3D renders, no illustrations.",
+  "image_finish": "One clear technical subject per frame: code editor, terminal output, diagram, or UI. Dark background (#0d1117 or #1e1e1e), syntax-highlighted code, sharp focus, empty space top 15% for captions, no text watermarks, natural lighting on hardware shots.",
+  "style_tokens": {
+    "font": "JetBrains Mono",
+    "title": {
+      "font": "JetBrains Mono"
+    },
+    "accent": "#58a6ff",
+    "palette": [
+      "#0d1117",
+      "#161b22",
+      "#58a6ff",
+      "#d29922"
+    ],
+    "caption": {
+      "preset": "clean",
+      "font": "JetBrains Mono",
+      "weight": 500,
+      "case": "none",
+      "position": "bottom",
+      "color": "#e6edf3",
+      "background": "rgba(13,17,23,0.9)",
+      "highlight": "#58a6ff"
+    },
+    "motion": "static",
+    "transition": {
+      "type": "cut",
+      "duration": 0
+    },
+    "transitions": [
+      "cut",
+      "cut",
+      "fade",
+      "cut"
+    ],
+    "fx": {
+      "hold": 1,
+      "jitter": 0,
+      "texture": "none",
+      "letterbox": 0,
+      "flicker": false
+    },
+    "backdrop": "none",
+    "grade": "contrast(1.02) saturate(0.95)",
+    "progress_bar": false,
+    "vignette": false
+  },
+  "music": "ambient-pad",
+  "music_volume": 0.15,
+  "max_hold": 8.0,
+  "director_style": "restrained",
+  "layers_off": [
+    "color-wash",
+    "icon-pop",
+    "depth-text",
+    "illustration",
+    "draw-line",
+    "chart",
+    "panel"
+  ],
+  "camera_style": {
+    "base": [
+      "hold",
+      "push-in",
+      "drift"
+    ],
+    "amp_mul": 0.6,
+    "whips": 0,
+    "last": "hold",
+    "truck_every": 10,
+    "orbit_every": 10
+  },
+  "transitions": {
+    "sentence": [
+      [
+        "cut",
+        0
+      ],
+      [
+        "fade",
+        0.4
+      ]
+    ],
+    "mid": [
+      "settle",
+      0.15
+    ]
+  },
+  "sounds": {
+    "every": 10.0,
+    "on_transition": {
+      "cut": "tick",
+      "fade": "whoosh_soft"
+    },
+    "roles": {
+      "tick": [
+        [
+          "keys-typing-soft.mp3",
+          0.3
+        ],
+        [
+          "ui-click-soft.mp3",
+          0.25
+        ]
+      ],
+      "whoosh_soft": [
+        [
+          "page-flip.mp3",
+          0.4
+        ]
+      ],
+      "pop": [
+        [
+          "chime-reward.mp3",
+          0.35
+        ]
+      ],
+      "hit_low": [
+        [
+          "impact-soft.mp3",
+          0.3
+        ],
+        [
+          "chime-reward.mp3",
+          0.3
+        ]
+      ]
+    }
+  },
+  "director": {
+    "essence": "Senior developer teaching from experience. Clean code-first visuals. Every frame serves the explanation. No decoration. Authority through clarity.",
+    "never": "Stock photos, 3D renders, cartoon illustrations, kinetic type, flashy transitions, background music with melody, fast cuts, zoom effects, particle effects",
+    "camera": "Locked terminal/editor view. Slow push-in on code blocks. Hold on diagrams. No parallax, no orbit, no whip. The code IS the visual.",
+    "camera_words": "hold, push-in, cut",
+    "sound": "Minimal. Keyboard typing on cuts. Soft page transition on section changes. Silence is the default. Music barely audible ambient pad.",
+    "pace": "Measured 140-155 WPM. Thoughtful pauses at section boundaries. No rush. Let the technical content breathe.",
+    "moves": [
+      "Terminal session: type command, show output, explain",
+      "Code walkthrough: highlight function, scroll, explain logic",
+      "Architecture diagram: boxes and arrows, animate one component at a time",
+      "Before/after: diff view showing the fix",
+      "Live coding: real-time typing with pauses for explanation",
+      "Debugging session: show error, trace through, reveal fix",
+      "PR review style: inline comments on code"
+    ],
+    "structures": [
+      "Problem → Constraints → Solution → Trade-offs",
+      "Incident timeline: what happened → root cause → fix → prevention",
+      "Pattern catalog: anti-pattern → why it fails → correct pattern → example",
+      "Decision log: context → options considered → decision → outcome"
+    ],
+    "openings": [
+      "Direct problem statement: 'Here's the mistake I see everyone make...'",
+      "Relatable scenario: 'If you've ever struggled with X...'",
+      "Counter-intuitive claim: 'You don't need Kubernetes for this. Here's why...'",
+      "Personal failure story: 'I lost 3 hours debugging this. Don't repeat it.'"
+    ],
+    "endings": [
+      "Principle summary: 'The rule is simple: prefer X over Y because...'",
+      "Actionable next step: 'Try this in your next PR: ...'",
+      "Reference callback: 'Remember the 3 lines that caused the outage? That's why we...'",
+      "Open loop: 'Next video: how to apply this to microservices...'"
+    ]
+  }
+}

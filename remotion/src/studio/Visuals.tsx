@@ -26,22 +26,51 @@ const Enter: React.FC<{ t?: Transition; L: Layout; g?: GFX; lensFocus?: boolean;
   const camStyle = enterStyle(t!.type, frame / (len * fps), L.w, L.u);   // step2-camera
   if (camStyle) return <AbsoluteFill style={camStyle}>{children}</AbsoluteFill>;
   const q = 1 - p;
+  
+  // Speed ramp: handled at Media level (playbackRate animation)
+  const isSpeedRamp = t!.type === 'speed-ramp';
+  const isCrashZoom = t!.type === 'crash-zoom';
+  const isGlitchSlice = t!.type === 'glitch-slice';
+  const isLumaWipe = t!.type === 'luma-wipe';
+  const isMatchCut = t!.type === 'match-cut';
+  const isMorph = t!.type === 'morph';
+  
   let style: React.CSSProperties = {};
-  switch (t!.type) {
-    case 'slide-left': style = { transform: `translateX(${q * L.w}px)` }; break;
-    case 'slide-right': style = { transform: `translateX(${-q * L.w}px)` }; break;
-    case 'slide-up': style = { transform: `translateY(${q * L.h}px)` }; break;
-    case 'slide-down': style = { transform: `translateY(${-q * L.h}px)` }; break;
-    case 'zoom-in': style = { opacity: p, transform: `scale(${1 + 0.25 * q})` }; break;
-    case 'zoom-out': style = { opacity: p, transform: `scale(${1 - 0.15 * q})` }; break;
-    case 'wipe': style = { clipPath: `inset(0 ${q * 100}% 0 0)` }; break;
-    case 'blur': style = { opacity: p, filter: `blur(${q * 30 * L.u}px)` }; break;
-    case 'flash': break;
-    case 'page-turn': style = pageTurnStyle(p, L).page; break;
-    case 'focus': style = lensFocus ? { opacity: interpolate(p, [0, 0.5], [0, 1], CLAMP) } : { opacity: p, filter: `blur(${q * 24 * L.u}px)` }; break;
-    default: style = { opacity: p }; // fade, dissolve, leak
+  if (isCrashZoom) {
+    // 1x → 4x in 0.15s with motion blur
+    const z = interpolate(p, [0, 1], [1, 4]);
+    const blur = interpolate(p, [0, 0.5, 1], [0, 25, 0]);
+    style = { transform: `scale(${z})`, filter: `blur(${blur * L.u}px)`, transformOrigin: 'center center' };
+  } else if (isGlitchSlice) {
+    // RGB split + noise
+    const split = interpolate(p, [0, 0.3, 0.7, 1], [0, 8, 8, 0]);
+    style = { filter: `blur(${split * L.u}px)`, transform: `translateX(${split * L.u}px)` };
+  } else if (isLumaWipe) {
+    // Luminance-based wipe (simulated with threshold)
+    style = { clipPath: `inset(0 ${q * 100}% 0 0)`, filter: `brightness(${1 + 0.5 * p}) contrast(${1 + 0.3 * p})` };
+  } else if (isMatchCut || isMorph) {
+    // Cross-dissolve with slight scale for morph feel
+    style = { opacity: p, transform: `scale(${1 + 0.05 * q})` };
+  } else if (!camStyle) {
+    // Original transition styles
+    switch (t!.type) {
+      case 'slide-left': style = { transform: `translateX(${q * L.w}px)` }; break;
+      case 'slide-right': style = { transform: `translateX(${-q * L.w}px)` }; break;
+      case 'slide-up': style = { transform: `translateY(${q * L.h}px)` }; break;
+      case 'slide-down': style = { transform: `translateY(${-q * L.h}px)` }; break;
+      case 'zoom-in': style = { opacity: p, transform: `scale(${1 + 0.25 * q})` }; break;
+      case 'zoom-out': style = { opacity: p, transform: `scale(${1 - 0.15 * q})` }; break;
+      case 'wipe': style = { clipPath: `inset(0 ${q * 100}% 0 0)` }; break;
+      case 'blur': style = { opacity: p, filter: `blur(${q * 30 * L.u}px)` }; break;
+      case 'flash': break;
+      case 'page-turn': style = pageTurnStyle(p, L).page; break;
+      case 'focus': style = lensFocus ? { opacity: interpolate(p, [0, 0.5], [0, 1], CLAMP) } : { opacity: p, filter: `blur(${q * 24 * L.u}px)` }; break;
+      default: style = { opacity: p }; // fade, dissolve, leak
+    }
   }
+  
   const flash = t!.type === 'flash' ? interpolate(frame, [0, (len * fps) / 2, len * fps], [0, 0.9, 0], CLAMP) : 0;
+  
   return (
     <AbsoluteFill>
       <AbsoluteFill style={style}>
@@ -50,6 +79,13 @@ const Enter: React.FC<{ t?: Transition; L: Layout; g?: GFX; lensFocus?: boolean;
       </AbsoluteFill>
       {flash ? <AbsoluteFill style={{ background: 'white', opacity: flash }} /> : null}
       {t!.type === 'leak' ? <LeakFlash L={L} len={len} seed={seed} gpu={!!g} /> : null}
+      {isGlitchSlice && p > 0.1 && p < 0.9 ? (
+        <AbsoluteFill style={{ 
+          background: `linear-gradient(90deg, rgba(255,0,0,${0.15 * p}), rgba(0,255,0,${0.1 * p}), rgba(0,0,255,${0.15 * p}))`,
+          mixBlendMode: 'screen',
+          pointerEvents: 'none'
+        }} />
+      ) : null}
     </AbsoluteFill>
   );
 };
@@ -89,16 +125,31 @@ function motionTransform(c: VisualClip, index: number, p: number, L: Layout, sti
   }
 }
 
-const Media: React.FC<{ c: VisualClip; pid: string; fit: string; transform: string; grade?: string; len: number; fps: number; L?: Layout; g?: GFX }> = ({ c, pid, fit, transform, grade, len, fps, L, g }) => {
+const Media: React.FC<{ c: VisualClip; pid: string; fit: string; transform: string; grade?: string; len: number; fps: number; L?: Layout; g?: GFX; enteringTransition?: Transition }> = ({ c, pid, fit, transform, grade, len, fps, L, g, enteringTransition }) => {
   const frame = useCurrentFrame();
   const src = url(c.src, pid);
   const pos = c.focus ? `${c.focus.x * 100}% ${c.focus.y * 100}%` : 'center';
   const isVideo = c.kind === 'ai_video' || c.kind === 'stock' || (c.kind === 'upload' && /\.(mp4|mov|webm|m4v)(\?|$)/i.test(c.src || ''));
   const base: React.CSSProperties = { width: '100%', height: '100%', objectFit: fit === 'cover' ? 'cover' : 'contain', objectPosition: pos,
     transform, filter: grade, imageRendering: c.pixel ? 'pixelated' : 'auto' };
+  
+  // Speed ramp transition: animate playbackRate for video clips
+  const isSpeedRamp = enteringTransition?.type === 'speed-ramp';
+  const rampDur = enteringTransition?.duration ?? 0.4;
+  const rampFrames = rampDur * fps;
+  
   if (isVideo) {
     // AI clips shorter than their slot are slowed a little (never sped up), other footage loops.
-    const rate = c.playbackRate ?? (c.kind === 'ai_video' && c.duration ? Math.max(0.6, Math.min(1, c.duration / Math.max(0.5, len))) : 1);
+    const baseRate = c.playbackRate ?? (c.kind === 'ai_video' && c.duration ? Math.max(0.6, Math.min(1, c.duration / Math.max(0.5, len))) : 1);
+    
+    let rate = baseRate;
+    if (isSpeedRamp) {
+      const p = Math.min(1, frame / rampFrames);
+      // 2x → 0.5x → 2x (ease in-out)
+      const q = p < 0.5 ? 2 * p * p : 1 - 2 * (1 - p) * (1 - p); // ease-in-out
+      rate = baseRate * interpolate(q, [0, 0.5, 1], [2, 0.5, 2]);
+    }
+    
     const v = <OffthreadVideo src={src} muted={!c.volume} volume={c.volume || 0} playbackRate={rate}
       trimBefore={c.trim ? Math.round(c.trim * fps) : undefined} style={base} />;
     const srcLen = c.duration ? (c.duration - (c.trim || 0)) / rate : 0;
@@ -154,7 +205,7 @@ export const VisualLayer: React.FC<{ c: VisualClip; index: number; len: number; 
       <AbsoluteFill style={{ backgroundColor: '#08080c', overflow: 'hidden' }}>
         {/* One layer only: a cut-out over the same picture shows every subject twice once the two move apart. */}
         <CamStack cam={c.cam!} p={p} seed={index * 1.7 + 0.5} W={L.w} H={L.h} u={L.u}>
-          <Media c={c} pid={pid} fit={fit} transform="none" grade={grade} len={len} fps={fps} L={L} g={g} />
+          <Media c={c} pid={pid} fit={fit} transform="none" grade={grade} len={len} fps={fps} L={L} g={g} enteringTransition={c.transition} />
         </CamStack>
       </AbsoluteFill>
     ) : null;
@@ -165,7 +216,7 @@ export const VisualLayer: React.FC<{ c: VisualClip; index: number; len: number; 
             <Img src={url(c.src, pid)} style={{ width: '100%', height: '100%', objectFit: 'cover', filter: `blur(${40 * L.u}px) brightness(0.55) saturate(1.2)`, transform: 'scale(1.2)' }} />
           </AbsoluteFill>
         ) : null}
-        <Media c={c} pid={pid} fit={fit} transform={fit === 'cover' ? tf : (still ? `scale(${1 + 0.05 * p})` : 'none')} grade={grade} len={len} fps={fps} L={L} g={g} />
+        <Media c={c} pid={pid} fit={fit} transform={fit === 'cover' ? tf : (still ? `scale(${1 + 0.05 * p})` : 'none')} grade={grade} len={len} fps={fps} L={L} g={g} enteringTransition={c.transition} />
       </AbsoluteFill>
     );
   }

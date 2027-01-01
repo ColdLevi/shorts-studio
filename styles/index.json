@@ -719,6 +719,27 @@
       "summary": "A relief print that carves itself: every frame is a black wood block, and light only exists where a knife has cut it away. One colour at most, and only for the ",
       "learned_at": 1796449976527,
       "source": "lemo-opuscar"
+    },
+    "lemo-dev-educator": {
+      "name": "Lemo Developer Educator",
+      "base": "lemo-dev-educator",
+      "summary": "Senior dev sharing hard-won lessons: clean code-first aesthetic, measured pacing, terminal/screenshots, architecture diagrams. Authority without flash.",
+      "learned_at": 1704067200,
+      "source": "Learned from Unpopular Dev and Beyond Root Cause"
+    },
+    "lemo-incident-postmortem": {
+      "name": "Lemo Incident Postmortem",
+      "base": "lemo-incident-postmortem",
+      "summary": "SRE incident reconstruction: timeline-driven, distributed traces, flame graphs, architecture topology. Blameless, systematic, actionable.",
+      "learned_at": 1704067200,
+      "source": "Learned from Beyond Root Cause and SRE best practices"
+    },
+    "lemo-code-first": {
+      "name": "Lemo Code First",
+      "base": "lemo-code-first",
+      "summary": "Pure code-generated visuals: Pip character, terminals, architecture diagrams, data viz, algorithm animations. Zero AI images. Deterministic, editable, crisp at any resolution.",
+      "learned_at": 1704067200,
+      "source": "Built on Shorts Studio's whatif pack (Pip character, rooms, props) and story graphics (terminals, counters, charts, diagrams). Zero external dependencies."
     }
   }
 }

@@ -10,6 +10,7 @@ import { loadFont } from '@remotion/google-fonts/Montserrat';
 import { TerminalWindow } from '../lib/terminal';
 import type { TermLine } from '../lib/terminal';
 import { Graphic2, Graphic2Beat, GRAPHIC2_TYPES, Sfx2Context } from './graphics2';
+import { CollageBeat, CollageGraphic } from './collage';
 
 const { fontFamily } = loadFont('normal', { weights: ['600', '800', '900'], subsets: ['latin'] });
 
@@ -20,7 +21,8 @@ export type Graphic =
   | { type: 'title'; text: string; sub?: string }
   | { type: 'list'; title?: string; items: string[] }
   | { type: 'terminal'; title?: string; lines: { text: string; kind?: 'cmd' | 'out' | 'dim' | 'warn' | 'err' | 'ok' | 'path' }[] }
-  | Graphic2;
+  | Graphic2
+  | CollageGraphic;
 
 const CLAMP = { extrapolateLeft: 'clamp' as const, extrapolateRight: 'clamp' as const };
 const EASE = Easing.bezier(0.33, 1, 0.68, 1);
@@ -325,20 +327,30 @@ const Canvas: React.FC<{ wide?: boolean; fit?: GraphicFit; children: React.React
 
 // backdrop=false: the composition draws one shared animated backdrop under every graphic (explainer mode),
 // so scenes flow into each other instead of each starting from its own dark card.
-export const GraphicBeat: React.FC<{ g: Graphic; accent: string; len: number; image?: string; wide?: boolean; fit?: GraphicFit; sfx?: boolean; backdrop?: boolean }> = ({ g, accent, len, image, wide, fit, sfx, backdrop }) => (
-  <AbsoluteFill>
-    {backdrop !== false ? <GraphicBackdrop accent={accent} image={image} len={len} /> : null}
-    <SfxContext.Provider value={sfx !== false}><Sfx2Context.Provider value={sfx !== false}>
-    <Canvas wide={wide} fit={fit}>
-    {g.type === 'counter' ? <Counter g={g} accent={accent} len={len} />
-      : g.type === 'bars' ? <Bars g={g} accent={accent} len={len} />
-      : g.type === 'line' ? <Line g={g} accent={accent} len={len} />
-      : g.type === 'title' ? <Title g={g} accent={accent} len={len} />
-      : g.type === 'list' ? <List g={g} accent={accent} len={len} />
-      : g.type === 'terminal' ? <Terminal g={g} accent={accent} len={len} />
-      : GRAPHIC2_TYPES.includes(g.type) ? <Graphic2Beat g={g as Graphic2} accent={accent} len={len} />
-      : null}
-    </Canvas>
-    </Sfx2Context.Provider></SfxContext.Provider>
-  </AbsoluteFill>
-);
+export const GraphicBeat: React.FC<{ g: Graphic; accent: string; len: number; image?: string; wide?: boolean; fit?: GraphicFit; sfx?: boolean; backdrop?: boolean }> = ({ g, accent, len, image, wide, fit, sfx, backdrop }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  // Slow cinematic push-in across every graphic beat so even held compositions keep moving.
+  const camP = interpolate(frame, [0, Math.max(0.5, len) * fps], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const cam = 1 + 0.03 * Easing.inOut(Easing.quad)(camP);
+  return (
+    <AbsoluteFill>
+      {backdrop !== false ? <GraphicBackdrop accent={accent} image={image} len={len} /> : null}
+      <SfxContext.Provider value={sfx !== false}><Sfx2Context.Provider value={sfx !== false}>
+      <AbsoluteFill style={{ transform: `scale(${cam})`, transformOrigin: '50% 45%' }}>
+      <Canvas wide={wide} fit={fit}>
+      {g.type === 'counter' ? <Counter g={g} accent={accent} len={len} />
+        : g.type === 'bars' ? <Bars g={g} accent={accent} len={len} />
+        : g.type === 'line' ? <Line g={g} accent={accent} len={len} />
+        : g.type === 'title' ? <Title g={g} accent={accent} len={len} />
+        : g.type === 'list' ? <List g={g} accent={accent} len={len} />
+        : g.type === 'terminal' ? <Terminal g={g} accent={accent} len={len} />
+        : g.type === 'collage' ? <CollageBeat g={g as CollageGraphic} accent={accent} len={len} />
+        : GRAPHIC2_TYPES.includes(g.type) ? <Graphic2Beat g={g as Graphic2} accent={accent} len={len} />
+        : null}
+      </Canvas>
+      </AbsoluteFill>
+      </Sfx2Context.Provider></SfxContext.Provider>
+    </AbsoluteFill>
+  );
+};

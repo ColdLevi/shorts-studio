@@ -13,8 +13,15 @@ export type Canvas = { width: number; height: number; fps: number; background?: 
 export type TransitionType =
   | 'cut' | 'fade' | 'dissolve' | 'slide-left' | 'slide-right' | 'slide-up' | 'slide-down'
   | 'zoom-in' | 'zoom-out' | 'wipe' | 'blur' | 'flash' | 'page-turn' | 'leak' | 'focus'
-  | 'settle' | 'push-through' | 'carry-left' | 'carry-right' | 'whip-left' | 'whip-right';
-export type Transition = { type: TransitionType; duration?: number };
+  | 'settle' | 'push-through' | 'carry-left' | 'carry-right' | 'whip-left' | 'whip-right'
+  // New pro transitions:
+  | 'speed-ramp'    // 2x→0.5x→2x speed change on cut (action beats)
+  | 'match-cut'     // Morph shape/color from clip A → B
+  | 'crash-zoom'    // 1x→4x in 0.15s with motion blur
+  | 'glitch-slice'  // RGB split + digital noise (tech topics)
+  | 'luma-wipe'     // Brightness-based reveal (cinematic)
+  | 'morph';        // AI frame interpolation between shots
+export type Transition = { type: TransitionType; duration?: number; params?: Record<string, unknown> };
 
 export type CaptionPreset = 'bold-pop' | 'karaoke-box' | 'clean' | 'subtitle' | 'neon' | 'word-by-word' | 'none';
 export type CaptionStyle = {
@@ -109,7 +116,7 @@ export type TextOverlay = {
   text?: string;
   sub?: string;
   src?: string;
-  position?: 'top' | 'middle' | 'bottom' | { x: number; y: number; w?: number };
+  position?: 'top' | 'middle' | 'bottom' | 'hook' | 'cta' | 'subject' | { x: number; y: number; w?: number };
   font?: string;
   color?: string;
   background?: string;

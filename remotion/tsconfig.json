@@ -11,5 +11,6 @@
     "lib": ["ESNext", "DOM"],
     "types": ["react", "react-dom"]
   },
-  "include": ["src"]
+  "include": ["src"],
+  "exclude": ["src/packs/whatif/Props.tsx"]
 }

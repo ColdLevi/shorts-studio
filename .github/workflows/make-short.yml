@@ -56,7 +56,7 @@ jobs:
       STUDIO_TREATMENT_CAM: "on"
       STUDIO_TREATMENT_SIL: "on"
       STUDIO_CARDS: "on"
-      STUDIO_STYLE: ${{ vars.STUDIO_STYLE }}
+      STUDIO_STYLE: ${{ github.event.client_payload.spec.style || github.event.inputs.spec.style || vars.STUDIO_STYLE }}
       STUDIO_MUSIC_DIP: "on"
       STUDIO_VARIETY: "on"
       STUDIO_IMAGE_SCALE: ${{ vars.STUDIO_IMAGE_SCALE }}
@@ -220,6 +220,18 @@ jobs:
         timeout-minutes: 8
         run: python3 tools/identify.py "$PROJECT_ID" || true   # stage7: picture check, fresh builds only
 
+      - name: Hook validation (first 3s retention check)
+        if: env.SKIP_RENDER != '1'
+        continue-on-error: true
+        timeout-minutes: 3
+        run: python3 tools/hook_validator.py "$PROJECT_ID" || echo "::warning::Hook validation failed - consider strengthening the opening"
+
+      - name: Pre-flight QA (black frames, loudness, safe zones, sync)
+        if: env.SKIP_RENDER != '1'
+        continue-on-error: false
+        timeout-minutes: 5
+        run: python3 tools/qa_preflight.py "$PROJECT_ID"
+
       - name: Subjects and assets
         if: env.SKIP_RENDER != '1'
         continue-on-error: true
@@ -288,16 +300,36 @@ jobs:
             }
           fi
 
+      - name: Stem-based Sound Design (4-stem mix)
+        if: env.SKIP_RENDER != '1'
+        continue-on-error: true
+        timeout-minutes: 5
+        run: |
+          python3 tools/sound_design.py "$PROJECT_ID" --apply || echo "::warning::Sound design mix failed, using original audio"
+          # If mix succeeded, use it for loudness normalization
+          MIX=media/projects/$PROJECT_ID/assets/final_mix_loudnorm.mp3
+          if [ -f "$MIX" ]; then
+            cp "$MIX" job/final_mix.mp4
+            echo "Using stem mix for final audio"
+          fi
+
       - name: Loudness to -14 LUFS, poster frame
         if: env.SKIP_RENDER != '1'
         run: |
           python3 tools/qa.py post remotion/out/short.mp4 "$PROJECT_ID" || true   # step4-sound: QA after the render
-          LOUDAF=$(python3 tools/loud_filter.py remotion/out/short.mp4)   # two-pass loudness, falls back to one-pass
+          # Use stem mix if available, otherwise extract from render
+          if [ -f job/final_mix.mp4 ]; then
+            LOUDAF=$(python3 tools/loud_filter.py job/final_mix.mp4)
+            AUDIO_SRC=job/final_mix.mp4
+          else
+            LOUDAF=$(python3 tools/loud_filter.py remotion/out/short.mp4)
+            AUDIO_SRC=remotion/out/short.mp4
+          fi
           GVF=$(python3 tools/grade.py "$PROJECT_ID" 2>/dev/null || true)   # step-grade: per-style colour grade
-          if [ -n "$GVF" ] && ffmpeg -y -loglevel error -i remotion/out/short.mp4 -vf "$GVF" -c:v libx264 -crf 18 -preset veryfast -pix_fmt yuv420p -af "$LOUDAF" -c:a aac -b:a 192k -movflags +faststart job/final.mp4; then
+          if [ -n "$GVF" ] && ffmpeg -y -loglevel error -i "$AUDIO_SRC" -vf "$GVF" -c:v libx264 -crf 18 -preset veryfast -pix_fmt yuv420p -af "$LOUDAF" -c:a aac -b:a 192k -movflags +faststart job/final.mp4; then
             echo "grade applied: $GVF"
           else
-            ffmpeg -y -loglevel error -i remotion/out/short.mp4 -c:v copy -af "$LOUDAF" -c:a aac -b:a 192k -movflags +faststart job/final.mp4
+            ffmpeg -y -loglevel error -i "$AUDIO_SRC" -c:v copy -af "$LOUDAF" -c:a aac -b:a 192k -movflags +faststart job/final.mp4
           fi
           ffmpeg -y -loglevel error -ss 1.2 -i job/final.mp4 -frames:v 1 -vf scale=540:-2 -q:v 3 job/poster.jpg
           ls -la job/final.mp4 job/poster.jpg

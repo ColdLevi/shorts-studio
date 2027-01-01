@@ -19,6 +19,7 @@ STYLES = {
     "editorial":    dict(blurb="corner type and clean top lines", gap_mul=1.0, callout_mul=1.2, icon_mul=0.8, hook="top", wash=0.25, callout="corner"),
     "cold-open":    dict(blurb="opens quiet and lets the picture speak", gap_mul=1.2, callout_mul=1.0, icon_mul=0.8, hook="quiet", wash=0.15, callout="underline"),
     "data-forward": dict(blurb="numbers first", gap_mul=0.8, callout_mul=1.8, icon_mul=0.6, hook="top", wash=0.3, callout="underline"),
+    "code-first":   dict(blurb="pure code graphics only", gap_mul=2.0, callout_mul=0.3, icon_mul=0.2, hook="top", wash=0.1, callout="plain"),
 }
 for _s in STYLES.values():
     _s["spoken"] = True              # also catch spelled-out years ("nineteen eighty-five" -> 1985) as callouts
@@ -34,6 +35,7 @@ WEIGHTS = {
     "motion-explainer": {"classic": 2, "restrained": 1, "editorial": 2, "cold-open": 0.5, "data-forward": 2, "kinetic": 1},
     "blueprint":        {"classic": 2, "restrained": 1, "editorial": 2, "cold-open": 0.5, "data-forward": 2, "kinetic": 1},
     "bold-pop":         {"classic": 1.5, "restrained": 0, "editorial": 1.5, "cold-open": 0, "data-forward": 1, "kinetic": 3},
+    "code-first":       {"classic": 0, "restrained": 0, "editorial": 0, "cold-open": 0, "data-forward": 0, "kinetic": 0, "code-first": 10},
 }
 
 
@@ -113,6 +115,7 @@ CAMERA_STYLES = {
     "observational": dict(blurb="slow push-ins, like watching", orbit_every=5, truck_every=5, base=["push-in", "drift"], amp_mul=0.9, whips=0, pt_mod=3, last_opts=["push-in", "pull-out"]),
     "restless":      dict(blurb="side moves and quick changes", orbit_every=2, truck_every=3, base=["truck", "drift"], amp_mul=1.2, whips=3, pt_mod=1, last_opts=["pull-out", "push-in"]),
     "sweep":         dict(blurb="big, flowing moves", orbit_every=3, truck_every=5, base=["drift", "truck", "push-in"], amp_mul=1.1, whips=1, pt_mod=2, last_opts=["pull-out"]),
+    "code-first":    dict(blurb="locked isometric, zero drama", orbit_every=999, truck_every=999, base=["hold"], amp_mul=0.3, whips=0, pt_mod=3, last_opts=["hold"]),
 }
 CAM_WEIGHTS = {
     "documentary":      {"classic": 2, "steady": 2, "observational": 2.5, "restless": 0, "sweep": 1.5},
@@ -122,6 +125,7 @@ CAM_WEIGHTS = {
     "motion-explainer": {"classic": 2, "steady": 1.5, "observational": 1, "restless": 1.5, "sweep": 1},
     "blueprint":        {"classic": 2, "steady": 1.5, "observational": 1, "restless": 1, "sweep": 1},
     "bold-pop":         {"classic": 1.5, "steady": 0, "observational": 0, "restless": 3, "sweep": 1.5},
+    "code-first":       {"classic": 0, "steady": 0, "observational": 0, "restless": 0, "sweep": 0, "code-first": 10},
 }
 _CW_DEFAULT = {"classic": 1.5, "steady": 1, "observational": 1, "restless": 1, "sweep": 1}
 

@@ -23,7 +23,8 @@ def check(name, ok, extra=""):
     print("PASS" if ok else "FAIL", name, "" if ok else extra)
 
 
-IDS = ["lemo-dark-documentary", "lemo-neon-tubes", "lemo-risograph", "lemo-shadow-puppet", "lemo-watercolor"]
+IDS = ["lemo-code-first", "lemo-dark-documentary", "lemo-dev-educator", "lemo-incident-postmortem",
+       "lemo-neon-tubes", "lemo-risograph", "lemo-shadow-puppet", "lemo-watercolor"]
 cards = {c["id"]: c for c in LS.cards()}
 check("all cards load", sorted(cards) == IDS, sorted(cards))
 missing = [f for c in cards.values() for v in c["sounds"]["roles"].values() for f, _ in v
@@ -65,7 +66,11 @@ for cid in IDS:
     s = spec(style_preset=cid)
     with contextlib.redirect_stdout(io.StringIO()):
         LS.prepare(s)
-    check(cid + " graphics and stock become pictures", "graphic" not in s["beats"][0] and s["beats"][0]["image_prompt"] and s["beats"][3]["tool"] == "flux")
+    if cid == "lemo-code-first":
+        check(cid + " graphics stay code-drawn (no pictures)", "graphic" in s["beats"][0] or "scene" in s["beats"][0])
+        check(cid + " stock is forced to graphics", s["beats"][3].get("tool") == "graphic" and "graphic" in s["beats"][3])
+    else:
+        check(cid + " graphics and stock become pictures", "graphic" not in s["beats"][0] and s["beats"][0]["image_prompt"] and s["beats"][3]["tool"] == "flux")
     p = BS.image_prompt("an airplane window", s["style"], TL.canvas("16:9", 30))
     check(cid + " picture prompt leads with the look", p.startswith(c["image_style"]) and "airplane window" in p and "cinematic lighting" not in p, p[:200])
     brief = TR._prompt(s, [{"i": 1, "narration": "x"}])
@@ -85,7 +90,7 @@ for cid in IDS:
         TL.camera_pass(t, s)
     st = t["style"]
     check(cid + " look tokens applied", st.get("learned") == cid and st["accent"] == c["style_tokens"]["accent"]
-          and st["caption"]["preset"] == "subtitle" and st["vignette"] is False, st)
+          and st["caption"]["preset"] == c["style_tokens"]["caption"]["preset"] and st["vignette"] is False, st)
     vis = t["tracks"]["visuals"]
     moves = [v["cam"]["move"] for v in vis]
     check(cid + " camera follows the treatment, no orbit", "orbit" not in moves and moves[2] == "truck", moves)

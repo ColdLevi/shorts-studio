@@ -1,0 +1,191 @@
+{
+  "id": "lemo-incident-postmortem",
+  "name": "Lemo Incident Postmortem",
+  "base": "lemo-incident-postmortem",
+  "summary": "SRE incident reconstruction: timeline-driven, distributed traces, flame graphs, architecture topology. Blameless, systematic, actionable.",
+  "learned_at": 1704067200,
+  "triggers": [
+    "lemo-incident-postmortem",
+    "lemo incident postmortem",
+    "incident postmortem",
+    "postmortem style",
+    "sre style",
+    "beyond root cause style",
+    "outage analysis",
+    "root cause analysis"
+  ],
+  "source": "Learned from Beyond Root Cause (SRE incident analysis) and industry postmortem best practices. Condensed for Shorts Studio.",
+  "image_style": "Technical incident visualization: distributed trace waterfalls, flame graphs, architecture topology diagrams, metrics dashboards (CPU/memory/latency), network flow maps, timeline Gantt charts. Dark theme (#0b0f14), cyan/amber/red status colors, monospace fonts. No stock photos.",
+  "image_finish": "One clear technical frame: trace view, flame graph, topology, or dashboard. Dark background, sharp data visualization, color-coded severity (green/amber/red), empty space top 15% for captions, no text watermarks.",
+  "style_tokens": {
+    "font": "JetBrains Mono",
+    "title": {
+      "font": "JetBrains Mono"
+    },
+    "accent": "#00d4aa",
+    "palette": [
+      "#0b0f14",
+      "#111827",
+      "#00d4aa",
+      "#fbbf24",
+      "#ef4444"
+    ],
+    "caption": {
+      "preset": "clean",
+      "font": "JetBrains Mono",
+      "weight": 500,
+      "case": "none",
+      "position": "bottom",
+      "color": "#e5e7eb",
+      "background": "rgba(11,15,20,0.92)",
+      "highlight": "#00d4aa"
+    },
+    "motion": "static",
+    "transition": {
+      "type": "cut",
+      "duration": 0
+    },
+    "transitions": [
+      "cut",
+      "cut",
+      "dissolve",
+      "cut"
+    ],
+    "fx": {
+      "hold": 1,
+      "jitter": 0,
+      "texture": "none",
+      "letterbox": 0,
+      "flicker": false
+    },
+    "backdrop": "grid",
+    "grade": "contrast(1.05) saturate(1.1)",
+    "progress_bar": true,
+    "vignette": false
+  },
+  "music": "ambient-pad",
+  "music_volume": 0.1,
+  "max_hold": 10.0,
+  "director_style": "restrained",
+  "layers_off": [
+    "color-wash",
+    "icon-pop",
+    "depth-text",
+    "illustration",
+    "draw-line",
+    "chart"
+  ],
+  "camera_style": {
+    "base": [
+      "hold",
+      "push-in"
+    ],
+    "amp_mul": 0.5,
+    "whips": 0,
+    "last": "hold",
+    "truck_every": 15,
+    "orbit_every": 15
+  },
+  "transitions": {
+    "sentence": [
+      [
+        "cut",
+        0
+      ],
+      [
+        "dissolve",
+        0.5
+      ]
+    ],
+    "mid": [
+      "settle",
+      0.1
+    ]
+  },
+  "sounds": {
+    "every": 15.0,
+    "on_transition": {
+      "cut": "tick",
+      "dissolve": "whoosh_soft"
+    },
+    "roles": {
+      "tick": [
+        [
+          "keys-typing-soft.mp3",
+          0.3
+        ],
+        [
+          "ui-click-soft.mp3",
+          0.25
+        ]
+      ],
+      "whoosh_soft": [
+        [
+          "page-flip.mp3",
+          0.4
+        ]
+      ],
+      "alert": [
+        [
+          "chime-reward.mp3",
+          0.35
+        ],
+        [
+          "hit-low-discord-leave.mp3",
+          0.3
+        ]
+      ],
+      "resolve": [
+        [
+          "piano-c-maj.mp3",
+          0.3
+        ]
+      ],
+      "hit_low": [
+        [
+          "impact-deep-soft.mp3",
+          0.35
+        ],
+        [
+          "hit-low-discord-leave.mp3",
+          0.3
+        ]
+      ]
+    }
+  },
+  "director": {
+    "essence": "Blameless incident reconstruction. Timeline-first. Every frame is evidence: traces, metrics, topology. Authority through systematic analysis.",
+    "never": "Stock photos, illustrations, kinetic type, flashy transitions, dramatic music, blame language, speculation without data",
+    "camera": "Locked dashboard/trace view. Slow push-in on flame graph spikes. Hold on topology during explanation. Zero camera drama.",
+    "camera_words": "hold, push-in, cut",
+    "sound": "Minimal. Keyboard/UI clicks on evidence reveals. Soft dissolve on timeline shifts. Alert chime on incident start. Resolve tone on fix. Music barely audible.",
+    "pace": "Deliberate 130-140 WPM. Significant pauses at timeline markers. Let the data breathe. No rush to conclusion.",
+    "moves": [
+      "Timeline reconstruction: UTC timestamps, service boundaries, cascade visualization",
+      "Trace waterfall: span by span, latency breakdown, error propagation",
+      "Flame graph: CPU/memory hot spots, frame-by-frame zoom",
+      "Topology map: service mesh, blast radius, dependency graph",
+      "Dashboard correlation: metrics panels aligned to timeline",
+      "Fix deployment: canary → rollout → recovery metrics",
+      "Prevention: circuit breaker, retry policy, capacity plan"
+    ],
+    "structures": [
+      "Incident timeline: trigger → cascade → detection → response → resolution",
+      "Root cause chain: symptom → proximate cause → root cause → contributing factors",
+      "Three ways: what happened → why it happened → how we prevent recurrence",
+      "Blast radius: affected services → user impact → data integrity"
+    ],
+    "openings": [
+      "Direct incident statement: 'At 02:13 UTC, payment latency spiked to 50s...'",
+      "Impact lead: '12,000 users saw failed checkouts. Here's why...'",
+      "Counter-intuitive: 'The database wasn't overloaded. The client was retrying...'",
+      "Alert hook: 'PagerDuty woke me at 2 AM. Three lines of code caused this.'"
+    ],
+    "endings": [
+      "Action items: 'We shipped three fixes: circuit breaker, exponential backoff, capacity alert'",
+      "Principle: 'Retry storms are preventable. The pattern is always the same.'",
+      "Reference callback: 'Remember the 50-call checkout? That's why we added...'",
+      "Open loop: 'Next: how we're rewriting the retry library to make this impossible.'"
+    ]
+  }
+}

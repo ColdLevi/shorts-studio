@@ -14,6 +14,7 @@ import * as Lora from '@remotion/google-fonts/Lora';
 import * as DMSerifDisplay from '@remotion/google-fonts/DMSerifDisplay';
 import * as PermanentMarker from '@remotion/google-fonts/PermanentMarker';
 import * as RubikMonoOne from '@remotion/google-fonts/RubikMonoOne';
+import * as JetBrainsMono from '@remotion/google-fonts/JetBrainsMono';
 
 type Loader = { loadFont: (...a: any[]) => { fontFamily: string } };
 // Weights each family really has (asking for a missing one makes the loader throw).
@@ -33,6 +34,7 @@ const FONTS: Record<string, [Loader, string[]]> = {
   dmserifdisplay: [DMSerifDisplay as Loader, ['400']],
   permanentmarker: [PermanentMarker as Loader, ['400']],
   rubikmonoone: [RubikMonoOne as Loader, ['400']],
+  jetbrainsmono: [JetBrainsMono as Loader, ['400', '500', '600', '700', '800']],
 };
 export const FONT_NAMES = Object.keys(FONTS);
 

@@ -17,6 +17,43 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MEDIA = os.path.join(ROOT, "media")
 SCHEMA = "shorts-studio/timeline@1"
 
+# Load Lemo style cards for style_from
+_LEMO_STYLE_CACHE = None
+def _load_lemo_styles():
+    global _LEMO_STYLE_CACHE
+    if _LEMO_STYLE_CACHE is not None:
+        return _LEMO_STYLE_CACHE
+    styles = {}
+    styles_dir = os.path.join(ROOT, "styles")
+    for fname in os.listdir(styles_dir):
+        if fname.startswith("lemo-") and fname.endswith(".json"):
+            try:
+                card = json.load(open(os.path.join(styles_dir, fname)))
+                if card.get("id") and card.get("style_tokens"):
+                    styles[card["id"]] = card["style_tokens"]
+                    # Also index by name
+                    if card.get("name"):
+                        styles[card["name"].lower()] = card["style_tokens"]
+            except Exception:
+                pass
+    _LEMO_STYLE_CACHE = styles
+    return styles
+
+def _get_lemo_style_tokens(style_preset):
+    """Get style_tokens from a Lemo style card by preset name."""
+    if not style_preset:
+        return {}
+    lemo_styles = _load_lemo_styles()
+    # Try exact ID match
+    if style_preset in lemo_styles:
+        return lemo_styles[style_preset]
+    # Try normalized name match
+    norm = style_preset.lower().replace("-", " ").replace("_", " ")
+    for key, tokens in lemo_styles.items():
+        if key.lower() == norm or key.lower().replace("-", " ").replace("_", " ") == norm:
+            return tokens
+    return {}
+
 # ---------- canvas ----------
 CANVASES = {
     "vertical": (1080, 1920), "9:16": (1080, 1920), "shorts": (1080, 1920), "reels": (1080, 1920), "tiktok": (1080, 1920),
@@ -228,7 +265,15 @@ def deep_merge(a, b):
 def style_from(spec):
     """Spec fields -> style tokens. spec.style is the image-prompt style text (kept in meta);
     spec.style_preset / spec.style_tokens / spec.caption_style choose the look."""
+    # Start with bold-pop base
     st = deep_merge(STYLE_PRESETS["bold-pop"], STYLE_PRESETS.get(spec.get("style_preset") or "", {}))
+    
+    # Lemo style cards: if style_preset matches a Lemo card, merge its style_tokens
+    lemo_tokens = _get_lemo_style_tokens(spec.get("style_preset") or "")
+    if lemo_tokens:
+        st = deep_merge(st, lemo_tokens)
+        st["preset"] = spec.get("style_preset", "")
+        st["learned"] = spec.get("style_preset", "")
     # stage5: a spec whose beats are What If scenes gets the What If look unless a named look was chosen.
     # captions="auto" keeps the look's own captions (the plain bold-pop look would be softened to subtitles below).
     if (spec.get("style_preset") or "bold-pop") == "bold-pop" and any(
