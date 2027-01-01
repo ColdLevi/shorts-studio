@@ -172,7 +172,7 @@ def _clauses(text: str) -> list[str]:
     )
     out: list[str] = []
     for p in parts:
-        p = re.sub(r"^(?:and|but|so|then|now|also|plus|first|second|third|next|finally|basically|actually|look|here'?s?|because|since|well)\b[,\s]*", "", p.strip(), flags=re.I)
+        p = re.sub(r"^(?:and|but|so|then|now|also|plus|first|second|third|next|finally|basically|actually|look|here\s+(?:is|are)|here'?s|there'?s|because|since|well)\b[,\s]*", "", p.strip(), flags=re.I)
         p = p.strip(" .,:;!?-—–\"'")
         words = p.split()
         if len(words) < 2 or len(p) < 8:
