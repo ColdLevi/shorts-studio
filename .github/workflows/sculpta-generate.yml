@@ -51,8 +51,11 @@ jobs:
           node-version: 22
           cache: npm
 
-      - name: Install sculta-3d
-        run: npm install sculta-3d --no-audit --no-fund
+      - name: Initialize npm and install sculta-3d
+        run: |
+          cd .
+          npm init -y 2>/dev/null || true
+          npm install sculta-3d --no-audit --no-fund
 
       - name: Generate 3D model with Sculta
         id: generate
