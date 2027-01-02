@@ -11,6 +11,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -q piper-tts
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg
       - name: Send Piper voice samples to Telegram
         env:
           TG: ${{ secrets.TELEGRAM_TOKEN }}

@@ -1,6 +1,6 @@
 """Piper TTS samples: synthesize the standard hook with top English Piper voices and send to Telegram.
 Mirrors tools/voice_samples.py so the clips are directly comparable with the edge-tts samples."""
-import glob, os, subprocess, sys, wave
+import glob, os, subprocess, sys, traceback, wave
 
 TEXT = "Your savings are losing value every single year, and your bank is quietly making money off it. Here is how that actually works."
 VOICES = [
@@ -36,15 +36,20 @@ def synth(key):
 def main():
     tok, chat = os.environ["TG"], os.environ["CHAT"]
     os.makedirs("vs-out", exist_ok=True)
+    sent = 0
     for key in VOICES:
         out = "vs-out/" + key + ".mp3"
         try:
             subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", synth(key), out], check=True)
         except Exception as e:
-            print("failed", key, repr(e)[:200])
+            print("failed", key, repr(e)[:200], flush=True)
+            traceback.print_exc()
             continue
         r = subprocess.run(["curl", "-sS", "-o", "/dev/null", "-w", "%{http_code}", "-F", "chat_id=" + chat, "-F", "audio=@" + out, "-F", "title=piper " + key, "-F", "caption=piper " + key, "https://api.telegram.org/bot" + tok + "/sendAudio"], capture_output=True, text=True)
-        print("sent", key, "http", r.stdout)
+        print("sent", key, "http", r.stdout, flush=True)
+        sent += r.stdout.strip() == "200"
+    if not sent:
+        raise SystemExit("no samples reached Telegram")
 
 
 if __name__ == "__main__":
