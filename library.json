@@ -1467,6 +1467,20 @@
       "width": 1080,
       "height": 1920,
       "rev": 1
+    },
+    {
+      "id": "short-154",
+      "title": "Test: Beat Expansion and Hero Morphing",
+      "hook": "Three AM. The pager goes off. Redis CPU at 100%. Every API call timing out. We were losing fifty thousand dollars an hour.",
+      "accent": "#FFD43B",
+      "duration": 87.1,
+      "created": 1798875188647,
+      "url": "https://github.com/ColdLevi/shorts-studio/releases/download/short-154/short-154.mp4",
+      "poster": "https://github.com/ColdLevi/shorts-studio/releases/download/short-154/short-154.jpg",
+      "project": "test-beat-expansion-and-hero-morphin-154",
+      "width": 1080,
+      "height": 1920,
+      "rev": 1
     }
   ]
 }

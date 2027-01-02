@@ -1,0 +1,1691 @@
+{
+ "schema": "shorts-studio/timeline@1",
+ "id": "test-beat-expansion-and-hero-morphin-154",
+ "rev": 1,
+ "title": "Test: Beat Expansion and Hero Morphing",
+ "duration": 86.99,
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30
+ },
+ "style": {
+  "caption": {
+   "preset": "subtitle"
+  },
+  "transition": {
+   "type": "fade",
+   "duration": 0.35
+  },
+  "motion": "kenburns",
+  "accent": "#FFD43B"
+ },
+ "tracks": {
+  "visuals": [
+   {
+    "id": "v1",
+    "start": 0.0,
+    "end": 4.211,
+    "narration": "Three AM. The pager goes off. Redis CPU",
+    "kind": "image",
+    "src": "assets/img_01.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "A glowing smartphone at 3 AM on a dark desk, showing CPU at 100 percent."
+    },
+    "w": 768,
+    "h": 1360,
+    "hash": "8cde578898ed",
+    "cam": {
+     "move": "push-in",
+     "amp": 0.72,
+     "dir": -1
+    }
+   },
+   {
+    "id": "v2",
+    "start": 4.211,
+    "end": 8.885,
+    "narration": "at 100%. Every API call timing out.",
+    "kind": "image",
+    "src": "assets/img_01.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "A glowing smartphone at 3 AM on a dark desk, showing CPU at 100 percent."
+    },
+    "w": 768,
+    "h": 1360,
+    "hash": "8cde578898ed",
+    "cam": {
+     "move": "drift",
+     "amp": 0.72,
+     "dir": 1
+    },
+    "transition": {
+     "type": "settle",
+     "duration": 0.22
+    }
+   },
+   {
+    "id": "v3",
+    "start": 8.885,
+    "end": 12.488,
+    "narration": "We were losing fifty thousand dollars an hour.",
+    "kind": "image",
+    "src": "assets/img_01.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "A glowing smartphone at 3 AM on a dark desk, showing CPU at 100 percent."
+    },
+    "w": 768,
+    "h": 1360,
+    "hash": "8cde578898ed",
+    "cam": {
+     "move": "pull-out",
+     "amp": 0.66,
+     "dir": -1
+    },
+    "transition": {
+     "type": "carry-left",
+     "duration": 0.4
+    }
+   },
+   {
+    "id": "v4",
+    "start": 12.488,
+    "end": 17.979,
+    "narration": "Yet the dashboards showed everything green. Memory forty percent.",
+    "kind": "image",
+    "src": "assets/img_02.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "Monitoring dashboard showing green metrics alongside a sharp spike in latency."
+    },
+    "w": 768,
+    "h": 1360,
+    "hash": "1bb2f3266538",
+    "cam": {
+     "move": "drift",
+     "amp": 0.72,
+     "dir": 1
+    },
+    "transition": {
+     "type": "settle",
+     "duration": 0.5
+    }
+   },
+   {
+    "id": "v5",
+    "start": 17.979,
+    "end": 22.034,
+    "narration": "Connections two hundred. But P99 latency",
+    "kind": "image",
+    "src": "assets/img_02.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "Monitoring dashboard showing green metrics alongside a sharp spike in latency."
+    },
+    "w": 768,
+    "h": 1360,
+    "hash": "1bb2f3266538",
+    "cam": {
+     "move": "hold",
+     "amp": 0.71,
+     "dir": -1,
+     "wobble": 0
+    },
+    "transition": {
+     "type": "settle",
+     "duration": 0.5
+    }
+   },
+   {
+    "id": "v6",
+    "start": 22.034,
+    "end": 26.697,
+    "narration": "spiked from two milliseconds to four hundred milliseconds.",
+    "kind": "image",
+    "src": "assets/img_02.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "Monitoring dashboard showing green metrics alongside a sharp spike in latency."
+    },
+    "w": 768,
+    "h": 1360,
+    "hash": "1bb2f3266538",
+    "cam": {
+     "move": "push-in",
+     "amp": 0.72,
+     "dir": 1
+    },
+    "transition": {
+     "type": "settle",
+     "duration": 0.22
+    }
+   },
+   {
+    "id": "v7",
+    "start": 26.697,
+    "end": 30.12,
+    "narration": "So I SSH'd in. Ran INFO.",
+    "kind": "image",
+    "src": "assets/img_03.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "Terminal screen showing command line text and slow log output."
+    },
+    "w": 768,
+    "h": 1360,
+    "hash": "6f39230867ec",
+    "cam": {
+     "move": "truck",
+     "amp": 0.64,
+     "dir": -1
+    },
+    "transition": {
+     "type": "push-through",
+     "duration": 0.45
+    }
+   },
+   {
+    "id": "v8",
+    "start": 30.12,
+    "end": 35.413,
+    "narration": "Then SLOWLOG GET ten. The culprit: KEYS star commands running",
+    "kind": "image",
+    "src": "assets/img_03.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "Terminal screen showing command line text and slow log output."
+    },
+    "w": 768,
+    "h": 1360,
+    "hash": "6f39230867ec",
+    "cam": {
+     "move": "push-in",
+     "amp": 0.72,
+     "dir": 1
+    },
+    "transition": {
+     "type": "carry-right",
+     "duration": 0.4
+    }
+   },
+   {
+    "id": "v9",
+    "start": 35.413,
+    "end": 39.553,
+    "narration": "two seconds each, blocking single-threaded Redis.",
+    "kind": "image",
+    "src": "assets/img_03.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "Terminal screen showing command line text and slow log output."
+    },
+    "w": 768,
+    "h": 1360,
+    "hash": "6f39230867ec",
+    "cam": {
+     "move": "hold",
+     "amp": 0.72,
+     "dir": -1,
+     "wobble": 0
+    },
+    "transition": {
+     "type": "settle",
+     "duration": 0.22
+    }
+   },
+   {
+    "id": "v10",
+    "start": 39.553,
+    "end": 43.913,
+    "narration": "That's the trap: a junior dev's cache warming script ran",
+    "kind": "image",
+    "src": "assets/img_04.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "A code editor highlighting a script running the KEYS command."
+    },
+    "w": 768,
+    "h": 1360,
+    "hash": "aa00e80b60c1",
+    "cam": {
+     "move": "drift",
+     "amp": 0.72,
+     "dir": 1
+    },
+    "transition": {
+     "type": "push-through",
+     "duration": 0.45
+    }
+   },
+   {
+    "id": "v11",
+    "start": 43.913,
+    "end": 47.789,
+    "narration": "KEYS every minute. With fifty million keys,",
+    "kind": "image",
+    "src": "assets/img_04.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "A code editor highlighting a script running the KEYS command."
+    },
+    "w": 768,
+    "h": 1360,
+    "hash": "aa00e80b60c1",
+    "cam": {
+     "move": "push-in",
+     "amp": 0.69,
+     "dir": -1
+    },
+    "transition": {
+     "type": "settle",
+     "duration": 0.22
+    }
+   },
+   {
+    "id": "v12",
+    "start": 47.789,
+    "end": 52.254,
+    "narration": "KEYS scans entire keyspace. Everything blocked.",
+    "kind": "image",
+    "src": "assets/img_04.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "A code editor highlighting a script running the KEYS command."
+    },
+    "w": 768,
+    "h": 1360,
+    "hash": "aa00e80b60c1",
+    "cam": {
+     "move": "pull-out",
+     "amp": 0.72,
+     "dir": 1
+    },
+    "transition": {
+     "type": "settle",
+     "duration": 0.22
+    }
+   },
+   {
+    "id": "v13",
+    "start": 52.254,
+    "end": 56.864,
+    "narration": "The fix is straightforward. Replace KEYS with SCAN.",
+    "kind": "image",
+    "src": "assets/img_05.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "Side-by-side code diff showing KEYS replaced with SCAN."
+    },
+    "w": 768,
+    "h": 1360,
+    "hash": "0475b61006da",
+    "cam": {
+     "move": "drift",
+     "amp": 0.72,
+     "dir": -1
+    },
+    "transition": {
+     "type": "settle",
+     "duration": 0.5
+    }
+   },
+   {
+    "id": "v14",
+    "start": 56.864,
+    "end": 61.402,
+    "narration": "Add Lua script for atomic expired key deletion.",
+    "kind": "image",
+    "src": "assets/img_05.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "Side-by-side code diff showing KEYS replaced with SCAN."
+    },
+    "w": 768,
+    "h": 1360,
+    "hash": "0475b61006da",
+    "cam": {
+     "move": "truck",
+     "amp": 0.72,
+     "dir": 1
+    },
+    "transition": {
+     "type": "carry-right",
+     "duration": 0.4
+    }
+   },
+   {
+    "id": "v15",
+    "start": 61.402,
+    "end": 66.93,
+    "narration": "Move warming to background worker with ten second sleep between batches.",
+    "kind": "image",
+    "src": "assets/img_05.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "Side-by-side code diff showing KEYS replaced with SCAN."
+    },
+    "w": 768,
+    "h": 1360,
+    "hash": "0475b61006da",
+    "cam": {
+     "move": "drift",
+     "amp": 0.72,
+     "dir": -1
+    },
+    "transition": {
+     "type": "settle",
+     "duration": 0.5
+    }
+   },
+   {
+    "id": "v16",
+    "start": 66.93,
+    "end": 71.641,
+    "narration": "Deployed three forty-seven AM. CPU dropped one",
+    "kind": "image",
+    "src": "assets/img_06.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "A calm terminal screen at dawn showing normal CPU utilization."
+    },
+    "w": 577,
+    "h": 1021,
+    "hash": "e32be5bdf7a8",
+    "cam": {
+     "move": "pull-out",
+     "amp": 0.72,
+     "dir": 1
+    },
+    "transition": {
+     "type": "carry-right",
+     "duration": 0.4
+    }
+   },
+   {
+    "id": "v17",
+    "start": 71.641,
+    "end": 77.502,
+    "narration": "hundred percent to twelve percent. P99 back to two milliseconds.",
+    "kind": "image",
+    "src": "assets/img_06.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "A calm terminal screen at dawn showing normal CPU utilization."
+    },
+    "w": 577,
+    "h": 1021,
+    "hash": "e32be5bdf7a8",
+    "cam": {
+     "move": "push-in",
+     "amp": 0.72,
+     "dir": -1
+    },
+    "transition": {
+     "type": "settle",
+     "duration": 0.22
+    }
+   },
+   {
+    "id": "v18",
+    "start": 77.502,
+    "end": 80.739,
+    "narration": "Fifty K per hour bleeding stopped.",
+    "kind": "image",
+    "src": "assets/img_06.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "A calm terminal screen at dawn showing normal CPU utilization."
+    },
+    "w": 577,
+    "h": 1021,
+    "hash": "e32be5bdf7a8",
+    "cam": {
+     "move": "hold",
+     "amp": 0.62,
+     "dir": 1,
+     "wobble": 0
+    },
+    "transition": {
+     "type": "push-through",
+     "duration": 0.45
+    }
+   },
+   {
+    "id": "v19",
+    "start": 80.739,
+    "end": 86.187,
+    "narration": "Junior dev learned SCAN vs KEYS the hard way. We all did.",
+    "kind": "image",
+    "src": "assets/img_06.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "A calm terminal screen at dawn showing normal CPU utilization."
+    },
+    "w": 577,
+    "h": 1021,
+    "hash": "e32be5bdf7a8",
+    "cam": {
+     "move": "pull-out",
+     "amp": 0.72,
+     "dir": -1
+    },
+    "transition": {
+     "type": "push-through",
+     "duration": 0.45
+    }
+   }
+  ],
+  "captions": {
+   "enabled": true,
+   "words": [
+    {
+     "word": "Three",
+     "start": 0.15,
+     "end": 0.525
+    },
+    {
+     "word": "AM.",
+     "start": 0.525,
+     "end": 0.962
+    },
+    {
+     "word": "The",
+     "start": 1.312,
+     "end": 1.512
+    },
+    {
+     "word": "pager",
+     "start": 1.512,
+     "end": 1.974
+    },
+    {
+     "word": "goes",
+     "start": 1.974,
+     "end": 2.387
+    },
+    {
+     "word": "off.",
+     "start": 2.387,
+     "end": 2.761
+    },
+    {
+     "word": "Redis",
+     "start": 3.149,
+     "end": 3.361
+    },
+    {
+     "word": "CPU",
+     "start": 3.511,
+     "end": 4.061
+    },
+    {
+     "word": "at",
+     "start": 4.211,
+     "end": 4.56
+    },
+    {
+     "word": "100%.",
+     "start": 4.56,
+     "end": 5.598
+    },
+    {
+     "word": "Every",
+     "start": 5.998,
+     "end": 6.41
+    },
+    {
+     "word": "API",
+     "start": 6.41,
+     "end": 6.948
+    },
+    {
+     "word": "call",
+     "start": 7.098,
+     "end": 7.51
+    },
+    {
+     "word": "timing",
+     "start": 7.697,
+     "end": 8.235
+    },
+    {
+     "word": "out.",
+     "start": 8.235,
+     "end": 8.485
+    },
+    {
+     "word": "We",
+     "start": 8.885,
+     "end": 9.123
+    },
+    {
+     "word": "were",
+     "start": 9.123,
+     "end": 9.36
+    },
+    {
+     "word": "losing",
+     "start": 9.36,
+     "end": 9.897
+    },
+    {
+     "word": "fifty",
+     "start": 10.048,
+     "end": 10.547
+    },
+    {
+     "word": "thousand",
+     "start": 10.547,
+     "end": 11.147
+    },
+    {
+     "word": "dollars",
+     "start": 11.147,
+     "end": 11.435
+    },
+    {
+     "word": "an",
+     "start": 11.585,
+     "end": 11.648
+    },
+    {
+     "word": "hour.",
+     "start": 11.798,
+     "end": 12.198
+    },
+    {
+     "word": "Yet",
+     "start": 12.548,
+     "end": 12.828
+    },
+    {
+     "word": "the",
+     "start": 12.828,
+     "end": 12.903
+    },
+    {
+     "word": "dashboards",
+     "start": 13.053,
+     "end": 13.691
+    },
+    {
+     "word": "showed",
+     "start": 13.841,
+     "end": 14.392
+    },
+    {
+     "word": "everything",
+     "start": 14.542,
+     "end": 14.929
+    },
+    {
+     "word": "green.",
+     "start": 15.079,
+     "end": 15.503
+    },
+    {
+     "word": "Memory",
+     "start": 15.903,
+     "end": 16.278
+    },
+    {
+     "word": "forty",
+     "start": 16.428,
+     "end": 16.841
+    },
+    {
+     "word": "percent.",
+     "start": 16.991,
+     "end": 17.578
+    },
+    {
+     "word": "Connections",
+     "start": 17.979,
+     "end": 18.566
+    },
+    {
+     "word": "two",
+     "start": 18.704,
+     "end": 19.141
+    },
+    {
+     "word": "hundred.",
+     "start": 19.141,
+     "end": 19.566
+    },
+    {
+     "word": "But",
+     "start": 19.966,
+     "end": 20.204
+    },
+    {
+     "word": "P99",
+     "start": 20.384,
+     "end": 21.234
+    },
+    {
+     "word": "latency",
+     "start": 21.384,
+     "end": 22.034
+    },
+    {
+     "word": "spiked",
+     "start": 22.034,
+     "end": 22.621
+    },
+    {
+     "word": "from",
+     "start": 22.621,
+     "end": 22.871
+    },
+    {
+     "word": "two",
+     "start": 23.021,
+     "end": 23.445
+    },
+    {
+     "word": "milliseconds",
+     "start": 23.445,
+     "end": 24.308
+    },
+    {
+     "word": "to",
+     "start": 24.458,
+     "end": 24.57
+    },
+    {
+     "word": "four",
+     "start": 24.72,
+     "end": 25.269
+    },
+    {
+     "word": "hundred",
+     "start": 25.269,
+     "end": 25.507
+    },
+    {
+     "word": "milliseconds.",
+     "start": 25.657,
+     "end": 26.407
+    },
+    {
+     "word": "So",
+     "start": 26.757,
+     "end": 27.057
+    },
+    {
+     "word": "I",
+     "start": 27.219,
+     "end": 27.394
+    },
+    {
+     "word": "SSH'd",
+     "start": 27.544,
+     "end": 28.257
+    },
+    {
+     "word": "in.",
+     "start": 28.407,
+     "end": 28.645
+    },
+    {
+     "word": "Ran",
+     "start": 28.995,
+     "end": 29.333
+    },
+    {
+     "word": "INFO.",
+     "start": 29.333,
+     "end": 29.77
+    },
+    {
+     "word": "Then",
+     "start": 30.12,
+     "end": 30.476
+    },
+    {
+     "word": "SLOWLOG",
+     "start": 30.476,
+     "end": 31.138
+    },
+    {
+     "word": "GET",
+     "start": 31.313,
+     "end": 31.65
+    },
+    {
+     "word": "ten.",
+     "start": 31.65,
+     "end": 32.025
+    },
+    {
+     "word": "The",
+     "start": 32.413,
+     "end": 32.675
+    },
+    {
+     "word": "culprit:",
+     "start": 32.675,
+     "end": 33.175
+    },
+    {
+     "word": "KEYS",
+     "start": 33.375,
+     "end": 33.85
+    },
+    {
+     "word": "star",
+     "start": 33.85,
+     "end": 34.125
+    },
+    {
+     "word": "commands",
+     "start": 34.275,
+     "end": 34.938
+    },
+    {
+     "word": "running",
+     "start": 34.938,
+     "end": 35.263
+    },
+    {
+     "word": "two",
+     "start": 35.413,
+     "end": 35.875
+    },
+    {
+     "word": "seconds",
+     "start": 35.875,
+     "end": 36.438
+    },
+    {
+     "word": "each,",
+     "start": 36.588,
+     "end": 37.012
+    },
+    {
+     "word": "blocking",
+     "start": 37.25,
+     "end": 37.912
+    },
+    {
+     "word": "single-threaded",
+     "start": 37.912,
+     "end": 38.712
+    },
+    {
+     "word": "Redis.",
+     "start": 38.712,
+     "end": 39.212
+    },
+    {
+     "word": "That's",
+     "start": 39.613,
+     "end": 39.925
+    },
+    {
+     "word": "the",
+     "start": 39.925,
+     "end": 40.15
+    },
+    {
+     "word": "trap:",
+     "start": 40.15,
+     "end": 40.587
+    },
+    {
+     "word": "a",
+     "start": 40.787,
+     "end": 40.999
+    },
+    {
+     "word": "junior",
+     "start": 40.999,
+     "end": 41.512
+    },
+    {
+     "word": "dev's",
+     "start": 41.512,
+     "end": 41.937
+    },
+    {
+     "word": "cache",
+     "start": 41.937,
+     "end": 42.424
+    },
+    {
+     "word": "warming",
+     "start": 42.424,
+     "end": 42.712
+    },
+    {
+     "word": "script",
+     "start": 42.862,
+     "end": 43.275
+    },
+    {
+     "word": "ran",
+     "start": 43.438,
+     "end": 43.763
+    },
+    {
+     "word": "KEYS",
+     "start": 43.913,
+     "end": 44.513
+    },
+    {
+     "word": "every",
+     "start": 44.663,
+     "end": 45.051
+    },
+    {
+     "word": "minute.",
+     "start": 45.051,
+     "end": 45.414
+    },
+    {
+     "word": "With",
+     "start": 45.764,
+     "end": 46.002
+    },
+    {
+     "word": "fifty",
+     "start": 46.002,
+     "end": 46.451
+    },
+    {
+     "word": "million",
+     "start": 46.451,
+     "end": 46.951
+    },
+    {
+     "word": "keys,",
+     "start": 46.951,
+     "end": 47.552
+    },
+    {
+     "word": "KEYS",
+     "start": 47.789,
+     "end": 48.114
+    },
+    {
+     "word": "scans",
+     "start": 48.264,
+     "end": 48.839
+    },
+    {
+     "word": "entire",
+     "start": 48.839,
+     "end": 49.638
+    },
+    {
+     "word": "keyspace.",
+     "start": 49.638,
+     "end": 50.451
+    },
+    {
+     "word": "Everything",
+     "start": 50.839,
+     "end": 51.251
+    },
+    {
+     "word": "blocked.",
+     "start": 51.401,
+     "end": 51.914
+    },
+    {
+     "word": "The",
+     "start": 52.314,
+     "end": 52.401
+    },
+    {
+     "word": "fix",
+     "start": 52.551,
+     "end": 52.989
+    },
+    {
+     "word": "is",
+     "start": 53.139,
+     "end": 53.401
+    },
+    {
+     "word": "straightforward.",
+     "start": 53.401,
+     "end": 54.126
+    },
+    {
+     "word": "Replace",
+     "start": 54.526,
+     "end": 55.064
+    },
+    {
+     "word": "KEYS",
+     "start": 55.064,
+     "end": 55.701
+    },
+    {
+     "word": "with",
+     "start": 55.701,
+     "end": 55.989
+    },
+    {
+     "word": "SCAN.",
+     "start": 55.989,
+     "end": 56.476
+    },
+    {
+     "word": "Add",
+     "start": 56.864,
+     "end": 57.188
+    },
+    {
+     "word": "Lua",
+     "start": 57.188,
+     "end": 57.601
+    },
+    {
+     "word": "script",
+     "start": 57.601,
+     "end": 58.164
+    },
+    {
+     "word": "for",
+     "start": 58.164,
+     "end": 58.501
+    },
+    {
+     "word": "atomic",
+     "start": 58.501,
+     "end": 59.064
+    },
+    {
+     "word": "expired",
+     "start": 59.214,
+     "end": 59.927
+    },
+    {
+     "word": "key",
+     "start": 60.077,
+     "end": 60.327
+    },
+    {
+     "word": "deletion.",
+     "start": 60.477,
+     "end": 61.027
+    },
+    {
+     "word": "Move",
+     "start": 61.402,
+     "end": 61.652
+    },
+    {
+     "word": "warming",
+     "start": 61.802,
+     "end": 62.34
+    },
+    {
+     "word": "to",
+     "start": 62.34,
+     "end": 62.427
+    },
+    {
+     "word": "background",
+     "start": 62.577,
+     "end": 63.352
+    },
+    {
+     "word": "worker",
+     "start": 63.352,
+     "end": 63.815
+    },
+    {
+     "word": "with",
+     "start": 63.815,
+     "end": 63.99
+    },
+    {
+     "word": "ten",
+     "start": 64.14,
+     "end": 64.578
+    },
+    {
+     "word": "second",
+     "start": 64.578,
+     "end": 65.091
+    },
+    {
+     "word": "sleep",
+     "start": 65.091,
+     "end": 65.403
+    },
+    {
+     "word": "between",
+     "start": 65.553,
+     "end": 66.028
+    },
+    {
+     "word": "batches.",
+     "start": 66.028,
+     "end": 66.64
+    },
+    {
+     "word": "Deployed",
+     "start": 66.99,
+     "end": 67.54
+    },
+    {
+     "word": "three",
+     "start": 67.715,
+     "end": 68.14
+    },
+    {
+     "word": "forty-seven",
+     "start": 68.29,
+     "end": 69.052
+    },
+    {
+     "word": "AM.",
+     "start": 69.202,
+     "end": 69.678
+    },
+    {
+     "word": "CPU",
+     "start": 70.028,
+     "end": 70.703
+    },
+    {
+     "word": "dropped",
+     "start": 70.703,
+     "end": 71.153
+    },
+    {
+     "word": "one",
+     "start": 71.303,
+     "end": 71.641
+    },
+    {
+     "word": "hundred",
+     "start": 71.641,
+     "end": 72.078
+    },
+    {
+     "word": "percent",
+     "start": 72.078,
+     "end": 72.554
+    },
+    {
+     "word": "to",
+     "start": 72.704,
+     "end": 72.766
+    },
+    {
+     "word": "twelve",
+     "start": 72.916,
+     "end": 73.354
+    },
+    {
+     "word": "percent.",
+     "start": 73.354,
+     "end": 73.903
+    },
+    {
+     "word": "P99",
+     "start": 74.303,
+     "end": 75.029
+    },
+    {
+     "word": "back",
+     "start": 75.029,
+     "end": 75.453
+    },
+    {
+     "word": "to",
+     "start": 75.591,
+     "end": 75.678
+    },
+    {
+     "word": "two",
+     "start": 75.828,
+     "end": 76.103
+    },
+    {
+     "word": "milliseconds.",
+     "start": 76.253,
+     "end": 77.152
+    },
+    {
+     "word": "Fifty",
+     "start": 77.502,
+     "end": 77.915
+    },
+    {
+     "word": "K",
+     "start": 77.915,
+     "end": 78.252
+    },
+    {
+     "word": "per",
+     "start": 78.402,
+     "end": 78.652
+    },
+    {
+     "word": "hour",
+     "start": 78.802,
+     "end": 79.189
+    },
+    {
+     "word": "bleeding",
+     "start": 79.339,
+     "end": 79.889
+    },
+    {
+     "word": "stopped.",
+     "start": 79.889,
+     "end": 80.389
+    },
+    {
+     "word": "Junior",
+     "start": 80.739,
+     "end": 81.088
+    },
+    {
+     "word": "dev",
+     "start": 81.238,
+     "end": 81.55
+    },
+    {
+     "word": "learned",
+     "start": 81.7,
+     "end": 81.925
+    },
+    {
+     "word": "SCAN",
+     "start": 82.075,
+     "end": 82.488
+    },
+    {
+     "word": "vs",
+     "start": 82.638,
+     "end": 83.026
+    },
+    {
+     "word": "KEYS",
+     "start": 83.176,
+     "end": 83.751
+    },
+    {
+     "word": "the",
+     "start": 83.926,
+     "end": 84.163
+    },
+    {
+     "word": "hard",
+     "start": 84.163,
+     "end": 84.588
+    },
+    {
+     "word": "way.",
+     "start": 84.588,
+     "end": 84.926
+    },
+    {
+     "word": "We",
+     "start": 85.325,
+     "end": 85.463
+    },
+    {
+     "word": "all",
+     "start": 85.613,
+     "end": 85.9
+    },
+    {
+     "word": "did.",
+     "start": 85.9,
+     "end": 86.187
+    }
+   ]
+  },
+  "voice": [
+   {
+    "id": "vo",
+    "src": "assets/voice.mp3",
+    "start": 0,
+    "volume": 1,
+    "gen": {
+     "tool": "edge-tts",
+     "voice": "en-US-AndrewMultilingualNeural",
+     "rate": "+0%",
+     "text": "Three AM. The pager goes off. Redis CPU at 100%. Every API call timing out. We were losing fifty thousand dollars an hour. Yet the dashboards showed everything green. Memory forty percent. Connections two hundred. But P99 latency spiked from two milliseconds to four hundred milliseconds. So I SSH'd in. Ran INFO. Then SLOWLOG GET ten. The culprit: KEYS star commands running two seconds each, blocking single-threaded Redis. That's the trap: a junior dev's cache warming script ran KEYS every minute. With fifty million keys, KEYS scans entire keyspace. Everything blocked. The fix is straightforward. Replace KEYS with SCAN. Add Lua script for atomic expired key deletion. Move warming to background worker with ten second sleep between batches. Deployed three forty-seven AM. CPU dropped one hundred percent to twelve percent. P99 back to two milliseconds. Fifty K per hour bleeding stopped. Junior dev learned SCAN vs KEYS the hard way. We all did."
+    }
+   }
+  ],
+  "music": [],
+  "sfx": [],
+  "overlays": [],
+  "layers": [
+   {
+    "id": "ly1",
+    "kind": "kinetic",
+    "anchor": "v1",
+    "delay": 0.1,
+    "start": 0.1,
+    "end": 4.16,
+    "text": "Three",
+    "y": 0.14,
+    "keyframes": [
+     {
+      "t": 0,
+      "values": {
+       "opacity": 0,
+       "scale": 0.92
+      },
+      "ease": "out-quint"
+     },
+     {
+      "t": 0.55,
+      "values": {
+       "opacity": 1,
+       "scale": 1
+      },
+      "ease": "linear"
+     },
+     {
+      "t": 3.72,
+      "values": {
+       "opacity": 1,
+       "scale": 1
+      },
+      "ease": "in-cubic"
+     },
+     {
+      "t": 4.06,
+      "values": {
+       "opacity": 0,
+       "scale": 0.97
+      }
+     }
+    ]
+   },
+   {
+    "id": "ly2",
+    "kind": "color-wash",
+    "anchor": "v1",
+    "delay": 0.0,
+    "start": 0.0,
+    "end": 4.16,
+    "opacity": 0.3,
+    "seed": 4.64
+   },
+   {
+    "id": "ly3",
+    "kind": "illustration",
+    "anchor": "v3",
+    "delay": 0.4,
+    "start": 9.29,
+    "end": 12.44,
+    "asset": "coin",
+    "x": 0.8,
+    "y": 0.2,
+    "w": 0.3,
+    "keyframes": [
+     {
+      "t": 0,
+      "values": {
+       "opacity": 0,
+       "scale": 0.92
+      },
+      "ease": "out-cubic"
+     },
+     {
+      "t": 0.54,
+      "values": {
+       "opacity": 1,
+       "scale": 1
+      },
+      "ease": "linear"
+     },
+     {
+      "t": 2.82,
+      "values": {
+       "opacity": 1,
+       "scale": 1
+      },
+      "ease": "in-cubic"
+     },
+     {
+      "t": 3.15,
+      "values": {
+       "opacity": 0,
+       "scale": 0.97
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "meta": {
+  "created": 1798874770469,
+  "updated": 1798874770482,
+  "topic": "Testing the new beat expansion and hero morphing pipeline",
+  "hook": "",
+  "image_style": "collage-3d-explainer",
+  "format": "vertical",
+  "assets_release": "project-test-beat-expansion-and-hero-morphin-154",
+  "spec": {
+   "canvas": "9:16",
+   "music": "none",
+   "style": "collage-3d-explainer",
+   "title": "Test: Beat Expansion and Hero Morphing",
+   "topic": "Testing the new beat expansion and hero morphing pipeline",
+   "voice": "en-US-AndrewMultilingualNeural",
+   "user_assets": [],
+   "treatment": {
+    "structures": [
+     {
+      "name": "The Midnight Countdown",
+      "outline": "A ticking-clock linear progression tracking exact timestamps from the 3:00 AM crisis alarm, through terminal diagnostics, to the 3:47 AM resolution."
+     },
+     {
+      "name": "Forensic Deconstruction",
+      "outline": "Treats the outage like a crime scene investigation, isolating metric dashboard suspects before unveiling the true killer command hidden in the codebase."
+     },
+     {
+      "name": "Dual-World Collage Shift",
+      "outline": "Juxtaposes the chaotic 100% CPU lockup with the serene post-fix 12% CPU state using morphing paper-cutout architectural models."
+     }
+    ],
+    "chosen": "Forensic Deconstruction",
+    "why": "It leverages the collage-3d-explainer style effectively by treating code snippets and server metrics as physical paper evidence inspected under a magnifying lens.",
+    "logline": "A lead engineer wakes to a $50k/hour emergency at 3 AM and uncovers a single blocking command buried in a background caching script.",
+    "shots": [
+     {
+      "i": 1,
+      "framing": "close",
+      "camera": "push",
+      "why": "Immediate shock of the 3 AM pager alarm to hook the audience instantly."
+     },
+     {
+      "i": 2,
+      "framing": "full",
+      "camera": "zoom",
+      "why": "Rapid snap to reveal chaotic visual representation of API timeouts."
+     },
+     {
+      "i": 3,
+      "framing": "wide",
+      "camera": "pull",
+      "why": "Expose the macro financial stakes as money rapidly drains."
+     },
+     {
+      "i": 4,
+      "framing": "medium",
+      "camera": "pan",
+      "why": "Pan across deceptively calm, green-lit status dashboard cutouts."
+     },
+     {
+      "i": 5,
+      "framing": "insert",
+      "camera": "hold",
+      "why": "Focus strictly on the connection count metric before highlighting the hidden spike."
+     },
+     {
+      "i": 6,
+      "framing": "close",
+      "camera": "push",
+      "why": "Aggressive push into the dramatic P99 latency graph spike."
+     },
+     {
+      "i": 7,
+      "framing": "medium",
+      "camera": "track",
+      "why": "Follow the operator's perspective terminal window opening up."
+     },
+     {
+      "i": 8,
+      "framing": "insert",
+      "camera": "zoom",
+      "why": "Zero in on the precise slowlog output displaying the unoptimized command."
+     },
+     {
+      "i": 9,
+      "framing": "close",
+      "camera": "hold",
+      "why": "Emphasize the single-threaded CPU block using a frozen thread animation."
+     },
+     {
+      "i": 10,
+      "framing": "wide",
+      "camera": "crane",
+      "why": "Pull up to reveal the broader architecture context and the cron script trap."
+     },
+     {
+      "i": 11,
+      "framing": "full",
+      "camera": "push",
+      "why": "Visualize fifty million paper key nodes crowding into the screen space."
+     },
+     {
+      "i": 12,
+      "framing": "close",
+      "camera": "pull",
+      "why": "Show total systemic deadlock as keys freeze the whole keyspace."
+     },
+     {
+      "i": 13,
+      "framing": "medium",
+      "camera": "pan",
+      "why": "Pivot smoothly from problem diagnosis to the proposed code fix."
+     },
+     {
+      "i": 14,
+      "framing": "insert",
+      "camera": "track",
+      "why": "Highlight the atomic execution properties of the replacement Lua script."
+     },
+     {
+      "i": 15,
+      "framing": "full",
+      "camera": "crane",
+      "why": "Elevate to show the calm rhythm of the new background batch worker."
+     },
+     {
+      "i": 16,
+      "framing": "wide",
+      "camera": "pull",
+      "why": "Establish the 3:47 AM deployment milestone and the sudden metric relief."
+     },
+     {
+      "i": 17,
+      "framing": "close",
+      "camera": "push",
+      "why": "Rapid plunge down to celebrate the drop to 12% CPU and 2ms latency."
+     },
+     {
+      "i": 18,
+      "framing": "medium",
+      "camera": "hold",
+      "why": "Stabilize on the restored financial stability and peace of mind."
+     },
+     {
+      "i": 19,
+      "framing": "full",
+      "camera": "pull",
+      "why": "Echo the opening setup with a reflective pull back on the full system diagram."
+     }
+    ],
+    "silences": [
+     {
+      "before_beat": 13,
+      "why": "Create dramatic tension after describing total deadlock before introducing the fix."
+     },
+     {
+      "before_beat": 19,
+      "why": "Allow the relief of the resolution to settle before concluding with the moral."
+     }
+    ]
+   }
+  },
+  "renders": [],
+  "director": [
+   "Directing style: data-forward (numbers first).",
+   "Beat 1 (\"Three AM. The pager goes off. Redis...\"): the hook. No subject cutout, so I put THREE in the top band where it cannot cover the face.",
+   "Beat 3 (\"We were losing fifty thousand dolla...\"): a \"coin\" illustration builds itself on the right after the words land.",
+   "Left 17 beat(s) clean on purpose: no random lines, no map lines, nothing over a face.",
+   "Curves: entrance out-cubic x1, entrance out-quint x1; 1 layer(s) left alone (washes, short layers, or script-set motion)."
+  ],
+  "camera": [
+   "Beat 1: push-in (treatment: Immediate shock of the 3 AM pager alarm to hook the audience instantly.).",
+   "Beat 2: drift (treatment: Rapid snap to reveal chaotic visual representation of API timeouts. (not the same move twice)).",
+   "Beat 3: pull-out (treatment: Expose the macro financial stakes as money rapidly drains.).",
+   "Beat 4: drift (treatment: Pan across deceptively calm, green-lit status dashboard cutouts.).",
+   "Beat 5: hold (treatment: Focus strictly on the connection count metric before highlighting the hidden spike.).",
+   "Beat 6: push-in (treatment: Aggressive push into the dramatic P99 latency graph spike.).",
+   "Beat 7: truck (treatment: Follow the operator's perspective terminal window opening up.).",
+   "Beat 8: push-in (treatment: Zero in on the precise slowlog output displaying the unoptimized command.).",
+   "Beat 9: hold (treatment: Emphasize the single-threaded CPU block using a frozen thread animation.).",
+   "Beat 10: drift (treatment: Pull up to reveal the broader architecture context and the cron script trap.).",
+   "Beat 11: push-in (treatment: Visualize fifty million paper key nodes crowding into the screen space.).",
+   "Beat 12: pull-out (treatment: Show total systemic deadlock as keys freeze the whole keyspace.).",
+   "Beat 13: drift (treatment: Pivot smoothly from problem diagnosis to the proposed code fix.).",
+   "Beat 14: truck (treatment: Highlight the atomic execution properties of the replacement Lua script.).",
+   "Beat 15: drift (treatment: Elevate to show the calm rhythm of the new background batch worker.).",
+   "Beat 16: pull-out (treatment: Establish the 3:47 AM deployment milestone and the sudden metric relief.).",
+   "Beat 17: push-in (treatment: Rapid plunge down to celebrate the drop to 12% CPU and 2ms latency.).",
+   "Beat 18: hold (treatment: Stabilize on the restored financial stability and peace of mind.).",
+   "Beat 19: pull-out (treatment: Echo the opening setup with a reflective pull back on the full system diagram.)."
+  ],
+  "treatment": {
+   "chosen": "Forensic Deconstruction",
+   "logline": "A lead engineer wakes to a $50k/hour emergency at 3 AM and uncovers a single blocking command buried in a background caching script.",
+   "shots": [
+    {
+     "i": 1,
+     "framing": "close",
+     "camera": "push",
+     "why": "Immediate shock of the 3 AM pager alarm to hook the audience instantly."
+    },
+    {
+     "i": 2,
+     "framing": "full",
+     "camera": "zoom",
+     "why": "Rapid snap to reveal chaotic visual representation of API timeouts."
+    },
+    {
+     "i": 3,
+     "framing": "wide",
+     "camera": "pull",
+     "why": "Expose the macro financial stakes as money rapidly drains."
+    },
+    {
+     "i": 4,
+     "framing": "medium",
+     "camera": "pan",
+     "why": "Pan across deceptively calm, green-lit status dashboard cutouts."
+    },
+    {
+     "i": 5,
+     "framing": "insert",
+     "camera": "hold",
+     "why": "Focus strictly on the connection count metric before highlighting the hidden spike."
+    },
+    {
+     "i": 6,
+     "framing": "close",
+     "camera": "push",
+     "why": "Aggressive push into the dramatic P99 latency graph spike."
+    },
+    {
+     "i": 7,
+     "framing": "medium",
+     "camera": "track",
+     "why": "Follow the operator's perspective terminal window opening up."
+    },
+    {
+     "i": 8,
+     "framing": "insert",
+     "camera": "zoom",
+     "why": "Zero in on the precise slowlog output displaying the unoptimized command."
+    },
+    {
+     "i": 9,
+     "framing": "close",
+     "camera": "hold",
+     "why": "Emphasize the single-threaded CPU block using a frozen thread animation."
+    },
+    {
+     "i": 10,
+     "framing": "wide",
+     "camera": "crane",
+     "why": "Pull up to reveal the broader architecture context and the cron script trap."
+    },
+    {
+     "i": 11,
+     "framing": "full",
+     "camera": "push",
+     "why": "Visualize fifty million paper key nodes crowding into the screen space."
+    },
+    {
+     "i": 12,
+     "framing": "close",
+     "camera": "pull",
+     "why": "Show total systemic deadlock as keys freeze the whole keyspace."
+    },
+    {
+     "i": 13,
+     "framing": "medium",
+     "camera": "pan",
+     "why": "Pivot smoothly from problem diagnosis to the proposed code fix."
+    },
+    {
+     "i": 14,
+     "framing": "insert",
+     "camera": "track",
+     "why": "Highlight the atomic execution properties of the replacement Lua script."
+    },
+    {
+     "i": 15,
+     "framing": "full",
+     "camera": "crane",
+     "why": "Elevate to show the calm rhythm of the new background batch worker."
+    },
+    {
+     "i": 16,
+     "framing": "wide",
+     "camera": "pull",
+     "why": "Establish the 3:47 AM deployment milestone and the sudden metric relief."
+    },
+    {
+     "i": 17,
+     "framing": "close",
+     "camera": "push",
+     "why": "Rapid plunge down to celebrate the drop to 12% CPU and 2ms latency."
+    },
+    {
+     "i": 18,
+     "framing": "medium",
+     "camera": "hold",
+     "why": "Stabilize on the restored financial stability and peace of mind."
+    },
+    {
+     "i": 19,
+     "framing": "full",
+     "camera": "pull",
+     "why": "Echo the opening setup with a reflective pull back on the full system diagram."
+    }
+   ],
+   "silences": [
+    {
+     "before_beat": 13,
+     "why": "Create dramatic tension after describing total deadlock before introducing the fix."
+    },
+    {
+     "before_beat": 19,
+     "why": "Allow the relief of the resolution to settle before concluding with the moral."
+    }
+   ]
+  }
+ }
+}
