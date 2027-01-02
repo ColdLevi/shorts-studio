@@ -1,0 +1,23 @@
+name: piper-samples
+on:
+  workflow_dispatch:
+jobs:
+  samples:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q piper-tts
+      - name: Send Piper voice samples to Telegram
+        env:
+          TG: ${{ secrets.TELEGRAM_TOKEN }}
+          CHAT: ${{ secrets.CHAT_ID }}
+        run: python3 tools/piper_samples.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: piper-previews
+          path: vs-out/*.mp3
