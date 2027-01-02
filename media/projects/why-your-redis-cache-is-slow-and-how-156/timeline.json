@@ -1,0 +1,1793 @@
+{
+ "schema": "shorts-studio/timeline@1",
+ "id": "why-your-redis-cache-is-slow-and-how-156",
+ "rev": 1,
+ "title": "Why Your Redis Cache Is Slow (And How I Fixed It in 3 Minutes)",
+ "duration": 80.22,
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30
+ },
+ "style": {
+  "caption": {
+   "preset": "subtitle"
+  },
+  "transition": {
+   "type": "fade",
+   "duration": 0.35
+  },
+  "motion": "kenburns",
+  "accent": "#FFD43B"
+ },
+ "tracks": {
+  "visuals": [
+   {
+    "id": "v1",
+    "start": 0.0,
+    "end": 2.974,
+    "narration": "At 3 AM a, pager hits:",
+    "kind": "image",
+    "src": "assets/img_01.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "A close-up shot of a developer glowing smartphone displaying a 3 AM emergency alert notification."
+    },
+    "w": 768,
+    "h": 1360,
+    "hash": "478b8ced3ff2",
+    "cutout": "assets/img_01_cut.png",
+    "cam": {
+     "move": "push-in",
+     "amp": 0.56,
+     "dir": -1
+    }
+   },
+   {
+    "id": "v2",
+    "start": 2.974,
+    "end": 8.049,
+    "narration": "Redis CPU at 100%, every API call times out,",
+    "kind": "image",
+    "src": "assets/img_01.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "A close-up shot of a developer glowing smartphone displaying a 3 AM emergency alert notification."
+    },
+    "w": 768,
+    "h": 1360,
+    "hash": "478b8ced3ff2",
+    "transition": {
+     "type": "settle",
+     "duration": 0.22
+    },
+    "cutout": "assets/img_01_cut.png",
+    "cam": {
+     "move": "drift",
+     "amp": 0.68,
+     "dir": 1
+    }
+   },
+   {
+    "id": "v3",
+    "start": 8.049,
+    "end": 11.592,
+    "narration": "and you are losing $50,000 an hour.",
+    "kind": "image",
+    "src": "assets/img_01.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "A close-up shot of a developer glowing smartphone displaying a 3 AM emergency alert notification."
+    },
+    "w": 768,
+    "h": 1360,
+    "hash": "478b8ced3ff2",
+    "transition": {
+     "type": "settle",
+     "duration": 0.22
+    },
+    "cutout": "assets/img_01_cut.png",
+    "cam": {
+     "move": "hold",
+     "amp": 0.62,
+     "dir": -1,
+     "wobble": 0
+    }
+   },
+   {
+    "id": "v4",
+    "start": 11.592,
+    "end": 15.768,
+    "narration": "Your dashboards show green memory at 40%",
+    "kind": "image",
+    "src": "assets/img_02.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "A system monitoring dashboard showing normal memory metrics alongside a sharp red spike in P99 latency."
+    },
+    "w": 768,
+    "h": 1360,
+    "hash": "cfd98782d3af",
+    "transition": {
+     "type": "settle",
+     "duration": 0.5
+    },
+    "cutout": "assets/img_02_cut.png",
+    "cam": {
+     "move": "truck",
+     "amp": 0.68,
+     "dir": 1
+    }
+   },
+   {
+    "id": "v5",
+    "start": 15.768,
+    "end": 20.44,
+    "narration": "and 200 connections but your P99 latency secretly",
+    "kind": "image",
+    "src": "assets/img_02.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "A system monitoring dashboard showing normal memory metrics alongside a sharp red spike in P99 latency."
+    },
+    "w": 768,
+    "h": 1360,
+    "hash": "cfd98782d3af",
+    "transition": {
+     "type": "settle",
+     "duration": 0.22
+    },
+    "cutout": "assets/img_02_cut.png",
+    "cam": {
+     "move": "drift",
+     "amp": 0.68,
+     "dir": -1
+    }
+   },
+   {
+    "id": "v6",
+    "start": 20.44,
+    "end": 24.453,
+    "narration": "spikes from 2ms to 400ms.",
+    "kind": "image",
+    "src": "assets/img_02.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "A system monitoring dashboard showing normal memory metrics alongside a sharp red spike in P99 latency."
+    },
+    "w": 768,
+    "h": 1360,
+    "hash": "cfd98782d3af",
+    "transition": {
+     "type": "settle",
+     "duration": 0.22
+    },
+    "cutout": "assets/img_02_cut.png",
+    "cam": {
+     "move": "push-in",
+     "amp": 0.66,
+     "dir": 1
+    }
+   },
+   {
+    "id": "v7",
+    "start": 24.453,
+    "end": 29.228,
+    "narration": "So I SSH'd in, ran INFO, then checked SLOWLOG",
+    "kind": "image",
+    "src": "assets/img_03.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "A dark terminal window showing output for SLOWLOG GET 10 highlighting long-running KEYS commands."
+    },
+    "w": 768,
+    "h": 1360,
+    "hash": "3ffb7c4d7c21",
+    "transition": {
+     "type": "push-through",
+     "duration": 0.45
+    },
+    "cutout": "assets/img_03_cut.png",
+    "cam": {
+     "move": "drift",
+     "amp": 0.68,
+     "dir": -1
+    }
+   },
+   {
+    "id": "v8",
+    "start": 29.228,
+    "end": 34.015,
+    "narration": "GET 10. The culprit? KEYS star commands taking two",
+    "kind": "image",
+    "src": "assets/img_03.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "A dark terminal window showing output for SLOWLOG GET 10 highlighting long-running KEYS commands."
+    },
+    "w": 768,
+    "h": 1360,
+    "hash": "3ffb7c4d7c21",
+    "transition": {
+     "type": "settle",
+     "duration": 0.22
+    },
+    "cutout": "assets/img_03_cut.png",
+    "cam": {
+     "move": "hold",
+     "amp": 0.68,
+     "dir": 1,
+     "wobble": 0
+    }
+   },
+   {
+    "id": "v9",
+    "start": 34.015,
+    "end": 38.465,
+    "narration": "seconds each, completely blocking single-threaded Redis.",
+    "kind": "image",
+    "src": "assets/img_03.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "A dark terminal window showing output for SLOWLOG GET 10 highlighting long-running KEYS commands."
+    },
+    "w": 768,
+    "h": 1360,
+    "hash": "3ffb7c4d7c21",
+    "transition": {
+     "type": "settle",
+     "duration": 0.22
+    },
+    "cutout": "assets/img_03_cut.png",
+    "cam": {
+     "move": "pull-out",
+     "amp": 0.68,
+     "dir": -1
+    }
+   },
+   {
+    "id": "v10",
+    "start": 38.465,
+    "end": 42.54,
+    "narration": "Turns out, a junior dev's cache warming script ran",
+    "kind": "image",
+    "src": "assets/img_04.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "A conceptual diagram showing a script querying 50 million keys in Redis, causing a massive system queue."
+    },
+    "w": 768,
+    "h": 1360,
+    "hash": "a1af23cb85e7",
+    "transition": {
+     "type": "push-through",
+     "duration": 0.45
+    },
+    "cutout": "assets/img_04_cut.png",
+    "cam": {
+     "move": "truck",
+     "amp": 0.67,
+     "dir": 1
+    }
+   },
+   {
+    "id": "v11",
+    "start": 42.54,
+    "end": 46.339,
+    "narration": "KEYS every minute. With 50 million keys",
+    "kind": "image",
+    "src": "assets/img_04.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "A conceptual diagram showing a script querying 50 million keys in Redis, causing a massive system queue."
+    },
+    "w": 768,
+    "h": 1360,
+    "hash": "a1af23cb85e7",
+    "transition": {
+     "type": "settle",
+     "duration": 0.22
+    },
+    "cutout": "assets/img_04_cut.png",
+    "cam": {
+     "move": "drift",
+     "amp": 0.64,
+     "dir": -1
+    }
+   },
+   {
+    "id": "v12",
+    "start": 46.339,
+    "end": 50.326,
+    "narration": "to scan, it froze the entire keyspace.",
+    "kind": "image",
+    "src": "assets/img_04.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "A conceptual diagram showing a script querying 50 million keys in Redis, causing a massive system queue."
+    },
+    "w": 768,
+    "h": 1360,
+    "hash": "a1af23cb85e7",
+    "transition": {
+     "type": "settle",
+     "duration": 0.22
+    },
+    "cutout": "assets/img_04_cut.png",
+    "cam": {
+     "move": "push-in",
+     "amp": 0.66,
+     "dir": 1
+    }
+   },
+   {
+    "id": "v13",
+    "start": 50.326,
+    "end": 54.89,
+    "narration": "The fix: replace KEYS with SCAN, add a Lua script",
+    "kind": "image",
+    "src": "assets/img_05.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "A code editor displaying refactored Redis code replacing KEYS with SCAN and a Lua script."
+    },
+    "w": 768,
+    "h": 1360,
+    "hash": "807c61a2cf82",
+    "transition": {
+     "type": "push-through",
+     "duration": 0.45
+    },
+    "cutout": "assets/img_05_cut.png",
+    "cam": {
+     "move": "drift",
+     "amp": 0.68,
+     "dir": -1
+    }
+   },
+   {
+    "id": "v14",
+    "start": 54.89,
+    "end": 59.12,
+    "narration": "for atomic expired key deletion, and move warming to",
+    "kind": "image",
+    "src": "assets/img_05.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "A code editor displaying refactored Redis code replacing KEYS with SCAN and a Lua script."
+    },
+    "w": 768,
+    "h": 1360,
+    "hash": "807c61a2cf82",
+    "transition": {
+     "type": "settle",
+     "duration": 0.22
+    },
+    "cutout": "assets/img_05_cut.png",
+    "cam": {
+     "move": "push-in",
+     "amp": 0.68,
+     "dir": 1
+    }
+   },
+   {
+    "id": "v15",
+    "start": 59.12,
+    "end": 63.521,
+    "narration": "a background worker sleeping 10 seconds between batches.",
+    "kind": "image",
+    "src": "assets/img_05.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "A code editor displaying refactored Redis code replacing KEYS with SCAN and a Lua script."
+    },
+    "w": 768,
+    "h": 1360,
+    "hash": "807c61a2cf82",
+    "transition": {
+     "type": "settle",
+     "duration": 0.22
+    },
+    "cam": {
+     "move": "truck",
+     "amp": 0.68,
+     "dir": -1
+    }
+   },
+   {
+    "id": "v16",
+    "start": 63.521,
+    "end": 67.296,
+    "narration": "By 3:47 AM CPU dropped from",
+    "kind": "image",
+    "src": "assets/img_06.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "A live analytics chart showing CPU usage plunging from 100 percent down to 12 percent at 3:47 AM."
+    },
+    "w": 768,
+    "h": 1360,
+    "hash": "e09367259c47",
+    "transition": {
+     "type": "carry-right",
+     "duration": 0.4
+    },
+    "cam": {
+     "move": "pull-out",
+     "amp": 0.64,
+     "dir": 1
+    }
+   },
+   {
+    "id": "v17",
+    "start": 67.296,
+    "end": 72.409,
+    "narration": "100% to 12% P99 returned to 2ms,",
+    "kind": "image",
+    "src": "assets/img_06.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "A live analytics chart showing CPU usage plunging from 100 percent down to 12 percent at 3:47 AM."
+    },
+    "w": 768,
+    "h": 1360,
+    "hash": "e09367259c47",
+    "transition": {
+     "type": "settle",
+     "duration": 0.22
+    },
+    "cam": {
+     "move": "drift",
+     "amp": 0.68,
+     "dir": -1
+    }
+   },
+   {
+    "id": "v18",
+    "start": 72.409,
+    "end": 75.876,
+    "narration": "and the $50K-an-hour loss stopped.",
+    "kind": "image",
+    "src": "assets/img_06.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "A live analytics chart showing CPU usage plunging from 100 percent down to 12 percent at 3:47 AM."
+    },
+    "w": 768,
+    "h": 1360,
+    "hash": "e09367259c47",
+    "transition": {
+     "type": "settle",
+     "duration": 0.22
+    },
+    "cam": {
+     "move": "hold",
+     "amp": 0.61,
+     "dir": 1,
+     "wobble": 0
+    }
+   },
+   {
+    "id": "v19",
+    "start": 75.876,
+    "end": 79.415,
+    "narration": "We all learned SCAN versus KEYS the hard way.",
+    "kind": "image",
+    "src": "assets/img_06.jpg",
+    "gen": {
+     "tool": "flux",
+     "prompt": "A live analytics chart showing CPU usage plunging from 100 percent down to 12 percent at 3:47 AM."
+    },
+    "w": 768,
+    "h": 1360,
+    "hash": "e09367259c47",
+    "transition": {
+     "type": "push-through",
+     "duration": 0.45
+    },
+    "cam": {
+     "move": "pull-out",
+     "amp": 0.62,
+     "dir": -1
+    }
+   }
+  ],
+  "captions": {
+   "enabled": true,
+   "words": [
+    {
+     "word": "At",
+     "start": 0.1,
+     "end": 0.212
+    },
+    {
+     "word": "3 AM",
+     "start": 0.362,
+     "end": 1.274
+    },
+    {
+     "word": "a,",
+     "start": 1.424,
+     "end": 1.725
+    },
+    {
+     "word": "pager",
+     "start": 1.725,
+     "end": 2.299
+    },
+    {
+     "word": "hits:",
+     "start": 2.299,
+     "end": 2.774
+    },
+    {
+     "word": "Redis",
+     "start": 2.974,
+     "end": 3.249
+    },
+    {
+     "word": "CPU",
+     "start": 3.399,
+     "end": 4.061
+    },
+    {
+     "word": "at",
+     "start": 4.061,
+     "end": 4.137
+    },
+    {
+     "word": "100%,",
+     "start": 4.287,
+     "end": 5.199
+    },
+    {
+     "word": "every",
+     "start": 5.399,
+     "end": 5.911
+    },
+    {
+     "word": "API",
+     "start": 5.911,
+     "end": 6.649
+    },
+    {
+     "word": "call",
+     "start": 6.649,
+     "end": 6.912
+    },
+    {
+     "word": "times",
+     "start": 7.062,
+     "end": 7.562
+    },
+    {
+     "word": "out,",
+     "start": 7.562,
+     "end": 7.849
+    },
+    {
+     "word": "and",
+     "start": 8.049,
+     "end": 8.341
+    },
+    {
+     "word": "you",
+     "start": 8.341,
+     "end": 8.579
+    },
+    {
+     "word": "are",
+     "start": 8.579,
+     "end": 8.841
+    },
+    {
+     "word": "losing",
+     "start": 8.841,
+     "end": 9.391
+    },
+    {
+     "word": "$50,000",
+     "start": 9.542,
+     "end": 10.654
+    },
+    {
+     "word": "an",
+     "start": 10.654,
+     "end": 10.717
+    },
+    {
+     "word": "hour.",
+     "start": 10.867,
+     "end": 11.242
+    },
+    {
+     "word": "Your",
+     "start": 11.592,
+     "end": 11.743
+    },
+    {
+     "word": "dashboards",
+     "start": 11.893,
+     "end": 12.606
+    },
+    {
+     "word": "show",
+     "start": 12.756,
+     "end": 13.257
+    },
+    {
+     "word": "green",
+     "start": 13.257,
+     "end": 13.706
+    },
+    {
+     "word": "memory",
+     "start": 13.856,
+     "end": 14.356
+    },
+    {
+     "word": "at",
+     "start": 14.356,
+     "end": 14.58
+    },
+    {
+     "word": "40%",
+     "start": 14.58,
+     "end": 15.593
+    },
+    {
+     "word": "and",
+     "start": 15.768,
+     "end": 15.906
+    },
+    {
+     "word": "200",
+     "start": 16.086,
+     "end": 16.685
+    },
+    {
+     "word": "connections",
+     "start": 16.685,
+     "end": 17.411
+    },
+    {
+     "word": "but",
+     "start": 17.561,
+     "end": 17.916
+    },
+    {
+     "word": "your",
+     "start": 17.916,
+     "end": 18.016
+    },
+    {
+     "word": "P99",
+     "start": 18.166,
+     "end": 19.04
+    },
+    {
+     "word": "latency",
+     "start": 19.04,
+     "end": 19.628
+    },
+    {
+     "word": "secretly",
+     "start": 19.778,
+     "end": 20.29
+    },
+    {
+     "word": "spikes",
+     "start": 20.44,
+     "end": 21.028
+    },
+    {
+     "word": "from",
+     "start": 21.028,
+     "end": 21.391
+    },
+    {
+     "word": "2ms",
+     "start": 21.391,
+     "end": 22.378
+    },
+    {
+     "word": "to",
+     "start": 22.528,
+     "end": 22.777
+    },
+    {
+     "word": "400ms.",
+     "start": 22.777,
+     "end": 24.103
+    },
+    {
+     "word": "So",
+     "start": 24.453,
+     "end": 24.666
+    },
+    {
+     "word": "I",
+     "start": 24.846,
+     "end": 25.122
+    },
+    {
+     "word": "SSH'd",
+     "start": 25.122,
+     "end": 26.009
+    },
+    {
+     "word": "in,",
+     "start": 26.009,
+     "end": 26.284
+    },
+    {
+     "word": "ran",
+     "start": 26.484,
+     "end": 26.709
+    },
+    {
+     "word": "INFO,",
+     "start": 26.859,
+     "end": 27.359
+    },
+    {
+     "word": "then",
+     "start": 27.559,
+     "end": 27.797
+    },
+    {
+     "word": "checked",
+     "start": 27.977,
+     "end": 28.253
+    },
+    {
+     "word": "SLOWLOG",
+     "start": 28.403,
+     "end": 29.078
+    },
+    {
+     "word": "GET",
+     "start": 29.228,
+     "end": 29.441
+    },
+    {
+     "word": "10.",
+     "start": 29.591,
+     "end": 29.954
+    },
+    {
+     "word": "The",
+     "start": 30.353,
+     "end": 30.416
+    },
+    {
+     "word": "culprit?",
+     "start": 30.566,
+     "end": 31.004
+    },
+    {
+     "word": "KEYS",
+     "start": 31.404,
+     "end": 31.829
+    },
+    {
+     "word": "star",
+     "start": 31.829,
+     "end": 32.141
+    },
+    {
+     "word": "commands",
+     "start": 32.291,
+     "end": 32.828
+    },
+    {
+     "word": "taking",
+     "start": 32.978,
+     "end": 33.403
+    },
+    {
+     "word": "two",
+     "start": 33.553,
+     "end": 34.015
+    },
+    {
+     "word": "seconds",
+     "start": 34.015,
+     "end": 34.528
+    },
+    {
+     "word": "each,",
+     "start": 34.677,
+     "end": 35.177
+    },
+    {
+     "word": "completely",
+     "start": 35.427,
+     "end": 36.14
+    },
+    {
+     "word": "blocking",
+     "start": 36.14,
+     "end": 36.678
+    },
+    {
+     "word": "single-threaded",
+     "start": 36.828,
+     "end": 37.603
+    },
+    {
+     "word": "Redis.",
+     "start": 37.603,
+     "end": 38.115
+    },
+    {
+     "word": "Turns",
+     "start": 38.465,
+     "end": 38.865
+    },
+    {
+     "word": "out,",
+     "start": 38.865,
+     "end": 39.165
+    },
+    {
+     "word": "a",
+     "start": 39.365,
+     "end": 39.428
+    },
+    {
+     "word": "junior",
+     "start": 39.578,
+     "end": 40.116
+    },
+    {
+     "word": "dev's",
+     "start": 40.116,
+     "end": 40.54
+    },
+    {
+     "word": "cache",
+     "start": 40.54,
+     "end": 41.028
+    },
+    {
+     "word": "warming",
+     "start": 41.028,
+     "end": 41.353
+    },
+    {
+     "word": "script",
+     "start": 41.503,
+     "end": 41.89
+    },
+    {
+     "word": "ran",
+     "start": 42.028,
+     "end": 42.54
+    },
+    {
+     "word": "KEYS",
+     "start": 42.54,
+     "end": 43.165
+    },
+    {
+     "word": "every",
+     "start": 43.315,
+     "end": 43.69
+    },
+    {
+     "word": "minute.",
+     "start": 43.69,
+     "end": 44.09
+    },
+    {
+     "word": "With",
+     "start": 44.44,
+     "end": 44.564
+    },
+    {
+     "word": "50",
+     "start": 44.714,
+     "end": 45.202
+    },
+    {
+     "word": "million",
+     "start": 45.202,
+     "end": 45.714
+    },
+    {
+     "word": "keys",
+     "start": 45.714,
+     "end": 46.189
+    },
+    {
+     "word": "to",
+     "start": 46.339,
+     "end": 46.588
+    },
+    {
+     "word": "scan,",
+     "start": 46.588,
+     "end": 47.101
+    },
+    {
+     "word": "it",
+     "start": 47.301,
+     "end": 47.526
+    },
+    {
+     "word": "froze",
+     "start": 47.526,
+     "end": 47.976
+    },
+    {
+     "word": "the",
+     "start": 48.126,
+     "end": 48.189
+    },
+    {
+     "word": "entire",
+     "start": 48.339,
+     "end": 49.101
+    },
+    {
+     "word": "keyspace.",
+     "start": 49.101,
+     "end": 49.976
+    },
+    {
+     "word": "The",
+     "start": 50.326,
+     "end": 50.577
+    },
+    {
+     "word": "fix:",
+     "start": 50.577,
+     "end": 51.077
+    },
+    {
+     "word": "replace",
+     "start": 51.277,
+     "end": 51.865
+    },
+    {
+     "word": "KEYS",
+     "start": 51.865,
+     "end": 52.365
+    },
+    {
+     "word": "with",
+     "start": 52.365,
+     "end": 52.515
+    },
+    {
+     "word": "SCAN,",
+     "start": 52.665,
+     "end": 53.239
+    },
+    {
+     "word": "add",
+     "start": 53.439,
+     "end": 53.677
+    },
+    {
+     "word": "a",
+     "start": 53.677,
+     "end": 53.864
+    },
+    {
+     "word": "Lua",
+     "start": 53.864,
+     "end": 54.364
+    },
+    {
+     "word": "script",
+     "start": 54.364,
+     "end": 54.74
+    },
+    {
+     "word": "for",
+     "start": 54.89,
+     "end": 55.215
+    },
+    {
+     "word": "atomic",
+     "start": 55.215,
+     "end": 55.677
+    },
+    {
+     "word": "expired",
+     "start": 55.827,
+     "end": 56.54
+    },
+    {
+     "word": "key",
+     "start": 56.54,
+     "end": 56.915
+    },
+    {
+     "word": "deletion,",
+     "start": 56.915,
+     "end": 57.427
+    },
+    {
+     "word": "and",
+     "start": 57.627,
+     "end": 57.883
+    },
+    {
+     "word": "move",
+     "start": 57.883,
+     "end": 58.32
+    },
+    {
+     "word": "warming",
+     "start": 58.32,
+     "end": 58.845
+    },
+    {
+     "word": "to",
+     "start": 58.845,
+     "end": 59.12
+    },
+    {
+     "word": "a",
+     "start": 59.12,
+     "end": 59.332
+    },
+    {
+     "word": "background",
+     "start": 59.332,
+     "end": 59.92
+    },
+    {
+     "word": "worker",
+     "start": 60.07,
+     "end": 60.595
+    },
+    {
+     "word": "sleeping",
+     "start": 60.595,
+     "end": 61.083
+    },
+    {
+     "word": "10 seconds",
+     "start": 61.233,
+     "end": 62.109
+    },
+    {
+     "word": "between",
+     "start": 62.109,
+     "end": 62.584
+    },
+    {
+     "word": "batches.",
+     "start": 62.584,
+     "end": 63.171
+    },
+    {
+     "word": "By",
+     "start": 63.521,
+     "end": 63.684
+    },
+    {
+     "word": "3:47 AM",
+     "start": 63.858,
+     "end": 65.558
+    },
+    {
+     "word": "CPU",
+     "start": 65.708,
+     "end": 66.246
+    },
+    {
+     "word": "dropped",
+     "start": 66.396,
+     "end": 66.909
+    },
+    {
+     "word": "from",
+     "start": 66.909,
+     "end": 67.296
+    },
+    {
+     "word": "100% to 12%",
+     "start": 67.296,
+     "end": 69.184
+    },
+    {
+     "word": "P99",
+     "start": 69.334,
+     "end": 70.335
+    },
+    {
+     "word": "returned",
+     "start": 70.335,
+     "end": 70.734
+    },
+    {
+     "word": "to",
+     "start": 70.884,
+     "end": 71.109
+    },
+    {
+     "word": "2ms,",
+     "start": 71.109,
+     "end": 72.159
+    },
+    {
+     "word": "and",
+     "start": 72.409,
+     "end": 72.689
+    },
+    {
+     "word": "the",
+     "start": 72.689,
+     "end": 72.914
+    },
+    {
+     "word": "$50K-an-hour",
+     "start": 72.914,
+     "end": 74.589
+    },
+    {
+     "word": "loss",
+     "start": 74.589,
+     "end": 75.039
+    },
+    {
+     "word": "stopped.",
+     "start": 75.039,
+     "end": 75.476
+    },
+    {
+     "word": "We",
+     "start": 75.876,
+     "end": 76.139
+    },
+    {
+     "word": "all",
+     "start": 76.139,
+     "end": 76.314
+    },
+    {
+     "word": "learned",
+     "start": 76.464,
+     "end": 76.639
+    },
+    {
+     "word": "SCAN",
+     "start": 76.789,
+     "end": 77.177
+    },
+    {
+     "word": "versus",
+     "start": 77.327,
+     "end": 77.839
+    },
+    {
+     "word": "KEYS",
+     "start": 77.839,
+     "end": 78.352
+    },
+    {
+     "word": "the",
+     "start": 78.502,
+     "end": 78.577
+    },
+    {
+     "word": "hard",
+     "start": 78.727,
+     "end": 78.977
+    },
+    {
+     "word": "way.",
+     "start": 79.127,
+     "end": 79.415
+    }
+   ]
+  },
+  "voice": [
+   {
+    "id": "vo",
+    "src": "assets/voice.mp3",
+    "start": 0,
+    "volume": 1,
+    "gen": {
+     "tool": "edge-tts",
+     "voice": "en-US-AndrewMultilingualNeural",
+     "rate": "+0%",
+     "text": "At 3 AM a, pager hits: Redis CPU at 100%, every API call times out, and you are losing $50,000 an hour. Your dashboards show green memory at 40% and 200 connections but your P99 latency secretly spikes from 2ms to 400ms. So I SSH'd in, ran INFO, then checked SLOWLOG GET 10. The culprit? KEYS star commands taking two seconds each, completely blocking single-threaded Redis. Turns out, a junior dev's cache warming script ran KEYS every minute. With 50 million keys to scan, it froze the entire keyspace. The fix: replace KEYS with SCAN, add a Lua script for atomic expired key deletion, and move warming to a background worker sleeping 10 seconds between batches. By 3:47 AM CPU dropped from 100% to 12% P99 returned to 2ms, and the $50K-an-hour loss stopped. We all learned SCAN versus KEYS the hard way."
+    }
+   }
+  ],
+  "music": [],
+  "sfx": [
+   {
+    "id": "gs1",
+    "src": "library/sfx/clips/ui-click-soft.mp3",
+    "at": 0.1,
+    "volume": 0.252,
+    "anchor": "v1",
+    "offset": 0.1
+   },
+   {
+    "id": "gs2",
+    "src": "library/sfx/clips/hit-low-discord-leave.mp3",
+    "at": 8.25,
+    "volume": 0.323,
+    "anchor": "v3",
+    "offset": 0.2
+   },
+   {
+    "id": "gs3",
+    "src": "library/sfx/clips/whoosh-wind.mp3",
+    "at": 24.183,
+    "volume": 0.289,
+    "anchor": "v7",
+    "offset": -0.27
+   },
+   {
+    "id": "gs4",
+    "src": "library/sfx/clips/hit-low-discord-leave.mp3",
+    "at": 38.465,
+    "volume": 0.323,
+    "anchor": "v10",
+    "offset": 0.0
+   },
+   {
+    "id": "gs5",
+    "src": "library/sfx/gen/whoosh_soft.wav",
+    "at": 50.056,
+    "volume": 0.34,
+    "anchor": "v13",
+    "offset": -0.27
+   },
+   {
+    "id": "gs6",
+    "src": "library/sfx/clips/whoosh-wind.mp3",
+    "at": 63.321,
+    "volume": 0.33,
+    "anchor": "v16",
+    "offset": -0.2
+   },
+   {
+    "id": "gs7",
+    "src": "library/sfx/clips/hit-low-discord-leave.mp3",
+    "at": 72.409,
+    "volume": 0.323,
+    "anchor": "v18",
+    "offset": 0.0
+   },
+   {
+    "id": "gs8",
+    "src": "library/sfx/clips/whoosh-soft.mp3",
+    "at": 75.606,
+    "volume": 0.289,
+    "anchor": "v19",
+    "offset": -0.27
+   }
+  ],
+  "overlays": [],
+  "layers": [
+   {
+    "id": "ly1",
+    "kind": "kinetic",
+    "anchor": "v1",
+    "delay": 0.1,
+    "start": 0.1,
+    "end": 2.92,
+    "text": "pager",
+    "y": 0.14,
+    "keyframes": [
+     {
+      "t": 0,
+      "values": {
+       "opacity": 0,
+       "scale": 0.92
+      },
+      "ease": "out-quint"
+     },
+     {
+      "t": 0.46,
+      "values": {
+       "opacity": 1,
+       "scale": 1
+      },
+      "ease": "linear"
+     },
+     {
+      "t": 2.47,
+      "values": {
+       "opacity": 1,
+       "scale": 1
+      },
+      "ease": "in-cubic"
+     },
+     {
+      "t": 2.82,
+      "values": {
+       "opacity": 0,
+       "scale": 0.97
+      }
+     }
+    ]
+   },
+   {
+    "id": "ly2",
+    "kind": "color-wash",
+    "anchor": "v1",
+    "delay": 0.0,
+    "start": 0.0,
+    "end": 2.92,
+    "opacity": 0.2,
+    "seed": 1.92
+   },
+   {
+    "id": "ly3",
+    "anchor": "v3",
+    "delay": 0.2,
+    "start": 8.25,
+    "end": 11.54,
+    "kind": "corner-text",
+    "text": "$50,000",
+    "side": "tr",
+    "y": 0.12,
+    "keyframes": [
+     {
+      "t": 0,
+      "values": {
+       "opacity": 0,
+       "scale": 0.92
+      },
+      "ease": "out-cubic"
+     },
+     {
+      "t": 0.41,
+      "values": {
+       "opacity": 1,
+       "scale": 1
+      },
+      "ease": "linear"
+     },
+     {
+      "t": 3.04,
+      "values": {
+       "opacity": 1,
+       "scale": 1
+      },
+      "ease": "in-cubic"
+     },
+     {
+      "t": 3.29,
+      "values": {
+       "opacity": 0,
+       "scale": 0.97
+      }
+     }
+    ]
+   },
+   {
+    "id": "ly4",
+    "kind": "illustration",
+    "anchor": "v16",
+    "delay": 0.4,
+    "start": 63.92,
+    "end": 67.25,
+    "asset": "chart-down",
+    "x": 0.8,
+    "y": 0.2,
+    "w": 0.3,
+    "keyframes": [
+     {
+      "t": 0,
+      "values": {
+       "opacity": 0,
+       "scale": 0.92
+      },
+      "ease": "out-cubic"
+     },
+     {
+      "t": 0.44,
+      "values": {
+       "opacity": 1,
+       "scale": 1
+      },
+      "ease": "linear"
+     },
+     {
+      "t": 3.0,
+      "values": {
+       "opacity": 1,
+       "scale": 1
+      },
+      "ease": "in-cubic"
+     },
+     {
+      "t": 3.33,
+      "values": {
+       "opacity": 0,
+       "scale": 0.97
+      }
+     }
+    ]
+   },
+   {
+    "id": "ly5",
+    "kind": "kinetic",
+    "anchor": "v18",
+    "delay": 0.2,
+    "start": 72.61,
+    "end": 75.83,
+    "text": "$50",
+    "y": 0.14,
+    "keyframes": [
+     {
+      "t": 0,
+      "values": {
+       "opacity": 0,
+       "scale": 0.92
+      },
+      "ease": "out-cubic"
+     },
+     {
+      "t": 0.5,
+      "values": {
+       "opacity": 1,
+       "scale": 1
+      },
+      "ease": "linear"
+     },
+     {
+      "t": 2.88,
+      "values": {
+       "opacity": 1,
+       "scale": 1
+      },
+      "ease": "in-cubic"
+     },
+     {
+      "t": 3.22,
+      "values": {
+       "opacity": 0,
+       "scale": 0.97
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "meta": {
+  "created": 1798883536984,
+  "updated": 1798883536996,
+  "topic": "Redis cache performance debugging with live terminal demos",
+  "hook": "",
+  "image_style": "collage-3d-explainer",
+  "format": "vertical",
+  "assets_release": "project-why-your-redis-cache-is-slow-and-how-156",
+  "spec": {
+   "canvas": "9:16",
+   "music": "none",
+   "style": "collage-3d-explainer",
+   "title": "Why Your Redis Cache Is Slow (And How I Fixed It in 3 Minutes)",
+   "topic": "Redis cache performance debugging with live terminal demos",
+   "voice": "en-US-AndrewMultilingualNeural",
+   "user_assets": [],
+   "treatment": {
+    "structures": [
+     {
+      "name": "The Incident Autopsy",
+      "outline": "A high-stakes forensic investigation moving from the crime scene (burning money and 3 AM alerts) into the internal anatomy of the server (diagnostics, SLOWLOG), uncovering the smoking gun script, performing surgical repair, and closing the case file."
+     },
+     {
+      "name": "The Parallel Pressure Cooker",
+      "outline": "A split-screen timeline synchronizing the financial bleed ticking upward with the terminal debugging commands typing in real time, escalating tension until the single line replacement snaps both metrics back to baseline."
+     },
+     {
+      "name": "The Deceptive Illusion",
+      "outline": "Focusing on false signals where green dashboards mask catastrophic reality, peeling back deceptive surface metrics layer-by-layer to expose the fundamental bottleneck of single-threaded architecture."
+     }
+    ],
+    "chosen": "The Incident Autopsy",
+    "why": "The Incident Autopsy perfectly suits the collage-3d aesthetic, treating terminal output, CPU dials, and architectural bottlenecks like tangible evidence inside a mechanical server body. It builds urgent narrative stakes out of dry technical debugging.",
+    "logline": "When a 3 AM pager alert signals a $50,000-per-hour Redis outage hidden behind deceptive green dashboards, an engineer dissects the single-threaded engine to expose and fix a catastrophic full-keyspace scan.",
+    "shots": [
+     {
+      "i": 1,
+      "framing": "insert",
+      "camera": "push",
+      "why": "Immediate visceral hook: extreme close-up pushing into a violently vibrating paper-cut pager illuminated by harsh digital red light at 3:00 AM."
+     },
+     {
+      "i": 2,
+      "framing": "wide",
+      "camera": "crane",
+      "why": "Craning up across a miniature cardboard datacenter flashing red warning beacons as warning banners unfurl to convey catastrophic scale."
+     },
+     {
+      "i": 3,
+      "framing": "close",
+      "camera": "pull",
+      "why": "Pulling back from a shredder spitting out burning currency bills with an escalating financial counter to hammer home the business stakes."
+     },
+     {
+      "i": 4,
+      "framing": "medium",
+      "camera": "track",
+      "why": "Tracking across layered cardboard monitor stands showing smug, deceptive green checkmarks and low memory needles."
+     },
+     {
+      "i": 5,
+      "framing": "insert",
+      "camera": "pan",
+      "why": "Panning smoothly along a calm 200-connection baseline graph before abruptly revealing an anomalous jitter."
+     },
+     {
+      "i": 6,
+      "framing": "close",
+      "camera": "zoom",
+      "why": "Sudden digital snap-zoom into the P99 latency needle rocketing from 2ms into the deep red 400ms threshold."
+     },
+     {
+      "i": 7,
+      "framing": "medium",
+      "camera": "push",
+      "why": "Floating terminal window in 3D paper space pushing inward as raw SSH authentication commands and INFO queries rapidly execute."
+     },
+     {
+      "i": 8,
+      "framing": "insert",
+      "camera": "hold",
+      "why": "Static lock on the highlighted terminal text of SLOWLOG output showing 'KEYS *' consuming a massive 2000000 microseconds."
+     },
+     {
+      "i": 9,
+      "framing": "full",
+      "camera": "pull",
+      "why": "Pulling out to a conceptual 3D collage model of Redis as a one-lane conveyor belt halted entirely by a single giant stone block labeled 'KEYS *'."
+     },
+     {
+      "i": 10,
+      "framing": "close",
+      "camera": "track",
+      "why": "Tracking across a manila incident folder stamping 'EVIDENCE' onto a cut-out script snippet titled cache_warmer.py."
+     },
+     {
+      "i": 11,
+      "framing": "wide",
+      "camera": "crane",
+      "why": "Craning high over endless labyrinthine cardboard filing towers representing 50 million frozen keys to illustrate computational mass."
+     },
+     {
+      "i": 12,
+      "framing": "insert",
+      "camera": "push",
+      "why": "Pushing into a microscopic view of the engine loop locked in a freeze-frame block while operations pile up outside the gate."
+     },
+     {
+      "i": 13,
+      "framing": "medium",
+      "camera": "pan",
+      "why": "Panning across code repair collages where red marker slashes 'KEYS' and glues down clean, non-blocking 'SCAN' and Lua script cutouts."
+     },
+     {
+      "i": 14,
+      "framing": "insert",
+      "camera": "push",
+      "why": "Pushing into a 3D isometric view of an atomic key dispenser slicing expired items smoothly without halting traffic."
+     },
+     {
+      "i": 15,
+      "framing": "full",
+      "camera": "track",
+      "why": "Tracking a stylized paper worker cart strolling at a regulated pace with a ticking 10-second hourglass between batch runs."
+     },
+     {
+      "i": 16,
+      "framing": "insert",
+      "camera": "pull",
+      "why": "Pulling out from a retro wall clock flipping to 3:47 AM as the CPU dial drops with a heavy mechanical clunk from 100% to 12%."
+     },
+     {
+      "i": 17,
+      "framing": "wide",
+      "camera": "crane",
+      "why": "Craning across the full rack array as emergency red lighting fades out into serene, cool cyan while P99 flatlines at 2ms."
+     },
+     {
+      "i": 18,
+      "framing": "close",
+      "camera": "hold",
+      "why": "Static hold on the cash-drain meter abruptly halting its spin, freezing the bleeding dollar loss into total stability."
+     },
+     {
+      "i": 19,
+      "framing": "full",
+      "camera": "pull",
+      "why": "Pulling back to echo Beat 1: the engineer's desk at dawn, the silenced pager resting beside an architectural sticky note reading 'SCAN > KEYS'."
+     }
+    ],
+    "silences": [
+     {
+      "before_beat": 10,
+      "why": "A stark beat of dead silence right after discovering Redis is blocked, allowing the audience to absorb the severity of the bottleneck before revealing the surprising, innocent culprit."
+     },
+     {
+      "before_beat": 18,
+      "why": "A brief cessation of sound right after metrics normalize, making the sudden halt of the $50,000/hr financial drain hit with dramatic, audible relief."
+     }
+    ]
+   }
+  },
+  "renders": [],
+  "director": [
+   "Directing style: restrained (few layers, lots of air).",
+   "Beat 1 (\"At 3 AM a, pager hits:\"): the hook. No subject cutout, so I put PAGER in the top band where it cannot cover the face.",
+   "Beat 3 (\"and you are losing $50,000 an hour.\"): $50,000 goes big in the top band with an underline, clear of the subject.",
+   "Beat 15 (\"a background worker sleeping 10 sec...\"): a \"person\" prop fits, but the subject is up in the top of the frame, so I skipped it.",
+   "Beat 16 (\"By 3:47 AM CPU dropped from\"): a \"chart-down\" illustration builds itself on the right after the words land.",
+   "Beat 18 (\"and the $50K-an-hour loss stopped.\"): $50 goes big in the top band with an underline, clear of the subject.",
+   "Beat 3: kinetic would repeat kinetic from beat 1, so I used corner-text instead.",
+   "Left 15 beat(s) clean on purpose: no random lines, no map lines, nothing over a face.",
+   "Curves: entrance out-cubic x3, entrance out-quint x1; 1 layer(s) left alone (washes, short layers, or script-set motion)."
+  ],
+  "camera": [
+   "Beat 1: push-in (treatment: Immediate visceral hook: extreme close-up pushing into a violently vibrating paper-cut pager illuminated by ha).",
+   "Beat 2: drift (treatment: Craning up across a miniature cardboard datacenter flashing red warning beacons as warning banners unfurl to c).",
+   "Beat 3: hold (evidence on screen: the camera stops).",
+   "Beat 4: truck (treatment: Tracking across layered cardboard monitor stands showing smug, deceptive green checkmarks and low memory needl).",
+   "Beat 5: drift (treatment: Panning smoothly along a calm 200-connection baseline graph before abruptly revealing an anomalous jitter.).",
+   "Beat 6: push-in (treatment: Sudden digital snap-zoom into the P99 latency needle rocketing from 2ms into the deep red 400ms threshold.).",
+   "Beat 7: drift (treatment: Floating terminal window in 3D paper space pushing inward as raw SSH authentication commands and INFO queries  (not the same move twice)).",
+   "Beat 8: hold (treatment: Static lock on the highlighted terminal text of SLOWLOG output showing 'KEYS *' consuming a massive 2000000 mi).",
+   "Beat 9: pull-out (treatment: Pulling out to a conceptual 3D collage model of Redis as a one-lane conveyor belt halted entirely by a single ).",
+   "Beat 10: truck (treatment: Tracking across a manila incident folder stamping 'EVIDENCE' onto a cut-out script snippet titled cache_warmer).",
+   "Beat 11: drift (treatment: Craning high over endless labyrinthine cardboard filing towers representing 50 million frozen keys to illustra).",
+   "Beat 12: push-in (treatment: Pushing into a microscopic view of the engine loop locked in a freeze-frame block while operations pile up out).",
+   "Beat 13: drift (treatment: Panning across code repair collages where red marker slashes 'KEYS' and glues down clean, non-blocking 'SCAN' ).",
+   "Beat 14: push-in (treatment: Pushing into a 3D isometric view of an atomic key dispenser slicing expired items smoothly without halting tra).",
+   "Beat 15: truck (treatment: Tracking a stylized paper worker cart strolling at a regulated pace with a ticking 10-second hourglass between).",
+   "Beat 16: pull-out (treatment: Pulling out from a retro wall clock flipping to 3:47 AM as the CPU dial drops with a heavy mechanical clunk fr).",
+   "Beat 17: drift (treatment: Craning across the full rack array as emergency red lighting fades out into serene, cool cyan while P99 flatli).",
+   "Beat 18: hold (evidence on screen: the camera stops).",
+   "Beat 19: pull-out (treatment: Pulling back to echo Beat 1: the engineer's desk at dawn, the silenced pager resting beside an architectural s)."
+  ],
+  "treatment": {
+   "chosen": "The Incident Autopsy",
+   "logline": "When a 3 AM pager alert signals a $50,000-per-hour Redis outage hidden behind deceptive green dashboards, an engineer dissects the single-threaded engine to expose and fix a catastrophic full-keyspace scan.",
+   "shots": [
+    {
+     "i": 1,
+     "framing": "insert",
+     "camera": "push",
+     "why": "Immediate visceral hook: extreme close-up pushing into a violently vibrating paper-cut pager illuminated by harsh digital red light at 3:00 AM."
+    },
+    {
+     "i": 2,
+     "framing": "wide",
+     "camera": "crane",
+     "why": "Craning up across a miniature cardboard datacenter flashing red warning beacons as warning banners unfurl to convey catastrophic scale."
+    },
+    {
+     "i": 3,
+     "framing": "close",
+     "camera": "pull",
+     "why": "Pulling back from a shredder spitting out burning currency bills with an escalating financial counter to hammer home the business stakes."
+    },
+    {
+     "i": 4,
+     "framing": "medium",
+     "camera": "track",
+     "why": "Tracking across layered cardboard monitor stands showing smug, deceptive green checkmarks and low memory needles."
+    },
+    {
+     "i": 5,
+     "framing": "insert",
+     "camera": "pan",
+     "why": "Panning smoothly along a calm 200-connection baseline graph before abruptly revealing an anomalous jitter."
+    },
+    {
+     "i": 6,
+     "framing": "close",
+     "camera": "zoom",
+     "why": "Sudden digital snap-zoom into the P99 latency needle rocketing from 2ms into the deep red 400ms threshold."
+    },
+    {
+     "i": 7,
+     "framing": "medium",
+     "camera": "push",
+     "why": "Floating terminal window in 3D paper space pushing inward as raw SSH authentication commands and INFO queries rapidly execute."
+    },
+    {
+     "i": 8,
+     "framing": "insert",
+     "camera": "hold",
+     "why": "Static lock on the highlighted terminal text of SLOWLOG output showing 'KEYS *' consuming a massive 2000000 microseconds."
+    },
+    {
+     "i": 9,
+     "framing": "full",
+     "camera": "pull",
+     "why": "Pulling out to a conceptual 3D collage model of Redis as a one-lane conveyor belt halted entirely by a single giant stone block labeled 'KEYS *'."
+    },
+    {
+     "i": 10,
+     "framing": "close",
+     "camera": "track",
+     "why": "Tracking across a manila incident folder stamping 'EVIDENCE' onto a cut-out script snippet titled cache_warmer.py."
+    },
+    {
+     "i": 11,
+     "framing": "wide",
+     "camera": "crane",
+     "why": "Craning high over endless labyrinthine cardboard filing towers representing 50 million frozen keys to illustrate computational mass."
+    },
+    {
+     "i": 12,
+     "framing": "insert",
+     "camera": "push",
+     "why": "Pushing into a microscopic view of the engine loop locked in a freeze-frame block while operations pile up outside the gate."
+    },
+    {
+     "i": 13,
+     "framing": "medium",
+     "camera": "pan",
+     "why": "Panning across code repair collages where red marker slashes 'KEYS' and glues down clean, non-blocking 'SCAN' and Lua script cutouts."
+    },
+    {
+     "i": 14,
+     "framing": "insert",
+     "camera": "push",
+     "why": "Pushing into a 3D isometric view of an atomic key dispenser slicing expired items smoothly without halting traffic."
+    },
+    {
+     "i": 15,
+     "framing": "full",
+     "camera": "track",
+     "why": "Tracking a stylized paper worker cart strolling at a regulated pace with a ticking 10-second hourglass between batch runs."
+    },
+    {
+     "i": 16,
+     "framing": "insert",
+     "camera": "pull",
+     "why": "Pulling out from a retro wall clock flipping to 3:47 AM as the CPU dial drops with a heavy mechanical clunk from 100% to 12%."
+    },
+    {
+     "i": 17,
+     "framing": "wide",
+     "camera": "crane",
+     "why": "Craning across the full rack array as emergency red lighting fades out into serene, cool cyan while P99 flatlines at 2ms."
+    },
+    {
+     "i": 18,
+     "framing": "close",
+     "camera": "hold",
+     "why": "Static hold on the cash-drain meter abruptly halting its spin, freezing the bleeding dollar loss into total stability."
+    },
+    {
+     "i": 19,
+     "framing": "full",
+     "camera": "pull",
+     "why": "Pulling back to echo Beat 1: the engineer's desk at dawn, the silenced pager resting beside an architectural sticky note reading 'SCAN > KEYS'."
+    }
+   ],
+   "silences": [
+    {
+     "before_beat": 10,
+     "why": "A stark beat of dead silence right after discovering Redis is blocked, allowing the audience to absorb the severity of the bottleneck before revealing the surprising, innocent culprit."
+    },
+    {
+     "before_beat": 18,
+     "why": "A brief cessation of sound right after metrics normalize, making the sudden halt of the $50,000/hr financial drain hit with dramatic, audible relief."
+    }
+   ]
+  },
+  "identify": {
+   "clips": {},
+   "retried": [],
+   "summary": "0 of 0 pictures clean"
+  },
+  "qa": [],
+  "sound": "8 effects: hit_low, swish, tick, whoosh_soft"
+ }
+}
