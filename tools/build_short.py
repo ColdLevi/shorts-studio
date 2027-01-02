@@ -846,7 +846,8 @@ def voice(text, voice_name, rate, path):
     words, last = [], None
     tries = [(voice_name or "en-US-AndrewMultilingualNeural", rate or "+0%")] * 3 + [("en-US-AndrewMultilingualNeural", "+0%"), ("en-US-GuyNeural", "+0%")]
     kok = bool(re.fullmatch(r"[ab][fm]_[a-z]+", voice_name or ""))
-    for i, (v, r) in enumerate([] if kok else tries):
+    pip = bool(re.fullmatch(r"[a-z]{2}_[A-Z]{2}-[a-z0-9_]+-(?:x_low|low|medium|high)", voice_name or ""))
+    for i, (v, r) in enumerate([] if (kok or pip) else tries):
         try:
             words = asyncio.run(_synth(text, v, r, path))
             if words and os.path.getsize(path) > 1000:
@@ -859,14 +860,19 @@ def voice(text, voice_name, rate, path):
             print(f"edge-tts try {i + 1} with {v} {r} failed: {e}")
         time.sleep(3 * (i + 1))
     if not words:
-        print("using Kokoro or Google TTS with estimated word timings")
+        print("using Piper, Kokoro or Google TTS with estimated word timings")
         try:
             from gtts import gTTS
             try:
-                _kokoro(text, voice_name if kok else "am_michael", rate, path)
-                print("voice made with Kokoro")
+                if pip:
+                    from piper_voice import speak_piper
+                    speak_piper(text, voice_name, rate, path)
+                    print(f"voice made with Piper ({voice_name})")
+                else:
+                    _kokoro(text, voice_name if kok else "am_michael", rate, path)
+                    print("voice made with Kokoro")
             except Exception as k:
-                print(f"Kokoro failed: {k}")
+                print(f"{'Piper' if pip else 'Kokoro'} failed: {k}")
                 gTTS(text, lang="en", tld="com.ng").save(path)
         except Exception as e:
             raise SystemExit(f"Both voices failed. edge-tts: {last}; Google TTS: {e}")
